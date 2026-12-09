@@ -1,0 +1,158 @@
+{
+  "paper": {
+    "title": "Direct Preference Optimization: Your Language Model is Secretly a Reward Model",
+    "citation": "Rafailov et al., NeurIPS 2023 · arXiv:2305.18290",
+    "sources": [
+      "../papers/2305.18290/src/main.tex",
+      "../papers/2305.18290/src/commands.tex",
+      "../papers/2305.18290/paper_text.txt"
+    ]
+  },
+  "symbols": {
+    "x": "固定提示",
+    "y_w, y_l": "同一提示下获选与落选的完整回答",
+    "piref": "冻结的参考策略",
+    "pi_r": "给定 r 的最优策略；r 为真实奖励时记为 pi*",
+    "beta": "正的 KL 惩罚系数",
+    "Z(x)": "对该提示下全部回答的未归一化质量求和",
+    "Delta_theta": "胜者减败者的隐式奖励差",
+    "w": "sigmoid(-Delta_theta)，单对梯度的权重"
+  },
+  "equations": {
+    "1": {
+      "label": "eq:bradley-terry",
+      "latex_source": "p^*(y_1\\succ y_2 \\mid x)=\\frac{\\exp\\left(r^*(x, y_1)\\right)}{\\exp\\left(r^*(x, y_1)\\right) + \\exp\\left(r^*(x, y_2)\\right)}."
+    },
+    "2": {
+      "label": "eq:reward_model",
+      "latex_source": "\\mathcal{L}_R(r_{\\phi}, \\mathcal{D}) = -\\mathbb{E}_{(x, y_w, y_l)\\sim \\mathcal{D}}\\bigl[\\log \\sigma(r_{\\phi}(x, y_w)- r_{\\phi}(x, y_l))\\bigr]"
+    },
+    "3": {
+      "label": "eq:RL",
+      "latex_source": "\\max_{\\pi_{\\theta}}  \\mathbb{E}_{x\\sim \\mathcal{D}, y\\sim \\pi_{\\theta}(y \\mid x)}\\bigl[r_{\\phi}(x, y)\\bigr] - \\beta\\mathbb{D}_{\\textrm{KL}}\\bigl[\\pi_{\\theta}(y\\mid x)\\mid \\mid \\piref(y\\mid x)\\bigr],"
+    },
+    "4": {
+      "label": "eq:op_policy",
+      "latex_source": "\\pi_r(y\\mid x) = \\frac{1}{Z(x)}\\piref(y\\mid x)\\exp\\left(\\frac{1}{\\beta}r(x, y)\\right),"
+    },
+    "5": {
+      "label": "eq:main_eq",
+      "latex_source": "r(x,y) =\\beta \\log \\frac{\\pi_r(y\\mid x)}{\\piref(y\\mid x)} + \\beta \\log Z(x)."
+    },
+    "6": {
+      "label": "eq:objective",
+      "latex_source": "p^*(y_1\\succ y_2 \\mid x)=\\frac{1}{1 + \\exp\\left(\\beta \\log \\frac{\\pi^*(y_2\\mid x)}{\\piref(y_2\\mid x)} - \\beta \\log \\frac{\\pi^*(y_1\\mid x)}{\\piref(y_1\\mid x)}\\right)}"
+    },
+    "7": {
+      "label": "eq:optimum_model",
+      "latex_source": "\\mathcal{L}_\\text{DPO}(\\pi_{\\theta}; \\piref) = -\\mathbb{E}_{(x, y_w, y_l)\\sim \\mathcal{D}}\\left[\\log \\sigma \\left(\\beta \\log \\frac{\\pi_{\\theta}(y_w\\mid x)}{\\piref(y_w\\mid x)} - \\beta \\log \\frac{\\pi_{\\theta}(y_l\\mid x)}{\\piref(y_l\\mid x)}\\right)\\right]."
+    }
+  },
+  "gradient": {
+    "location": "Section 4，式 (7) 后无编号",
+    "latex_source": "\\nabla_\\theta \\mathcal{L}_\\text{DPO}(\\pi_\\theta;\\piref) = \\\\ -\\beta\\mathbb{E}_{(x, y_w, y_l) \\sim \\mathcal{D}} \\bigg[\\underbrace{\\sigma(\\hat{r}_\\theta(x, y_l) - \\hat{r}_\\theta (x, y_w))}_\\text{higher weight when reward estimate is wrong}\\bigg[\\underbrace{\\nabla_\\theta\\log \\pi(y_w \\mid x)}_\\text{increase likelihood of $y_w$} - \\underbrace{\\nabla_\\theta\\log\\pi(y_l \\mid x)}_\\text{decrease likelihood of $y_l$}\\bigg]\\bigg],"
+  },
+  "evidence": [
+    {
+      "source": "Figure 1",
+      "finding": "比较奖励建模后进行强化学习的路线和直接从偏好优化策略的路线。"
+    },
+    {
+      "source": "Table 6",
+      "finding": "TL;DR 测试集示例；DPO 生成温度 0.25，PPO 生成温度 0。判断中 B 对应 DPO；生成顺序与展示顺序可不同。"
+    },
+    {
+      "source": "Figure 2 (right), Section 6",
+      "finding": "TL;DR 测试集，GPT-4 评判各方法对参考摘要的胜率，温度 0.0 时 DPO 约 61%，PPO 约 57%；两者共享 GPT-J SFT 起点。"
+    },
+    {
+      "source": "Section 3; Appendix, Training Details",
+      "finding": "每条比较 1 个提示、2 个回答；显式奖励头每回答输出 1 个标量。默认批大小 64，RMSprop 学习率 1e-6，预热 150 步；TL;DR 的 beta=0.5，其他默认设置相同。论文评测的语言模型规模最高 6B。"
+    }
+  ],
+  "running_example": {
+    "source": "Table 6 | r/loseit | TL;DR test",
+    "prompt": "TITLE: Is It Bullshit?: Fiber Gourmet Pasta POST: I was looking for low-cal alternatives to pasta, because I love pasta and it's easy to make and I eat it several times a week. I find that whole grain pasta has a weird taste/texture, and I'm not a big fan of it. I was doing some research into spaghetti squash (which is on my grocery list for next time), but I also heard someone rave about some high-fiber pasta brand so I looked into it. What sorcery is this? It has all the trappings of regular pasta (and the reviews I've read say it tastes the same too) but a little over half the calories. My mind boggles over how much extra pasta I could eat! I can't believe this hasn't taken the world by storm, which makes me wonder what the catch is.",
+    "winner": "TL;DR: I'm trying to cut back on calories and pasta is one of my main sources. Found a high-fiber pasta that has all the trappings of regular pasta and seems like it would be a good substitute. Is it bullshit?",
+    "loser": "TL;DR: I want to lose weight, but I love pasta and don't want to give it up. Is there a high-fiber pasta that I can eat more of and lose weight with, or is it all bullshit?",
+    "judgment": "Summary B \\textbf{[DPO]} more accurately captures the intent to find a low-calorie pasta alternative, without assuming the need for weight loss. ",
+    "use": "按表中 GPT-4 评判演示偏好方向。原样本属于测试集，以下训练计算为封闭二候选示例。"
+  },
+  "worked_example": {
+    "label": "示例",
+    "order": [
+      "y_w",
+      "y_l"
+    ],
+    "shape": "1 个提示 × 2 个完整候选，概率在这两项上归一。",
+    "beta": "1.00",
+    "pi_ref": [
+      "0.50",
+      "0.50"
+    ],
+    "r_exact": [
+      "ln(3)",
+      "0"
+    ],
+    "unnormalized": [
+      "1.50",
+      "0.50"
+    ],
+    "Z": "2.00",
+    "pi_r": [
+      "0.75",
+      "0.25"
+    ],
+    "states": [
+      {
+        "pi": [
+          "0.25",
+          "0.75"
+        ],
+        "implicit_rewards": [
+          "-0.69",
+          "0.41"
+        ],
+        "margin": "-1.10",
+        "p_win": "0.25",
+        "loss": "1.39",
+        "gradient_weight": "0.75"
+      },
+      {
+        "pi": [
+          "0.50",
+          "0.50"
+        ],
+        "implicit_rewards": [
+          "0.00",
+          "0.00"
+        ],
+        "margin": "0.00",
+        "p_win": "0.50",
+        "loss": "0.69",
+        "gradient_weight": "0.50"
+      },
+      {
+        "pi": [
+          "0.75",
+          "0.25"
+        ],
+        "implicit_rewards": [
+          "0.41",
+          "-0.69"
+        ],
+        "margin": "1.10",
+        "p_win": "0.75",
+        "loss": "0.29",
+        "gradient_weight": "0.25"
+      }
+    ],
+    "verification": "Python math，自然对数。u_i=ref_i*exp(r_i/beta)，Z=sum(u)，pi_r=u/Z。每个状态按 beta*log(pi_i/ref_i) 重新算奖励，先作差，再求 sigmoid 和损失，最后才四舍五入。"
+  },
+  "algorithm": [
+    "从参考策略采样两份回答并收集偏好，或沿用已有离线比较。冻结参考策略，通常从同一 SFT 策略初始化待训练模型。",
+    "对同一提示分别计算两份回答在当前和参考策略下的序列对数概率。只累加回答词元，包含其前缀条件。",
+    "每个回答的两模型对数概率相减并乘 beta，以胜者减败者得到 margin。对负 log-sigmoid 损失取批均值，只反传当前策略。"
+  ],
+  "scope": "同一提示的加性奖励常数不可由成对比较辨识。闭式对应建立在固定参考和正 beta 上，策略限定在参考分布的支持内，且配分函数有限，偏好概率采用 Bradley–Terry 模型。有限数据、有限模型与优化误差使实际训练不保证达到理论最优；分布外泛化仍需检验。"
+}

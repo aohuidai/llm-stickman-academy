@@ -1,0 +1,47 @@
+{
+  "ep_code": "EP 08",
+  "slug": "ep08-dpo",
+  "title_zh": "DPO 直接偏好优化：从策略概率读出隐式奖励",
+  "subtitle_zh": "从 RLHF 两阶段难题、KL 闭式反解到隐式奖励梯度直觉",
+  "paper_tag": "EP 08  ·  DIRECT PREFERENCE OPTIMIZATION (RAFAILOV ET AL., 2023)",
+  "series_tag": "LLM Visual Academy · 暖白学术数形结合系列",
+  "arxiv_id": "2305.18290",
+  "scenes": [
+    {
+      "scene_id": "scene_01_preference_paths",
+      "file": "scene_01_preference_paths.py",
+      "class_name": "Scene01PreferencePaths"
+    },
+    {
+      "scene_id": "scene_02_optimal_policy",
+      "file": "scene_02_optimal_policy.py",
+      "class_name": "Scene02OptimalPolicy"
+    },
+    {
+      "scene_id": "scene_03_reward_difference",
+      "file": "scene_03_reward_difference.py",
+      "class_name": "Scene03RewardDifference"
+    },
+    {
+      "scene_id": "scene_04_gradient_weight",
+      "file": "scene_04_gradient_weight.py",
+      "class_name": "Scene04GradientWeight"
+    },
+    {
+      "scene_id": "scene_05_scope_and_state",
+      "file": "scene_05_scope_and_state.py",
+      "class_name": "Scene05ScopeAndState"
+    }
+  ],
+  "thumbnail_time_sec": 8.4,
+  "gif_clips": [
+    {
+      "start": 8,
+      "duration": 3.5
+    },
+    {
+      "start": 98,
+      "duration": 4.2
+    }
+  ]
+}

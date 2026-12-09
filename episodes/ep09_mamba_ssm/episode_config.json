@@ -1,0 +1,47 @@
+{
+  "ep_code": "EP 09",
+  "slug": "ep09-mamba-ssm",
+  "title_zh": "Mamba 如何选择写入与保留",
+  "subtitle_zh": "从固定卷积核到输入依赖的递推与并行扫描",
+  "paper_tag": "EP 09  |  MAMBA  |  GU & DAO, 2023  |  ARXIV 2312.00752",
+  "series_tag": "LLM Visual Academy · 暖白学术数形结合系列",
+  "arxiv_id": "2312.00752",
+  "scenes": [
+    {
+      "scene_id": "scene_01_memory_wall",
+      "file": "scene_01_memory_wall.py",
+      "class_name": "Scene01MemoryWall"
+    },
+    {
+      "scene_id": "scene_02_fixed_kernel",
+      "file": "scene_02_fixed_kernel.py",
+      "class_name": "Scene02FixedKernel"
+    },
+    {
+      "scene_id": "scene_03_selective_step",
+      "file": "scene_03_selective_step.py",
+      "class_name": "Scene03SelectiveStep"
+    },
+    {
+      "scene_id": "scene_04_parallel_scan",
+      "file": "scene_04_parallel_scan.py",
+      "class_name": "Scene04ParallelScan"
+    },
+    {
+      "scene_id": "scene_05_mamba_block",
+      "file": "scene_05_mamba_block.py",
+      "class_name": "Scene05MambaBlock"
+    }
+  ],
+  "thumbnail_time_sec": 12,
+  "gif_clips": [
+    {
+      "start": 8,
+      "duration": 3.5
+    },
+    {
+      "start": 98,
+      "duration": 4.2
+    }
+  ]
+}

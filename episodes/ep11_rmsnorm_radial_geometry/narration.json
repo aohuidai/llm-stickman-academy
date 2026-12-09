@@ -1,0 +1,338 @@
+[
+  {
+    "scene_id": "scene_01_feature_ray",
+    "beat_id": "1.01",
+    "narration_zh": "翻译模型读到一个词元，会为它算出一排特征。",
+    "subtitle_zh": "翻译模型读到一个词元，会为它算出一排特征。",
+    "visual_action": "左栏绘一行细格，框住同一行；右栏仅留 Transformer 角标。",
+    "pause_after_sec": 0.25
+  },
+  {
+    "scene_id": "scene_01_feature_ray",
+    "beat_id": "1.02",
+    "narration_zh": "先把这排特征简化成两个数，分别取三和一。",
+    "subtitle_zh": "先把这排特征简化成两个数，分别取三和一。",
+    "visual_action": "Transform 整行到两格 a=(3,1)，加「示例」；用蓝线分别接到两根坐标轴。",
+    "pause_after_sec": 0.25
+  },
+  {
+    "scene_id": "scene_01_feature_ray",
+    "beat_id": "1.03",
+    "narration_zh": "让这两个数充当坐标，就能画出一支箭头。",
+    "subtitle_zh": "让这两个数充当坐标，就能画出一支箭头。",
+    "visual_action": "两格复制到轴上刻度，两条投影线相交于 A；从原点长出蓝箭头。",
+    "pause_after_sec": 0.25
+  },
+  {
+    "scene_id": "scene_01_feature_ray",
+    "beat_id": "1.04",
+    "narration_zh": "把两个坐标都加倍，箭尖就沿原来的射线向外走。",
+    "subtitle_zh": "把两个坐标都加倍，箭尖就沿原来的射线向外走。",
+    "visual_action": "Transform 箭端 A 到 B=(6,2)，原处保留空心环；原点角弧保持固定。",
+    "pause_after_sec": 0.25
+  },
+  {
+    "scene_id": "scene_01_feature_ray",
+    "beat_id": "1.05",
+    "narration_zh": "我们用均方根来量一量这支箭头的尺度。",
+    "subtitle_zh": "我们用均方根来量一量这支箭头的尺度。",
+    "visual_action": "在右栏铺两列，对齐 A、B 两个坐标对；用括线分别框住每列。",
+    "pause_after_sec": 0.25
+  },
+  {
+    "scene_id": "scene_01_feature_ray",
+    "beat_id": "1.06",
+    "narration_zh": "先看原来的两个数，平方取平均，结果是五。",
+    "subtitle_zh": "先看原来的两个数，平方取平均，结果是五。",
+    "visual_action": "第一列两格翻到 9,1，连到 (9+1)/2=5；角弧保留。",
+    "pause_after_sec": 0.25
+  },
+  {
+    "scene_id": "scene_01_feature_ray",
+    "beat_id": "1.07",
+    "narration_zh": "开方就得到根号五，加倍后则变成两倍根号五。",
+    "subtitle_zh": "开方就得到根号五，加倍后则变成两倍根号五。",
+    "visual_action": "两列先显平方均值 5、20，再原位变为 \\sqrt5、2\\sqrt5；不跨列排长算式。",
+    "pause_after_sec": 0.25
+  },
+  {
+    "scene_id": "scene_01_feature_ray",
+    "beat_id": "1.08",
+    "narration_zh": "如果方向值得保留，能单独消去这段长度差吗？",
+    "subtitle_zh": "如果方向值得保留，能单独消去这段长度差吗？",
+    "visual_action": "原点同心角弧亮起，沿射线在 A、B 间画双端括线；其余算式降灰。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_02_mean_projection",
+    "beat_id": "2.01",
+    "narration_zh": "先看层归一化怎样处理原来这两个坐标。",
+    "subtitle_zh": "先看层归一化怎样处理原来这两个坐标。",
+    "visual_action": "收回倍长箭，复亮 A；右栏两格回到 3,1，顶角切为 LayerNorm (2)。",
+    "pause_after_sec": 0.25
+  },
+  {
+    "scene_id": "scene_02_mean_projection",
+    "beat_id": "2.02",
+    "narration_zh": "三和一的均值是二，两个坐标都要减去二。",
+    "subtitle_zh": "三和一的均值是二，两个坐标都要减去二。",
+    "visual_action": "两格下方合流为 \\mu=2，再各自接回一条琥珀色减法支路。",
+    "pause_after_sec": 0.25
+  },
+  {
+    "scene_id": "scene_02_mean_projection",
+    "beat_id": "2.03",
+    "narration_zh": "两个分量减去同一个数，对应沿对角线平移。",
+    "subtitle_zh": "两个分量减去同一个数，对应沿对角线平移。",
+    "visual_action": "从 A 绘制位移 (-2,-2)，平行于灰虚线 y=x；用直角虚线标出两段等长位移。",
+    "pause_after_sec": 0.25
+  },
+  {
+    "scene_id": "scene_02_mean_projection",
+    "beat_id": "2.04",
+    "narration_zh": "跟着箭尖走，横坐标到一，纵坐标到了负一。",
+    "subtitle_zh": "跟着箭尖走，横坐标到一，纵坐标到了负一。",
+    "visual_action": "Transform 蓝箭端 A 到 C=(1,-1)；A 留淡环，位移箭始终连接两端。",
+    "pause_after_sec": 0.25
+  },
+  {
+    "scene_id": "scene_02_mean_projection",
+    "beat_id": "2.05",
+    "narration_zh": "此刻两个分量的和为零，端点落在这条斜线上。",
+    "subtitle_zh": "此刻两个分量的和为零，端点落在这条斜线上。",
+    "visual_action": "过 C 擦出 x+y=0，垂足加直角记号；保留从原点到 C 的绿箭。",
+    "pause_after_sec": 0.25
+  },
+  {
+    "scene_id": "scene_02_mean_projection",
+    "beat_id": "2.06",
+    "narration_zh": "减去整行的均值，二维向量就投影到这条线上。",
+    "subtitle_zh": "减去整行的均值，二维向量就投影到这条线上。",
+    "visual_action": "将 A 的虚影沿 (1,1) 滑动，同步改变投影虚线长度，垂足固定；随后回到 A。",
+    "pause_after_sec": 0.25
+  },
+  {
+    "scene_id": "scene_02_mean_projection",
+    "beat_id": "2.07",
+    "narration_zh": "接着除以标准差，这里的标准差恰好等于一。",
+    "subtitle_zh": "接着除以标准差，这里的标准差恰好等于一。",
+    "visual_action": "右栏从偏差两格引到 \\sigma=\\sqrt{(1^2+(-1)^2)/2}=1，绿箭停住，g=(1,1)。",
+    "pause_after_sec": 0.25
+  },
+  {
+    "scene_id": "scene_02_mean_projection",
+    "beat_id": "2.08",
+    "narration_zh": "尺度统一了，可箭头已经转向右下方。",
+    "subtitle_zh": "尺度统一了，可箭头已经转向右下方。",
+    "visual_action": "叠显原蓝箭与绿箭，原点描出两者间角弧；淡去位移箭。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_03_rms_circle",
+    "beat_id": "3.01",
+    "narration_zh": "回到最初的箭头，这次直接用均方根作除数。",
+    "subtitle_zh": "回到最初的箭头，这次直接用均方根作除数。",
+    "visual_action": "复位蓝箭到 A；淡出零和直线；右栏置 RMSNorm (4)，g=(1,1)。",
+    "pause_after_sec": 0.25
+  },
+  {
+    "scene_id": "scene_03_rms_circle",
+    "beat_id": "3.02",
+    "narration_zh": "我们暂且略去数值稳定项，只看非零向量。",
+    "subtitle_zh": "我们暂且略去数值稳定项，只看非零向量。",
+    "visual_action": "在右栏列出 \\epsilon=0,\\ a\\ne0；原点加空心细环，与蓝箭尖区分。",
+    "pause_after_sec": 0.25
+  },
+  {
+    "scene_id": "scene_03_rms_circle",
+    "beat_id": "3.03",
+    "narration_zh": "横纵坐标同除以根号五，箭尖沿原路退回。",
+    "subtitle_zh": "横纵坐标同除以根号五，箭尖沿原路退回。",
+    "visual_action": "Transform A 到 U=(3,1)/\\sqrt5；两条投影线跟随收短，原点与角弧不动。",
+    "pause_after_sec": 0.25
+  },
+  {
+    "scene_id": "scene_03_rms_circle",
+    "beat_id": "3.04",
+    "narration_zh": "现在再把坐标平方求和，得到的恰好是二。",
+    "subtitle_zh": "现在再把坐标平方求和，得到的恰好是二。",
+    "visual_action": "右栏用 TransformMatchingTex 把 (3/\\sqrt5)^2+(1/\\sqrt5)^2 化成 (9+1)/5=2。",
+    "pause_after_sec": 0.25
+  },
+  {
+    "scene_id": "scene_03_rms_circle",
+    "beat_id": "3.05",
+    "narration_zh": "所以箭尖离原点的距离，就是二的平方根。",
+    "subtitle_zh": "所以箭尖离原点的距离，就是二的平方根。",
+    "visual_action": "以 OU 为半径，长度引线标在圆外；右栏独立成行 U=(3,1)/\\sqrt5\\approx(1.34,0.45)，另行标半径 \\sqrt2。",
+    "pause_after_sec": 0.25
+  },
+  {
+    "scene_id": "scene_03_rms_circle",
+    "beat_id": "3.06",
+    "narration_zh": "让输入绕原点转动，观察归一化后的位置。",
+    "subtitle_zh": "让输入绕原点转动，观察归一化后的位置。",
+    "visual_action": "以 A 为旋转初态，蓝箭转一周；绿点实时取 a/\\mathrm{RMS}(a)，描出轨迹。",
+    "pause_after_sec": 0.25
+  },
+  {
+    "scene_id": "scene_03_rms_circle",
+    "beat_id": "3.07",
+    "narration_zh": "每个方向都有一个落点，它们连成同一个圆。",
+    "subtitle_zh": "每个方向都有一个落点，它们连成同一个圆。",
+    "visual_action": "轨迹闭合成绿圆，A 与 U 归位；右栏化简为 u_1^2+u_2^2=2。",
+    "pause_after_sec": 0.25
+  },
+  {
+    "scene_id": "scene_03_rms_circle",
+    "beat_id": "3.08",
+    "narration_zh": "把原来的箭头加倍，两个箭尖依然落在同一点。",
+    "subtitle_zh": "把原来的箭头加倍，两个箭尖依然落在同一点。",
+    "visual_action": "蓝空环重现于 B，两条细箭分别由 A、B 向 U 收缩，绿实点叠合。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_04_gain_ellipse",
+    "beat_id": "4.01",
+    "narration_zh": "圆上的点还能逐维调节，每个坐标各有一个增益。",
+    "subtitle_zh": "圆上的点还能逐维调节，每个坐标各有一个增益。",
+    "visual_action": "左栏保留圆与 U，右栏两枚紫色滑块分别对应 g_1,g_2；均从 1 起。",
+    "pause_after_sec": 0.25
+  },
+  {
+    "scene_id": "scene_04_gain_ellipse",
+    "beat_id": "4.02",
+    "narration_zh": "先把横向增益调到二，纵向增益留在一。",
+    "subtitle_zh": "先把横向增益调到二，纵向增益留在一。",
+    "visual_action": "横滑块推至 2；Transform 圆为水平拉伸曲线，U 的横投影同步加倍。",
+    "pause_after_sec": 0.25
+  },
+  {
+    "scene_id": "scene_04_gain_ellipse",
+    "beat_id": "4.03",
+    "narration_zh": "横坐标翻倍，圆的上下两个端点留在原处。",
+    "subtitle_zh": "横坐标翻倍，圆的上下两个端点留在原处。",
+    "visual_action": "亮起纵轴两端固定铆点；水平半轴由 \\sqrt2 延至 2\\sqrt2。",
+    "pause_after_sec": 0.25
+  },
+  {
+    "scene_id": "scene_04_gain_ellipse",
+    "beat_id": "4.04",
+    "narration_zh": "再把纵向增益减半，上下两个端点就向内收。",
+    "subtitle_zh": "再把纵向增益减半，上下两个端点就向内收。",
+    "visual_action": "纵滑块到 1/2；全曲线与跟随点竖向压缩到一半，圆以淡虚线留底。",
+    "pause_after_sec": 0.25
+  },
+  {
+    "scene_id": "scene_04_gain_ellipse",
+    "beat_id": "4.05",
+    "narration_zh": "同一圈归一化输出，现在排在一条椭圆上。",
+    "subtitle_zh": "同一圈归一化输出，现在排在一条椭圆上。",
+    "visual_action": "紫线定形，右栏示 z_1^2/8+2z_2^2=1；圈出 z=(6,1/2)/\\sqrt5。",
+    "pause_after_sec": 0.25
+  },
+  {
+    "scene_id": "scene_04_gain_ellipse",
+    "beat_id": "4.06",
+    "narration_zh": "逐维拉伸改变了方向，两个输入却仍然重合。",
+    "subtitle_zh": "逐维拉伸改变了方向，两个输入却仍然重合。",
+    "visual_action": "比较 OU 与 Oz 角弧；从 A、B 的两条动画路径先聚到 U，再共用 U 到 z 的位移。",
+    "pause_after_sec": 0.25
+  },
+  {
+    "scene_id": "scene_04_gain_ellipse",
+    "beat_id": "4.07",
+    "narration_zh": "因为输入加倍时，作除数的均方根也会加倍。",
+    "subtitle_zh": "因为输入加倍时，作除数的均方根也会加倍。",
+    "visual_action": "右栏将 2a/(2\\mathrm{RMS}(a)) 中两枚 2 同时着色后约掉，条件 c>0。",
+    "pause_after_sec": 0.25
+  },
+  {
+    "scene_id": "scene_04_gain_ellipse",
+    "beat_id": "4.08",
+    "narration_zh": "两条路径先汇到同一点，再受到相同的增益。",
+    "subtitle_zh": "两条路径先汇到同一点，再受到相同的增益。",
+    "visual_action": "左栏淡出圆与坐标轴。A、B 两行输入汇到 U，再以单箭头经过逐维乘法到 z；右栏只保留增益格。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_05_transformer_evidence",
+    "beat_id": "5.01",
+    "narration_zh": "回到翻译模型，一个词元的特征有五百一十二维。",
+    "subtitle_zh": "回到翻译模型，一个词元的特征有五百一十二维。",
+    "visual_action": "Transform 二维格为单行折叠条带 a_1,\\ldots,a_{512}；标 Transformer，角上「示例」继续保留。",
+    "pause_after_sec": 0.25
+  },
+  {
+    "scene_id": "scene_05_transformer_evidence",
+    "beat_id": "5.02",
+    "narration_zh": "把刚才那对坐标重复铺开，就能跟踪整行的计算。",
+    "subtitle_zh": "把刚才那对坐标重复铺开，就能跟踪整行的计算。",
+    "visual_action": "用括号把 (3,1) 标成一组，沿行复制，右端用 \\times256 交代折叠数。",
+    "pause_after_sec": 0.25
+  },
+  {
+    "scene_id": "scene_05_transformer_evidence",
+    "beat_id": "5.03",
+    "narration_zh": "每个数先平方，再沿特征维取一次平均。",
+    "subtitle_zh": "每个数先平方，再沿特征维取一次平均。",
+    "visual_action": "每组变 (9,1)，分支汇入同一节点 (9+1)\\times256/512=5；只框一行。",
+    "pause_after_sec": 0.25
+  },
+  {
+    "scene_id": "scene_05_transformer_evidence",
+    "beat_id": "5.04",
+    "narration_zh": "同一个均方根送回每一维，各自再乘学到的增益。",
+    "subtitle_zh": "同一个均方根送回每一维，各自再乘学到的增益。",
+    "visual_action": "平方格翻回原输入；从右栏 \\sqrt5 连到共用除法节点，再接逐维乘法。示例增益 (2,1/2) 重复 256 次，首对输出连回 z。",
+    "pause_after_sec": 0.25
+  },
+  {
+    "scene_id": "scene_05_transformer_evidence",
+    "beat_id": "5.05",
+    "narration_zh": "省去减均值这一步，论文测了每千步的训练时间。",
+    "subtitle_zh": "省去减均值这一步，论文测了每千步的训练时间。",
+    "visual_action": "切 Table 4 实测面板；左栏同零线两条横条，行名 LayerNorm、RMSNorm，轴标 \\mathrm{s}/10^3\\ \\mathrm{steps}，角标 Tesla V100。",
+    "pause_after_sec": 0.25
+  },
+  {
+    "scene_id": "scene_05_transformer_evidence",
+    "beat_id": "5.06",
+    "narration_zh": "每千步从二百四十八秒降到二百三十一秒。",
+    "subtitle_zh": "每千步从二百四十八秒降到二百三十一秒。",
+    "visual_action": "两条从同一零线按均值伸长；误差数值 248\\pm1.31、231\\pm0.04 放在左栏固定数值列。短条末端至长条末端着红，6.9\\% 用引线外标。",
+    "pause_after_sec": 0.25
+  },
+  {
+    "scene_id": "scene_05_transformer_evidence",
+    "beat_id": "5.07",
+    "narration_zh": "耗时少了近百分之七，二零一四年译文得分略升。",
+    "subtitle_zh": "耗时少了近百分之七，二零一四年译文得分略升。",
+    "visual_action": "右栏建 SacreBLEU 双列点表，行序对齐耗时条；Test14 列依次显出 26.6、26.8。",
+    "pause_after_sec": 0.25
+  },
+  {
+    "scene_id": "scene_05_transformer_evidence",
+    "beat_id": "5.08",
+    "narration_zh": "二零一七年测试集上，两者同为二十七点七分。",
+    "subtitle_zh": "二零一七年测试集上，两者同为二十七点七分。",
+    "visual_action": "补 Test17 列 27.7、27.7；两数同色细框联结，左栏差段与右栏同分同时定格。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_05_transformer_evidence",
+    "beat_id": "5.09",
+    "narration_zh": "论文也在问答和图像分类中检验了这种归一化。",
+    "subtitle_zh": "论文也在问答和图像分类中检验了这种归一化。",
+    "visual_action": "实测面板整体退场；论文标题下展开三个短标签：翻译、问答、图像分类。翻译标签接回先前的特征行。",
+    "pause_after_sec": 0.4
+  },
+  {
+    "scene_id": "scene_05_transformer_evidence",
+    "beat_id": "5.10",
+    "narration_zh": "增益逐维调节特征，下一集看低秩更新怎样调整权重。",
+    "subtitle_zh": "增益逐维调节特征，下一集看低秩更新怎样调整权重。",
+    "visual_action": "收起任务标签。左栏复现紫色增益格，右栏换成权重更新 \\Delta W=BA，两块窄矩阵相乘亮起；角标 EP 12 · LoRA。",
+    "pause_after_sec": 0.4
+  }
+]

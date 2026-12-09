@@ -1,0 +1,150 @@
+{
+  "paper": {
+    "title": "Mixtral of Experts",
+    "citation": "Jiang et al., 2024 · arXiv:2401.04088",
+    "sources": [
+      "src/main.tex",
+      "paper_text.txt",
+      "src/images/routing-assignments-short.pdf",
+      "src/images/routing-sample.png"
+    ]
+  },
+  "table_1": {
+    "dim": 4096,
+    "n_layers": 32,
+    "head_dim": 128,
+    "hidden_dim": 14336,
+    "n_heads": 32,
+    "n_kv_heads": 8,
+    "context_len": 32768,
+    "vocab_size": 32000,
+    "num_experts": 8,
+    "top_k_experts": 2
+  },
+  "equations": [
+    {
+      "source": "§2.1",
+      "number": null,
+      "latex": "\\sum_{i=0}^{n-1} G(x)_i \\cdot E_i(x)."
+    },
+    {
+      "source": "§2.1",
+      "number": null,
+      "latex": "G(x) := \\text{Softmax}(\\text{TopK}(x \\cdot W_g)),"
+    },
+    {
+      "source": "§2.1",
+      "number": null,
+      "latex": "y = \\sum_{i=0}^{n-1} \\text{Softmax}(\\text{Top2}(x \\cdot W_g))_i \\cdot \\text{SwiGLU}_i(x)."
+    }
+  ],
+  "symbols": {
+    "x": "单个位置在本层的前馈输入行向量 [1,4096]",
+    "W_g": "每层独立的门控矩阵 [4096,8]",
+    "E_i": "独立权重的 SwiGLU 专家",
+    "G": "[1,8] 稀疏权重",
+    "y": "[1,4096] 前馈输出，尚未加残差"
+  },
+  "algorithm": [
+    "输入行向量右乘门控矩阵，与八列分别做内积。",
+    "保留最大的两个 logits，其余替换为负无穷。",
+    "Softmax 归一化，六个被屏蔽项权重为零。",
+    "相同 x 分发到两组不同的 SwiGLU 权重。",
+    "按门控权重缩放两路结果，按原位置相加。下一层重新路由。"
+  ],
+  "capacity": {
+    "source": "摘要、§2.1、§3 Size and Efficiency",
+    "total_rounded_B": 47,
+    "active_rounded_B": 13,
+    "expert_matrices": "每专家 3dh 个矩阵参数。共享注意力、嵌入等不按八倍复制。32 层中每个位置使用 2×32 组专家权重，候选共 8×32 组。",
+    "interpretation": "47B 与 13B 分别为论文报告的总参数量与每词元激活参数量的近似值。延迟还取决于批大小、访存与通信。"
+  },
+  "routing_evidence": {
+    "fig_1": "单层路由与专家输出的加权求和。",
+    "fig_7": "The Pile 验证子集，层 0、15、31。不同主题通常分布接近，DM Mathematics 在首末层略有偏离。 首选和次选合并计数，每个域内按分配总次数归一，均匀线为 1/8。",
+    "fig_8": "Python / mathematics / English，颜色编码首选专家；self、Question 及代码缩进有重复选择，尤见首末层。局部样例支持句法倾向，不能断言专家有固定学科或语法标签。",
+    "table_5": {
+      "domain": "Github",
+      "layers": [
+        0,
+        15,
+        31
+      ],
+      "first_choice_pct": [
+        14.9,
+        28.1,
+        19.7
+      ],
+      "either_choice_pct": [
+        49.9,
+        66.9,
+        49.2
+      ],
+      "baseline": "独立且均匀抽取两位不同专家。首选相同 1/8，两集合有交集 1-(6/8)(5/7)。"
+    },
+    "engineering": "§2.1 讨论专家并行的负载瓶颈。辅助损失作为通用工程示例，不归因于 Mixtral 的训练配方。取 f_i=命中次数/(2T)，p_i=批内掩码前 softmax 概率均值，L_aux=8 Σ_i f_i p_i。乘积使已过载专家的高门控概率承担更大代价。"
+  },
+  "running_example": {
+    "source": "Fig. 8 · Python · self.gate = gate 的首缩进词元，邻行 self.experts 与 self.args 作局部对照。",
+    "teaching": "示例",
+    "x": [
+      1,
+      1
+    ],
+    "W_g": [
+      [
+        1,
+        1,
+        0,
+        1,
+        -1,
+        -1,
+        0,
+        0
+      ],
+      [
+        -1,
+        1,
+        1,
+        -1,
+        0,
+        -1,
+        0,
+        -1
+      ]
+    ],
+    "logits": [
+      0,
+      2,
+      1,
+      0,
+      -1,
+      -2,
+      0,
+      -1
+    ],
+    "top2_ids": [
+      1,
+      2
+    ],
+    "weights_display": [
+      0.73,
+      0.27
+    ],
+    "expert_outputs": [
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        4
+      ]
+    ],
+    "y_display": [
+      1.46,
+      1.08
+    ],
+    "precision": "权重精确为 e/(1+e) 与 1/(1+e)。示例给定两专家在该点的函数值，全程用未舍入值计算，只在显示时保留两位。"
+  }
+}

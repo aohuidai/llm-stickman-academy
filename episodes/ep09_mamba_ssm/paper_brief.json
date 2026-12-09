@@ -1,0 +1,177 @@
+{
+  "paper": {
+    "title": "Mamba: Linear-Time Sequence Modeling with Selective State Spaces",
+    "authors": [
+      "Albert Gu",
+      "Tri Dao"
+    ],
+    "arxiv": "2312.00752",
+    "year": 2023,
+    "source_root": "../papers/2312.00752/src",
+    "sources": [
+      "src/background.tex",
+      "src/method.tex",
+      "src/experiments.tex",
+      "src/synthetic.tex",
+      "src/appendix.tex",
+      "src/ablations.tex",
+      "../paper_text.txt"
+    ]
+  },
+  "symbols": {
+    "L": "序列长度，复杂度比较固定其余维度",
+    "D": "Algorithm 2 中为扫描通道数；模块内扫描宽度为模型宽度的 E 倍",
+    "N": "每个通道的状态维度",
+    "B": "形状首轴 B 为 batch size，粗体 B 为输入映射",
+    "h": "单样本单步共 D×N 个状态分量"
+  },
+  "equations": {
+    "4": "\\bar A=\\exp(\\Delta A),\\quad\\bar B=(\\Delta A)^{-1}(\\exp(\\Delta A)-I)\\cdot\\Delta B",
+    "5": "g_t=\\sigma(\\mathsf{Linear}(x_t)),\\quad h_t=(1-g_t)h_{t-1}+g_tx_t",
+    "1a": "h'(t)=Ah(t)+Bx(t)",
+    "1b": "y(t)=Ch(t)",
+    "2a": "h_t=\\bar A h_{t-1}+\\bar B x_t",
+    "2b": "y_t=Ch_t",
+    "3a": "\\bar K=(C\\bar B,C\\bar A\\bar B,\\ldots,C\\bar A^k\\bar B,\\ldots)",
+    "3b": "y=x\\ast\\bar K"
+  },
+  "equation_sources": {
+    "5": "§3.5.1 Theorem 1，N=1, A=-1, B=1, s_Δ=Linear(x), τ_Δ=softplus。此时 1-exp(-softplus(z))=sigmoid(z)。",
+    "1–4": "§2，background.tex；(3) 取零初态，(4) 是零阶保持"
+  },
+  "figures": {
+    "Figure 1": "选择性 SSM 与硬件感知实现。图示 D=5；扩展状态在片上形成。",
+    "Figure 2": "左为固定间距 Copying，右上为随机间距 Selective Copying，右下为 Induction Heads。本片采用右上任务。",
+    "Figure 3": "H3、Gated MLP 与 Mamba 的模块对照；Mamba 主支投影、局部卷积、SiLU、SSM；副支投影、SiLU；逐元素乘与输出投影。实验 E=2。"
+  },
+  "selective_copying": {
+    "source": "Table 1；§4.1.1 与 Appendix 的 Selective Copying 实验设定",
+    "length": 4096,
+    "vocab_size_including_noise": 16,
+    "data_tokens": 16,
+    "layers": 2,
+    "model_dimension": 64,
+    "training_steps": 400000,
+    "batch_size": 64,
+    "learning_rate": 0.0001,
+    "accuracy_percent": [
+      [
+        "No gate",
+        "S4",
+        18.3
+      ],
+      [
+        "No gate",
+        "S6",
+        97
+      ],
+      [
+        "Mamba",
+        "S4",
+        56.4
+      ],
+      [
+        "Mamba",
+        "S6",
+        99.8
+      ]
+    ]
+  },
+  "algorithms": {
+    "Algorithm 1 (S4)": [
+      "x,y:(B,L,D)。学习 A,B,C:(D,N)，正步长 Δ:(D)。A 每行表示对角状态矩阵。",
+      "离散得 Ā,B̄:(D,N)，沿时间共享，递推或全局卷积。"
+    ],
+    "Algorithm 2 (S6)": [
+      "保留 A:(D,N)。令 B=s_B(x)、C=s_C(x)，两者形状 (B,L,N)。",
+      "Δ=softplus(Parameter+s_Δ(x))，形状 (B,L,D)。离散得到逻辑形状 (B,L,D,N) 的 Ā,B̄。",
+      "各通道沿时间做有序扫描，C_t 读出 y:(B,L,D)。"
+    ],
+    "§3.3 并行实现": [
+      "令 f_i(h)=a_i h+b_i。右区间接在左区间后，复合对为 (a_R a_L,a_R b_L+b_R)，对角状态逐元素计算。",
+      "以恒等对 (1,0) 开始，树上归约再向叶下传，得到每个前缀。理想工作有效扫描总工作 O(L)，深度 O(log L)。",
+      "输入和紧凑参数从 HBM 分块进入 SRAM，融合离散化、扫描与读出，避免将全部扩展状态写回 HBM；反向传播重算中间量。 长序列以块末状态衔接下一块。"
+    ]
+  },
+  "running_example": {
+    "label": "示例",
+    "task": "Figure 2 右上任务的缩短输入段。两种有效符号依序抄回，白色为噪声；四个教学步并非原论文测试样本。",
+    "symbols": [
+      "红方",
+      "白框",
+      "白框",
+      "蓝三角"
+    ],
+    "ordered_target": [
+      "红方",
+      "蓝三角"
+    ],
+    "payload": [
+      1,
+      0,
+      0,
+      -1
+    ],
+    "valid_feature": [
+      1,
+      0,
+      0,
+      1
+    ],
+    "initial_state": 0,
+    "A": -1,
+    "B": 1,
+    "C": 1,
+    "scope": "只观察一个通道的一维状态对最新有效输入的响应，不以这个标量解码整个目标。门投影读 token 的有效位，递推输入取载荷通道。",
+    "gate_logit": "z=-ln(9)+m ln(27)，m 为有效位。Δ=softplus(z)，a=exp(-Δ)，b=(1-a)x。",
+    "lti": {
+      "delta": "ln 2",
+      "exact_states": [
+        "1/2",
+        "1/4",
+        "1/8",
+        "-7/16"
+      ],
+      "display": [
+        "0.50",
+        "0.25",
+        "0.13",
+        "-0.44"
+      ]
+    },
+    "selective": {
+      "delta": [
+        "ln 4",
+        "ln(10/9)",
+        "ln(10/9)",
+        "ln 4"
+      ],
+      "a": [
+        "1/4",
+        "9/10",
+        "9/10",
+        "1/4"
+      ],
+      "b": [
+        "3/4",
+        "0",
+        "0",
+        "-3/4"
+      ],
+      "exact_states": [
+        "3/4",
+        "27/40",
+        "243/400",
+        "-957/1600"
+      ],
+      "display": [
+        "0.75",
+        "0.68",
+        "0.61",
+        "-0.60"
+      ]
+    },
+    "rounding": "递推与复合使用精确分数，只在标注时按 ROUND_HALF_UP 保留两位小数。"
+  },
+  "outro": "论文 Architecture 小节（Architecture 消融段，src/ablations.tex）另考察 Mamba 与 MHA 交替堆叠。片尾 Mixtral 为下一集的问题引入，不属于 Table 1 实验。"
+}

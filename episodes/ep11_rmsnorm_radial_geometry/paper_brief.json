@@ -1,0 +1,118 @@
+{
+  "paper": {
+    "title": "Root Mean Square Layer Normalization",
+    "authors": [
+      "Biao Zhang",
+      "Rico Sennrich"
+    ],
+    "year": 2019,
+    "arxiv": "1910.07467",
+    "sources": [
+      "../papers/1910.07467/src/paper.tex",
+      "../papers/1910.07467/paper_text.txt"
+    ]
+  },
+  "symbols": {
+    "a": "原文的归一化输入，a=Wx，宽度 n；本片以一个词元的一行特征呈现。",
+    "g": "长度 n 的可学习逐维增益，初始化为 1。",
+    "u": "教学记号，增益前的归一化向量。",
+    "z": "教学记号，施加增益后的向量，对应原文的上横线 a。"
+  },
+  "equations": {
+    "(1)": "a_i=\\sum_{j=1}^m w_{ij}x_j,\\quad y_i=f(a_i+b_i)",
+    "(2)": "\\bar a_i=\\frac{a_i-\\mu}{\\sigma}g_i,\\quad y_i=f(\\bar a_i+b_i)",
+    "(3)": "\\mu=\\frac1n\\sum_{i=1}^n a_i,\\quad \\sigma=\\sqrt{\\frac1n\\sum_{i=1}^n(a_i-\\mu)^2}",
+    "(4)": "\\bar a_i=\\frac{a_i}{\\mathrm{RMS}(\\mathbf a)}g_i,\\quad\\mathrm{RMS}(\\mathbf a)=\\sqrt{\\frac1n\\sum_{i=1}^n a_i^2}",
+    "(6)": "\\mathrm{RMS}(\\alpha\\mathbf x)=\\alpha\\,\\mathrm{RMS}(\\mathbf x),\\quad \\alpha>0\\quad\\text{(this episode)}"
+  },
+  "scope": "同射线取正倍率；一般实倍率的 RMS 因子为其绝对值。式 (4) 无 epsilon；圆面结论要求输入非零且增益全一。加入正 epsilon 后，同射线的尺度抵消仅近似成立。LayerNorm 除法要求标准差非零。",
+  "algorithm": [
+    "逐词元沿特征维平方。",
+    "对该行 n 项做一次均值归约。",
+    "取平方根，广播到该行，原输入逐维除以它。",
+    "乘同索引的增益；式 (2) 的激活和偏置在归一化之后。"
+  ],
+  "evidence": {
+    "Table 1": "比较重缩放与再中心化不变性。RMSNorm 保留输入整体正比例缩放不变性。",
+    "Figure 1": "GRU-based RNNSearch 前 10k 训练步的训练进程；本片的 Transformer 用时取自 Table 4。",
+    "Table 4": {
+      "task": "WMT14 English-German, in-house TensorFlow Transformer, 300k training steps",
+      "appendix_dimensions": {
+        "model": 512,
+        "ffn_hidden": 2048,
+        "heads": 8
+      },
+      "hardware": "Tesla V100",
+      "time_unit": "seconds per 1k training steps",
+      "score_columns": [
+        "newstest2014 SacreBLEU",
+        "newstest2017 SacreBLEU"
+      ],
+      "LayerNorm": {
+        "scores": [
+          26.6,
+          27.7
+        ],
+        "time": "248±1.31s"
+      },
+      "RMSNorm": {
+        "scores": [
+          26.8,
+          27.7
+        ],
+        "time": "231±0.04s",
+        "reported_time_reduction": "6.9%"
+      }
+    },
+    "跨任务实验": "问答见 Table 6，图像分类见 Table 10。"
+  },
+  "running_example": {
+    "label": "示例",
+    "context": "同一个英德翻译词元的隐藏行，坐标为教学构造，并非论文激活采样。",
+    "a": [
+      3,
+      1
+    ],
+    "scaled": [
+      6,
+      2
+    ],
+    "mean": 2,
+    "centered": [
+      1,
+      -1
+    ],
+    "population_std": 1,
+    "rms": [
+      "sqrt(5)",
+      "2sqrt(5)"
+    ],
+    "u": "(3,1)/sqrt(5)",
+    "gain": [
+      2,
+      0.5
+    ],
+    "z": "(6,1/2)/sqrt(5)",
+    "ellipse": "z1^2/8+2*z2^2=1",
+    "lift": "将 (3,1) 与增益 (2,1/2) 各重复 256 次，输入保持平方均值为 5；对任意非零 n 维行，增益前球半径为 sqrt(n)。",
+    "two_decimal": {
+      "rms": [
+        "2.24",
+        "4.47"
+      ],
+      "u": [
+        "1.34",
+        "0.45"
+      ],
+      "z": [
+        "2.68",
+        "0.22"
+      ],
+      "radius": "1.41",
+      "semiaxes": [
+        "2.83",
+        "0.71"
+      ]
+    }
+  }
+}

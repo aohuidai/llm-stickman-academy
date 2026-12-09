@@ -1,0 +1,47 @@
+{
+  "ep_code": "EP 11",
+  "slug": "ep11-rmsnorm-radial-geometry",
+  "title_zh": "RMSNorm：沿射线做归一化",
+  "subtitle_zh": "增益前沿射线归一化，增益后从圆到椭圆",
+  "paper_tag": "EP 11  ·  ROOT MEAN SQUARE LAYER NORMALIZATION (ZHANG & SENNRICH, 2019)",
+  "series_tag": "LLM Visual Academy · 暖白学术数形结合系列",
+  "arxiv_id": "1910.07467",
+  "scenes": [
+    {
+      "scene_id": "scene_01_feature_ray",
+      "file": "scene_01_feature_ray.py",
+      "class_name": "Scene01FeatureRay"
+    },
+    {
+      "scene_id": "scene_02_mean_projection",
+      "file": "scene_02_mean_projection.py",
+      "class_name": "Scene02MeanProjection"
+    },
+    {
+      "scene_id": "scene_03_rms_circle",
+      "file": "scene_03_rms_circle.py",
+      "class_name": "Scene03RmsCircle"
+    },
+    {
+      "scene_id": "scene_04_gain_ellipse",
+      "file": "scene_04_gain_ellipse.py",
+      "class_name": "Scene04GainEllipse"
+    },
+    {
+      "scene_id": "scene_05_transformer_evidence",
+      "file": "scene_05_transformer_evidence.py",
+      "class_name": "Scene05TransformerEvidence"
+    }
+  ],
+  "thumbnail_time_sec": 107.0,
+  "gif_clips": [
+    {
+      "start": 8,
+      "duration": 3.5
+    },
+    {
+      "start": 98,
+      "duration": 4.2
+    }
+  ]
+}

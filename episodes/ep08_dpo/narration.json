@@ -1,0 +1,162 @@
+[
+  {
+    "scene_id": "scene_01_preference_paths",
+    "beat_id": "1.01",
+    "narration_zh": "论文表六里，发帖人想找低热量的意面替代品。一份摘要保留了这个问题，另一份把目的写成了减重。",
+    "subtitle_zh": "同一篇帖子，两份摘要",
+    "visual_action": "左栏蓝框 x 内写原词 low-cal，分叉到右栏两行；上行框 cut back on calories，下行框 lose weight。两处引文分别接实线与虚线回指原词。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_preference_paths",
+    "beat_id": "1.02",
+    "narration_zh": "评审模型选了第一份。假如把这样的排序交给经典流程，得先训练一个奖励模型，学会给摘要打分。",
+    "subtitle_zh": "先从排序学出奖励",
+    "visual_action": "Table 6 角标随两行缩入左栏，GPT-4 的选择化为绿色勾；Transform 两行边框为上下两个输入槽，沿 Fig. 1 上路经过同一个 RM，各输出一个标量，再将两分数作差。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_preference_paths",
+    "beat_id": "1.03",
+    "narration_zh": "当前策略先采样一批摘要，奖励模型逐条评分。近端策略优化用这批数据更新策略，然后再采下一批。",
+    "subtitle_zh": "采样一批，评分，再更新策略",
+    "visual_action": "右栏三角顶点依次为策略、采样、PPO；RM 从上方接入 PPO，金色参考线接入 KL。每绕一周，采样端重新逐格吐出一行词元。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_preference_paths",
+    "beat_id": "1.04",
+    "narration_zh": "策略一变，奖励模型面对的回答也跟着变，训练很难调稳。直接偏好优化把同一对摘要直接送进损失函数。",
+    "subtitle_zh": "同一对摘要直接进入损失",
+    "visual_action": "采样词元淡出，三角回路收成固定偏好对。上下两条回答分别经过当前策略和带锁参考策略，四个序列对数概率汇入损失；仅当前策略收到更新箭头。",
+    "pause_after_sec": 0.7
+  },
+  {
+    "scene_id": "scene_02_optimal_policy",
+    "beat_id": "2.01",
+    "narration_zh": "先固定这篇帖子。策略可以把更多概率分给奖励高的摘要，但偏离参考策略，就要付出相对熵的代价。",
+    "subtitle_zh": "奖励与偏离代价一起算",
+    "visual_action": "左栏两行留作索引，右栏出现式 (3) 的单提示形式 $J=E_\\pi r-\\beta D_{KL}(\\pi\\Vert\\pi_{ref})$；同一根概率滑杆牵动奖励项与偏离项。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_optimal_policy",
+    "beat_id": "2.02",
+    "narration_zh": "奖励除以贝塔再取指数，乘上参考概率，就得到权重。所有回答的权重之和叫配分函数，用它归一化。",
+    "subtitle_zh": "指数加权，再归一化",
+    "visual_action": "左栏标签「示例」常驻到第四幕末。限定两行构成整个候选空间，$\\beta=1.00$；两条虚线参考条各 0.50，分别乘 $e^{\\log3},e^0$，实条伸至 1.50、0.50，括号合计 $Z=2.00$。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_optimal_policy",
+    "beat_id": "2.03",
+    "narration_zh": "为什么这个分布最优？重排目标，得到一个常数，再减去贝塔乘以策略到新分布的相对熵。",
+    "subtitle_zh": "重排后只需最小化相对熵",
+    "visual_action": "Transform 求和括号为式 (4) 分母；右栏定义 $q=\\pi_{ref}e^{r/\\beta}/Z$，随后把式 (3) 配成 $J=\\beta\\log Z-\\beta D_{KL}(\\pi\\Vert q)$，框定最后一项。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_optimal_policy",
+    "beat_id": "2.04",
+    "narration_zh": "相对熵最小是零，策略与新分布重合时达到。例子里，第一份摘要占四分之三，第二份占四分之一。",
+    "subtitle_zh": "策略与最优分布重合时达到最大值",
+    "visual_action": "两条实条同除以 2.00；右栏候选分布的空心轮廓与实条对齐，$\\pi_r=q=(0.75,0.25)$，标为 $D_{KL}(\\pi\\Vert q)$ 的项收成零点。",
+    "pause_after_sec": 0.7
+  },
+  {
+    "scene_id": "scene_03_reward_difference",
+    "beat_id": "3.01",
+    "narration_zh": "现在倒推。把最优概率除以参考概率，取对数，再乘回贝塔。要恢复原来的奖励，还得加上一项。",
+    "subtitle_zh": "从最优概率反解奖励",
+    "visual_action": "右栏将式 (4) 的分母移到左侧再取对数；TransformMatchingTex 对齐式 (5) $r=\\beta\\log(\\pi_r/\\pi_{ref})+\\beta\\log Z$，最后一项用紫框独立成块。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_reward_difference",
+    "beat_id": "3.02",
+    "narration_zh": "两份摘要来自同一篇帖子，因此配分函数完全相同。把两行奖励上下对齐，常数项就落在同一列。",
+    "subtitle_zh": "同一提示，共享同一个常数",
+    "visual_action": "两条摘要各复制一行式 (5)，上行 $\\log1.50+\\log2$，下行 $\\log0.50+\\log2$；公共项用等宽紫块垂直对齐。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_reward_difference",
+    "beat_id": "3.03",
+    "narration_zh": "布拉德利和特里的偏好模型只看两份回答的奖励差。上行减下行，这一列恰好抵消，连配分函数都不用估。",
+    "subtitle_zh": "奖励相减，公共项抵消",
+    "visual_action": "在右栏给下行加减号与括号，Transform 两个紫块到同一零点再淡出；留下 $\\Delta=\\log1.50-\\log0.50=\\log3$，沿箭头送进式 (1) 的 sigmoid。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_reward_difference",
+    "beat_id": "3.04",
+    "narration_zh": "把奖励差送进逻辑函数，得到第一份胜出的概率。训练时用当前策略预测这个概率，再取负对数作为损失。",
+    "subtitle_zh": "用偏好概率拟合观测排序",
+    "visual_action": "右栏曲线在 $\\log3$ 投影出 0.75；式 (6) 的星号换成参数 $\\theta$，概率框折为式 (7) 的单对损失 $\\ell=-\\log\\sigma(\\Delta_\\theta)$。",
+    "pause_after_sec": 0.7
+  },
+  {
+    "scene_id": "scene_04_gradient_weight",
+    "beat_id": "4.01",
+    "narration_zh": "回到这两份摘要。假设当前策略把它们的概率排反，隐式奖励差就落在零点左边，胜出概率只有四分之一。",
+    "subtitle_zh": "排序反转，胜出概率降到四分之一",
+    "visual_action": "双栏保留固定参考虚线；Transform 当前实条为 (0.25,0.75)，右栏横轴 $\\Delta_\\theta$ 点从 $\\log3$ 移到 $-\\log3$，投影到上升曲线的 0.25。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_gradient_weight",
+    "beat_id": "4.02",
+    "narration_zh": "沿着损失下降的方向，一项推高胜者的对数概率，另一项压低败者。两支箭头共用一个权重。",
+    "subtitle_zh": "两个梯度项，共用一个权重",
+    "visual_action": "右栏曲线暂缩至上半区，下方展开 $-\\nabla\\ell=\\beta w(\\nabla\\log\\pi_w-\\nabla\\log\\pi_l)$；左栏上下行各伸一支反向箭头，两支箭头尾部连到同一圆点 w。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_gradient_weight",
+    "beat_id": "4.03",
+    "narration_zh": "这个权重正好是预测落败的概率。当前排序反了，权重是四分之三；两边打平时，权重降到一半。",
+    "subtitle_zh": "判反时，这一对的权重更大",
+    "visual_action": "Transform 上升曲线为 $w=\\sigma(-\\Delta_\\theta)$ 的下降曲线，固定横轴；点从 $(-\\log3,0.75)$ 滑至 $(0,0.50)$，左栏当前条同步变为等长。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_gradient_weight",
+    "beat_id": "4.04",
+    "narration_zh": "第一份排在前面时，权重降到四分之一。胜者和败者的梯度仍然相减，这一对的权重随预测而变。",
+    "subtitle_zh": "排序改善，共享权重减小",
+    "visual_action": "点继续移到 $(\\log3,0.25)$；两条恢复 (0.75,0.25)，表示系数大小的箭头按同一比例缩短，保留起点空圈作比较。三帧是示例状态，不画成实测优化轨迹。",
+    "pause_after_sec": 0.7
+  },
+  {
+    "scene_id": "scene_05_scope_and_state",
+    "beat_id": "5.01",
+    "narration_zh": "固定参考策略和贝塔，把每份摘要的策略概率与参考概率相比，取对数再乘贝塔，就得到它的隐式奖励。",
+    "subtitle_zh": "策略与参考共同确定隐式奖励",
+    "visual_action": "Transform 两对实虚条为两个概率比，各自取对数，上减下，再乘 $\\beta$ 得到 $\\Delta_\\theta$；只在最后一步显出式 (7) 的 sigmoid。示例数值退场，Table 6 的勾回到第一份旁，短签 DPO、PPO 分别贴回两行。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_scope_and_state",
+    "beat_id": "5.02",
+    "narration_zh": "图二右侧，温度为零时，评审把生成摘要和参考摘要逐对比较。直接偏好优化胜率约百分之六十一，近端策略优化约百分之五十七。",
+    "subtitle_zh": "对参考摘要的胜率约为61%与57%",
+    "visual_action": "左栏单对缩为 Table 6 页签；右栏只画 Fig. 2 右图温度零的截面，GPT-4 与 reference 角标下画从零起的两根横条，标 $\\approx61\\%,\\approx57\\%$，DPO、PPO 各对各条。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_scope_and_state",
+    "beat_id": "5.03",
+    "narration_zh": "论文还评测了情感控制和单轮对话。训练比较只覆盖部分回答，换一批帖子，偏好能推广多远还需检验。",
+    "subtitle_zh": "换到新分布，泛化仍需检验",
+    "visual_action": "左栏蓝框 x 的两条实边保留；左栏页签下依次出现短签「情感」「摘要」「对话」，选中「摘要」；右栏统计条收起，Transform 其底轴为提示分布轴。训练区域画实边，区域外新点用空圈，连接线到边界截止。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_scope_and_state",
+    "beat_id": "5.04",
+    "narration_zh": "还有个问题：模型逐词读这篇帖子时，怎样保留前文的信息？下一集看曼巴的选择性状态空间模型。",
+    "subtitle_zh": "EP09 Mamba：逐词更新状态",
+    "visual_action": "左栏回到 low-cal，词元从左到右送入右栏连续三个状态节点；Transform 最后一段连线为 $h_{t-1}\\to h_t$，收在 EP09 与 Mamba 页签。",
+    "pause_after_sec": 0.7
+  }
+]

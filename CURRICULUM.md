@@ -11,6 +11,16 @@
 | **EP05** | `ep05-grpo` | Shao et al., *DeepSeekMath* ([2402.03300](https://arxiv.org/abs/2402.03300)) | PPO vs GRPO 架构对比（Fig. 4）、去掉 Critic 价值网络、组采样 $\{o_1,\dots,o_G\}$ 与组内相对优势 $\hat{A}_i=(r_i-\mu)/\sigma$ | ✅ 已发布 |
 | **EP06** | `ep06-paged-attention` | Kwon et al., *PagedAttention / vLLM* ([2309.06180](https://arxiv.org/abs/2309.06180)) | 连续 KV 预分配的内外部碎片浪费、操作系统虚拟分页映射到 KV Block Table、前缀共享与 Copy-on-Write | ✅ 已发布 |
 | **EP07** | `ep07-speculative-decoding` | Leviathan et al., *Fast Inference from Transformers via Speculative Decoding* ([2211.17192](https://arxiv.org/abs/2211.17192)) | 自回归访存带宽墙、草稿模型提议 $\gamma$ 步 + 目标模型单次并行验证、无损拒绝采样 $\min(1, p/q)$ 与残差重采样严格分布等价证明 | ✅ 已发布 |
-| **EP08** | `ep08-dpo` | Rafailov et al., *Direct Preference Optimization* ([2305.18290](https://arxiv.org/abs/2305.18290)) | RLHF 四模型复杂度、KL 约束最优策略闭式解 $\pi^*\propto\pi_{\text{ref}}\exp(r/\beta)$、代数反解消去 Reward Model 与隐式奖励边际梯度 | 🔜 生产中 |
-| **EP09** | `ep09-mamba-ssm` | Gu & Dao, *Mamba: Linear-Time Sequence Modeling with Selective State Spaces* ([2312.00752](https://arxiv.org/abs/2312.00752)) | $O(N^2)$ 注意力与 LTI 状态空间局限、输入依赖的选择性门控 $\Delta(x), B(x), C(x)$、SRAM 硬件感知并行结合律扫描（Parallel Scan） | ⏳ 排队 |
-| **EP10** | `ep10-moe-routing` | Jiang et al., *Mixtral of Experts* ([2401.04088](https://arxiv.org/abs/2401.04088)) | 稠密 FFN 算力墙与稀疏 MoE（8 选 2 Top-K 门控）、47B 总参数 vs 13B 激活参数几何剖面、路由器负载均衡与实证专业分工 | ⏳ 排队 |
+| **EP08** | `ep08-dpo` | Rafailov et al., *Direct Preference Optimization* ([2305.18290](https://arxiv.org/abs/2305.18290)) | RLHF 四模型复杂度、KL 约束最优策略闭式解 $\pi^*\propto\pi_{\text{ref}}\exp(r/\beta)$、代数反解消去 Reward Model 与隐式奖励边际梯度 | ✅ 已发布 |
+| **EP09** | `ep09-mamba-ssm` | Gu & Dao, *Mamba: Linear-Time Sequence Modeling with Selective State Spaces* ([2312.00752](https://arxiv.org/abs/2312.00752)) | $O(N^2)$ 注意力与 LTI 状态空间局限、输入依赖的选择性门控 $\Delta(x), B(x), C(x)$、SRAM 硬件感知并行结合律扫描（Parallel Scan） | ✅ 已发布 |
+| **EP10** | `ep10-moe-routing` | Jiang et al., *Mixtral of Experts* ([2401.04088](https://arxiv.org/abs/2401.04088)) | 稠密 FFN 算力墙与稀疏 MoE（8 选 2 Top-K 门控）、47B 总参数 vs 13B 激活参数几何剖面、路由器负载均衡与实证专业分工 | ✅ 已发布 |
+
+## Season 2 · 核心构建模块与高效扩展（持续自动扩列）
+
+| 集数 | Slug | 原论文与 arXiv | 核心数形主线 | 状态 |
+| :--- | :--- | :--- | :--- | :--- |
+| **EP11** | `ep11-rmsnorm-radial-geometry` | Zhang & Sennrich, *Root Mean Square Layer Normalization* ([1910.07467](https://arxiv.org/abs/1910.07467)) | 同射线两点对比 LayerNorm 减均值方向偏转 vs RMSNorm 径向收缩至 $\sqrt{n}$ 球面、逐维增益从圆到椭圆及 WMT14 Table 4 提速实测 | ✅ 已发布 |
+| **EP12** | `ep12-lora-low-rank` | Hu et al., *LoRA: Low-Rank Adaptation of Large Language Models* ([2106.09685](https://arxiv.org/abs/2106.09685)) | 冻结权重旁路低秩分解 $\Delta W = BA$、零初始化与推理期无延迟合并、奇异值谱与秩 $r$ 容量权衡 | 🔜 生产中 |
+| **EP13** | `ep13-chinchilla-scaling` | Hoffmann et al., *Training Compute-Optimal Large Language Models* ([2203.15556](https://arxiv.org/abs/2203.15556)) | 固定算力预算 $C \approx 6ND$ 的等算力曲线包络、参数量与词元数同比例缩放与 Chinchilla vs Gopher 对比 | ⏳ 排队 |
+| **EP14** | `ep14-swiglu-gating` | Shazeer, *GLU Variants Improve Transformer* ([2002.05202](https://arxiv.org/abs/2002.05202)) | 标准两矩阵 FFN 与门控线性单元三矩阵双支路、Swish 门控乘法调制与等参数宽度 $2/3$ 缩减 | ⏳ 排队 |
+| **EP15** | `ep15-albert-sharing` | Lan et al., *ALBERT: A Lite BERT for Self-supervised Learning of Language Representations* ([1909.11942](https://arxiv.org/abs/1909.11942)) | 因式分解词嵌入矩阵 $V \times E \times H$、跨层参数共享轨迹与句子顺序预测（SOP） | ⏳ 排队 |
