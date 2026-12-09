@@ -1,0 +1,72 @@
+{
+  "component": "sfx",
+  "style": "B9",
+  "ratio": "16:9",
+  "output_sha256": "10b48d3a7276b074b47cae43fd0a34cb0076221e372e6ccd939c607a02381d2e",
+  "items": [
+    {
+      "id": "effect-1",
+      "start": 61.625,
+      "end": 61.688878,
+      "purpose": "选中查询卡",
+      "source": {
+        "file": "/opt/stickman-llm-studio/project/episodes/ep01_transformer/audio/audio/kenney-interface/back_001.ogg",
+        "sha256": "07db973f79f6ae0f2edc34561e7592e24d0577455919fb602cb8ecc0da991dcf"
+      },
+      "license_evidence": {
+        "file": "/opt/stickman-llm-studio/project/episodes/ep01_transformer/audio/licenses/CC0-1.0-legalcode.html.txt",
+        "sha256": "b43732f4c1463b087cf10d4daf8d8766514b2bf8f21bc5ef50905f95be227726"
+      },
+      "rights_status": "cleared_for_declared_use",
+      "declared_use": "Synchronization, public distribution on Bilibili and YouTube with music attribution."
+    },
+    {
+      "id": "effect-2",
+      "start": 63.4325,
+      "end": 63.709208,
+      "purpose": "查询卡对齐第 1 个键",
+      "source": {
+        "file": "/opt/stickman-llm-studio/project/episodes/ep01_transformer/audio/audio/kenney-rpg/bookPlace1.ogg",
+        "sha256": "26f3ce60fbde85b678b0ad7f6624d80535fe540d88232ad1e38e47a96662d977"
+      },
+      "license_evidence": {
+        "file": "/opt/stickman-llm-studio/project/episodes/ep01_transformer/audio/licenses/CC0-1.0-legalcode.html.txt",
+        "sha256": "b43732f4c1463b087cf10d4daf8d8766514b2bf8f21bc5ef50905f95be227726"
+      },
+      "rights_status": "cleared_for_declared_use",
+      "declared_use": "Synchronization, public distribution on Bilibili and YouTube with music attribution."
+    },
+    {
+      "id": "effect-3",
+      "start": 67.85249999999999,
+      "end": 68.12920799999999,
+      "purpose": "查询卡对齐第 2 个键",
+      "source": {
+        "file": "/opt/stickman-llm-studio/project/episodes/ep01_transformer/audio/audio/kenney-rpg/bookPlace1.ogg",
+        "sha256": "26f3ce60fbde85b678b0ad7f6624d80535fe540d88232ad1e38e47a96662d977"
+      },
+      "license_evidence": {
+        "file": "/opt/stickman-llm-studio/project/episodes/ep01_transformer/audio/licenses/CC0-1.0-legalcode.html.txt",
+        "sha256": "b43732f4c1463b087cf10d4daf8d8766514b2bf8f21bc5ef50905f95be227726"
+      },
+      "rights_status": "cleared_for_declared_use",
+      "declared_use": "Synchronization, public distribution on Bilibili and YouTube with music attribution."
+    },
+    {
+      "id": "effect-4",
+      "start": 71.1575,
+      "end": 71.434208,
+      "purpose": "查询卡对齐第 3 个键",
+      "source": {
+        "file": "/opt/stickman-llm-studio/project/episodes/ep01_transformer/audio/audio/kenney-rpg/bookPlace1.ogg",
+        "sha256": "26f3ce60fbde85b678b0ad7f6624d80535fe540d88232ad1e38e47a96662d977"
+      },
+      "license_evidence": {
+        "file": "/opt/stickman-llm-studio/project/episodes/ep01_transformer/audio/licenses/CC0-1.0-legalcode.html.txt",
+        "sha256": "b43732f4c1463b087cf10d4daf8d8766514b2bf8f21bc5ef50905f95be227726"
+      },
+      "rights_status": "cleared_for_declared_use",
+      "declared_use": "Synchronization, public distribution on Bilibili and YouTube with music attribution."
+    }
+  ]
+}

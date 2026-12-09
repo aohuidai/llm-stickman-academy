@@ -1,7 +1,7 @@
 # LLM Stickman Academy · 大模型火柴人白板科普实验室
 
 > 用「火柴人 + 白板手绘动画」深入浅出讲透大语言模型（LLM）核心架构与高引论文算法。  
-> 基于开源 AI Agent Skill [`kaomei/stickman-video-director`](https://github.com/kaomei/stickman-video-director)（**B9 · 白板图解风** & **B · Code Engine**）由服务端 Codex (`gpt-6.2-astra`) 自主研发、编码渲染与质量自检。
+> 基于开源 AI Agent Skill [`kaomei/stickman-video-director`](https://github.com/kaomei/stickman-video-director)（**B9 · 白板图解风** & **B · Code Engine**）由服务端 Codex (`codex-aeon/gpt-6.2-astra`) 自主研发、编码渲染与质量自检。
 
 ---
 
@@ -18,7 +18,7 @@
 
 | 集数 | 主题 | 核心奠基论文 | 核心视觉隐喻与讲解主线 | 状态 |
 | :---: | --- | --- | --- | :---: |
-| **EP01** | **Transformer 与自注意力机制** | *Attention Is All You Need* (Vaswani et al., 2017) | 从“排队传话的 RNN 忘事火柴人”到“图书馆 Q/K/V 精准查书派对”、Multi-Head 8 副视角眼镜、位置编码与残差快车道 | 🚧 开发中 |
+| **EP01** | **Transformer 与自注意力机制** | *Attention Is All You Need* (Vaswani et al., 2017) | 从“排队传话的 RNN 忘事火柴人”到“图书馆 Q/K/V 精准查书派对”、Multi-Head 8 副视角眼镜、位置编码与残差快车道 | ✅ 制作完成 |
 | **EP02** | **FlashAttention 与 IO 感知加速** | *FlashAttention* (Dao et al., 2022) | 揭秘 GPU 算力过剩却卡在“搬运”：巨大仓库（HBM）vs 小灶台（SRAM）、$O(N^2)$ 内存墙、分块 Tiling + 在线 Softmax 增量结算 | ⏳ 排期中 |
 | **EP03** | **现代 LLM 架构三件套：RoPE、GQA 与 MoE** | *RoFormer* (2021) / *GQA* (2023) / *Mixtral & DeepSeekMoE* (2024) | 时钟指针旋转编码相对距离（RoPE）、多头共用 KV 笔记本省显存（GQA）、路由门控按需请专家出山（Sparse MoE） | ⏳ 排期中 |
 | **EP04** | **对齐范式演进：RLHF / PPO vs DPO** | *InstructGPT* (2022) / *DPO* (Rafailov et al., 2023) | 为什么“续写下一个词”不等于听懂人话？拆解 PPO 的四模型杂技团（Actor/Ref/Reward/Critic），看 DPO 如何用数学消元直接拿偏好对优化 | ⏳ 排期中 |
@@ -54,6 +54,18 @@ llm-stickman-academy/
 ---
 
 ## 🎬 成片与预览
+
+### EP01 · 同一个苹果，怎么变了意思？
+
+3 分 14 秒中文白板动画。从“吃苹果”和“苹果发布会”出发，跟着同一张 Q 卡走过三个键，算出权重，再把多头注意力拼回 2017 年的编码器与解码器。
+
+[![查看 EP01 封面](previews/ep01_transformer/thumbnail.png)](previews/ep01_transformer/thumbnail.png)
+
+![查询卡依次对齐三个键的动画节选](previews/ep01_transformer/preview.gif)
+
+[全片关键帧](previews/ep01_transformer/contact-sheet.png) · [脚本](episodes/ep01_transformer/script.md) · [中文字幕](episodes/ep01_transformer/ep01-transformer.srt) · [发布文案与章节](episodes/ep01_transformer/publishing-kit.md) · [自动质检](episodes/ep01_transformer/qa-report.json) · [B9 审看记录](episodes/ep01_transformer/b9-review.json)
+
+🎬 **完整成片下载 / 在线观看**：[GitHub Release `v0.1-ep01-transformer`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v0.1-ep01-transformer)（含 `ep01-transformer.mp4` 194.3s 720p 成片 + `ep01-preview-20s.mp4` 20s 试片）。自动质检已通过。
 
 > 完整 `.mp4` 成片（1280×720 16:9 横屏 & 精选 9:16 竖屏预告）随里程碑发布至本仓库 [**GitHub Releases**](../../releases)，本仓库主分支仅保留轻量源码、脚本、字幕、封面图与预览 GIF。
 

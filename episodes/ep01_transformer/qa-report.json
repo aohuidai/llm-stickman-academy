@@ -1,0 +1,3550 @@
+{
+  "sha256": "10b48d3a7276b074b47cae43fd0a34cb0076221e372e6ccd939c607a02381d2e",
+  "streams": [
+    {
+      "index": 0,
+      "codec_name": "h264",
+      "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+      "profile": "High",
+      "codec_type": "video",
+      "codec_tag_string": "avc1",
+      "codec_tag": "0x31637661",
+      "width": 1280,
+      "height": 720,
+      "coded_width": 1280,
+      "coded_height": 720,
+      "closed_captions": 0,
+      "film_grain": 0,
+      "has_b_frames": 2,
+      "pix_fmt": "yuv420p",
+      "level": 31,
+      "chroma_location": "left",
+      "field_order": "progressive",
+      "refs": 1,
+      "is_avc": "true",
+      "nal_length_size": "4",
+      "id": "0x1",
+      "r_frame_rate": "24/1",
+      "avg_frame_rate": "24/1",
+      "time_base": "1/12288",
+      "start_pts": 0,
+      "start_time": "0.000000",
+      "duration_ts": 2387968,
+      "duration": "194.333333",
+      "bit_rate": "74591",
+      "bits_per_raw_sample": "8",
+      "nb_frames": "4664",
+      "extradata_size": 46,
+      "disposition": {
+        "default": 1,
+        "dub": 0,
+        "original": 0,
+        "comment": 0,
+        "lyrics": 0,
+        "karaoke": 0,
+        "forced": 0,
+        "hearing_impaired": 0,
+        "visual_impaired": 0,
+        "clean_effects": 0,
+        "attached_pic": 0,
+        "timed_thumbnails": 0,
+        "non_diegetic": 0,
+        "captions": 0,
+        "descriptions": 0,
+        "metadata": 0,
+        "dependent": 0,
+        "still_image": 0
+      },
+      "tags": {
+        "language": "und",
+        "handler_name": "VideoHandler",
+        "vendor_id": "[0][0][0][0]",
+        "encoder": "Lavc60.31.102 libx264"
+      }
+    },
+    {
+      "index": 1,
+      "codec_name": "aac",
+      "codec_long_name": "AAC (Advanced Audio Coding)",
+      "profile": "LC",
+      "codec_type": "audio",
+      "codec_tag_string": "mp4a",
+      "codec_tag": "0x6134706d",
+      "sample_fmt": "fltp",
+      "sample_rate": "48000",
+      "channels": 2,
+      "channel_layout": "stereo",
+      "bits_per_sample": 0,
+      "initial_padding": 0,
+      "id": "0x2",
+      "r_frame_rate": "0/0",
+      "avg_frame_rate": "0/0",
+      "time_base": "1/48000",
+      "start_pts": 0,
+      "start_time": "0.000000",
+      "duration_ts": 9327984,
+      "duration": "194.333000",
+      "bit_rate": "164790",
+      "nb_frames": "9111",
+      "extradata_size": 5,
+      "disposition": {
+        "default": 1,
+        "dub": 0,
+        "original": 0,
+        "comment": 0,
+        "lyrics": 0,
+        "karaoke": 0,
+        "forced": 0,
+        "hearing_impaired": 0,
+        "visual_impaired": 0,
+        "clean_effects": 0,
+        "attached_pic": 0,
+        "timed_thumbnails": 0,
+        "non_diegetic": 0,
+        "captions": 0,
+        "descriptions": 0,
+        "metadata": 0,
+        "dependent": 0,
+        "still_image": 0
+      },
+      "tags": {
+        "language": "und",
+        "handler_name": "SoundHandler",
+        "vendor_id": "[0][0][0][0]"
+      }
+    }
+  ],
+  "duration_seconds": 194.33333333333334,
+  "frames_decoded": 4664,
+  "audio": {
+    "integrated_lufs": -16.4,
+    "true_peak_dbtp": -1.9
+  },
+  "caption_checks": [
+    {
+      "text": "谁丢了名字？刚刚明明说过呀！",
+      "start": 0.1,
+      "end": 3.4375,
+      "bbox": [
+        416,
+        658,
+        864,
+        689
+      ],
+      "worst_mask_iou": 0.9442,
+      "frames_seen": 80
+    },
+    {
+      "text": "小明排在句首，读到第五十个字，只剩一个“他”。",
+      "start": 3.4375,
+      "end": 7.75,
+      "bbox": [
+        293,
+        657,
+        987,
+        689
+      ],
+      "worst_mask_iou": 0.9364,
+      "frames_seen": 103
+    },
+    {
+      "text": "循环网络像排队传话，每个人只能接过上一棒的记忆。",
+      "start": 7.75,
+      "end": 12.625,
+      "bbox": [
+        256,
+        657,
+        1024,
+        689
+      ],
+      "worst_mask_iou": 0.9433,
+      "frames_seen": 117
+    },
+    {
+      "text": "中间挤进一堆细节，最早的名字就可能越传越淡。",
+      "start": 12.625,
+      "end": 17.1875,
+      "bbox": [
+        288,
+        658,
+        992,
+        689
+      ],
+      "worst_mask_iou": 0.944,
+      "frames_seen": 110
+    },
+    {
+      "text": "换个玩法，让整句话的词一起参加图书馆派对。",
+      "start": 17.1875,
+      "end": 21.6375,
+      "bbox": [
+        304,
+        657,
+        976,
+        689
+      ],
+      "worst_mask_iou": 0.9354,
+      "frames_seen": 107
+    },
+    {
+      "text": "每个词都从自己的向量做三次不同的线性变换。",
+      "start": 21.6375,
+      "end": 26.0,
+      "bbox": [
+        304,
+        657,
+        976,
+        690
+      ],
+      "worst_mask_iou": 0.9493,
+      "frames_seen": 104
+    },
+    {
+      "text": "第一张是查询卡，写着我现在想找什么。",
+      "start": 26.0,
+      "end": 29.9,
+      "bbox": [
+        352,
+        658,
+        928,
+        689
+      ],
+      "worst_mask_iou": 0.9317,
+      "frames_seen": 94
+    },
+    {
+      "text": "第二张是键，像书脊上的标签，供别人来匹配。",
+      "start": 29.9,
+      "end": 33.975,
+      "bbox": [
+        304,
+        658,
+        976,
+        689
+      ],
+      "worst_mask_iou": 0.9402,
+      "frames_seen": 98
+    },
+    {
+      "text": "第三张是值，像翻开的书页，里面才是能带走的信息。",
+      "start": 33.975,
+      "end": 39.3375,
+      "bbox": [
+        256,
+        658,
+        1024,
+        689
+      ],
+      "worst_mask_iou": 0.9453,
+      "frames_seen": 129
+    },
+    {
+      "text": "看这个词，苹果。单看两个字，你想到什么？",
+      "start": 39.3375,
+      "end": 44.625,
+      "bbox": [
+        320,
+        657,
+        960,
+        690
+      ],
+      "worst_mask_iou": 0.941,
+      "frames_seen": 126
+    },
+    {
+      "text": "在“吃苹果”里，“吃”这个线索让你想到水果。",
+      "start": 44.625,
+      "end": 48.6875,
+      "bbox": [
+        330,
+        657,
+        951,
+        690
+      ],
+      "worst_mask_iou": 0.9456,
+      "frames_seen": 98
+    },
+    {
+      "text": "换成“苹果发布会”，发布会又把你拉到科技公司。",
+      "start": 48.6875,
+      "end": 53.125,
+      "bbox": [
+        293,
+        658,
+        987,
+        690
+      ],
+      "worst_mask_iou": 0.9446,
+      "frames_seen": 106
+    },
+    {
+      "text": "同一个词跟不同邻居交换信息，就有了不同的上下文表示。",
+      "start": 53.125,
+      "end": 58.175,
+      "bbox": [
+        224,
+        657,
+        1056,
+        689
+      ],
+      "worst_mask_iou": 0.9517,
+      "frames_seen": 122
+    },
+    {
+      "text": "想知道谁说了算？选中苹果的查询卡，沿着三个键走一遍。",
+      "start": 58.175,
+      "end": 63.6125,
+      "bbox": [
+        224,
+        657,
+        1056,
+        690
+      ],
+      "worst_mask_iou": 0.9454,
+      "frames_seen": 130
+    },
+    {
+      "text": "每停一站，就把两个向量对应的分量相乘，再相加。",
+      "start": 63.6125,
+      "end": 68.5875,
+      "bbox": [
+        272,
+        657,
+        1008,
+        689
+      ],
+      "worst_mask_iou": 0.9439,
+      "frames_seen": 120
+    },
+    {
+      "text": "这叫点积。假设三站拿到零分、两分和四分。",
+      "start": 68.5875,
+      "end": 73.8875,
+      "bbox": [
+        320,
+        658,
+        960,
+        690
+      ],
+      "worst_mask_iou": 0.9446,
+      "frames_seen": 127
+    },
+    {
+      "text": "键有四个分量，就除以四的平方根，也就是二。",
+      "start": 73.8875,
+      "end": 78.125,
+      "bbox": [
+        304,
+        657,
+        976,
+        690
+      ],
+      "worst_mask_iou": 0.9478,
+      "frames_seen": 101
+    },
+    {
+      "text": "分数变成零、一、二。维度越高，点积的波动往往越大。",
+      "start": 78.125,
+      "end": 84.4125,
+      "bbox": [
+        240,
+        658,
+        1040,
+        689
+      ],
+      "worst_mask_iou": 0.9371,
+      "frames_seen": 151
+    },
+    {
+      "text": "缩放能避免分数过尖，让训练时的梯度更有用。",
+      "start": 84.4125,
+      "end": 88.425,
+      "bbox": [
+        304,
+        658,
+        976,
+        689
+      ],
+      "worst_mask_iou": 0.9487,
+      "frames_seen": 97
+    },
+    {
+      "text": "接着做归一化指数运算，把三个分数变成一排权重。",
+      "start": 88.425,
+      "end": 93.3625,
+      "bbox": [
+        272,
+        657,
+        1008,
+        689
+      ],
+      "worst_mask_iou": 0.9476,
+      "frames_seen": 118
+    },
+    {
+      "text": "大约是百分之九、二十四、六十七，合起来正好一百。",
+      "start": 93.3625,
+      "end": 98.4,
+      "bbox": [
+        256,
+        658,
+        1024,
+        689
+      ],
+      "worst_mask_iou": 0.9304,
+      "frames_seen": 121
+    },
+    {
+      "text": "每张值卡乘自己的权重，再把向量相加。",
+      "start": 98.4,
+      "end": 102.375,
+      "bbox": [
+        352,
+        658,
+        928,
+        689
+      ],
+      "worst_mask_iou": 0.9399,
+      "frames_seen": 95
+    },
+    {
+      "text": "如果只有第三张卡在某一格写了一，结果那一格就是零点六七左右。",
+      "start": 102.375,
+      "end": 108.0875,
+      "bbox": [
+        160,
+        658,
+        1120,
+        689
+      ],
+      "worst_mask_iou": 0.9447,
+      "frames_seen": 138
+    },
+    {
+      "text": "这就是自注意力，一次提问能同时带回好几本书里的线索。",
+      "start": 108.0875,
+      "end": 113.2875,
+      "bbox": [
+        224,
+        658,
+        1056,
+        689
+      ],
+      "worst_mask_iou": 0.9446,
+      "frames_seen": 124
+    },
+    {
+      "text": "可一个问题够吗？给火柴人戴上八副不同颜色的眼镜。",
+      "start": 113.2875,
+      "end": 118.35,
+      "bbox": [
+        256,
+        657,
+        1024,
+        689
+      ],
+      "worst_mask_iou": 0.9436,
+      "frames_seen": 122
+    },
+    {
+      "text": "原论文的基础模型有八个头，每个头都学自己的查询、键和值。",
+      "start": 118.35,
+      "end": 124.3375,
+      "bbox": [
+        192,
+        657,
+        1088,
+        690
+      ],
+      "worst_mask_iou": 0.945,
+      "frames_seen": 144
+    },
+    {
+      "text": "一个视角可能关注指代，另一个可能关注动作的对象。",
+      "start": 124.3375,
+      "end": 128.9375,
+      "bbox": [
+        256,
+        657,
+        1024,
+        689
+      ],
+      "worst_mask_iou": 0.9377,
+      "frames_seen": 110
+    },
+    {
+      "text": "这些分工由训练学出来，八份结果拼起来再做一次线性变换。",
+      "start": 128.9375,
+      "end": 134.1625,
+      "bbox": [
+        208,
+        658,
+        1072,
+        689
+      ],
+      "worst_mask_iou": 0.9433,
+      "frames_seen": 125
+    },
+    {
+      "text": "还有个漏洞。把“狗追人”倒过来，桌上还是那三个词。",
+      "start": 134.1625,
+      "end": 139.3375,
+      "bbox": [
+        261,
+        657,
+        1019,
+        689
+      ],
+      "worst_mask_iou": 0.9488,
+      "frames_seen": 125
+    },
+    {
+      "text": "原论文把不同频率的正弦和余弦加进词向量，给每个座位编号。",
+      "start": 139.3375,
+      "end": 144.65,
+      "bbox": [
+        192,
+        657,
+        1088,
+        690
+      ],
+      "worst_mask_iou": 0.9463,
+      "frames_seen": 127
+    },
+    {
+      "text": "再给每个子层修条近路，把输入直接加回输出，梯度也多一条路。",
+      "start": 144.65,
+      "end": 150.2,
+      "bbox": [
+        176,
+        657,
+        1104,
+        689
+      ],
+      "worst_mask_iou": 0.9446,
+      "frames_seen": 133
+    },
+    {
+      "text": "原版在相加后做层归一化，让每个位置的特征尺度更稳定。",
+      "start": 150.2,
+      "end": 155.425,
+      "bbox": [
+        224,
+        657,
+        1056,
+        689
+      ],
+      "worst_mask_iou": 0.9428,
+      "frames_seen": 126
+    },
+    {
+      "text": "拼回整台机器。左边编码器读入原句，每层先做自注意力，再做前馈变换。",
+      "start": 155.425,
+      "end": 162.9125,
+      "bbox": [
+        112,
+        658,
+        1168,
+        689
+      ],
+      "worst_mask_iou": 0.9401,
+      "frames_seen": 179
+    },
+    {
+      "text": "右边解码器读已生成的词，遮住未来，只能看见当前位置和前面。",
+      "start": 162.9125,
+      "end": 169.1,
+      "bbox": [
+        176,
+        658,
+        1104,
+        689
+      ],
+      "worst_mask_iou": 0.942,
+      "frames_seen": 149
+    },
+    {
+      "text": "接着它拿自己的查询，去匹配编码器给的键和值，这叫交叉注意力。",
+      "start": 169.1,
+      "end": 175.2625,
+      "bbox": [
+        160,
+        658,
+        1120,
+        690
+      ],
+      "worst_mask_iou": 0.9405,
+      "frames_seen": 148
+    },
+    {
+      "text": "右边也有前馈层，两边各叠六层，每个子层都带着刚才那条近路。",
+      "start": 175.2625,
+      "end": 181.55,
+      "bbox": [
+        176,
+        657,
+        1104,
+        690
+      ],
+      "worst_mask_iou": 0.9455,
+      "frames_seen": 151
+    },
+    {
+      "text": "最后投影到词表，算出下一个词的概率，生成一步，再走一步。",
+      "start": 181.55,
+      "end": 187.075,
+      "bbox": [
+        192,
+        657,
+        1088,
+        690
+      ],
+      "worst_mask_iou": 0.9476,
+      "frames_seen": 132
+    },
+    {
+      "text": "回到开头，句尾的“他”只隔一次注意力连接，就能找到句首的小明。",
+      "start": 187.075,
+      "end": 193.25,
+      "bbox": [
+        165,
+        658,
+        1115,
+        689
+      ],
+      "worst_mask_iou": 0.9411,
+      "frames_seen": 148
+    }
+  ],
+  "diagram_bounds_px": [
+    100,
+    71,
+    1189,
+    599
+  ],
+  "min_paper_fraction": 0.94999,
+  "editor_drag_evidence": [
+    {
+      "owner_id": "query",
+      "scene": "lookup",
+      "semantic_reason": "苹果的同一张查询卡与 K1 配对并记录点积",
+      "select_interval_seconds": [
+        61.625,
+        61.925
+      ],
+      "motion_interval_seconds": [
+        61.925,
+        63.4325
+      ],
+      "land_interval_seconds": [
+        63.4325,
+        63.71249999999999
+      ],
+      "release_interval_seconds": [
+        63.71249999999999,
+        63.912499999999994
+      ],
+      "source_bounds_px": [
+        118,
+        214,
+        254,
+        283
+      ],
+      "intermediate_bounds_px": [
+        268,
+        214,
+        404,
+        283
+      ],
+      "destination_bounds_px": [
+        418,
+        214,
+        554,
+        283
+      ],
+      "sample_times": [
+        61.625,
+        62.678749999999994,
+        63.4325
+      ],
+      "encoded_frame_bounds": [
+        {
+          "frame": 1477,
+          "time_seconds": 61.54167,
+          "bounds_px": [
+            118,
+            216,
+            253,
+            280
+          ]
+        },
+        {
+          "frame": 1478,
+          "time_seconds": 61.58333,
+          "bounds_px": [
+            118,
+            216,
+            253,
+            280
+          ]
+        },
+        {
+          "frame": 1479,
+          "time_seconds": 61.625,
+          "bounds_px": [
+            118,
+            216,
+            253,
+            280
+          ]
+        },
+        {
+          "frame": 1480,
+          "time_seconds": 61.66667,
+          "bounds_px": [
+            118,
+            216,
+            253,
+            280
+          ]
+        },
+        {
+          "frame": 1481,
+          "time_seconds": 61.70833,
+          "bounds_px": [
+            118,
+            216,
+            253,
+            280
+          ]
+        },
+        {
+          "frame": 1482,
+          "time_seconds": 61.75,
+          "bounds_px": [
+            118,
+            216,
+            253,
+            280
+          ]
+        },
+        {
+          "frame": 1483,
+          "time_seconds": 61.79167,
+          "bounds_px": [
+            118,
+            216,
+            253,
+            280
+          ]
+        },
+        {
+          "frame": 1484,
+          "time_seconds": 61.83333,
+          "bounds_px": [
+            118,
+            216,
+            253,
+            280
+          ]
+        },
+        {
+          "frame": 1485,
+          "time_seconds": 61.875,
+          "bounds_px": [
+            118,
+            216,
+            253,
+            280
+          ]
+        },
+        {
+          "frame": 1486,
+          "time_seconds": 61.91667,
+          "bounds_px": [
+            118,
+            216,
+            253,
+            280
+          ]
+        },
+        {
+          "frame": 1487,
+          "time_seconds": 61.95833,
+          "bounds_px": [
+            118,
+            216,
+            253,
+            280
+          ]
+        },
+        {
+          "frame": 1488,
+          "time_seconds": 62.0,
+          "bounds_px": [
+            120,
+            216,
+            255,
+            280
+          ]
+        },
+        {
+          "frame": 1489,
+          "time_seconds": 62.04167,
+          "bounds_px": [
+            123,
+            216,
+            258,
+            280
+          ]
+        },
+        {
+          "frame": 1490,
+          "time_seconds": 62.08333,
+          "bounds_px": [
+            127,
+            216,
+            262,
+            280
+          ]
+        },
+        {
+          "frame": 1491,
+          "time_seconds": 62.125,
+          "bounds_px": [
+            132,
+            216,
+            267,
+            280
+          ]
+        },
+        {
+          "frame": 1492,
+          "time_seconds": 62.16667,
+          "bounds_px": [
+            139,
+            216,
+            274,
+            280
+          ]
+        },
+        {
+          "frame": 1493,
+          "time_seconds": 62.20833,
+          "bounds_px": [
+            146,
+            216,
+            281,
+            280
+          ]
+        },
+        {
+          "frame": 1494,
+          "time_seconds": 62.25,
+          "bounds_px": [
+            154,
+            216,
+            289,
+            280
+          ]
+        },
+        {
+          "frame": 1495,
+          "time_seconds": 62.29167,
+          "bounds_px": [
+            163,
+            216,
+            298,
+            280
+          ]
+        },
+        {
+          "frame": 1496,
+          "time_seconds": 62.33333,
+          "bounds_px": [
+            172,
+            216,
+            307,
+            280
+          ]
+        },
+        {
+          "frame": 1497,
+          "time_seconds": 62.375,
+          "bounds_px": [
+            182,
+            216,
+            317,
+            280
+          ]
+        },
+        {
+          "frame": 1498,
+          "time_seconds": 62.41667,
+          "bounds_px": [
+            193,
+            216,
+            328,
+            280
+          ]
+        },
+        {
+          "frame": 1499,
+          "time_seconds": 62.45833,
+          "bounds_px": [
+            204,
+            216,
+            339,
+            280
+          ]
+        },
+        {
+          "frame": 1500,
+          "time_seconds": 62.5,
+          "bounds_px": [
+            216,
+            216,
+            351,
+            280
+          ]
+        },
+        {
+          "frame": 1501,
+          "time_seconds": 62.54167,
+          "bounds_px": [
+            228,
+            216,
+            363,
+            280
+          ]
+        },
+        {
+          "frame": 1502,
+          "time_seconds": 62.58333,
+          "bounds_px": [
+            240,
+            216,
+            375,
+            280
+          ]
+        },
+        {
+          "frame": 1503,
+          "time_seconds": 62.625,
+          "bounds_px": [
+            252,
+            216,
+            387,
+            280
+          ]
+        },
+        {
+          "frame": 1504,
+          "time_seconds": 62.66667,
+          "bounds_px": [
+            264,
+            216,
+            399,
+            280
+          ]
+        },
+        {
+          "frame": 1505,
+          "time_seconds": 62.70833,
+          "bounds_px": [
+            277,
+            216,
+            412,
+            280
+          ]
+        },
+        {
+          "frame": 1506,
+          "time_seconds": 62.75,
+          "bounds_px": [
+            289,
+            216,
+            424,
+            280
+          ]
+        },
+        {
+          "frame": 1507,
+          "time_seconds": 62.79167,
+          "bounds_px": [
+            301,
+            216,
+            436,
+            280
+          ]
+        },
+        {
+          "frame": 1508,
+          "time_seconds": 62.83333,
+          "bounds_px": [
+            313,
+            216,
+            448,
+            280
+          ]
+        },
+        {
+          "frame": 1509,
+          "time_seconds": 62.875,
+          "bounds_px": [
+            325,
+            216,
+            460,
+            280
+          ]
+        },
+        {
+          "frame": 1510,
+          "time_seconds": 62.91667,
+          "bounds_px": [
+            337,
+            216,
+            472,
+            280
+          ]
+        },
+        {
+          "frame": 1511,
+          "time_seconds": 62.95833,
+          "bounds_px": [
+            348,
+            216,
+            483,
+            280
+          ]
+        },
+        {
+          "frame": 1512,
+          "time_seconds": 63.0,
+          "bounds_px": [
+            358,
+            216,
+            493,
+            280
+          ]
+        },
+        {
+          "frame": 1513,
+          "time_seconds": 63.04167,
+          "bounds_px": [
+            368,
+            216,
+            503,
+            280
+          ]
+        },
+        {
+          "frame": 1514,
+          "time_seconds": 63.08333,
+          "bounds_px": [
+            377,
+            216,
+            512,
+            280
+          ]
+        },
+        {
+          "frame": 1515,
+          "time_seconds": 63.125,
+          "bounds_px": [
+            386,
+            216,
+            521,
+            280
+          ]
+        },
+        {
+          "frame": 1516,
+          "time_seconds": 63.16667,
+          "bounds_px": [
+            393,
+            216,
+            528,
+            280
+          ]
+        },
+        {
+          "frame": 1517,
+          "time_seconds": 63.20833,
+          "bounds_px": [
+            400,
+            216,
+            535,
+            280
+          ]
+        },
+        {
+          "frame": 1518,
+          "time_seconds": 63.25,
+          "bounds_px": [
+            406,
+            216,
+            541,
+            280
+          ]
+        },
+        {
+          "frame": 1519,
+          "time_seconds": 63.29167,
+          "bounds_px": [
+            411,
+            216,
+            546,
+            280
+          ]
+        },
+        {
+          "frame": 1520,
+          "time_seconds": 63.33333,
+          "bounds_px": [
+            414,
+            216,
+            549,
+            280
+          ]
+        },
+        {
+          "frame": 1521,
+          "time_seconds": 63.375,
+          "bounds_px": [
+            417,
+            216,
+            552,
+            280
+          ]
+        },
+        {
+          "frame": 1522,
+          "time_seconds": 63.41667,
+          "bounds_px": [
+            418,
+            216,
+            553,
+            280
+          ]
+        },
+        {
+          "frame": 1523,
+          "time_seconds": 63.45833,
+          "bounds_px": [
+            418,
+            216,
+            553,
+            280
+          ]
+        },
+        {
+          "frame": 1524,
+          "time_seconds": 63.5,
+          "bounds_px": [
+            418,
+            216,
+            553,
+            280
+          ]
+        },
+        {
+          "frame": 1525,
+          "time_seconds": 63.54167,
+          "bounds_px": [
+            418,
+            216,
+            553,
+            280
+          ]
+        },
+        {
+          "frame": 1526,
+          "time_seconds": 63.58333,
+          "bounds_px": [
+            418,
+            216,
+            553,
+            280
+          ]
+        },
+        {
+          "frame": 1527,
+          "time_seconds": 63.625,
+          "bounds_px": [
+            418,
+            216,
+            553,
+            280
+          ]
+        },
+        {
+          "frame": 1528,
+          "time_seconds": 63.66667,
+          "bounds_px": [
+            418,
+            216,
+            553,
+            280
+          ]
+        },
+        {
+          "frame": 1529,
+          "time_seconds": 63.70833,
+          "bounds_px": [
+            418,
+            216,
+            553,
+            280
+          ]
+        },
+        {
+          "frame": 1530,
+          "time_seconds": 63.75,
+          "bounds_px": [
+            418,
+            216,
+            553,
+            280
+          ]
+        },
+        {
+          "frame": 1531,
+          "time_seconds": 63.79167,
+          "bounds_px": [
+            418,
+            216,
+            553,
+            280
+          ]
+        },
+        {
+          "frame": 1532,
+          "time_seconds": 63.83333,
+          "bounds_px": [
+            418,
+            216,
+            553,
+            280
+          ]
+        },
+        {
+          "frame": 1533,
+          "time_seconds": 63.875,
+          "bounds_px": [
+            418,
+            216,
+            553,
+            280
+          ]
+        },
+        {
+          "frame": 1534,
+          "time_seconds": 63.91667,
+          "bounds_px": [
+            418,
+            216,
+            553,
+            280
+          ]
+        },
+        {
+          "frame": 1535,
+          "time_seconds": 63.95833,
+          "bounds_px": [
+            418,
+            216,
+            553,
+            280
+          ]
+        },
+        {
+          "frame": 1536,
+          "time_seconds": 64.0,
+          "bounds_px": [
+            418,
+            216,
+            553,
+            280
+          ]
+        },
+        {
+          "frame": 1537,
+          "time_seconds": 64.04167,
+          "bounds_px": [
+            418,
+            216,
+            553,
+            280
+          ]
+        },
+        {
+          "frame": 1538,
+          "time_seconds": 64.08333,
+          "bounds_px": [
+            418,
+            216,
+            553,
+            280
+          ]
+        },
+        {
+          "frame": 1539,
+          "time_seconds": 64.125,
+          "bounds_px": [
+            418,
+            216,
+            553,
+            280
+          ]
+        },
+        {
+          "frame": 1540,
+          "time_seconds": 64.16667,
+          "bounds_px": [
+            418,
+            216,
+            553,
+            280
+          ]
+        },
+        {
+          "frame": 1541,
+          "time_seconds": 64.20833,
+          "bounds_px": [
+            418,
+            216,
+            553,
+            280
+          ]
+        }
+      ],
+      "distinct_positions": 36,
+      "writing_paused": true,
+      "resumed_writing": true
+    },
+    {
+      "owner_id": "query",
+      "scene": "lookup",
+      "semantic_reason": "苹果的同一张查询卡与 K2 配对并记录点积",
+      "select_interval_seconds": [
+        65.3925,
+        65.6925
+      ],
+      "motion_interval_seconds": [
+        65.6925,
+        67.85249999999999
+      ],
+      "land_interval_seconds": [
+        67.85249999999999,
+        68.1325
+      ],
+      "release_interval_seconds": [
+        68.1325,
+        68.3325
+      ],
+      "source_bounds_px": [
+        418,
+        214,
+        554,
+        283
+      ],
+      "intermediate_bounds_px": [
+        548,
+        214,
+        684,
+        283
+      ],
+      "destination_bounds_px": [
+        678,
+        214,
+        814,
+        283
+      ],
+      "sample_times": [
+        65.3925,
+        66.7725,
+        67.85249999999999
+      ],
+      "encoded_frame_bounds": [
+        {
+          "frame": 1567,
+          "time_seconds": 65.29167,
+          "bounds_px": [
+            418,
+            216,
+            553,
+            280
+          ]
+        },
+        {
+          "frame": 1568,
+          "time_seconds": 65.33333,
+          "bounds_px": [
+            418,
+            216,
+            553,
+            280
+          ]
+        },
+        {
+          "frame": 1569,
+          "time_seconds": 65.375,
+          "bounds_px": [
+            418,
+            216,
+            553,
+            280
+          ]
+        },
+        {
+          "frame": 1570,
+          "time_seconds": 65.41667,
+          "bounds_px": [
+            418,
+            216,
+            553,
+            280
+          ]
+        },
+        {
+          "frame": 1571,
+          "time_seconds": 65.45833,
+          "bounds_px": [
+            418,
+            216,
+            553,
+            280
+          ]
+        },
+        {
+          "frame": 1572,
+          "time_seconds": 65.5,
+          "bounds_px": [
+            418,
+            216,
+            553,
+            280
+          ]
+        },
+        {
+          "frame": 1573,
+          "time_seconds": 65.54167,
+          "bounds_px": [
+            418,
+            216,
+            553,
+            280
+          ]
+        },
+        {
+          "frame": 1574,
+          "time_seconds": 65.58333,
+          "bounds_px": [
+            418,
+            216,
+            553,
+            280
+          ]
+        },
+        {
+          "frame": 1575,
+          "time_seconds": 65.625,
+          "bounds_px": [
+            418,
+            216,
+            553,
+            280
+          ]
+        },
+        {
+          "frame": 1576,
+          "time_seconds": 65.66667,
+          "bounds_px": [
+            418,
+            216,
+            553,
+            280
+          ]
+        },
+        {
+          "frame": 1577,
+          "time_seconds": 65.70833,
+          "bounds_px": [
+            418,
+            216,
+            553,
+            280
+          ]
+        },
+        {
+          "frame": 1578,
+          "time_seconds": 65.75,
+          "bounds_px": [
+            419,
+            216,
+            554,
+            280
+          ]
+        },
+        {
+          "frame": 1579,
+          "time_seconds": 65.79167,
+          "bounds_px": [
+            420,
+            216,
+            555,
+            280
+          ]
+        },
+        {
+          "frame": 1580,
+          "time_seconds": 65.83333,
+          "bounds_px": [
+            421,
+            216,
+            556,
+            280
+          ]
+        },
+        {
+          "frame": 1581,
+          "time_seconds": 65.875,
+          "bounds_px": [
+            423,
+            216,
+            558,
+            280
+          ]
+        },
+        {
+          "frame": 1582,
+          "time_seconds": 65.91667,
+          "bounds_px": [
+            426,
+            216,
+            561,
+            280
+          ]
+        },
+        {
+          "frame": 1583,
+          "time_seconds": 65.95833,
+          "bounds_px": [
+            429,
+            216,
+            564,
+            280
+          ]
+        },
+        {
+          "frame": 1584,
+          "time_seconds": 66.0,
+          "bounds_px": [
+            432,
+            216,
+            567,
+            280
+          ]
+        },
+        {
+          "frame": 1585,
+          "time_seconds": 66.04167,
+          "bounds_px": [
+            436,
+            216,
+            571,
+            280
+          ]
+        },
+        {
+          "frame": 1586,
+          "time_seconds": 66.08333,
+          "bounds_px": [
+            440,
+            216,
+            575,
+            280
+          ]
+        },
+        {
+          "frame": 1587,
+          "time_seconds": 66.125,
+          "bounds_px": [
+            445,
+            216,
+            580,
+            280
+          ]
+        },
+        {
+          "frame": 1588,
+          "time_seconds": 66.16667,
+          "bounds_px": [
+            450,
+            216,
+            585,
+            280
+          ]
+        },
+        {
+          "frame": 1589,
+          "time_seconds": 66.20833,
+          "bounds_px": [
+            455,
+            216,
+            590,
+            280
+          ]
+        },
+        {
+          "frame": 1590,
+          "time_seconds": 66.25,
+          "bounds_px": [
+            461,
+            216,
+            596,
+            280
+          ]
+        },
+        {
+          "frame": 1591,
+          "time_seconds": 66.29167,
+          "bounds_px": [
+            467,
+            216,
+            602,
+            280
+          ]
+        },
+        {
+          "frame": 1592,
+          "time_seconds": 66.33333,
+          "bounds_px": [
+            473,
+            216,
+            608,
+            280
+          ]
+        },
+        {
+          "frame": 1593,
+          "time_seconds": 66.375,
+          "bounds_px": [
+            479,
+            216,
+            614,
+            280
+          ]
+        },
+        {
+          "frame": 1594,
+          "time_seconds": 66.41667,
+          "bounds_px": [
+            486,
+            216,
+            621,
+            280
+          ]
+        },
+        {
+          "frame": 1595,
+          "time_seconds": 66.45833,
+          "bounds_px": [
+            493,
+            216,
+            628,
+            280
+          ]
+        },
+        {
+          "frame": 1596,
+          "time_seconds": 66.5,
+          "bounds_px": [
+            500,
+            216,
+            635,
+            280
+          ]
+        },
+        {
+          "frame": 1597,
+          "time_seconds": 66.54167,
+          "bounds_px": [
+            507,
+            216,
+            642,
+            280
+          ]
+        },
+        {
+          "frame": 1598,
+          "time_seconds": 66.58333,
+          "bounds_px": [
+            514,
+            216,
+            649,
+            280
+          ]
+        },
+        {
+          "frame": 1599,
+          "time_seconds": 66.625,
+          "bounds_px": [
+            522,
+            216,
+            657,
+            280
+          ]
+        },
+        {
+          "frame": 1600,
+          "time_seconds": 66.66667,
+          "bounds_px": [
+            529,
+            216,
+            664,
+            280
+          ]
+        },
+        {
+          "frame": 1601,
+          "time_seconds": 66.70833,
+          "bounds_px": [
+            536,
+            216,
+            671,
+            280
+          ]
+        },
+        {
+          "frame": 1602,
+          "time_seconds": 66.75,
+          "bounds_px": [
+            544,
+            216,
+            679,
+            280
+          ]
+        },
+        {
+          "frame": 1603,
+          "time_seconds": 66.79167,
+          "bounds_px": [
+            551,
+            216,
+            686,
+            280
+          ]
+        },
+        {
+          "frame": 1604,
+          "time_seconds": 66.83333,
+          "bounds_px": [
+            559,
+            216,
+            694,
+            280
+          ]
+        },
+        {
+          "frame": 1605,
+          "time_seconds": 66.875,
+          "bounds_px": [
+            566,
+            216,
+            701,
+            280
+          ]
+        },
+        {
+          "frame": 1606,
+          "time_seconds": 66.91667,
+          "bounds_px": [
+            574,
+            216,
+            709,
+            280
+          ]
+        },
+        {
+          "frame": 1607,
+          "time_seconds": 66.95833,
+          "bounds_px": [
+            581,
+            216,
+            716,
+            280
+          ]
+        },
+        {
+          "frame": 1608,
+          "time_seconds": 67.0,
+          "bounds_px": [
+            588,
+            216,
+            723,
+            280
+          ]
+        },
+        {
+          "frame": 1609,
+          "time_seconds": 67.04167,
+          "bounds_px": [
+            596,
+            216,
+            731,
+            280
+          ]
+        },
+        {
+          "frame": 1610,
+          "time_seconds": 67.08333,
+          "bounds_px": [
+            603,
+            216,
+            738,
+            280
+          ]
+        },
+        {
+          "frame": 1611,
+          "time_seconds": 67.125,
+          "bounds_px": [
+            609,
+            216,
+            744,
+            280
+          ]
+        },
+        {
+          "frame": 1612,
+          "time_seconds": 67.16667,
+          "bounds_px": [
+            616,
+            216,
+            751,
+            280
+          ]
+        },
+        {
+          "frame": 1613,
+          "time_seconds": 67.20833,
+          "bounds_px": [
+            622,
+            216,
+            757,
+            280
+          ]
+        },
+        {
+          "frame": 1614,
+          "time_seconds": 67.25,
+          "bounds_px": [
+            629,
+            216,
+            764,
+            280
+          ]
+        },
+        {
+          "frame": 1615,
+          "time_seconds": 67.29167,
+          "bounds_px": [
+            635,
+            216,
+            770,
+            280
+          ]
+        },
+        {
+          "frame": 1616,
+          "time_seconds": 67.33333,
+          "bounds_px": [
+            640,
+            216,
+            775,
+            280
+          ]
+        },
+        {
+          "frame": 1617,
+          "time_seconds": 67.375,
+          "bounds_px": [
+            645,
+            216,
+            780,
+            280
+          ]
+        },
+        {
+          "frame": 1618,
+          "time_seconds": 67.41667,
+          "bounds_px": [
+            651,
+            216,
+            786,
+            280
+          ]
+        },
+        {
+          "frame": 1619,
+          "time_seconds": 67.45833,
+          "bounds_px": [
+            655,
+            216,
+            790,
+            280
+          ]
+        },
+        {
+          "frame": 1620,
+          "time_seconds": 67.5,
+          "bounds_px": [
+            659,
+            216,
+            794,
+            280
+          ]
+        },
+        {
+          "frame": 1621,
+          "time_seconds": 67.54167,
+          "bounds_px": [
+            663,
+            216,
+            798,
+            280
+          ]
+        },
+        {
+          "frame": 1622,
+          "time_seconds": 67.58333,
+          "bounds_px": [
+            667,
+            216,
+            802,
+            280
+          ]
+        },
+        {
+          "frame": 1623,
+          "time_seconds": 67.625,
+          "bounds_px": [
+            670,
+            216,
+            805,
+            280
+          ]
+        },
+        {
+          "frame": 1624,
+          "time_seconds": 67.66667,
+          "bounds_px": [
+            673,
+            216,
+            808,
+            280
+          ]
+        },
+        {
+          "frame": 1625,
+          "time_seconds": 67.70833,
+          "bounds_px": [
+            675,
+            216,
+            810,
+            280
+          ]
+        },
+        {
+          "frame": 1626,
+          "time_seconds": 67.75,
+          "bounds_px": [
+            676,
+            216,
+            811,
+            280
+          ]
+        },
+        {
+          "frame": 1627,
+          "time_seconds": 67.79167,
+          "bounds_px": [
+            677,
+            216,
+            812,
+            280
+          ]
+        },
+        {
+          "frame": 1628,
+          "time_seconds": 67.83333,
+          "bounds_px": [
+            678,
+            216,
+            813,
+            280
+          ]
+        },
+        {
+          "frame": 1629,
+          "time_seconds": 67.875,
+          "bounds_px": [
+            678,
+            216,
+            813,
+            280
+          ]
+        },
+        {
+          "frame": 1630,
+          "time_seconds": 67.91667,
+          "bounds_px": [
+            678,
+            216,
+            813,
+            280
+          ]
+        },
+        {
+          "frame": 1631,
+          "time_seconds": 67.95833,
+          "bounds_px": [
+            678,
+            216,
+            813,
+            280
+          ]
+        },
+        {
+          "frame": 1632,
+          "time_seconds": 68.0,
+          "bounds_px": [
+            678,
+            216,
+            813,
+            280
+          ]
+        },
+        {
+          "frame": 1633,
+          "time_seconds": 68.04167,
+          "bounds_px": [
+            678,
+            216,
+            813,
+            280
+          ]
+        },
+        {
+          "frame": 1634,
+          "time_seconds": 68.08333,
+          "bounds_px": [
+            678,
+            216,
+            813,
+            280
+          ]
+        },
+        {
+          "frame": 1635,
+          "time_seconds": 68.125,
+          "bounds_px": [
+            678,
+            216,
+            813,
+            280
+          ]
+        },
+        {
+          "frame": 1636,
+          "time_seconds": 68.16667,
+          "bounds_px": [
+            678,
+            216,
+            813,
+            280
+          ]
+        },
+        {
+          "frame": 1637,
+          "time_seconds": 68.20833,
+          "bounds_px": [
+            678,
+            216,
+            813,
+            280
+          ]
+        },
+        {
+          "frame": 1638,
+          "time_seconds": 68.25,
+          "bounds_px": [
+            678,
+            216,
+            813,
+            280
+          ]
+        },
+        {
+          "frame": 1639,
+          "time_seconds": 68.29167,
+          "bounds_px": [
+            678,
+            216,
+            813,
+            280
+          ]
+        },
+        {
+          "frame": 1640,
+          "time_seconds": 68.33333,
+          "bounds_px": [
+            678,
+            216,
+            813,
+            280
+          ]
+        },
+        {
+          "frame": 1641,
+          "time_seconds": 68.375,
+          "bounds_px": [
+            678,
+            216,
+            813,
+            280
+          ]
+        },
+        {
+          "frame": 1642,
+          "time_seconds": 68.41667,
+          "bounds_px": [
+            678,
+            216,
+            813,
+            280
+          ]
+        },
+        {
+          "frame": 1643,
+          "time_seconds": 68.45833,
+          "bounds_px": [
+            678,
+            216,
+            813,
+            280
+          ]
+        },
+        {
+          "frame": 1644,
+          "time_seconds": 68.5,
+          "bounds_px": [
+            678,
+            216,
+            813,
+            280
+          ]
+        },
+        {
+          "frame": 1645,
+          "time_seconds": 68.54167,
+          "bounds_px": [
+            678,
+            216,
+            813,
+            280
+          ]
+        },
+        {
+          "frame": 1646,
+          "time_seconds": 68.58333,
+          "bounds_px": [
+            678,
+            216,
+            813,
+            280
+          ]
+        },
+        {
+          "frame": 1647,
+          "time_seconds": 68.625,
+          "bounds_px": [
+            678,
+            216,
+            813,
+            280
+          ]
+        }
+      ],
+      "distinct_positions": 52,
+      "writing_paused": true,
+      "resumed_writing": true
+    },
+    {
+      "owner_id": "query",
+      "scene": "lookup",
+      "semantic_reason": "苹果的同一张查询卡与 K3 配对并记录点积",
+      "select_interval_seconds": [
+        69.1575,
+        69.4575
+      ],
+      "motion_interval_seconds": [
+        69.4575,
+        71.1575
+      ],
+      "land_interval_seconds": [
+        71.1575,
+        71.4375
+      ],
+      "release_interval_seconds": [
+        71.4375,
+        71.6375
+      ],
+      "source_bounds_px": [
+        678,
+        214,
+        814,
+        283
+      ],
+      "intermediate_bounds_px": [
+        808,
+        214,
+        944,
+        283
+      ],
+      "destination_bounds_px": [
+        938,
+        214,
+        1074,
+        283
+      ],
+      "sample_times": [
+        69.1575,
+        70.3075,
+        71.1575
+      ],
+      "encoded_frame_bounds": [
+        {
+          "frame": 1657,
+          "time_seconds": 69.04167,
+          "bounds_px": [
+            678,
+            216,
+            813,
+            280
+          ]
+        },
+        {
+          "frame": 1658,
+          "time_seconds": 69.08333,
+          "bounds_px": [
+            678,
+            216,
+            813,
+            280
+          ]
+        },
+        {
+          "frame": 1659,
+          "time_seconds": 69.125,
+          "bounds_px": [
+            678,
+            216,
+            813,
+            280
+          ]
+        },
+        {
+          "frame": 1660,
+          "time_seconds": 69.16667,
+          "bounds_px": [
+            678,
+            216,
+            813,
+            280
+          ]
+        },
+        {
+          "frame": 1661,
+          "time_seconds": 69.20833,
+          "bounds_px": [
+            678,
+            216,
+            813,
+            280
+          ]
+        },
+        {
+          "frame": 1662,
+          "time_seconds": 69.25,
+          "bounds_px": [
+            678,
+            216,
+            813,
+            280
+          ]
+        },
+        {
+          "frame": 1663,
+          "time_seconds": 69.29167,
+          "bounds_px": [
+            678,
+            216,
+            813,
+            280
+          ]
+        },
+        {
+          "frame": 1664,
+          "time_seconds": 69.33333,
+          "bounds_px": [
+            678,
+            216,
+            813,
+            280
+          ]
+        },
+        {
+          "frame": 1665,
+          "time_seconds": 69.375,
+          "bounds_px": [
+            678,
+            216,
+            813,
+            280
+          ]
+        },
+        {
+          "frame": 1666,
+          "time_seconds": 69.41667,
+          "bounds_px": [
+            678,
+            216,
+            813,
+            280
+          ]
+        },
+        {
+          "frame": 1667,
+          "time_seconds": 69.45833,
+          "bounds_px": [
+            678,
+            216,
+            813,
+            280
+          ]
+        },
+        {
+          "frame": 1668,
+          "time_seconds": 69.5,
+          "bounds_px": [
+            678,
+            216,
+            813,
+            280
+          ]
+        },
+        {
+          "frame": 1669,
+          "time_seconds": 69.54167,
+          "bounds_px": [
+            680,
+            216,
+            815,
+            280
+          ]
+        },
+        {
+          "frame": 1670,
+          "time_seconds": 69.58333,
+          "bounds_px": [
+            682,
+            216,
+            817,
+            280
+          ]
+        },
+        {
+          "frame": 1671,
+          "time_seconds": 69.625,
+          "bounds_px": [
+            685,
+            216,
+            820,
+            280
+          ]
+        },
+        {
+          "frame": 1672,
+          "time_seconds": 69.66667,
+          "bounds_px": [
+            689,
+            216,
+            824,
+            280
+          ]
+        },
+        {
+          "frame": 1673,
+          "time_seconds": 69.70833,
+          "bounds_px": [
+            693,
+            216,
+            828,
+            280
+          ]
+        },
+        {
+          "frame": 1674,
+          "time_seconds": 69.75,
+          "bounds_px": [
+            698,
+            216,
+            833,
+            280
+          ]
+        },
+        {
+          "frame": 1675,
+          "time_seconds": 69.79167,
+          "bounds_px": [
+            704,
+            216,
+            839,
+            280
+          ]
+        },
+        {
+          "frame": 1676,
+          "time_seconds": 69.83333,
+          "bounds_px": [
+            711,
+            216,
+            846,
+            280
+          ]
+        },
+        {
+          "frame": 1677,
+          "time_seconds": 69.875,
+          "bounds_px": [
+            717,
+            216,
+            852,
+            280
+          ]
+        },
+        {
+          "frame": 1678,
+          "time_seconds": 69.91667,
+          "bounds_px": [
+            725,
+            216,
+            860,
+            280
+          ]
+        },
+        {
+          "frame": 1679,
+          "time_seconds": 69.95833,
+          "bounds_px": [
+            732,
+            216,
+            867,
+            280
+          ]
+        },
+        {
+          "frame": 1680,
+          "time_seconds": 70.0,
+          "bounds_px": [
+            741,
+            216,
+            876,
+            280
+          ]
+        },
+        {
+          "frame": 1681,
+          "time_seconds": 70.04167,
+          "bounds_px": [
+            749,
+            216,
+            884,
+            280
+          ]
+        },
+        {
+          "frame": 1682,
+          "time_seconds": 70.08333,
+          "bounds_px": [
+            758,
+            216,
+            893,
+            280
+          ]
+        },
+        {
+          "frame": 1683,
+          "time_seconds": 70.125,
+          "bounds_px": [
+            767,
+            216,
+            902,
+            280
+          ]
+        },
+        {
+          "frame": 1684,
+          "time_seconds": 70.16667,
+          "bounds_px": [
+            776,
+            216,
+            911,
+            280
+          ]
+        },
+        {
+          "frame": 1685,
+          "time_seconds": 70.20833,
+          "bounds_px": [
+            785,
+            216,
+            920,
+            280
+          ]
+        },
+        {
+          "frame": 1686,
+          "time_seconds": 70.25,
+          "bounds_px": [
+            795,
+            216,
+            930,
+            280
+          ]
+        },
+        {
+          "frame": 1687,
+          "time_seconds": 70.29167,
+          "bounds_px": [
+            804,
+            216,
+            939,
+            280
+          ]
+        },
+        {
+          "frame": 1688,
+          "time_seconds": 70.33333,
+          "bounds_px": [
+            814,
+            216,
+            949,
+            280
+          ]
+        },
+        {
+          "frame": 1689,
+          "time_seconds": 70.375,
+          "bounds_px": [
+            823,
+            216,
+            958,
+            280
+          ]
+        },
+        {
+          "frame": 1690,
+          "time_seconds": 70.41667,
+          "bounds_px": [
+            833,
+            216,
+            968,
+            280
+          ]
+        },
+        {
+          "frame": 1691,
+          "time_seconds": 70.45833,
+          "bounds_px": [
+            842,
+            216,
+            977,
+            280
+          ]
+        },
+        {
+          "frame": 1692,
+          "time_seconds": 70.5,
+          "bounds_px": [
+            852,
+            216,
+            986,
+            280
+          ]
+        },
+        {
+          "frame": 1693,
+          "time_seconds": 70.54167,
+          "bounds_px": [
+            860,
+            216,
+            995,
+            280
+          ]
+        },
+        {
+          "frame": 1694,
+          "time_seconds": 70.58333,
+          "bounds_px": [
+            869,
+            216,
+            1004,
+            280
+          ]
+        },
+        {
+          "frame": 1695,
+          "time_seconds": 70.625,
+          "bounds_px": [
+            877,
+            216,
+            1012,
+            280
+          ]
+        },
+        {
+          "frame": 1696,
+          "time_seconds": 70.66667,
+          "bounds_px": [
+            885,
+            216,
+            1020,
+            280
+          ]
+        },
+        {
+          "frame": 1697,
+          "time_seconds": 70.70833,
+          "bounds_px": [
+            893,
+            216,
+            1028,
+            280
+          ]
+        },
+        {
+          "frame": 1698,
+          "time_seconds": 70.75,
+          "bounds_px": [
+            900,
+            216,
+            1035,
+            280
+          ]
+        },
+        {
+          "frame": 1699,
+          "time_seconds": 70.79167,
+          "bounds_px": [
+            907,
+            216,
+            1042,
+            280
+          ]
+        },
+        {
+          "frame": 1700,
+          "time_seconds": 70.83333,
+          "bounds_px": [
+            913,
+            216,
+            1048,
+            280
+          ]
+        },
+        {
+          "frame": 1701,
+          "time_seconds": 70.875,
+          "bounds_px": [
+            919,
+            216,
+            1054,
+            280
+          ]
+        },
+        {
+          "frame": 1702,
+          "time_seconds": 70.91667,
+          "bounds_px": [
+            924,
+            216,
+            1059,
+            280
+          ]
+        },
+        {
+          "frame": 1703,
+          "time_seconds": 70.95833,
+          "bounds_px": [
+            928,
+            216,
+            1063,
+            280
+          ]
+        },
+        {
+          "frame": 1704,
+          "time_seconds": 71.0,
+          "bounds_px": [
+            932,
+            216,
+            1067,
+            280
+          ]
+        },
+        {
+          "frame": 1705,
+          "time_seconds": 71.04167,
+          "bounds_px": [
+            935,
+            216,
+            1070,
+            280
+          ]
+        },
+        {
+          "frame": 1706,
+          "time_seconds": 71.08333,
+          "bounds_px": [
+            937,
+            216,
+            1072,
+            280
+          ]
+        },
+        {
+          "frame": 1707,
+          "time_seconds": 71.125,
+          "bounds_px": [
+            938,
+            216,
+            1073,
+            280
+          ]
+        },
+        {
+          "frame": 1708,
+          "time_seconds": 71.16667,
+          "bounds_px": [
+            938,
+            216,
+            1073,
+            280
+          ]
+        },
+        {
+          "frame": 1709,
+          "time_seconds": 71.20833,
+          "bounds_px": [
+            938,
+            216,
+            1073,
+            280
+          ]
+        },
+        {
+          "frame": 1710,
+          "time_seconds": 71.25,
+          "bounds_px": [
+            938,
+            216,
+            1073,
+            280
+          ]
+        },
+        {
+          "frame": 1711,
+          "time_seconds": 71.29167,
+          "bounds_px": [
+            938,
+            216,
+            1073,
+            280
+          ]
+        },
+        {
+          "frame": 1712,
+          "time_seconds": 71.33333,
+          "bounds_px": [
+            938,
+            216,
+            1073,
+            280
+          ]
+        },
+        {
+          "frame": 1713,
+          "time_seconds": 71.375,
+          "bounds_px": [
+            938,
+            216,
+            1073,
+            280
+          ]
+        },
+        {
+          "frame": 1714,
+          "time_seconds": 71.41667,
+          "bounds_px": [
+            938,
+            216,
+            1073,
+            280
+          ]
+        },
+        {
+          "frame": 1715,
+          "time_seconds": 71.45833,
+          "bounds_px": [
+            938,
+            216,
+            1073,
+            280
+          ]
+        },
+        {
+          "frame": 1716,
+          "time_seconds": 71.5,
+          "bounds_px": [
+            938,
+            216,
+            1073,
+            280
+          ]
+        },
+        {
+          "frame": 1717,
+          "time_seconds": 71.54167,
+          "bounds_px": [
+            938,
+            216,
+            1073,
+            280
+          ]
+        },
+        {
+          "frame": 1718,
+          "time_seconds": 71.58333,
+          "bounds_px": [
+            938,
+            216,
+            1073,
+            280
+          ]
+        },
+        {
+          "frame": 1719,
+          "time_seconds": 71.625,
+          "bounds_px": [
+            938,
+            216,
+            1073,
+            280
+          ]
+        },
+        {
+          "frame": 1720,
+          "time_seconds": 71.66667,
+          "bounds_px": [
+            938,
+            216,
+            1073,
+            280
+          ]
+        },
+        {
+          "frame": 1721,
+          "time_seconds": 71.70833,
+          "bounds_px": [
+            938,
+            216,
+            1073,
+            280
+          ]
+        },
+        {
+          "frame": 1722,
+          "time_seconds": 71.75,
+          "bounds_px": [
+            938,
+            216,
+            1073,
+            280
+          ]
+        },
+        {
+          "frame": 1723,
+          "time_seconds": 71.79167,
+          "bounds_px": [
+            938,
+            216,
+            1073,
+            280
+          ]
+        },
+        {
+          "frame": 1724,
+          "time_seconds": 71.83333,
+          "bounds_px": [
+            938,
+            216,
+            1073,
+            280
+          ]
+        },
+        {
+          "frame": 1725,
+          "time_seconds": 71.875,
+          "bounds_px": [
+            938,
+            216,
+            1073,
+            280
+          ]
+        },
+        {
+          "frame": 1726,
+          "time_seconds": 71.91667,
+          "bounds_px": [
+            938,
+            216,
+            1073,
+            280
+          ]
+        }
+      ],
+      "distinct_positions": 40,
+      "writing_paused": true,
+      "resumed_writing": true
+    }
+  ],
+  "sheet_frame_indices": [
+    408,
+    941,
+    1393,
+    1482,
+    1505,
+    1630,
+    1737,
+    2717,
+    3217,
+    3469,
+    3728,
+    4663
+  ],
+  "gif_bytes": 176348,
+  "stroke_schedule": {
+    "status": "pass",
+    "stroke_count": 2092,
+    "scene_count": 9,
+    "peak_simultaneous_writing": 1,
+    "overlap_seconds_per_scene_summed": 0,
+    "overlap_intervals": [],
+    "scope": "Declared real-path writing intervals only; no rendered-video, drag or perceptual-rhythm approval.",
+    "input": "/opt/stickman-llm-studio/project/episodes/ep01_transformer/stroke-ledger.json"
+  },
+  "alignment": {
+    "voice": "zh-CN-YunxiNeural",
+    "rate": "+0%",
+    "duration": 193.32,
+    "audio_sha256": "d468424b89df44ee1d646f08157d7de839c4e8cbb61a8bd7829fc7e630673047",
+    "raw_boundaries": [
+      {
+        "type": "SentenceBoundary",
+        "offset": 1000000,
+        "duration": 15500000,
+        "text": "谁丢了名字？"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 16000000,
+        "duration": 18375000,
+        "text": "刚刚明明说过呀！"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 34375000,
+        "duration": 43125000,
+        "text": "小明排在句首，读到第五十个字，只剩一个“他”。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 77500000,
+        "duration": 48750000,
+        "text": "循环网络像排队传话，每个人只能接过上一棒的记忆。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 126250000,
+        "duration": 45625000,
+        "text": "中间挤进一堆细节，最早的名字就可能越传越淡。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 171875000,
+        "duration": 44500000,
+        "text": "换个玩法，让整句话的词一起参加图书馆派对。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 216375000,
+        "duration": 43625000,
+        "text": "每个词都从自己的向量做三次不同的线性变换。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 260000000,
+        "duration": 39000000,
+        "text": "第一张是查询卡，写着我现在想找什么。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 299000000,
+        "duration": 40750000,
+        "text": "第二张是键，像书脊上的标签，供别人来匹配。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 339750000,
+        "duration": 53625000,
+        "text": "第三张是值，像翻开的书页，里面才是能带走的信息。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 393375000,
+        "duration": 22375000,
+        "text": "看这个词，苹果。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 415750000,
+        "duration": 30500000,
+        "text": "单看两个字，你想到什么？"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 446250000,
+        "duration": 40625000,
+        "text": "在“吃苹果”里，“吃”这个线索让你想到水果。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 486875000,
+        "duration": 44375000,
+        "text": "换成“苹果发布会”，发布会又把你拉到科技公司。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 531250000,
+        "duration": 50500000,
+        "text": "同一个词跟不同邻居交换信息，就有了不同的上下文表示。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 581750000,
+        "duration": 18375000,
+        "text": "想知道谁说了算？"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 600125000,
+        "duration": 36000000,
+        "text": "选中苹果的查询卡，沿着三个键走一遍。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 636125000,
+        "duration": 49750000,
+        "text": "每停一站，就把两个向量对应的分量相乘，再相加。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 685875000,
+        "duration": 15875000,
+        "text": "这叫点积。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 701750000,
+        "duration": 37125000,
+        "text": "假设三站拿到零分、两分和四分。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 738875000,
+        "duration": 42375000,
+        "text": "键有四个分量，就除以四的平方根，也就是二。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 781250000,
+        "duration": 29625000,
+        "text": "分数变成零、一、二。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 810875000,
+        "duration": 33250000,
+        "text": "维度越高，点积的波动往往越大。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 844125000,
+        "duration": 40125000,
+        "text": "缩放能避免分数过尖，让训练时的梯度更有用。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 884250000,
+        "duration": 49375000,
+        "text": "接着做归一化指数运算，把三个分数变成一排权重。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 933625000,
+        "duration": 50375000,
+        "text": "大约是百分之九、二十四、六十七，合起来正好一百。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 984000000,
+        "duration": 39750000,
+        "text": "每张值卡乘自己的权重，再把向量相加。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1023750000,
+        "duration": 57125000,
+        "text": "如果只有第三张卡在某一格写了一，结果那一格就是零点六七左右。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1080875000,
+        "duration": 52000000,
+        "text": "这就是自注意力，一次提问能同时带回好几本书里的线索。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1132875000,
+        "duration": 16875000,
+        "text": "可一个问题够吗？"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1149750000,
+        "duration": 33750000,
+        "text": "给火柴人戴上八副不同颜色的眼镜。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1183500000,
+        "duration": 59875000,
+        "text": "原论文的基础模型有八个头，每个头都学自己的查询、键和值。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1243375000,
+        "duration": 46000000,
+        "text": "一个视角可能关注指代，另一个可能关注动作的对象。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1289375000,
+        "duration": 52250000,
+        "text": "这些分工由训练学出来，八份结果拼起来再做一次线性变换。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1341625000,
+        "duration": 14125000,
+        "text": "还有个漏洞。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1355750000,
+        "duration": 37625000,
+        "text": "把“狗追人”倒过来，桌上还是那三个词。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1393375000,
+        "duration": 53125000,
+        "text": "原论文把不同频率的正弦和余弦加进词向量，给每个座位编号。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1446500000,
+        "duration": 55500000,
+        "text": "再给每个子层修条近路，把输入直接加回输出，梯度也多一条路。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1502000000,
+        "duration": 52250000,
+        "text": "原版在相加后做层归一化，让每个位置的特征尺度更稳定。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1554250000,
+        "duration": 19750000,
+        "text": "拼回整台机器。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1574000000,
+        "duration": 55125000,
+        "text": "左边编码器读入原句，每层先做自注意力，再做前馈变换。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1629125000,
+        "duration": 61875000,
+        "text": "右边解码器读已生成的词，遮住未来，只能看见当前位置和前面。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1691000000,
+        "duration": 61625000,
+        "text": "接着它拿自己的查询，去匹配编码器给的键和值，这叫交叉注意力。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1752625000,
+        "duration": 62875000,
+        "text": "右边也有前馈层，两边各叠六层，每个子层都带着刚才那条近路。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1815500000,
+        "duration": 55250000,
+        "text": "最后投影到词表，算出下一个词的概率，生成一步，再走一步。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1870750000,
+        "duration": 61750000,
+        "text": "回到开头，句尾的“他”只隔一次注意力连接，就能找到句首的小明。"
+      }
+    ],
+    "cues": [
+      {
+        "text": "谁丢了名字？刚刚明明说过呀！",
+        "start": 0.1,
+        "end": 3.4375
+      },
+      {
+        "text": "小明排在句首，读到第五十个字，只剩一个“他”。",
+        "start": 3.4375,
+        "end": 7.75
+      },
+      {
+        "text": "循环网络像排队传话，每个人只能接过上一棒的记忆。",
+        "start": 7.75,
+        "end": 12.625
+      },
+      {
+        "text": "中间挤进一堆细节，最早的名字就可能越传越淡。",
+        "start": 12.625,
+        "end": 17.1875
+      },
+      {
+        "text": "换个玩法，让整句话的词一起参加图书馆派对。",
+        "start": 17.1875,
+        "end": 21.6375
+      },
+      {
+        "text": "每个词都从自己的向量做三次不同的线性变换。",
+        "start": 21.6375,
+        "end": 26.0
+      },
+      {
+        "text": "第一张是查询卡，写着我现在想找什么。",
+        "start": 26.0,
+        "end": 29.9
+      },
+      {
+        "text": "第二张是键，像书脊上的标签，供别人来匹配。",
+        "start": 29.9,
+        "end": 33.975
+      },
+      {
+        "text": "第三张是值，像翻开的书页，里面才是能带走的信息。",
+        "start": 33.975,
+        "end": 39.3375
+      },
+      {
+        "text": "看这个词，苹果。单看两个字，你想到什么？",
+        "start": 39.3375,
+        "end": 44.625
+      },
+      {
+        "text": "在“吃苹果”里，“吃”这个线索让你想到水果。",
+        "start": 44.625,
+        "end": 48.6875
+      },
+      {
+        "text": "换成“苹果发布会”，发布会又把你拉到科技公司。",
+        "start": 48.6875,
+        "end": 53.125
+      },
+      {
+        "text": "同一个词跟不同邻居交换信息，就有了不同的上下文表示。",
+        "start": 53.125,
+        "end": 58.175
+      },
+      {
+        "text": "想知道谁说了算？选中苹果的查询卡，沿着三个键走一遍。",
+        "start": 58.175,
+        "end": 63.6125
+      },
+      {
+        "text": "每停一站，就把两个向量对应的分量相乘，再相加。",
+        "start": 63.6125,
+        "end": 68.5875
+      },
+      {
+        "text": "这叫点积。假设三站拿到零分、两分和四分。",
+        "start": 68.5875,
+        "end": 73.8875
+      },
+      {
+        "text": "键有四个分量，就除以四的平方根，也就是二。",
+        "start": 73.8875,
+        "end": 78.125
+      },
+      {
+        "text": "分数变成零、一、二。维度越高，点积的波动往往越大。",
+        "start": 78.125,
+        "end": 84.4125
+      },
+      {
+        "text": "缩放能避免分数过尖，让训练时的梯度更有用。",
+        "start": 84.4125,
+        "end": 88.425
+      },
+      {
+        "text": "接着做归一化指数运算，把三个分数变成一排权重。",
+        "start": 88.425,
+        "end": 93.3625
+      },
+      {
+        "text": "大约是百分之九、二十四、六十七，合起来正好一百。",
+        "start": 93.3625,
+        "end": 98.4
+      },
+      {
+        "text": "每张值卡乘自己的权重，再把向量相加。",
+        "start": 98.4,
+        "end": 102.375
+      },
+      {
+        "text": "如果只有第三张卡在某一格写了一，结果那一格就是零点六七左右。",
+        "start": 102.375,
+        "end": 108.0875
+      },
+      {
+        "text": "这就是自注意力，一次提问能同时带回好几本书里的线索。",
+        "start": 108.0875,
+        "end": 113.2875
+      },
+      {
+        "text": "可一个问题够吗？给火柴人戴上八副不同颜色的眼镜。",
+        "start": 113.2875,
+        "end": 118.35
+      },
+      {
+        "text": "原论文的基础模型有八个头，每个头都学自己的查询、键和值。",
+        "start": 118.35,
+        "end": 124.3375
+      },
+      {
+        "text": "一个视角可能关注指代，另一个可能关注动作的对象。",
+        "start": 124.3375,
+        "end": 128.9375
+      },
+      {
+        "text": "这些分工由训练学出来，八份结果拼起来再做一次线性变换。",
+        "start": 128.9375,
+        "end": 134.1625
+      },
+      {
+        "text": "还有个漏洞。把“狗追人”倒过来，桌上还是那三个词。",
+        "start": 134.1625,
+        "end": 139.3375
+      },
+      {
+        "text": "原论文把不同频率的正弦和余弦加进词向量，给每个座位编号。",
+        "start": 139.3375,
+        "end": 144.65
+      },
+      {
+        "text": "再给每个子层修条近路，把输入直接加回输出，梯度也多一条路。",
+        "start": 144.65,
+        "end": 150.2
+      },
+      {
+        "text": "原版在相加后做层归一化，让每个位置的特征尺度更稳定。",
+        "start": 150.2,
+        "end": 155.425
+      },
+      {
+        "text": "拼回整台机器。左边编码器读入原句，每层先做自注意力，再做前馈变换。",
+        "start": 155.425,
+        "end": 162.9125
+      },
+      {
+        "text": "右边解码器读已生成的词，遮住未来，只能看见当前位置和前面。",
+        "start": 162.9125,
+        "end": 169.1
+      },
+      {
+        "text": "接着它拿自己的查询，去匹配编码器给的键和值，这叫交叉注意力。",
+        "start": 169.1,
+        "end": 175.2625
+      },
+      {
+        "text": "右边也有前馈层，两边各叠六层，每个子层都带着刚才那条近路。",
+        "start": 175.2625,
+        "end": 181.55
+      },
+      {
+        "text": "最后投影到词表，算出下一个词的概率，生成一步，再走一步。",
+        "start": 181.55,
+        "end": 187.075
+      },
+      {
+        "text": "回到开头，句尾的“他”只隔一次注意力连接，就能找到句首的小明。",
+        "start": 187.075,
+        "end": 193.25
+      }
+    ]
+  },
+  "mix": {
+    "music_id": "bgm-carefree",
+    "music_sha256": "8433b770a630d9b1594fd484442c677907ece899a4d149954cd2e74fd733e311",
+    "narration_lufs": -16.4,
+    "ducked_music_lufs": -42.4,
+    "effects": [
+      {
+        "id": "kenney-interface-back-001",
+        "time": 61.625,
+        "reason": "选中查询卡",
+        "peak_target_dbfs": -19.0
+      },
+      {
+        "id": "kenney-rpg-book-place1",
+        "time": 63.4325,
+        "reason": "查询卡对齐第 1 个键",
+        "peak_target_dbfs": -19.0
+      },
+      {
+        "id": "kenney-rpg-book-place1",
+        "time": 67.85249999999999,
+        "reason": "查询卡对齐第 2 个键",
+        "peak_target_dbfs": -19.0
+      },
+      {
+        "id": "kenney-rpg-book-place1",
+        "time": 71.1575,
+        "reason": "查询卡对齐第 3 个键",
+        "peak_target_dbfs": -19.0
+      }
+    ],
+    "master": {
+      "integrated_lufs": -16.4,
+      "true_peak_dbtp": -1.9
+    }
+  },
+  "chapters": [
+    {
+      "frame": 0,
+      "time_seconds": 0.0,
+      "title": "排队传话，小明的名字去哪了"
+    },
+    {
+      "frame": 413,
+      "time_seconds": 17.208333333333332,
+      "title": "图书馆里的 Q、K、V"
+    },
+    {
+      "frame": 945,
+      "time_seconds": 39.375,
+      "title": "吃苹果，还是苹果发布会"
+    },
+    {
+      "frame": 1397,
+      "time_seconds": 58.208333333333336,
+      "title": "同一张 Q 卡走过三个键"
+    },
+    {
+      "frame": 1774,
+      "time_seconds": 73.91666666666667,
+      "title": "为什么点积要除以根号维度"
+    },
+    {
+      "frame": 2123,
+      "time_seconds": 88.45833333333333,
+      "title": "Softmax 权重与值的加权和"
+    },
+    {
+      "frame": 2719,
+      "time_seconds": 113.29166666666667,
+      "title": "八个头如何拼成一个结果"
+    },
+    {
+      "frame": 3220,
+      "time_seconds": 134.16666666666666,
+      "title": "用座位号记住词序"
+    },
+    {
+      "frame": 3472,
+      "time_seconds": 144.66666666666666,
+      "title": "残差近路与层归一化"
+    },
+    {
+      "frame": 3731,
+      "time_seconds": 155.45833333333334,
+      "title": "拼回编码器和解码器"
+    }
+  ],
+  "preview_interval": [
+    60.625,
+    72.6375
+  ],
+  "automated_checks": "pass",
+  "automated_blocking_failures": [],
+  "normal_speed_audiovisual_review": "pending",
+  "process_peak_rss_kib": 79172,
+  "largest_child_peak_rss_kib": 96408,
+  "encoded_mix_evidence": {
+    "sample_rate": 48000,
+    "stereo_frames_compared": 9328000,
+    "correlations": {
+      "master": 0.99975,
+      "music": 0.93012,
+      "sfx_1": 0.87295,
+      "sfx_2": 0.97619,
+      "sfx_3": 0.98393,
+      "sfx_4": 0.94544
+    },
+    "method": "Full-duration AAC versus PCM master. Subtracted leveled voice to check the ducked music outside effect windows. Subtracted both voice and bed to check each planned effect in its 500 ms onset window."
+  },
+  "perceptual_completeness_gate": {
+    "exit_code": 1,
+    "detail": "Real picture playback and encoded-audio listening must be recorded"
+  }
+}

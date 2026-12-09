@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "style": "B9",
+  "ratio": "16:9",
+  "delivery_classification": "local_preview",
+  "output": {
+    "file": "/opt/stickman-llm-studio/project/episodes/ep01_transformer/output/ep01-preview-20s.mp4",
+    "sha256": "d2c7ca68aa114669a55f0829e9e3fb8817e1bf93b4c934c9128af1ea3131160d",
+    "duration": 20,
+    "width": 1280,
+    "height": 720
+  },
+  "reference": {
+    "file": "/home/ubuntu/.codex/skills/directing-stickman-videos/assets/b9/approved-landscape-v29.mp4",
+    "sha256": "fafa6a72c4ee2d8f45a86a536c027b339a0b7f97caf40fd83f75c282aef9e6c2",
+    "study_observations": "Selected play tile has a cursor attached beside the phone. In the pilot the query tile moves to the key and stays aligned."
+  },
+  "approved_script": {
+    "file": "/opt/stickman-llm-studio/project/episodes/ep01_transformer/pilot_20s.py",
+    "sha256": "8a9a889741cdb25a96de314bcfce4846b30535ac3720b196eb2f7dfd6922f37b"
+  },
+  "reviewer": {
+    "id": "Codex (encoded-frame technical review)",
+    "inspected_at": "2026-12-09T03:31:38.773432+00:00",
+    "actual_picture_playback": false,
+    "actual_encoded_audio_listening": false
+  },
+  "full_scope_review": {
+    "verdict": "not_checked",
+    "ranges": []
+  },
+  "components": {
+    "captions": {
+      "verdict": "not_checked",
+      "plan": {
+        "file": "",
+        "sha256": ""
+      },
+      "items": [],
+      "all_planned_items_checked": false,
+      "rendered_in_candidate": false,
+      "encoded_review": {
+        "verdict": "not_checked",
+        "observation": ""
+      },
+      "user_override": null
+    },
+    "sfx": {
+      "verdict": "not_checked",
+      "plan": {
+        "file": "",
+        "sha256": ""
+      },
+      "items": [],
+      "all_planned_items_checked": false,
+      "rendered_in_candidate": false,
+      "encoded_review": {
+        "verdict": "not_checked",
+        "observation": ""
+      },
+      "user_override": null
+    },
+    "music": {
+      "verdict": "not_checked",
+      "plan": {
+        "file": "",
+        "sha256": ""
+      },
+      "items": [],
+      "all_planned_items_checked": false,
+      "rendered_in_candidate": false,
+      "encoded_review": {
+        "verdict": "not_checked",
+        "observation": ""
+      },
+      "user_override": null,
+      "intentional_silence": []
+    }
+  },
+  "style_specific_acceptance": {
+    "verdict": "not_checked",
+    "style": "",
+    "ratio": "",
+    "output_sha256": "",
+    "evidence": {
+      "file": "",
+      "sha256": ""
+    }
+  },
+  "unresolved_issues": [
+    "Normal-speed audiovisual playback and subjective listening were unavailable in this session."
+  ],
+  "note": "All fields start unchecked. Populate only after actual playback/listening. This gate never substitutes for style-specific visual/motion/text/audio, rights or user-approval gates."
+}

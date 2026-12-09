@@ -3,16 +3,118 @@
   "style": "B9 · Whiteboard Sketch (Code Engine)",
   "primary_model": "gpt-6.2-astra",
   "fast_model": "gpt-6.2-sol",
-  "current_milestone": "M0_INITIALIZED",
+  "current_milestone": "M2_ep01_transformer_full",
   "milestones": {
-    "M1_engine_and_ep01_pilot": "pending",
-    "M2_ep01_transformer_full": "pending",
+    "M1_engine_and_ep01_pilot": "done",
+    "M2_ep01_transformer_full": "done",
     "M3_ep02_flash_attention": "pending",
     "M4_ep03_rope_gqa_moe": "pending",
     "M5_ep04_ppo_vs_dpo": "pending",
     "M6_ep05_grpo_reasoning": "pending"
   },
-  "episodes": {},
-  "last_updated": "2026-12-09T11:18:00+08:00",
-  "notes": "Scaffold created; awaiting M1 dispatch on server Codex."
+  "episodes": {
+    "ep01_transformer": {
+      "pilot": {
+        "scope": "M1 local pilot",
+        "paths": [
+          "episodes/ep01_transformer/pilot_20s.py",
+          "episodes/ep01_transformer/output/ep01-preview-20s.mp4",
+          "episodes/ep01_transformer/contact-sheet-pilot.png",
+          "episodes/ep01_transformer/preview-pilot.gif",
+          "episodes/ep01_transformer/pilot.srt",
+          "episodes/ep01_transformer/qa-pilot.json",
+          "episodes/ep01_transformer/pilot-strokes.json",
+          "episodes/ep01_transformer/pilot-stroke-check.json",
+          "episodes/ep01_transformer/pilot/music-credits.md",
+          "episodes/ep01_transformer/pilot/audio/audio-selection.json",
+          "episodes/ep01_transformer/pilot/audio/CREDITS.md",
+          "episodes/ep01_transformer/pilot/thumbnail.png",
+          "episodes/ep01_transformer/pilot/publishing-kit.md",
+          "episodes/ep01_transformer/pilot-b9-review.json",
+          "episodes/ep01_transformer/pilot-completeness.json",
+          "previews/preview-pilot.gif",
+          "previews/contact-sheet-pilot.png"
+        ],
+        "output_sha256": "d2c7ca68aa114669a55f0829e9e3fb8817e1bf93b4c934c9128af1ea3131160d",
+        "duration_seconds": 20,
+        "fps": 24,
+        "resolution": [
+          1280,
+          720
+        ],
+        "frames_decoded": 480,
+        "stroke_count": 119,
+        "peak_simultaneous_writing": 1,
+        "overlap_seconds": 0,
+        "verified_drag_positions": 43,
+        "caption_count": 5,
+        "caption_width_max_px": 736,
+        "caption_bounds_y": [
+          658,
+          689
+        ],
+        "diagram_bounds_px": [
+          151,
+          135,
+          1136,
+          542
+        ],
+        "voice_recording_seconds": 18.72,
+        "encoded_audio": {
+          "integrated_lufs": -16.4,
+          "true_peak_dbtp": -2.0
+        },
+        "voice_lufs": -16.3,
+        "music_lufs": -42.3,
+        "gif_bytes": 191457,
+        "gif_frames": 160,
+        "renderer_peak_rss_kib": 90564,
+        "largest_child_peak_rss_kib": 220080,
+        "unit_tests_passed": 4,
+        "review_method": "All 480 encoded frames inspected in sequence sheets. Separate full-size key frames and an enlarged drag sequence were inspected.",
+        "final_delivery_gate": "Pending actual normal-speed picture playback and encoded-audio listening."
+      },
+      "full": {
+        "scope": "Full film, publication bundle and requested automated QA",
+        "paths": [
+          "episodes/ep01_transformer/output/ep01-transformer.mp4",
+          "episodes/ep01_transformer/ep01-transformer.srt",
+          "episodes/ep01_transformer/script.md",
+          "episodes/ep01_transformer/full_episode.py",
+          "episodes/ep01_transformer/contact-sheet.png",
+          "episodes/ep01_transformer/preview.gif",
+          "episodes/ep01_transformer/thumbnail.png",
+          "episodes/ep01_transformer/publishing-kit.md",
+          "episodes/ep01_transformer/music-credits.md",
+          "episodes/ep01_transformer/qa-report.json",
+          "episodes/ep01_transformer/b9-review.json",
+          "episodes/ep01_transformer/stroke-ledger.json",
+          "episodes/ep01_transformer/stroke-check.json",
+          "episodes/ep01_transformer/delivery-completeness.json"
+        ],
+        "preview_directory": "previews/ep01_transformer",
+        "duration_seconds": 194.33333333333334,
+        "frames_decoded": 4664,
+        "output_sha256": "10b48d3a7276b074b47cae43fd0a34cb0076221e372e6ccd939c607a02381d2e",
+        "automated_checks": "pass",
+        "automated_blocking_failures": [],
+        "stroke_count": 2092,
+        "peak_simultaneous_writing": 1,
+        "drag_distinct_positions": [
+          36,
+          52,
+          40
+        ],
+        "captions": 38,
+        "audio": {
+          "integrated_lufs": -16.4,
+          "true_peak_dbtp": -1.9
+        },
+        "unit_tests_passed": 5,
+        "normal_speed_audiovisual_acceptance": "pending"
+      }
+    }
+  },
+  "last_updated": "2026-12-09T03:46:57.851305+00:00",
+  "notes": "M2 full film, preview assets and publishing bundle delivered. The requested automated QA passed. Full normal-speed audiovisual review remains pending."
 }

@@ -1,0 +1,1094 @@
+{
+  "sha256": "d2c7ca68aa114669a55f0829e9e3fb8817e1bf93b4c934c9128af1ea3131160d",
+  "streams": [
+    {
+      "index": 0,
+      "codec_name": "h264",
+      "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+      "profile": "High",
+      "codec_type": "video",
+      "codec_tag_string": "avc1",
+      "codec_tag": "0x31637661",
+      "width": 1280,
+      "height": 720,
+      "coded_width": 1280,
+      "coded_height": 720,
+      "closed_captions": 0,
+      "film_grain": 0,
+      "has_b_frames": 2,
+      "pix_fmt": "yuv420p",
+      "level": 31,
+      "chroma_location": "left",
+      "field_order": "progressive",
+      "refs": 1,
+      "is_avc": "true",
+      "nal_length_size": "4",
+      "id": "0x1",
+      "r_frame_rate": "24/1",
+      "avg_frame_rate": "24/1",
+      "time_base": "1/12288",
+      "start_pts": 0,
+      "start_time": "0.000000",
+      "duration_ts": 245760,
+      "duration": "20.000000",
+      "bit_rate": "71867",
+      "bits_per_raw_sample": "8",
+      "nb_frames": "480",
+      "extradata_size": 46,
+      "disposition": {
+        "default": 1,
+        "dub": 0,
+        "original": 0,
+        "comment": 0,
+        "lyrics": 0,
+        "karaoke": 0,
+        "forced": 0,
+        "hearing_impaired": 0,
+        "visual_impaired": 0,
+        "clean_effects": 0,
+        "attached_pic": 0,
+        "timed_thumbnails": 0,
+        "non_diegetic": 0,
+        "captions": 0,
+        "descriptions": 0,
+        "metadata": 0,
+        "dependent": 0,
+        "still_image": 0
+      },
+      "tags": {
+        "language": "und",
+        "handler_name": "VideoHandler",
+        "vendor_id": "[0][0][0][0]",
+        "encoder": "Lavc60.31.102 libx264"
+      }
+    },
+    {
+      "index": 1,
+      "codec_name": "aac",
+      "codec_long_name": "AAC (Advanced Audio Coding)",
+      "profile": "LC",
+      "codec_type": "audio",
+      "codec_tag_string": "mp4a",
+      "codec_tag": "0x6134706d",
+      "sample_fmt": "fltp",
+      "sample_rate": "48000",
+      "channels": 2,
+      "channel_layout": "stereo",
+      "bits_per_sample": 0,
+      "initial_padding": 0,
+      "id": "0x2",
+      "r_frame_rate": "0/0",
+      "avg_frame_rate": "0/0",
+      "time_base": "1/48000",
+      "start_pts": 0,
+      "start_time": "0.000000",
+      "duration_ts": 960000,
+      "duration": "20.000000",
+      "bit_rate": "161747",
+      "nb_frames": "939",
+      "extradata_size": 5,
+      "disposition": {
+        "default": 1,
+        "dub": 0,
+        "original": 0,
+        "comment": 0,
+        "lyrics": 0,
+        "karaoke": 0,
+        "forced": 0,
+        "hearing_impaired": 0,
+        "visual_impaired": 0,
+        "clean_effects": 0,
+        "attached_pic": 0,
+        "timed_thumbnails": 0,
+        "non_diegetic": 0,
+        "captions": 0,
+        "descriptions": 0,
+        "metadata": 0,
+        "dependent": 0,
+        "still_image": 0
+      },
+      "tags": {
+        "language": "und",
+        "handler_name": "SoundHandler",
+        "vendor_id": "[0][0][0][0]"
+      }
+    }
+  ],
+  "duration_seconds": 20,
+  "frames_decoded": 480,
+  "audio": {
+    "integrated_lufs": -16.4,
+    "true_peak_dbtp": -2.0
+  },
+  "caption_checks": [
+    {
+      "text": "读到句尾，你还记得小明吗？",
+      "start": 0.1,
+      "end": 3.0875,
+      "bbox": [
+        432,
+        658,
+        848,
+        689
+      ],
+      "worst_mask_iou": 0.9476,
+      "frames_seen": 72
+    },
+    {
+      "text": "循环网络一路传话，开头的名字可能越传越淡。",
+      "start": 3.0875,
+      "end": 7.6875,
+      "bbox": [
+        304,
+        658,
+        976,
+        689
+      ],
+      "worst_mask_iou": 0.942,
+      "frames_seen": 110
+    },
+    {
+      "text": "自注意力让“他”回头找线索。",
+      "start": 7.6875,
+      "end": 10.5,
+      "bbox": [
+        437,
+        658,
+        843,
+        689
+      ],
+      "worst_mask_iou": 0.9345,
+      "frames_seen": 67
+    },
+    {
+      "text": "把“他”的查询和“小明”的键配一配。",
+      "start": 10.5,
+      "end": 13.4875,
+      "bbox": [
+        394,
+        658,
+        887,
+        689
+      ],
+      "worst_mask_iou": 0.9505,
+      "frames_seen": 72
+    },
+    {
+      "text": "匹配得分越高，小明的值在加权求和时就占得越多。",
+      "start": 13.4875,
+      "end": 18.6625,
+      "bbox": [
+        272,
+        658,
+        1008,
+        689
+      ],
+      "worst_mask_iou": 0.9392,
+      "frames_seen": 124
+    }
+  ],
+  "diagram_bounds_px": [
+    151,
+    135,
+    1136,
+    542
+  ],
+  "min_paper_fraction": 0.97243,
+  "editor_drag_evidence": {
+    "owner_id": "query",
+    "scene": "attention",
+    "semantic_reason": "将“他”的查询放到“小明”的键上，表示计算一次匹配分数",
+    "select_interval_seconds": [
+      10.78,
+      11.16
+    ],
+    "motion_interval_seconds": [
+      11.16,
+      12.9375
+    ],
+    "land_interval_seconds": [
+      12.9375,
+      13.1875
+    ],
+    "release_interval_seconds": [
+      13.1875,
+      13.3875
+    ],
+    "source_bounds_px": [
+      325,
+      215,
+      484,
+      304
+    ],
+    "intermediate_bounds_px": [
+      482,
+      216,
+      641,
+      305
+    ],
+    "destination_bounds_px": [
+      639,
+      217,
+      798,
+      306
+    ],
+    "sample_times": [
+      10.78,
+      12.04875,
+      12.9375
+    ],
+    "encoded_frame_bounds": [
+      {
+        "frame": 256,
+        "time_seconds": 10.66667,
+        "bounds_px": [
+          326,
+          216,
+          483,
+          302
+        ]
+      },
+      {
+        "frame": 257,
+        "time_seconds": 10.70833,
+        "bounds_px": [
+          326,
+          216,
+          483,
+          302
+        ]
+      },
+      {
+        "frame": 258,
+        "time_seconds": 10.75,
+        "bounds_px": [
+          326,
+          216,
+          483,
+          302
+        ]
+      },
+      {
+        "frame": 259,
+        "time_seconds": 10.79167,
+        "bounds_px": [
+          326,
+          216,
+          483,
+          302
+        ]
+      },
+      {
+        "frame": 260,
+        "time_seconds": 10.83333,
+        "bounds_px": [
+          326,
+          216,
+          483,
+          302
+        ]
+      },
+      {
+        "frame": 261,
+        "time_seconds": 10.875,
+        "bounds_px": [
+          326,
+          216,
+          483,
+          302
+        ]
+      },
+      {
+        "frame": 262,
+        "time_seconds": 10.91667,
+        "bounds_px": [
+          326,
+          216,
+          483,
+          302
+        ]
+      },
+      {
+        "frame": 263,
+        "time_seconds": 10.95833,
+        "bounds_px": [
+          326,
+          216,
+          483,
+          302
+        ]
+      },
+      {
+        "frame": 264,
+        "time_seconds": 11.0,
+        "bounds_px": [
+          326,
+          216,
+          483,
+          302
+        ]
+      },
+      {
+        "frame": 265,
+        "time_seconds": 11.04167,
+        "bounds_px": [
+          326,
+          216,
+          483,
+          302
+        ]
+      },
+      {
+        "frame": 266,
+        "time_seconds": 11.08333,
+        "bounds_px": [
+          326,
+          216,
+          483,
+          302
+        ]
+      },
+      {
+        "frame": 267,
+        "time_seconds": 11.125,
+        "bounds_px": [
+          326,
+          216,
+          483,
+          302
+        ]
+      },
+      {
+        "frame": 268,
+        "time_seconds": 11.16667,
+        "bounds_px": [
+          326,
+          216,
+          483,
+          302
+        ]
+      },
+      {
+        "frame": 269,
+        "time_seconds": 11.20833,
+        "bounds_px": [
+          327,
+          216,
+          484,
+          302
+        ]
+      },
+      {
+        "frame": 270,
+        "time_seconds": 11.25,
+        "bounds_px": [
+          328,
+          216,
+          485,
+          302
+        ]
+      },
+      {
+        "frame": 271,
+        "time_seconds": 11.29167,
+        "bounds_px": [
+          331,
+          216,
+          488,
+          302
+        ]
+      },
+      {
+        "frame": 272,
+        "time_seconds": 11.33333,
+        "bounds_px": [
+          334,
+          216,
+          491,
+          302
+        ]
+      },
+      {
+        "frame": 273,
+        "time_seconds": 11.375,
+        "bounds_px": [
+          339,
+          216,
+          496,
+          302
+        ]
+      },
+      {
+        "frame": 274,
+        "time_seconds": 11.41667,
+        "bounds_px": [
+          344,
+          216,
+          501,
+          302
+        ]
+      },
+      {
+        "frame": 275,
+        "time_seconds": 11.45833,
+        "bounds_px": [
+          350,
+          216,
+          507,
+          302
+        ]
+      },
+      {
+        "frame": 276,
+        "time_seconds": 11.5,
+        "bounds_px": [
+          356,
+          216,
+          513,
+          302
+        ]
+      },
+      {
+        "frame": 277,
+        "time_seconds": 11.54167,
+        "bounds_px": [
+          363,
+          216,
+          520,
+          302
+        ]
+      },
+      {
+        "frame": 278,
+        "time_seconds": 11.58333,
+        "bounds_px": [
+          371,
+          216,
+          528,
+          302
+        ]
+      },
+      {
+        "frame": 279,
+        "time_seconds": 11.625,
+        "bounds_px": [
+          379,
+          216,
+          536,
+          302
+        ]
+      },
+      {
+        "frame": 280,
+        "time_seconds": 11.66667,
+        "bounds_px": [
+          388,
+          216,
+          545,
+          302
+        ]
+      },
+      {
+        "frame": 281,
+        "time_seconds": 11.70833,
+        "bounds_px": [
+          397,
+          216,
+          554,
+          302
+        ]
+      },
+      {
+        "frame": 282,
+        "time_seconds": 11.75,
+        "bounds_px": [
+          407,
+          218,
+          564,
+          303
+        ]
+      },
+      {
+        "frame": 283,
+        "time_seconds": 11.79167,
+        "bounds_px": [
+          417,
+          218,
+          574,
+          303
+        ]
+      },
+      {
+        "frame": 284,
+        "time_seconds": 11.83333,
+        "bounds_px": [
+          427,
+          218,
+          584,
+          303
+        ]
+      },
+      {
+        "frame": 285,
+        "time_seconds": 11.875,
+        "bounds_px": [
+          438,
+          218,
+          595,
+          303
+        ]
+      },
+      {
+        "frame": 286,
+        "time_seconds": 11.91667,
+        "bounds_px": [
+          448,
+          218,
+          605,
+          303
+        ]
+      },
+      {
+        "frame": 287,
+        "time_seconds": 11.95833,
+        "bounds_px": [
+          459,
+          218,
+          616,
+          303
+        ]
+      },
+      {
+        "frame": 288,
+        "time_seconds": 12.0,
+        "bounds_px": [
+          470,
+          218,
+          627,
+          303
+        ]
+      },
+      {
+        "frame": 289,
+        "time_seconds": 12.04167,
+        "bounds_px": [
+          481,
+          218,
+          638,
+          303
+        ]
+      },
+      {
+        "frame": 290,
+        "time_seconds": 12.08333,
+        "bounds_px": [
+          492,
+          218,
+          649,
+          303
+        ]
+      },
+      {
+        "frame": 291,
+        "time_seconds": 12.125,
+        "bounds_px": [
+          503,
+          218,
+          660,
+          303
+        ]
+      },
+      {
+        "frame": 292,
+        "time_seconds": 12.16667,
+        "bounds_px": [
+          514,
+          218,
+          671,
+          303
+        ]
+      },
+      {
+        "frame": 293,
+        "time_seconds": 12.20833,
+        "bounds_px": [
+          525,
+          218,
+          682,
+          303
+        ]
+      },
+      {
+        "frame": 294,
+        "time_seconds": 12.25,
+        "bounds_px": [
+          535,
+          218,
+          692,
+          303
+        ]
+      },
+      {
+        "frame": 295,
+        "time_seconds": 12.29167,
+        "bounds_px": [
+          546,
+          218,
+          703,
+          303
+        ]
+      },
+      {
+        "frame": 296,
+        "time_seconds": 12.33333,
+        "bounds_px": [
+          556,
+          218,
+          713,
+          303
+        ]
+      },
+      {
+        "frame": 297,
+        "time_seconds": 12.375,
+        "bounds_px": [
+          566,
+          218,
+          723,
+          304
+        ]
+      },
+      {
+        "frame": 298,
+        "time_seconds": 12.41667,
+        "bounds_px": [
+          575,
+          218,
+          732,
+          304
+        ]
+      },
+      {
+        "frame": 299,
+        "time_seconds": 12.45833,
+        "bounds_px": [
+          584,
+          218,
+          741,
+          304
+        ]
+      },
+      {
+        "frame": 300,
+        "time_seconds": 12.5,
+        "bounds_px": [
+          592,
+          218,
+          749,
+          304
+        ]
+      },
+      {
+        "frame": 301,
+        "time_seconds": 12.54167,
+        "bounds_px": [
+          600,
+          218,
+          757,
+          304
+        ]
+      },
+      {
+        "frame": 302,
+        "time_seconds": 12.58333,
+        "bounds_px": [
+          608,
+          218,
+          765,
+          304
+        ]
+      },
+      {
+        "frame": 303,
+        "time_seconds": 12.625,
+        "bounds_px": [
+          614,
+          218,
+          771,
+          304
+        ]
+      },
+      {
+        "frame": 304,
+        "time_seconds": 12.66667,
+        "bounds_px": [
+          620,
+          218,
+          777,
+          304
+        ]
+      },
+      {
+        "frame": 305,
+        "time_seconds": 12.70833,
+        "bounds_px": [
+          626,
+          218,
+          783,
+          304
+        ]
+      },
+      {
+        "frame": 306,
+        "time_seconds": 12.75,
+        "bounds_px": [
+          630,
+          218,
+          787,
+          304
+        ]
+      },
+      {
+        "frame": 307,
+        "time_seconds": 12.79167,
+        "bounds_px": [
+          634,
+          218,
+          791,
+          304
+        ]
+      },
+      {
+        "frame": 308,
+        "time_seconds": 12.83333,
+        "bounds_px": [
+          637,
+          218,
+          794,
+          304
+        ]
+      },
+      {
+        "frame": 309,
+        "time_seconds": 12.875,
+        "bounds_px": [
+          639,
+          218,
+          796,
+          304
+        ]
+      },
+      {
+        "frame": 310,
+        "time_seconds": 12.91667,
+        "bounds_px": [
+          640,
+          218,
+          797,
+          304
+        ]
+      },
+      {
+        "frame": 311,
+        "time_seconds": 12.95833,
+        "bounds_px": [
+          640,
+          218,
+          797,
+          304
+        ]
+      },
+      {
+        "frame": 312,
+        "time_seconds": 13.0,
+        "bounds_px": [
+          640,
+          218,
+          797,
+          304
+        ]
+      },
+      {
+        "frame": 313,
+        "time_seconds": 13.04167,
+        "bounds_px": [
+          640,
+          218,
+          797,
+          304
+        ]
+      },
+      {
+        "frame": 314,
+        "time_seconds": 13.08333,
+        "bounds_px": [
+          640,
+          218,
+          797,
+          304
+        ]
+      },
+      {
+        "frame": 315,
+        "time_seconds": 13.125,
+        "bounds_px": [
+          640,
+          218,
+          797,
+          304
+        ]
+      },
+      {
+        "frame": 316,
+        "time_seconds": 13.16667,
+        "bounds_px": [
+          640,
+          218,
+          797,
+          304
+        ]
+      },
+      {
+        "frame": 317,
+        "time_seconds": 13.20833,
+        "bounds_px": [
+          640,
+          218,
+          797,
+          304
+        ]
+      },
+      {
+        "frame": 318,
+        "time_seconds": 13.25,
+        "bounds_px": [
+          640,
+          218,
+          797,
+          304
+        ]
+      },
+      {
+        "frame": 319,
+        "time_seconds": 13.29167,
+        "bounds_px": [
+          640,
+          218,
+          797,
+          304
+        ]
+      },
+      {
+        "frame": 320,
+        "time_seconds": 13.33333,
+        "bounds_px": [
+          640,
+          218,
+          797,
+          304
+        ]
+      },
+      {
+        "frame": 321,
+        "time_seconds": 13.375,
+        "bounds_px": [
+          640,
+          218,
+          797,
+          304
+        ]
+      },
+      {
+        "frame": 322,
+        "time_seconds": 13.41667,
+        "bounds_px": [
+          640,
+          218,
+          797,
+          304
+        ]
+      },
+      {
+        "frame": 323,
+        "time_seconds": 13.45833,
+        "bounds_px": [
+          640,
+          218,
+          797,
+          304
+        ]
+      },
+      {
+        "frame": 324,
+        "time_seconds": 13.5,
+        "bounds_px": [
+          640,
+          218,
+          797,
+          304
+        ]
+      },
+      {
+        "frame": 325,
+        "time_seconds": 13.54167,
+        "bounds_px": [
+          640,
+          218,
+          797,
+          304
+        ]
+      },
+      {
+        "frame": 326,
+        "time_seconds": 13.58333,
+        "bounds_px": [
+          640,
+          218,
+          797,
+          304
+        ]
+      },
+      {
+        "frame": 327,
+        "time_seconds": 13.625,
+        "bounds_px": [
+          640,
+          218,
+          797,
+          304
+        ]
+      },
+      {
+        "frame": 328,
+        "time_seconds": 13.66667,
+        "bounds_px": [
+          640,
+          218,
+          797,
+          304
+        ]
+      }
+    ],
+    "distinct_positions": 43,
+    "writing_paused": true,
+    "resumed_writing": true
+  },
+  "sheet_frame_indices": [
+    10,
+    69,
+    111,
+    180,
+    194,
+    256,
+    261,
+    290,
+    312,
+    319,
+    400,
+    479
+  ],
+  "gif_bytes": 191457,
+  "stroke_schedule": {
+    "status": "pass",
+    "stroke_count": 119,
+    "scene_count": 2,
+    "peak_simultaneous_writing": 1,
+    "overlap_seconds_per_scene_summed": 0,
+    "overlap_intervals": [],
+    "scope": "Declared real-path writing intervals only; no rendered-video, drag or perceptual-rhythm approval.",
+    "input": "/opt/stickman-llm-studio/project/episodes/ep01_transformer/pilot-strokes.json"
+  },
+  "alignment": {
+    "voice": "zh-CN-YunxiNeural",
+    "rate": "+0%",
+    "duration": 18.72,
+    "audio_sha256": "61e11b5ac8df983ffb3ac5c903aa3582a811f7733602208d9793aa17fc5d04dc",
+    "raw_boundaries": [
+      {
+        "type": "SentenceBoundary",
+        "offset": 1000000,
+        "duration": 30375000,
+        "text": "读到句尾，你还记得小明吗？"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 30875000,
+        "duration": 46000000,
+        "text": "循环网络一路传话，开头的名字可能越传越淡。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 76875000,
+        "duration": 28125000,
+        "text": "自注意力让“他”回头找线索。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 105000000,
+        "duration": 29875000,
+        "text": "把“他”的查询和“小明”的键配一配。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 134875000,
+        "duration": 51750000,
+        "text": "匹配得分越高，小明的值在加权求和时就占得越多。"
+      }
+    ],
+    "cues": [
+      {
+        "text": "读到句尾，你还记得小明吗？",
+        "start": 0.1,
+        "end": 3.0875
+      },
+      {
+        "text": "循环网络一路传话，开头的名字可能越传越淡。",
+        "start": 3.0875,
+        "end": 7.6875
+      },
+      {
+        "text": "自注意力让“他”回头找线索。",
+        "start": 7.6875,
+        "end": 10.5
+      },
+      {
+        "text": "把“他”的查询和“小明”的键配一配。",
+        "start": 10.5,
+        "end": 13.4875
+      },
+      {
+        "text": "匹配得分越高，小明的值在加权求和时就占得越多。",
+        "start": 13.4875,
+        "end": 18.6625
+      }
+    ]
+  },
+  "mix": {
+    "music_id": "bgm-easy-lemon",
+    "music_sha256": "2486b8ecfe4575f9ab31613a2c03c2ee45e6e5280301d05b4dd7237c9e1c2531",
+    "narration_lufs": -16.3,
+    "ducked_music_lufs": -42.3,
+    "effects": [
+      {
+        "id": "kenney-interface-back-001",
+        "time": 10.78,
+        "reason": "选中查询卡",
+        "peak_target_dbfs": -19.0
+      },
+      {
+        "id": "kenney-rpg-book-place1",
+        "time": 12.9375,
+        "reason": "查询卡落在键上",
+        "peak_target_dbfs": -19.0
+      }
+    ],
+    "master": {
+      "integrated_lufs": -16.4,
+      "true_peak_dbtp": -2.0
+    }
+  },
+  "automated_checks": "pass",
+  "normal_speed_review": "pending",
+  "renderer_process_peak_rss_kib": 90564,
+  "largest_child_peak_rss_kib": 220080
+}

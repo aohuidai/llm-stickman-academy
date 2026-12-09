@@ -4,6 +4,9 @@ episodes/*/output/*.wav
 episodes/*/output/*.mp3
 episodes/*/output/cache/
 episodes/*/work/
+episodes/**/audio/audio/**/*.mp3
+episodes/**/audio/audio/**/*.ogg
+episodes/**/audio/audio/**/*.wav
 __pycache__/
 *.pyc
 .DS_Store

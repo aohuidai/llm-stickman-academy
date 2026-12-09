@@ -1,0 +1,24 @@
+{
+  "component": "music",
+  "style": "B9",
+  "ratio": "16:9",
+  "output_sha256": "10b48d3a7276b074b47cae43fd0a34cb0076221e372e6ccd939c607a02381d2e",
+  "items": [
+    {
+      "id": "bed",
+      "start": 0,
+      "end": 194.33333333333334,
+      "purpose": "Light ducked music under narration",
+      "source": {
+        "file": "/opt/stickman-llm-studio/project/episodes/ep01_transformer/audio/audio/music/bgm-carefree.mp3",
+        "sha256": "8433b770a630d9b1594fd484442c677907ece899a4d149954cd2e74fd733e311"
+      },
+      "license_evidence": {
+        "file": "/opt/stickman-llm-studio/project/episodes/ep01_transformer/audio/licenses/CC-BY-4.0.txt",
+        "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+      },
+      "rights_status": "cleared_for_declared_use",
+      "declared_use": "Synchronization, public distribution on Bilibili and YouTube with music attribution."
+    }
+  ]
+}

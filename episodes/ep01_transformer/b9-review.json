@@ -1,0 +1,568 @@
+{
+  "template_only": false,
+  "standard": "references/b9-live-sketch-acceptance.md",
+  "status": "not_checked",
+  "version": "M2 EP01",
+  "scope_seconds": [
+    0,
+    194.33333333333334
+  ],
+  "baseline_video": "/home/ubuntu/.codex/skills/directing-stickman-videos/assets/b9/approved-landscape-v29.mp4",
+  "output_video": "/opt/stickman-llm-studio/project/episodes/ep01_transformer/output/ep01-transformer.mp4",
+  "format": {
+    "aspect_ratio": "16:9",
+    "output_size_pixels": [
+      1280,
+      720
+    ],
+    "logical_canvas_size": [
+      1280,
+      720
+    ],
+    "production_scope": "Full Mandarin episode",
+    "approved_format_baseline": "V29 landscape"
+  },
+  "reference_anchors": [
+    {
+      "file": "approved-landscape-v29.mp4",
+      "sha256": "fafa6a72c4ee2d8f45a86a536c027b339a0b7f97caf40fd83f75c282aef9e6c2",
+      "time_seconds": [
+        7,
+        8
+      ],
+      "detail": "Serial contour, supported object and a static gray semantic caption."
+    }
+  ],
+  "preserved_assets_and_prior_checks": [],
+  "checks": [
+    {
+      "id": "drawing_process",
+      "verdict": "not_checked",
+      "findings": [
+        "2,092 paths on nine canvases, one pen, zero overlap. Score writing restarts below each stationary key after release."
+      ],
+      "evidence": [
+        "qa-report.json",
+        "contact-sheet.png"
+      ]
+    },
+    {
+      "id": "narration_and_picture",
+      "verdict": "not_checked",
+      "findings": [
+        "38 semantic caption masks matched the expected Yunxi cues. At 58.04 s the two contexts of 苹果 branch to 水果 and 公司. Whole-film listening remains pending."
+      ],
+      "evidence": [
+        "qa-report.json",
+        "contact-sheet.png"
+      ]
+    },
+    {
+      "id": "composition_and_richness",
+      "verdict": "not_checked",
+      "findings": [
+        "At 155.33 s the residual bypass rejoins at the plus sign. The final decoded frame retains the encoder, decoder, cross-attention link and vocabulary output on white."
+      ],
+      "evidence": [
+        "qa-report.json",
+        "contact-sheet.png"
+      ]
+    },
+    {
+      "id": "character_and_pen_shape",
+      "verdict": "not_checked",
+      "findings": [
+        "The 17.00 s relay shows a raised-arm reader and a confused final courier. The later multi-head character wears a fan of colored frames."
+      ],
+      "evidence": [
+        "qa-report.json",
+        "contact-sheet.png"
+      ]
+    },
+    {
+      "id": "contact_and_live_editing",
+      "verdict": "not_checked",
+      "findings": [
+        "Inspected all three decoded drag sequences. The query and cursor move together. After each landing the handles clear, the card stays aligned and the query is available for the next comparison."
+      ],
+      "evidence": [
+        "qa-report.json",
+        "contact-sheet.png"
+      ]
+    },
+    {
+      "id": "technical_and_preservation",
+      "verdict": "not_checked",
+      "findings": [
+        "H.264 720p24 with stereo AAC. The decoded mix measures -16.4 LUFS and -1.9 dBTP. Comparison to isolated stems confirms the four sound cues and music in the export."
+      ],
+      "evidence": [
+        "qa-report.json",
+        "contact-sheet.png"
+      ]
+    }
+  ],
+  "semantic_beats": [
+    {
+      "first_frame": 0,
+      "time_seconds": 0.0,
+      "goal": "排队传话，小明的名字去哪了"
+    },
+    {
+      "first_frame": 413,
+      "time_seconds": 17.208333333333332,
+      "goal": "图书馆里的 Q、K、V"
+    },
+    {
+      "first_frame": 945,
+      "time_seconds": 39.375,
+      "goal": "吃苹果，还是苹果发布会"
+    },
+    {
+      "first_frame": 1397,
+      "time_seconds": 58.208333333333336,
+      "goal": "同一张 Q 卡走过三个键"
+    },
+    {
+      "first_frame": 1774,
+      "time_seconds": 73.91666666666667,
+      "goal": "为什么点积要除以根号维度"
+    },
+    {
+      "first_frame": 2123,
+      "time_seconds": 88.45833333333333,
+      "goal": "Softmax 权重与值的加权和"
+    },
+    {
+      "first_frame": 2719,
+      "time_seconds": 113.29166666666667,
+      "goal": "八个头如何拼成一个结果"
+    },
+    {
+      "first_frame": 3220,
+      "time_seconds": 134.16666666666666,
+      "goal": "用座位号记住词序"
+    },
+    {
+      "first_frame": 3472,
+      "time_seconds": 144.66666666666666,
+      "goal": "残差近路与层归一化"
+    },
+    {
+      "first_frame": 3731,
+      "time_seconds": 155.45833333333334,
+      "goal": "拼回编码器和解码器"
+    }
+  ],
+  "declared_semantic_edits": [
+    {
+      "owner_id": "query",
+      "scene": "lookup",
+      "semantic_reason": "苹果的同一张查询卡与 K1 配对并记录点积",
+      "select_interval_seconds": [
+        61.625,
+        61.925
+      ],
+      "motion_interval_seconds": [
+        61.925,
+        63.4325
+      ],
+      "land_interval_seconds": [
+        63.4325,
+        63.71249999999999
+      ],
+      "release_interval_seconds": [
+        63.71249999999999,
+        63.912499999999994
+      ],
+      "source_bounds_px": [
+        118,
+        214,
+        254,
+        283
+      ],
+      "intermediate_bounds_px": [
+        268,
+        214,
+        404,
+        283
+      ],
+      "destination_bounds_px": [
+        418,
+        214,
+        554,
+        283
+      ],
+      "sample_times": [
+        61.625,
+        62.678749999999994,
+        63.4325
+      ],
+      "distinct_positions": 36,
+      "writing_paused": true,
+      "resumed_writing": true
+    },
+    {
+      "owner_id": "query",
+      "scene": "lookup",
+      "semantic_reason": "苹果的同一张查询卡与 K2 配对并记录点积",
+      "select_interval_seconds": [
+        65.3925,
+        65.6925
+      ],
+      "motion_interval_seconds": [
+        65.6925,
+        67.85249999999999
+      ],
+      "land_interval_seconds": [
+        67.85249999999999,
+        68.1325
+      ],
+      "release_interval_seconds": [
+        68.1325,
+        68.3325
+      ],
+      "source_bounds_px": [
+        418,
+        214,
+        554,
+        283
+      ],
+      "intermediate_bounds_px": [
+        548,
+        214,
+        684,
+        283
+      ],
+      "destination_bounds_px": [
+        678,
+        214,
+        814,
+        283
+      ],
+      "sample_times": [
+        65.3925,
+        66.7725,
+        67.85249999999999
+      ],
+      "distinct_positions": 52,
+      "writing_paused": true,
+      "resumed_writing": true
+    },
+    {
+      "owner_id": "query",
+      "scene": "lookup",
+      "semantic_reason": "苹果的同一张查询卡与 K3 配对并记录点积",
+      "select_interval_seconds": [
+        69.1575,
+        69.4575
+      ],
+      "motion_interval_seconds": [
+        69.4575,
+        71.1575
+      ],
+      "land_interval_seconds": [
+        71.1575,
+        71.4375
+      ],
+      "release_interval_seconds": [
+        71.4375,
+        71.6375
+      ],
+      "source_bounds_px": [
+        678,
+        214,
+        814,
+        283
+      ],
+      "intermediate_bounds_px": [
+        808,
+        214,
+        944,
+        283
+      ],
+      "destination_bounds_px": [
+        938,
+        214,
+        1074,
+        283
+      ],
+      "sample_times": [
+        69.1575,
+        70.3075,
+        71.1575
+      ],
+      "distinct_positions": 40,
+      "writing_paused": true,
+      "resumed_writing": true
+    }
+  ],
+  "format_layout_review": {
+    "verdict": "not_checked",
+    "native_composition_method": "Nine native 1280×720 stroke boards",
+    "reading_order_and_relationships": [],
+    "pen_shape_and_visual_width": [],
+    "caption_semantics_timing_and_safe_area": "38 authored cues matched to measured service sentence boundaries; decoded caption masks compared at every frame.",
+    "arrows_contacts_and_live_edit_coordinates": [],
+    "ending_accumulation_and_support": [],
+    "evidence": [
+      "qa-report.json",
+      "contact-sheet.png"
+    ]
+  },
+  "cross_format_review": {
+    "applicable": false,
+    "delivered_format_review_paths": [],
+    "verdict": "not_checked",
+    "semantic_beat_comparisons": [],
+    "audio_preservation_evidence": [],
+    "caption_wording_and_alignment_evidence": [],
+    "unresolved_differences": []
+  },
+  "continuous_review": {
+    "method": "All 4,664 frames decoded for geometry and caption masks. Visually inspected the 12-panel encoded contact sheet and consecutive decoded frame crops for each complete drag, including half a second on either side.",
+    "covered_intervals_seconds": [],
+    "normal_speed_playback_observed": false,
+    "all_frame_sequences_if_playback_unavailable": [],
+    "risk_intervals_and_contact_frames": [
+      [
+        1467,
+        1546
+      ],
+      [
+        1557,
+        1652
+      ],
+      [
+        1647,
+        1732
+      ]
+    ],
+    "encoded_boundary_and_end_checks": [
+      "Final contact-sheet panel is the last encoded frame."
+    ]
+  },
+  "issues": [],
+  "unresolved_limitations": [
+    "Normal-speed whole-film viewing with encoded sound has not been observed in the session."
+  ],
+  "user_acceptance": {
+    "status": "not_requested",
+    "quote": "",
+    "scope": ""
+  },
+  "style": "B9 · 白板图解风 · Whiteboard Animation",
+  "single_pen_review": {
+    "verdict": "not_checked",
+    "schedule_source": "stroke-ledger.json",
+    "schedule_report": "stroke-check.json",
+    "peak_simultaneous_writing": 1,
+    "overlap_intervals_seconds": [],
+    "actual_encoded_tip_and_rhythm_findings": [],
+    "early_late_continuous_evidence": []
+  },
+  "editor_drag_review": {
+    "production_scope": "full film",
+    "verdict": "not_checked",
+    "operations": [
+      {
+        "owner_id": "query",
+        "scene": "lookup",
+        "semantic_reason": "苹果的同一张查询卡与 K1 配对并记录点积",
+        "select_interval_seconds": [
+          61.625,
+          61.925
+        ],
+        "motion_interval_seconds": [
+          61.925,
+          63.4325
+        ],
+        "land_interval_seconds": [
+          63.4325,
+          63.71249999999999
+        ],
+        "release_interval_seconds": [
+          63.71249999999999,
+          63.912499999999994
+        ],
+        "source_bounds_px": [
+          118,
+          214,
+          254,
+          283
+        ],
+        "intermediate_bounds_px": [
+          268,
+          214,
+          404,
+          283
+        ],
+        "destination_bounds_px": [
+          418,
+          214,
+          554,
+          283
+        ],
+        "sample_times": [
+          61.625,
+          62.678749999999994,
+          63.4325
+        ],
+        "distinct_positions": 36,
+        "writing_paused": true,
+        "resumed_writing": true,
+        "cursor_and_selection_follow_owner": "observed in decoded frame sequence",
+        "landed_result_retained": "observed",
+        "continuous_review_frame_range": [
+          1467,
+          1546
+        ]
+      },
+      {
+        "owner_id": "query",
+        "scene": "lookup",
+        "semantic_reason": "苹果的同一张查询卡与 K2 配对并记录点积",
+        "select_interval_seconds": [
+          65.3925,
+          65.6925
+        ],
+        "motion_interval_seconds": [
+          65.6925,
+          67.85249999999999
+        ],
+        "land_interval_seconds": [
+          67.85249999999999,
+          68.1325
+        ],
+        "release_interval_seconds": [
+          68.1325,
+          68.3325
+        ],
+        "source_bounds_px": [
+          418,
+          214,
+          554,
+          283
+        ],
+        "intermediate_bounds_px": [
+          548,
+          214,
+          684,
+          283
+        ],
+        "destination_bounds_px": [
+          678,
+          214,
+          814,
+          283
+        ],
+        "sample_times": [
+          65.3925,
+          66.7725,
+          67.85249999999999
+        ],
+        "distinct_positions": 52,
+        "writing_paused": true,
+        "resumed_writing": true,
+        "cursor_and_selection_follow_owner": "observed in decoded frame sequence",
+        "landed_result_retained": "observed",
+        "continuous_review_frame_range": [
+          1557,
+          1652
+        ]
+      },
+      {
+        "owner_id": "query",
+        "scene": "lookup",
+        "semantic_reason": "苹果的同一张查询卡与 K3 配对并记录点积",
+        "select_interval_seconds": [
+          69.1575,
+          69.4575
+        ],
+        "motion_interval_seconds": [
+          69.4575,
+          71.1575
+        ],
+        "land_interval_seconds": [
+          71.1575,
+          71.4375
+        ],
+        "release_interval_seconds": [
+          71.4375,
+          71.6375
+        ],
+        "source_bounds_px": [
+          678,
+          214,
+          814,
+          283
+        ],
+        "intermediate_bounds_px": [
+          808,
+          214,
+          944,
+          283
+        ],
+        "destination_bounds_px": [
+          938,
+          214,
+          1074,
+          283
+        ],
+        "sample_times": [
+          69.1575,
+          70.3075,
+          71.1575
+        ],
+        "distinct_positions": 40,
+        "writing_paused": true,
+        "resumed_writing": true,
+        "cursor_and_selection_follow_owner": "observed in decoded frame sequence",
+        "landed_result_retained": "observed",
+        "continuous_review_frame_range": [
+          1647,
+          1732
+        ]
+      }
+    ],
+    "normal_speed_perceptual_timing": "not_checked",
+    "unresolved_findings": []
+  },
+  "music_rights_review": {
+    "verdict": "pass",
+    "production_scope": "",
+    "music_provenance_path": "audio/audio-selection.json",
+    "music_credits_path": "music-credits.md",
+    "tracks_actually_used": [
+      "Carefree — Kevin MacLeod"
+    ],
+    "declared_use_and_distribution": {
+      "platforms": [
+        "Bilibili",
+        "YouTube",
+        "GitHub"
+      ],
+      "edits_and_commercial_use": "Permitted with attribution under CC BY 4.0"
+    },
+    "required_attribution_delivery": [
+      "publishing-kit.md",
+      "music-credits.md"
+    ],
+    "preserved_audio_evidence": [],
+    "unresolved_rights": [],
+    "music_delivery_mode": "project_spec_b_library_CC_BY",
+    "default_track": "",
+    "explicit_user_override": "AGENTS.md and SPEC.md specify a ducked CC-BY B-mode library track.",
+    "default_track_audible_review": {
+      "verdict": "not_checked",
+      "output_file": "",
+      "listening_evidence": ""
+    },
+    "delivery_classification": "not_checked",
+    "publication_permission_status": "CC BY 4.0, attribution required; SFX CC0",
+    "written_notice_path": "music-credits.md",
+    "delivery_notice_evidence": "",
+    "guidance": "Automatically mix the default track unless explicitly overridden. Record the actual authorized file and intended-use license, include written public-use conditions and attribution at delivery, and distinguish a local preview from a cleared final. Unknown use is not a noncommercial declaration; notice/credits are not authorization. No source-only or not_used claim when music is audible."
+  },
+  "output_sha256": "10b48d3a7276b074b47cae43fd0a34cb0076221e372e6ccd939c607a02381d2e"
+}
