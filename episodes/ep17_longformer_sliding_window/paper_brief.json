@@ -1,0 +1,164 @@
+{
+  "paper": {
+    "title": "Longformer: The Long-Document Transformer",
+    "authors": [
+      "Iz Beltagy",
+      "Matthew E. Peters",
+      "Arman Cohan"
+    ],
+    "year": 2020,
+    "arxiv_id": "2004.05150",
+    "source_root": "../papers/2004.05150",
+    "sources": [
+      "src/emnlp2020.tex",
+      "src/3-model.tex",
+      "src/5-mlm.tex",
+      "paper_text.txt"
+    ]
+  },
+  "symbols": {
+    "n": "输入位置总数",
+    "w": "窗口宽度参数：序列内部每侧 w/2 个邻词，另计中心。",
+    "g": "预先选定的全局位置数",
+    "ell": "注意力层数",
+    "d_k": "单头键向量维数"
+  },
+  "equation": {
+    "number": 1,
+    "label": "eq:qkv",
+    "latex": "\\text {Attention}(Q, K, V)=\\operatorname{softmax}\\left(\\frac{Q K^{T}}{\\sqrt{d_{k}}}\\right) V",
+    "source": "3-model.tex · Linear Projections for Global Attention；PDF 第 4 页",
+    "shapes": "单序列、单头：Q,K 为 n × d_k，分数为 n × n。按行在可见列内归一化，再对值向量加权。 V 为 n × d_v，输出为 n × d_v。"
+  },
+  "paper_evidence": [
+    {
+      "ref": "Figure 2(a–d)",
+      "source": "paper_text.txt 第 3 页；3-model.tex §3.1",
+      "panels": [
+        "Full n² attention",
+        "Sliding window attention",
+        "Dilated sliding window",
+        "Global+sliding window"
+      ],
+      "details": "局部连接复杂度 O(n × w)。固定 w 时，原文给出顶层感受野 ℓ × w；按两端的索引差理解，含中心的未截断点数是 ℓw+1。全局位置数固定时组合复杂度仍为 O(n)。"
+    },
+    {
+      "ref": "5-mlm.tex · Attention Pattern / Position Embeddings",
+      "window": 512,
+      "original_position_capacity": 512,
+      "extended_position_capacity": 4096,
+      "details": "以 RoBERTa 原位置嵌入重复拷贝初始化扩展段。"
+    },
+    {
+      "ref": "Table 6",
+      "label": "tab:doc-len",
+      "dataset": "TriviaQA",
+      "unit": "context length in wordpieces",
+      "average": 6589,
+      "percentile_95": 17126
+    },
+    {
+      "ref": "Table 7",
+      "label": "tab:finetune",
+      "dataset": "TriviaQA development set",
+      "metric": "F1",
+      "scores": {
+        "RoBERTa-base": 74.3,
+        "Longformer-base": 75.2
+      }
+    }
+  ],
+  "algorithm": [
+    "拼接问题与正文，为任务指定全局位置。TriviaQA 选所有问题词，WikiHop 还选答案候选。",
+    "对非全局行保留固定窗口及全局列，对全局行开放全部列。按并集去重，序列边缘截断。",
+    "局部与全局采用两组 Q、K、V 投影，全局组初值复制局部组；按可见来源计算缩放点积，沿键轴 softmax 后聚合值。",
+    "逐层同步更新，当前层只能读上一层状态。两层允许非全局来源经全局位置影响另一非全局位置。",
+    "TriviaQA 预测答案跨度；可达性由掩码决定，实际信息量取决于学习到的权重。"
+  ],
+  "running_example": {
+    "label": "示例",
+    "question": "论文署名表中排在首位的作者是谁？",
+    "source": "emnlp2020.tex 的 title 与 author；三名作者均标注 Equal contribution。教学记录按词位重排，问题由本片编写。",
+    "tokens": [
+      "首位",
+      "作者",
+      "Longformer",
+      "The",
+      "Long",
+      "Document",
+      "Transformer",
+      "署名",
+      "Iz",
+      "Beltagy",
+      "Matthew",
+      "E.",
+      "Peters",
+      "Arman",
+      "Cohan",
+      "2020"
+    ],
+    "answer": {
+      "span_inclusive_1_based": [
+        9,
+        10
+      ],
+      "text": "Iz Beltagy"
+    },
+    "window": 2,
+    "source_index": 10,
+    "target_index": 16,
+    "counts": "单头单层有效有向格，含自连接；不等同于内核实际 FLOPs 或耗时。",
+    "dense": {
+      "8": 64,
+      "16": 256
+    },
+    "local": {
+      "8": 22,
+      "16": 46,
+      "17": 49
+    },
+    "local_rule": "abs(i-j)<=1；C=3n-2",
+    "reach_intervals_layers_0_to_6": [
+      [
+        10,
+        10
+      ],
+      [
+        9,
+        11
+      ],
+      [
+        8,
+        12
+      ],
+      [
+        7,
+        13
+      ],
+      [
+        6,
+        14
+      ],
+      [
+        5,
+        15
+      ],
+      [
+        4,
+        16
+      ]
+    ],
+    "global_relay": [
+      10,
+      1,
+      16
+    ],
+    "qa_rule": "i<=2 or j<=2 or abs(i-j)<=1；n>=3 时三块为 2n、2(n-2)、3(n-2)-2，总计 7n-12。",
+    "qa_counts": {
+      "8": 44,
+      "16": 100,
+      "17": 107
+    },
+    "display_precision": "格数、层数和索引均为精确整数；无需四舍五入。"
+  }
+}

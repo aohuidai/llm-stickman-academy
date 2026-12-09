@@ -1,0 +1,322 @@
+[
+  {
+    "scene_id": "scene_01_context_clues",
+    "beat_id": "1.01",
+    "narration_zh": "他在银行存入现金，我们先遮住地点这一格。",
+    "subtitle_zh": "他在银行存入现金，我们先遮住地点这一格。",
+    "visual_action": "依次排五张等宽卡「他／在／银行／存入／现金」，第三卡翻面 Transform 为 [MASK]，右二卡覆纸。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_01_context_clues",
+    "beat_id": "1.02",
+    "narration_zh": "只露出左边两个词，能填进去的地点还有很多。",
+    "subtitle_zh": "只露出左边两个词，能填进去的地点还有很多。",
+    "visual_action": "从「他」与「在」各引一条灰线至空格；下方三枚空心候选环等径展开。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_01_context_clues",
+    "beat_id": "1.03",
+    "narration_zh": "银行可以接在这里，邮局和车站也都说得通。",
+    "subtitle_zh": "银行可以接在这里，邮局和车站也都说得通。",
+    "visual_action": "三环内分别落入银行、邮局、车站；虚线连到同一槽，不排序。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_01_context_clues",
+    "beat_id": "1.04",
+    "narration_zh": "现在露出后面的动词，看看哪些地点还能保留。",
+    "subtitle_zh": "现在露出后面的动词，看看哪些地点还能保留。",
+    "visual_action": "右侧第一张覆纸上移，露出「存入」；动词到地点画向左的琥珀弧。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_01_context_clues",
+    "beat_id": "1.05",
+    "narration_zh": "存入可以搭配不同的东西，我们再看它的宾语。",
+    "subtitle_zh": "存入可以搭配不同的东西，我们再看它的宾语。",
+    "visual_action": "沿动宾关系延长弧至末格；三环仍在，车站环退成细灰边。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_01_context_clues",
+    "beat_id": "1.06",
+    "narration_zh": "宾语是现金，银行这个候选就有了更强的依据。",
+    "subtitle_zh": "宾语是现金，银行这个候选就有了更强的依据。",
+    "visual_action": "揭开现金；琥珀弧从现金直达空格，弧下经过动词但不接入；银行环加粗，保留邮局。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_01_context_clues",
+    "beat_id": "1.07",
+    "narration_zh": "判断地点时，右边的线索也得传到空格里来。",
+    "subtitle_zh": "判断地点时，右边的线索也得传到空格里来。",
+    "visual_action": "将现金卡复制为绿色小方块，沿弧向左滑，停在第三格下方。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_01_context_clues",
+    "beat_id": "1.08",
+    "narration_zh": "怎样让一个位置在编码时就能读到左右两边呢？",
+    "subtitle_zh": "怎样让一个位置在编码时就能读到左右两边呢？",
+    "visual_action": "五张卡各自下投一个刻度；长弧 Transform 为从第五刻度到第三刻度的折线。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_02_visibility_matrix",
+    "beat_id": "2.01",
+    "narration_zh": "沿用刚才的五个位置，把它们排成一张方阵。",
+    "subtitle_zh": "沿用刚才的五个位置，把它们排成一张方阵。",
+    "visual_action": "五个刻度复制为列标和行标，生成五乘五网格；用槽号 3 配蓝框代指掩码，避免长列标相撞。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_02_visibility_matrix",
+    "beat_id": "2.02",
+    "narration_zh": "每一横行对应读者，每一纵列对应线索的来源。",
+    "subtitle_zh": "每一横行对应读者，每一纵列对应线索的来源。",
+    "visual_action": "扫蓝色第三行、琥珀色第五列；交点加双边框，边缘小标「读取」「来源」。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_02_visibility_matrix",
+    "beat_id": "2.03",
+    "narration_zh": "如果只能从左往右读，右上半边就必须封住。",
+    "subtitle_zh": "如果只能从左往右读，右上半边就必须封住。",
+    "visual_action": "沿主对角线平推灰斜纹，完全覆盖严格上三角；对角线保留。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_02_visibility_matrix",
+    "beat_id": "2.04",
+    "narration_zh": "地点在第三行，现金落在它读不到的第五列。",
+    "subtitle_zh": "地点在第三行，现金落在它读不到的第五列。",
+    "visual_action": "第三行光标滑到第五列撞上斜纹；折线断开，在格内留红叉。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_02_visibility_matrix",
+    "beat_id": "2.05",
+    "narration_zh": "换成双向注意力，同一行就能读到两侧的词。",
+    "subtitle_zh": "换成双向注意力，同一行就能读到两侧的词。",
+    "visual_action": "原矩阵 Transform 为双向可见矩阵；斜纹退去，全行空心点亮起。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_02_visibility_matrix",
+    "beat_id": "2.06",
+    "narration_zh": "开放连接只表示可读，每格的权重仍要算出来。",
+    "subtitle_zh": "开放连接只表示可读，每格的权重仍要算出来。",
+    "visual_action": "保留左侧行列框；将五点副本移到右区变为五条柱，标 .05/.10/.10/.25/.50，柱脚沿用列号。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_02_visibility_matrix",
+    "beat_id": "2.07",
+    "narration_zh": "现金的值向量乘上这一格的权重，再汇入地点。",
+    "subtitle_zh": "现金的值向量乘上这一格的权重，再汇入地点。",
+    "visual_action": "五条柱各配值块，缩放绿色流线表示加权，汇入同一输出盒；下方用 MathTex 写 o_3=\\sum_j a_{3j}v_j，只画单头。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_02_visibility_matrix",
+    "beat_id": "2.08",
+    "narration_zh": "每层都能这样汇集两边的信息，目标该怎么选呢？",
+    "subtitle_zh": "每层都能这样汇集两边的信息，目标该怎么选呢？",
+    "visual_action": "单层矩阵缩进叠层轮廓，每层两侧均有入边；抽出第三行接到下一幕空框。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_03_masked_targets",
+    "beat_id": "3.01",
+    "narration_zh": "先从普通词元里随机选出约百分之十五。",
+    "subtitle_zh": "先从普通词元里随机选出约百分之十五。",
+    "visual_action": "展开百格比例尺，高亮离散的十五格，标 15/100；将其中一格放大为银行，维持「示例」。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_03_masked_targets",
+    "beat_id": "3.02",
+    "narration_zh": "这里抽中银行，先把这个位置的原词留下当标签。",
+    "subtitle_zh": "这里抽中银行，先把这个位置的原词留下当标签。",
+    "visual_action": "复制第三格为上方琥珀描边的标签卡；锁住标签，下方输入卡保持可变。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_03_masked_targets",
+    "beat_id": "3.03",
+    "narration_zh": "在抽中的位置里，八成换成专用的掩码符号。",
+    "subtitle_zh": "在抽中的位置里，八成换成专用的掩码符号。",
+    "visual_action": "仅把十五个亮格的副本合成长条，按 80%、10%、10% 划分并标比例；放大当前分支的输入卡。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_03_masked_targets",
+    "beat_id": "3.04",
+    "narration_zh": "另外一成换成随机词，输入的地点可能变成车站。",
+    "subtitle_zh": "另外一成换成随机词，输入的地点可能变成车站。",
+    "visual_action": "点亮第二窄支；银行输入副本 Transform 为车站，原词标签仍在。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_03_masked_targets",
+    "beat_id": "3.05",
+    "narration_zh": "最后一成保留原词，看起来就和普通输入一样。",
+    "subtitle_zh": "最后一成保留原词，看起来就和普通输入一样。",
+    "visual_action": "点亮第三窄支；银行卡原样滑下；三支并列是同一位置的备选处理。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_03_masked_targets",
+    "beat_id": "3.06",
+    "narration_zh": "无论输入怎么变，这三条支路都要预测银行。",
+    "subtitle_zh": "无论输入怎么变，这三条支路都要预测银行。",
+    "visual_action": "三支依次对齐同一目标卡；定格第一支，将第三格输出向量送入词表 softmax。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_03_masked_targets",
+    "beat_id": "3.07",
+    "narration_zh": "银行的概率若是六成，这一格的损失约零点五一。",
+    "subtitle_zh": "银行的概率若是六成，这一格的损失约零点五一。",
+    "visual_action": "画银行与「其余」两段概率条，银行段套框；下方写 −ln(0.60)≈0.51。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_03_masked_targets",
+    "beat_id": "3.08",
+    "narration_zh": "只在抽中的位置取平均，其余位置仍然提供线索。",
+    "subtitle_zh": "只在抽中的位置取平均，其余位置仍然提供线索。",
+    "visual_action": "十五格各落一根损失短线并汇入平均符号；五卡例仅演一处，保留其余四卡的上下文入边。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_04_sentence_pair",
+    "beat_id": "4.01",
+    "narration_zh": "除了补出原词，预训练还要判断两段话是否相邻。",
+    "subtitle_zh": "除了补出原词，预训练还要判断两段话是否相邻。",
+    "visual_action": "母句缩入 A 段；保持地点掩码，句段 B 从右入场，两段间竖起 [SEP]。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_04_sentence_pair",
+    "beat_id": "4.02",
+    "narration_zh": "示例文档的下一句是，他随后取走回执。",
+    "subtitle_zh": "示例文档的下一句是，他随后取走回执。",
+    "visual_action": "右段逐卡排「他／随后／取走／回执」；上方文档缩略条内 A、B 两框紧邻。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_04_sentence_pair",
+    "beat_id": "4.03",
+    "narration_zh": "一半句对保留真实下文，另一半从语料随机取句。",
+    "subtitle_zh": "一半句对保留真实下文，另一半从语料随机取句。",
+    "visual_action": "两枚等宽分支标 50%；切换另一文档的「雨／停了」，虚线连 NotNext，再回到 IsNext。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_04_sentence_pair",
+    "beat_id": "4.04",
+    "narration_zh": "两个句段按顺序拼接，开头再加上分类标记。",
+    "subtitle_zh": "两个句段按顺序拼接，开头再加上分类标记。",
+    "visual_action": "拼为 [CLS] A [SEP] B [SEP]；首个分隔符随 A，末个随 B。收起文档分支，保留地点掩码，按卡中文字分配宽度。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_04_sentence_pair",
+    "beat_id": "4.05",
+    "narration_zh": "每个位置把词元、句段和位置三份嵌入相加。",
+    "subtitle_zh": "每个位置把词元、句段和位置三份嵌入相加。",
+    "visual_action": "三排嵌入块按输入列对齐；仅在地点列旁展开三种标签，以同列三块合一表示相加，再同步收起其余列。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_04_sentence_pair",
+    "beat_id": "4.06",
+    "narration_zh": "最前面那个位置的最终向量，送进二分类器。",
+    "subtitle_zh": "最前面那个位置的最终向量，送进二分类器。",
+    "visual_action": "并排向量穿过编码器；将 [CLS] 列顶端 C 拉入双出口框 IsNext、NotNext。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_04_sentence_pair",
+    "beat_id": "4.07",
+    "narration_zh": "假设真实下文分到八成概率，损失约为零点二二。",
+    "subtitle_zh": "假设真实下文分到八成概率，损失约为零点二二。",
+    "visual_action": "出口长条分成 .80/.20；圈住 IsNext，从该段引出 −ln(0.80)≈0.22。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_04_sentence_pair",
+    "beat_id": "4.08",
+    "narration_zh": "把两项损失相加，这个示例就得到约零点七三。",
+    "subtitle_zh": "把两项损失相加，这个示例就得到约零点七三。",
+    "visual_action": "地点头与句对头各落一条线到加号，显示 −ln(0.60×0.80)≈0.73；从未舍入值求和。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_05_span_readout",
+    "beat_id": "5.01",
+    "narration_zh": "现在问他在银行做了什么，答案就在原句里面。",
+    "subtitle_zh": "现在问他在银行做了什么，答案就在原句里面。",
+    "visual_action": "首段换问题卡「他／在／银行／做了／什么」，第二段换回未遮盖的五张母句卡。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_05_span_readout",
+    "beat_id": "5.02",
+    "narration_zh": "问题和原文一起编码，每个原文位置都有一个向量。",
+    "subtitle_zh": "问题和原文一起编码，每个原文位置都有一个向量。",
+    "visual_action": "全句对一同穿过编码器；仅抽出原文五列 T 并放大到同一横轴，供后续条图使用，保留原文局部编号 1 至 5。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_05_span_readout",
+    "beat_id": "5.03",
+    "narration_zh": "换上两个可训练的向量，分别寻找答案的两个边界。",
+    "subtitle_zh": "换上两个可训练的向量，分别寻找答案的两个边界。",
+    "visual_action": "收起预训练头，新建 S 与 E，各与五列做点积；以免误读为沿用预训练头参数。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_05_span_readout",
+    "beat_id": "5.04",
+    "narration_zh": "第一排比较起点分数，最高的一根落在存入。",
+    "subtitle_zh": "第一排比较起点分数，最高的一根落在存入。",
+    "visual_action": "上排画点积条 0,0,1,3,1，统一纵尺零至三；圈住第四条而不移动词列。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_05_span_readout",
+    "beat_id": "5.05",
+    "narration_zh": "第二排比较终点分数，这次最高的一根落在现金。",
+    "subtitle_zh": "第二排比较终点分数，这次最高的一根落在现金。",
+    "visual_action": "下排同尺度画 0,0,1,1,3；第五条着紫色，两排共用五个词位。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_05_span_readout",
+    "beat_id": "5.06",
+    "narration_zh": "终点不能早于起点，只在合法区间里比较总分。",
+    "subtitle_zh": "终点不能早于起点，只在合法区间里比较总分。",
+    "visual_action": "两排刻度 Transform 为起终点方阵；遮去 j<i 的严格下三角，可行格写两分之和。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_05_span_readout",
+    "beat_id": "5.07",
+    "narration_zh": "模型选出存入现金，微调时两个边界共同监督编码器。",
+    "subtitle_zh": "模型选出存入现金，微调时两个边界共同监督编码器。",
+    "visual_action": "圈住 (4,5) 格的 6.00，括号取出「存入现金」。撤去方阵；金框标正确两端，两端损失的回传箭头汇入共享编码器。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_05_span_readout",
+    "beat_id": "5.08",
+    "narration_zh": "原文变长，每个位置都要读遍全文吗？",
+    "subtitle_zh": "原文变长，每个位置都要读遍全文吗？",
+    "visual_action": "沿用图 1 的预训练与微调双框，用复制箭头连接编码器，右侧保留答案括号。随即淡出双框，复用第二幕稠密可见矩阵并向右下扩展；叠上虚线对角窗口，角标「下集 Longformer」。",
+    "pause_after_sec": 0.45
+  }
+]

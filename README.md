@@ -23,6 +23,58 @@
 | **EP13** | [Chinchilla：固定算力该训练多大的模型](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep13-chinchilla) | Hoffmann et al., 2022 ([arXiv:2203.15556](https://arxiv.org/abs/2203.15556)) | `3:08 · 7.39 MiB` | ✅ 已发布 |
 | **EP14** | [SwiGLU：让输入决定每个通道的增益](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep14-swiglu) | Shazeer, 2020 ([arXiv:2002.05202](https://arxiv.org/abs/2002.05202)) | `3:10 · 9.57 MiB` | ✅ 已发布 |
 | **EP15** | [ALBERT：更深的网络如何复用同一组参数](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep15-albert) | Lan et al., ICLR 2020 ([arXiv:1909.11942](https://arxiv.org/abs/1909.11942)) | `3:05 · 7.73 MiB` | ✅ 已发布 |
+| **EP16** | [BERT 如何用左右文补全一个词](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep16-bert) | Devlin et al., NAACL 2019 ([arXiv:1810.04805](https://arxiv.org/abs/1810.04805)) | `3:11 · 9.99 MiB` | ✅ 已发布 |
+| **EP17** | [Longformer 如何让远处的词交换信息](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep17-longformer) | Beltagy et al., 2020 ([arXiv:2004.05150](https://arxiv.org/abs/2004.05150)) | `3:13 · 10.94 MiB` | ✅ 已发布 |
+| **EP18** | [Switch Transformer 怎样为每个词元挑选专家](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep18-switch) | Fedus et al., JMLR 2022 ([arXiv:2101.03961](https://arxiv.org/abs/2101.03961)) | `3:08 · 6.98 MiB` | ✅ 已发布 |
+| **EP19** | [GQA 怎样让查询头共享键和值](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep19-gqa) | Ainslie et al., EMNLP 2023 ([arXiv:2305.13245](https://arxiv.org/abs/2305.13245)) | `3:06 · 9.46 MiB` | ✅ 已发布 |
+
+---
+
+### [EP19 · GQA 怎样让查询头共享键和值](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep19-gqa)
+
+![EP19 Cover](episodes/ep19_gqa_shared_kv_heads/thumbnail.png)
+
+- **成片下载**：[`ep19-gqa-shared-kv-heads-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep19-gqa)（`1920×1080 · 60fps · 3 分 06 秒 · -16 LUFS`）
+- **原论文溯源**：Joshua Ainslie et al., *GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints* (EMNLP 2023 · [arXiv:2305.13245](https://arxiv.org/abs/2305.13245))
+- **全片脉络**：沿 `The / cat / sat` 8 头解码 KV 缓存示例，对比同一组共享 $K,V$ 下不同查询（$q_1=1$ 与 $q_2=-1$）各自独立 softmax 产生完全不同的输出（$2.85$ vs $5.15$）；按 $2GTd$ 逐格计数 MHA / GQA-2 / MQA 容量比 `48:12:6 = 8:2:1`；拆解从 MHA 检查点按组均值池化权重与 `5%`（$\alpha=0.05$）续训转换流程，并回扣 Table 1 T5-XXL 实测：`GQA-8` 耗时较 MHA 提速 `5.39×`（`1.51s → 0.28s`）而七任务均分仅差 `0.1`（`47.2 → 47.1`）。
+
+![EP19 Highlight Preview](episodes/ep19_gqa_shared_kv_heads/preview.gif)
+
+---
+
+### [EP18 · Switch Transformer 怎样为每个词元挑选专家](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep18-switch)
+
+![EP18 Cover](episodes/ep18_switch_top_one_routing/thumbnail.png)
+
+- **成片下载**：[`ep18-switch-top-one-routing-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep18-switch)（`1920×1080 · 60fps · 3 分 08 秒 · -16 LUFS`）
+- **原论文溯源**：William Fedus, Barret Zoph & Noam Shazeer, *Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity* ([arXiv:2101.03961](https://arxiv.org/abs/2101.03961))
+- **全片脉络**：沿 Fig. 2 的 `More / Parameters` 词例拆解 Top-1 单项路由概率 $p_i(x)$ 与门控缩放输出 $y=0.80\,(2,1)=(1.60,0.80)$；演示 Fig. 3 专家容量上限 $C=(T/N)\cdot c$ 引发的溢出直通残差（`+0`）及扩至 $c=1.50$ 的空槽权衡；用矩形面积直观推导可微负载均衡辅助损失 $L=\alpha N\sum_i f_i P_i=0.011$（梯度仅经 $P_i$ 回传）与多设备 All-to-All 通信剖面。
+
+![EP18 Highlight Preview](episodes/ep18_switch_top_one_routing/preview.gif)
+
+---
+
+### [EP17 · Longformer 如何让远处的词交换信息](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep17-longformer)
+
+![EP17 Cover](episodes/ep17_longformer_sliding_window/thumbnail.png)
+
+- **成片下载**：[`ep17-longformer-sliding-window-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep17-longformer)（`1920×1080 · 60fps · 3 分 13 秒 · -16 LUFS`）
+- **原论文溯源**：Iz Beltagy, Matthew E. Peters & Arman Cohan, *Longformer: The Long-Document Transformer* ([arXiv:2004.05150](https://arxiv.org/abs/2004.05150))
+- **全片脉络**：围绕论文真实标题与署名 `Iz Beltagy ...` 问答记录，从稠密矩阵 $n^2$（`64 → 256`）四倍膨胀切入，精确推导滑动窗口 $w=2$ 的线性格数 $C=3n-2$（`22 → 46 → 49`）；沿层展开感受野树（$2\ell+1$ 点，从位置 10 需 6 层才抵达末尾 16），再引入 Fig. 2(d) 全局中继位置实现两层跨全文通信（$10^{(0)}\to 1^{(1)}\to 16^{(2)}$），并推导双问题词全局组合格数 $7n-12$ 与四联注意力图谱。
+
+![EP17 Highlight Preview](episodes/ep17_longformer_sliding_window/preview.gif)
+
+---
+
+### [EP16 · BERT 如何用左右文补全一个词](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep16-bert)
+
+![EP16 Cover](episodes/ep16_bert_masked_pretraining/thumbnail.png)
+
+- **成片下载**：[`ep16-bert-masked-pretraining-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep16-bert)（`1920×1080 · 60fps · 3 分 11 秒 · -16 LUFS`）
+- **原论文溯源**：Jacob Devlin, Ming-Wei Chang, Kenton Lee & Kristina Toutanova, *BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding* (NAACL 2019 · [arXiv:1810.04805](https://arxiv.org/abs/1810.04805))
+- **全片脉络**：从「他在 `[MASK]` 存入现金」的右侧宾语线索切入，对比单向因果三角掩码与深层双向可见矩阵；拆解 MLM `15%` 抽样与 `80% / 10% / 10%` 条件替换、Fig. 2 词元/句段/位置三嵌入相加与联合交叉熵 $-\ln(0.60\times 0.80)\approx 0.73$，并完整呈现共享编码器接入 SQuAD 起终点双读出头的上三角跨度解码（`存入现金 · 6.00`）。
+
+![EP16 Highlight Preview](episodes/ep16_bert_masked_pretraining/preview.gif)
 
 ---
 
@@ -30,47 +82,25 @@
 
 ![EP15 Cover](episodes/ep15_albert_parameter_sharing/thumbnail.png)
 
-- **成片下载**：[`ep15-albert-parameter-sharing-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep15-albert)（`1920×1080 · 60fps · 3 分 05 秒 · -16 LUFS`）
-- **原论文溯源**：Zhenzhong Lan et al., *ALBERT: A Lite BERT for Self-supervised Learning of Language Representations* (ICLR 2020 · [arXiv:1909.11942](https://arxiv.org/abs/1909.11942))
-- **全片脉络**：沿论文摘要真实连续句 `model size / However ... memory`，从 $V\times H$ 词嵌入表加宽一列增耗 `30,000` 参数切入，推导因式分解 $W=UP$ 将嵌入参数压缩至 `17.09%`（`3,938,304 / 23,040,000`）与秩上界 $\mathrm{rank}(UP)\le E$；拆解 12 层复用同一参数组 $\theta$（Table 4：`89M → 12M`）下以二维旋转算子揭示隐藏状态为何逐层演进而不塌缩（Figure 1(a)），并以同文换序句序预测（Table 5：SOP `52.0% → 86.5%`）收束。
-
-![EP15 Highlight Preview](episodes/ep15_albert_parameter_sharing/preview.gif)
-
----
+- **成片下载**：[`ep15-albert-parameter-sharing-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep15-albert)（`1920×1080 · 60fps · 3 分 05 秒 · 7.73 MiB`） · [arXiv:1909.11942](https://arxiv.org/abs/1909.11942)
 
 ### [EP14 · SwiGLU：让输入决定每个通道的增益](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep14-swiglu)
 
 ![EP14 Cover](episodes/ep14_swiglu_gated_ffn/thumbnail.png)
 
-- **成片下载**：[`ep14-swiglu-gated-ffn-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep14-swiglu)（`1920×1080 · 60fps · 3 分 10 秒 · -16 LUFS`）
-- **原论文溯源**：Noam Shazeer, *GLU Variants Improve Transformer* ([arXiv:2002.05202](https://arxiv.org/abs/2002.05202))
-- **全片脉络**：以二维输入切片 $x=(2,1)$ 一竿到底，依次对比无偏置 ReLU 的单超平面截断、Sigmoid 门控 GLU 的 $(0,1)$ 调制、以及 SwiGLU（$\mathrm{Swish}_1(z)=z\sigma(z)$）如何兼具微负响应、穿过 $1$（$z\approx 1.28$）并在通道平面上形成双线性热力场乘积 $h_1\approx 1.76,\,h_2\approx -0.54$；按 §3.1 推导等参数预算 $3dm=2dd_{\mathrm{ff}}\Rightarrow m=\frac{2}{3}d_{\mathrm{ff}}$（均 `4,718,592` 权重），并回扣 Table 1 长短训留出集 log-perplexity 实证。
-
-![EP14 Highlight Preview](episodes/ep14_swiglu_gated_ffn/preview.gif)
-
----
+- **成片下载**：[`ep14-swiglu-gated-ffn-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep14-swiglu)（`1920×1080 · 60fps · 3 分 10 秒 · 9.57 MiB`） · [arXiv:2002.05202](https://arxiv.org/abs/2002.05202)
 
 ### [EP13 · Chinchilla：固定算力该训练多大的模型](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep13-chinchilla)
 
 ![EP13 Cover](episodes/ep13_chinchilla_compute_optimal/thumbnail.png)
 
-- **成片下载**：[`ep13-chinchilla-compute-optimal-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep13-chinchilla)（`1920×1080 · 60fps · 3 分 08 秒 · -16 LUFS`）
-- **原论文溯源**：Jordan Hoffmann et al., *Training Compute-Optimal Large Language Models* ([arXiv:2203.15556](https://arxiv.org/abs/2203.15556))
-- **全片脉络**：围绕「Gopher 同等算力 $C=5.76\times 10^{23}$ FLOPs 下如何配比 $N$ 与 $D$」，从 $C\approx 6ND$ 恒面积等算力双曲线出发，在小规模预算（$6\times 10^{19},\,6\times 10^{20},\,3\times 10^{21}$）上复现 Fig. 3 IsoFLOP 损失谷底与解析拟合式 (10)，沿三档最优谷底连成对数直线并对比三法幂律斜率（IsoFLOP `0.49 / 0.51`：算力翻四倍则 $N,D$ 各约翻倍），最终回扣 Chinchilla `70B / 1.4T` 在 MMLU 上以 `67.6%` 胜出 Gopher `60.0%`（`+7.6 pp`）。
-
-![EP13 Highlight Preview](episodes/ep13_chinchilla_compute_optimal/preview.gif)
-
----
+- **成片下载**：[`ep13-chinchilla-compute-optimal-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep13-chinchilla)（`1920×1080 · 60fps · 3 分 08 秒 · 7.39 MiB`） · [arXiv:2203.15556](https://arxiv.org/abs/2203.15556)
 
 ### [EP12 · LoRA：用低秩矩阵微调大模型](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep12-lora)
 
 ![EP12 Cover](episodes/ep12_lora_low_rank/thumbnail.png)
 
-- **成片下载**：[`ep12-lora-low-rank-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep12-lora)（`1920×1080 · 60fps · 3 分 17 秒 · -16 LUFS`）
-- **原论文溯源**：Edward J. Hu et al., *LoRA: Low-Rank Adaptation of Large Language Models* (ICLR 2022 · [arXiv:2106.09685](https://arxiv.org/abs/2106.09685))
-- **全片脉络**：以冻结查询投影 $W_0$ 与三枚输入样本的 3D 输出几何贯穿全片，直观对比秩 1 更新只能沿共线方向 $\mathrm{span}(b_1)$ 移动的局限与秩 2 双列成面（$z=x+y$）精准命中全部目标；拆解高斯初始化 $A$ 与零初始化 $B=0$ 保证初始前向等价、GPT-3 175B 单层 $W_q$ 参数量从 `150,994,944` 骤降至 `49,152`（Table 6 WikiSQL 实测），并演示部署期权重合并 $W_m=W_0+(\alpha/r)BA$ 实现推理零额外延迟。
-
-![EP12 Highlight Preview](episodes/ep12_lora_low_rank/preview.gif)
+- **成片下载**：[`ep12-lora-low-rank-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep12-lora)（`1920×1080 · 60fps · 3 分 17 秒 · 9.06 MiB`） · [arXiv:2106.09685](https://arxiv.org/abs/2106.09685)
 
 ---
 
@@ -170,9 +200,13 @@ episodes/
   ├── ep12_lora_low_rank/              # EP12 LoRA 低秩更新子空间与推理权重合并
   ├── ep13_chinchilla_compute_optimal/ # EP13 Chinchilla 等算力曲线与最优缩放幂律
   ├── ep14_swiglu_gated_ffn/           # EP14 SwiGLU 门控通道乘积与等参数预算
-  └── ep15_albert_parameter_sharing/   # EP15 ALBERT 嵌入分解、跨层复用与句序预测
+  ├── ep15_albert_parameter_sharing/   # EP15 ALBERT 嵌入分解、跨层复用与句序预测
+  ├── ep16_bert_masked_pretraining/    # EP16 BERT 双向掩码预训练与跨度微调
+  ├── ep17_longformer_sliding_window/  # EP17 Longformer 滑动窗口感受野与全局中继
+  ├── ep18_switch_top_one_routing/     # EP18 Switch Transformer Top-1 路由、容量与均衡损失
+  └── ep19_gqa_shared_kv_heads/        # EP19 GQA 分组共享 KV 缓存、权重均值化与实测权衡
 tests/
   └── test_academy_ui.py         # 组件库与质检规则单元测试
 ```
 
-完整排期见 [CURRICULUM.md](CURRICULUM.md)（已连续发布 **15 集**，接下来持续推进 **EP16 BERT** → **EP17 Longformer** → **EP18 Switch Transformer** → **EP19 GQA** → **EP20 FlashAttention-2** 及自动扩列专题）。
+完整排期见 [CURRICULUM.md](CURRICULUM.md)（已连续发布 **19 集**，接下来持续推进 **EP20 FlashAttention-2** 及自动扩列专题）。

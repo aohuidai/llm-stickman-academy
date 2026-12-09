@@ -1,0 +1,47 @@
+{
+  "ep_code": "EP 18",
+  "slug": "ep18-switch-top-one-routing",
+  "title_zh": "Switch Transformer 怎样为每个词元挑选专家",
+  "subtitle_zh": "从路由概率到容量上限，看见稀疏前馈层的一次计算",
+  "paper_tag": "EP 18  ·  SWITCH TRANSFORMERS  ·  FEDUS ET AL. (2021)",
+  "series_tag": "LLM Visual Academy · 暖白学术数形结合系列",
+  "arxiv_id": "2101.03961",
+  "scenes": [
+    {
+      "scene_id": "scene_01_shared_ffn",
+      "file": "scene_01_shared_ffn.py",
+      "class_name": "Scene01SharedFfn"
+    },
+    {
+      "scene_id": "scene_02_top_one_gate",
+      "file": "scene_02_top_one_gate.py",
+      "class_name": "Scene02TopOneGate"
+    },
+    {
+      "scene_id": "scene_03_expert_capacity",
+      "file": "scene_03_expert_capacity.py",
+      "class_name": "Scene03ExpertCapacity"
+    },
+    {
+      "scene_id": "scene_04_load_balance",
+      "file": "scene_04_load_balance.py",
+      "class_name": "Scene04LoadBalance"
+    },
+    {
+      "scene_id": "scene_05_device_traffic",
+      "file": "scene_05_device_traffic.py",
+      "class_name": "Scene05DeviceTraffic"
+    }
+  ],
+  "thumbnail_time_sec": 68.0,
+  "gif_clips": [
+    {
+      "start": 8,
+      "duration": 3.5
+    },
+    {
+      "start": 98,
+      "duration": 4.2
+    }
+  ]
+}

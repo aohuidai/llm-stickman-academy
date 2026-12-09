@@ -1,0 +1,91 @@
+{
+  "passed": true,
+  "checks": {
+    "resolution": true,
+    "fps": true,
+    "duration": true,
+    "audio": true,
+    "silence": true
+  },
+  "width": 1920,
+  "height": 1080,
+  "fps": 60.0,
+  "duration": 193.366667,
+  "audio_codec": "aac",
+  "silences": [],
+  "size_bytes": 11467031,
+  "size_mib": 10.94,
+  "build_wall_sec": 166.1,
+  "static_rules_violations": {
+    "scene_01_dense_scores.py": [],
+    "scene_02_sliding_band.py": [],
+    "scene_03_receptive_field.py": [],
+    "scene_04_global_relay.py": [],
+    "scene_05_question_span.py": []
+  },
+  "scenes": [
+    {
+      "idx": 1,
+      "scene_id": "scene_01_dense_scores",
+      "file": "scene_01_dense_scores.py",
+      "class_name": "Scene01DenseScores",
+      "raw_duration": 36.2,
+      "expected_duration": 36.208,
+      "drift_sec": -0.008,
+      "wall_sec": 57.4
+    },
+    {
+      "idx": 2,
+      "scene_id": "scene_02_sliding_band",
+      "file": "scene_02_sliding_band.py",
+      "class_name": "Scene02SlidingBand",
+      "raw_duration": 38.017,
+      "expected_duration": 38.032,
+      "drift_sec": -0.015,
+      "wall_sec": 54.4
+    },
+    {
+      "idx": 3,
+      "scene_id": "scene_03_receptive_field",
+      "file": "scene_03_receptive_field.py",
+      "class_name": "Scene03ReceptiveField",
+      "raw_duration": 37.567,
+      "expected_duration": 37.576,
+      "drift_sec": -0.009,
+      "wall_sec": 49.2
+    },
+    {
+      "idx": 4,
+      "scene_id": "scene_04_global_relay",
+      "file": "scene_04_global_relay.py",
+      "class_name": "Scene04GlobalRelay",
+      "raw_duration": 38.167,
+      "expected_duration": 38.176,
+      "drift_sec": -0.009,
+      "wall_sec": 41.4
+    },
+    {
+      "idx": 5,
+      "scene_id": "scene_05_question_span",
+      "file": "scene_05_question_span.py",
+      "class_name": "Scene05QuestionSpan",
+      "raw_duration": 43.367,
+      "expected_duration": 43.374,
+      "drift_sec": -0.007,
+      "wall_sec": 61.6
+    }
+  ],
+  "visual_sanity": {
+    "passed": true,
+    "checks": {
+      "warm_paper": true,
+      "not_dark_mode": true,
+      "non_blank_mean": true,
+      "non_blank_tiles": true
+    },
+    "min_paper_ratio": 0.813,
+    "mean_ink_ratio": 0.083,
+    "max_dark_ratio": 0.001,
+    "active_tile_fraction": 1.0
+  }
+}

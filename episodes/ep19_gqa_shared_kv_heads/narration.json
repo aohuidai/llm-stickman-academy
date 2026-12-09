@@ -1,0 +1,322 @@
+[
+  {
+    "scene_id": "scene_01_decode_cache",
+    "beat_id": "1.01",
+    "narration_zh": "解码器刚生成一个词，下一步就要用到它。",
+    "subtitle_zh": "解码器刚生成一个词，下一步就要用到它。",
+    "visual_action": "沿 x=-3,0,3 排三个时间槽；第一槽写 The，后两槽只留细框。游标落在第一槽。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_decode_cache",
+    "beat_id": "1.02",
+    "narration_zh": "在这一层，每个位置都要留下自己的键和值。",
+    "subtitle_zh": "在这一层，每个位置都要留下自己的键和值。",
+    "visual_action": "The 下方长出琥珀、绿色两个方格；复制到八条头轨的首列，保留八个独立边框。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_decode_cache",
+    "beat_id": "1.03",
+    "narration_zh": "第二个词出现时，旧位置的两格仍然保留。",
+    "subtitle_zh": "第二个词出现时，旧位置的两格仍然保留。",
+    "visual_action": "第二槽淡入 cat；首列降饱和，新列从词下滑入与首列对齐，蓝查询只在当前列出现。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_decode_cache",
+    "beat_id": "1.04",
+    "narration_zh": "第三个词出现，八个查询头各走各的路径。",
+    "subtitle_zh": "第三个词出现，八个查询头各走各的路径。",
+    "visual_action": "第三槽淡入 sat；Transform 两列缓存为三列，第三列写完后八枚蓝点同时向各自头轨移动。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_decode_cache",
+    "beat_id": "1.05",
+    "narration_zh": "每个头先拿当前查询，跟自己那排键打分。",
+    "subtitle_zh": "每个头先拿当前查询，跟自己那排键打分。",
+    "visual_action": "保留八个头的端点，只点亮首轨；蓝点依次扫过三个键，三个分数落回同轨。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_decode_cache",
+    "beat_id": "1.06",
+    "narration_zh": "三个位置的分数，决定三个值各占多少。",
+    "subtitle_zh": "三个位置的分数，决定三个值各占多少。",
+    "visual_action": "首轨三分数穿过 softmax，按权重取三枚绿格的加权和，落入首个输出圆；其余七轨依次闪亮输出。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_decode_cache",
+    "beat_id": "1.07",
+    "narration_zh": "每多生成一个词，八排缓存就各长出一对格。",
+    "subtitle_zh": "每多生成一个词，八排缓存就各长出一对格。",
+    "visual_action": "三列整体左移半格，右缘用虚线勾勒下一列的十六格；用空心箭头提示尚未写入。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_decode_cache",
+    "beat_id": "1.08",
+    "narration_zh": "下一步还要回读历史，哪些头能读同一排？",
+    "subtitle_zh": "下一步还要回读历史，哪些头能读同一排？",
+    "visual_action": "虚线退场，八枚输入端保留；将八排各自圈入上四、下四两个紫框，切至图二结构。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_shared_scores",
+    "beat_id": "2.01",
+    "narration_zh": "八个查询头分成两组，每组都保留四个查询。",
+    "subtitle_zh": "八个查询头分成两组，每组都保留四个查询。",
+    "visual_action": "八枚蓝点上下各四个，沿用上幕紫框；以 Transform 将组框收成两枚大括号。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_shared_scores",
+    "beat_id": "2.02",
+    "narration_zh": "现在同组四个头，读的是同一排键和同一排值。",
+    "subtitle_zh": "现在同组四个头，读的是同一排键和同一排值。",
+    "visual_action": "先淡出八排旧缓存；两枚括号各接一排新 K/V，组内四个蓝端点指向同一入口。新模型的参数来源留至第四幕。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_shared_scores",
+    "beat_id": "2.03",
+    "narration_zh": "放大第一组，按原来的词序展开三个键。",
+    "subtitle_zh": "放大第一组，按原来的词序展开三个键。",
+    "visual_action": "上组缓存 Transform 至中区三列 K=(1,0,-1)，下组缩为角标。三个词贴齐列中心。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_shared_scores",
+    "beat_id": "2.04",
+    "narration_zh": "先看第一个查询，正一乘上三个键逐项打分。",
+    "subtitle_zh": "先看第一个查询，正一乘上三个键逐项打分。",
+    "visual_action": "左侧 q1=1 沿第一行分叉；三列分别落下 1,0,-1。d=1 的根号因子在公式中化为一。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_shared_scores",
+    "beat_id": "2.05",
+    "narration_zh": "第二个查询取负一，同一排键给出相反分数。",
+    "subtitle_zh": "第二个查询取负一，同一排键给出相反分数。",
+    "visual_action": "从同一排键复制三根线至第二行 q2=-1，出现 -1,0,1；首行仍可对照。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_shared_scores",
+    "beat_id": "2.06",
+    "narration_zh": "两行分别归一化，最高的柱子落在不同位置。",
+    "subtitle_zh": "两行分别归一化，最高的柱子落在不同位置。",
+    "visual_action": "Transform 两行分数格为独立三柱，标近似值 .67,.24,.09 与 .09,.24,.67；红细框圈住两端峰值。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_shared_scores",
+    "beat_id": "2.07",
+    "narration_zh": "给这两行权重配上的，还是同样三个值。",
+    "subtitle_zh": "给这两行权重配上的，还是同样三个值。",
+    "visual_action": "绿排 2,4,6 置于 y=0.30，按列对齐上下两组柱；逐列亮起相同的值及对应的两根柱，取消交叉引线。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_shared_scores",
+    "beat_id": "2.08",
+    "narration_zh": "加权求和以后，两个头就得到了不同的输出。",
+    "subtitle_zh": "加权求和以后，两个头就得到了不同的输出。",
+    "visual_action": "三项乘积各自沿线汇入右侧两个绿圆，标 2.85 与 5.15；红框从峰值滑至两个输出。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_count_elements",
+    "beat_id": "3.01",
+    "narration_zh": "把镜头拉远，固定三个位置和每头一个分量。",
+    "subtitle_zh": "把镜头拉远，固定三个位置和每头一个分量。",
+    "visual_action": "还原八枚查询；左区锁住 T=3,d=1 两枚尺寸标；缓存区使用相同面积的格子。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_count_elements",
+    "beat_id": "3.02",
+    "narration_zh": "先让每个查询独占键和值，数一数这些格子。",
+    "subtitle_zh": "先让每个查询独占键和值，数一数这些格子。",
+    "visual_action": "上行展开八副缓存，每副三黄三绿；细紫框逐副掠过，右端记 MHA。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_count_elements",
+    "beat_id": "3.03",
+    "narration_zh": "八个头各存六个数，整层一共四十八个数。",
+    "subtitle_zh": "八个头各存六个数，整层一共四十八个数。",
+    "visual_action": "六格一束沿组轴排齐，八束外加总括线，落下 8×6=48；仅计单序列本层自注意力。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_count_elements",
+    "beat_id": "3.04",
+    "narration_zh": "回到刚才的两组，保留两副缓存就够了。",
+    "subtitle_zh": "回到刚才的两组，保留两副缓存就够了。",
+    "visual_action": "复制上行至中行，每四束 Transform 至一束，蓝查询仍有八个；右端记 GQA-2。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_count_elements",
+    "beat_id": "3.05",
+    "narration_zh": "同样的三个位置，现在一共只存十二个数。",
+    "subtitle_zh": "同样的三个位置，现在一共只存十二个数。",
+    "visual_action": "中行描边两束六格，2×6=12 对齐上行总数；两个右括号的高度一致。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_count_elements",
+    "beat_id": "3.06",
+    "narration_zh": "再把两组合在一起，八个查询就共用一副。",
+    "subtitle_zh": "再把两组合在一起，八个查询就共用一副。",
+    "visual_action": "中行复制至下行，两束 Transform 至一束六格；八线落在同一入口，记 MQA。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_count_elements",
+    "beat_id": "3.07",
+    "narration_zh": "按同一把尺来量，三种容量之比是八比二比一。",
+    "subtitle_zh": "按同一把尺来量，三种容量之比是八比二比一。",
+    "visual_action": "原位撤去缓存格，三行在中区从 x=-3.6 起分别伸长 4、1、0.5；比例式单独落在 y=-2.25。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_count_elements",
+    "beat_id": "3.08",
+    "narration_zh": "剩下的问题是，已有的八套权重该怎么合并？",
+    "subtitle_zh": "剩下的问题是，已有的八套权重该怎么合并？",
+    "visual_action": "缓存格缩成角标；镜头切到八个文件形轮廓中的投影列，禁止将历史激活画成参数。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_pool_checkpoint",
+    "beat_id": "4.01",
+    "narration_zh": "打开原来的检查点，把第一组的四个键投影并排。",
+    "subtitle_zh": "打开原来的检查点，把第一组的四个键投影并排。",
+    "visual_action": "左区排四列三行 W_K，列向量为基列 (1,0,-1) 加偏移 -3,-1,1,3；右组四列缩略。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_pool_checkpoint",
+    "beat_id": "4.02",
+    "narration_zh": "在每个相同坐标上，把四个权重相加再除以四。",
+    "subtitle_zh": "在每个相同坐标上，把四个权重相加再除以四。",
+    "visual_action": "高亮四列首行 -2,0,2,4；四线汇到右端均值格 1，其余两行重复得到 0,-1。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_pool_checkpoint",
+    "beat_id": "4.03",
+    "narration_zh": "值投影也按坐标取均值，单独生成一列。",
+    "subtitle_zh": "值投影也按坐标取均值，单独生成一列。",
+    "visual_action": "绿列以 (2,4,6) 加同组四偏移；Transform 四列为均值列 2,4,6，与琥珀列并列。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_pool_checkpoint",
+    "beat_id": "4.04",
+    "narration_zh": "三个词各用一个单位向量，依次取出对应的行。",
+    "subtitle_zh": "三个词各用一个单位向量，依次取出对应的行。",
+    "visual_action": "三个词下挂单位矩阵三行，三根选择线依次扫过均值列，右侧复现第二幕的缓存。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_pool_checkpoint",
+    "beat_id": "4.05",
+    "narration_zh": "另一组照做，两组各自留下一个键投影和值投影。",
+    "subtitle_zh": "另一组照做，两组各自留下一个键投影和值投影。",
+    "visual_action": "下组以 (0,1,0)、(1,3,5) 为基列做同样归并；两组不同坐标分栏，紫框沿用。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_pool_checkpoint",
+    "beat_id": "4.06",
+    "narration_zh": "八个查询投影直接从原来的检查点复制过来。",
+    "subtitle_zh": "八个查询投影直接从原来的检查点复制过来。",
+    "visual_action": "八枚蓝列沿平行线平移，端点逐个对应；前两列末行 +1,-1 加粗，对上 sat 查询。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_pool_checkpoint",
+    "beat_id": "4.07",
+    "narration_zh": "转换之后，沿用原来的数据和配方继续预训练。",
+    "subtitle_zh": "转换之后，沿用原来的数据和配方继续预训练。",
+    "visual_action": "两组参数块并入检查点，数据箭头与优化器回环依次接入；蓝列同样进入可训练区域。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_pool_checkpoint",
+    "beat_id": "4.08",
+    "narration_zh": "主实验追加的步数，占原预训练步数的百分之五。",
+    "subtitle_zh": "主实验追加的步数，占原预训练步数的百分之五。",
+    "visual_action": "一条原步数单位尺末端追加 0.05 长度红段；框住新增区，停在 α=0.05。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_measured_tradeoff",
+    "beat_id": "5.01",
+    "narration_zh": "把八头示例缩到左侧，再看真实模型怎么选组数。",
+    "subtitle_zh": "把八头示例缩到左侧，再看真实模型怎么选组数。",
+    "visual_action": "左区保留示例比例条；右区新建 Table 1 点图，横轴标 s/(sample·chip)，短标 TPUv4；纵轴标七任务开发集平均分。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_measured_tradeoff",
+    "beat_id": "5.02",
+    "narration_zh": "论文用六十四个查询头，居中的方案取八组。",
+    "subtitle_zh": "论文用六十四个查询头，居中的方案取八组。",
+    "visual_action": "左区下另起 XXL 尺，标 64,8,1，分别用圆、方、三角；不要将示例两组接到实测八组。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_measured_tradeoff",
+    "beat_id": "5.03",
+    "narration_zh": "按每颗芯片摊算，多头模型每个样本约一秒半。",
+    "subtitle_zh": "按每颗芯片摊算，多头模型每个样本约一秒半。",
+    "visual_action": "右图落圆点 (1.51,47.2)，虚线投到两轴；表内秒数显示两位，分数显示一位。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_measured_tradeoff",
+    "beat_id": "5.04",
+    "narration_zh": "共用一组时，耗时降到零点二四秒。",
+    "subtitle_zh": "共用一组时，耗时降到零点二四秒。",
+    "visual_action": "三角落在 (0.24,46.6)，数值引线指向点右侧空白；标注与坐标轴保持间距。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_measured_tradeoff",
+    "beat_id": "5.05",
+    "narration_zh": "八组模型用零点二八秒，比一组稍慢。",
+    "subtitle_zh": "八组模型用零点二八秒，比一组稍慢。",
+    "visual_action": "方点落在 (0.28,47.1)，两点旁分别显示坐标；横轴用等距主刻度，免排两个紧邻的小数刻度。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_measured_tradeoff",
+    "beat_id": "5.06",
+    "narration_zh": "从一组增至八组，七项任务的平均分回升半分。",
+    "subtitle_zh": "从一组增至八组，七项任务的平均分回升半分。",
+    "visual_action": "在两个点之间画竖括号 47.1−46.6=0.5；水平虚线止于相同纵轴，不拟合曲线。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_measured_tradeoff",
+    "beat_id": "5.07",
+    "narration_zh": "与多头模型相比，八组的平均分只差零点一分。",
+    "subtitle_zh": "与多头模型相比，八组的平均分只差零点一分。",
+    "visual_action": "括号在两条水平投影间收至 Δ=0.1；左下倍率 64/8=8 标 KV 个数比，右图上方标耗时比 1.51/0.28≈5.39。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_measured_tradeoff",
+    "beat_id": "5.08",
+    "narration_zh": "缓存按组共享了，下一集看查询行块怎样分工。",
+    "subtitle_zh": "缓存按组共享了，下一集看查询行块怎样分工。",
+    "visual_action": "先让表 1 点图与倍率退场；示例的三个词列回到中央，固定一个头，将该头三个位置的查询按行堆叠，沿位置轴框出查询行块；淡入 FlashAttention-2。",
+    "pause_after_sec": 0.35
+  }
+]

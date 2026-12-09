@@ -1,0 +1,151 @@
+{
+  "paper": {
+    "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+    "authors": [
+      "Jacob Devlin",
+      "Ming-Wei Chang",
+      "Kenton Lee",
+      "Kristina Toutanova"
+    ],
+    "arxiv": "1810.04805",
+    "first_posted": 2018,
+    "source_root": "../papers/1810.04805/src"
+  },
+  "architecture": {
+    "source": "bert.tex §3",
+    "WordPiece_vocabulary": 30000,
+    "dimensions": {
+      "columns": [
+        "层数 L",
+        "隐藏宽 H",
+        "注意力头数 A",
+        "参数量（百万，约）"
+      ],
+      "BERT_BASE": [
+        12,
+        768,
+        12,
+        110
+      ],
+      "BERT_LARGE": [
+        24,
+        1024,
+        16,
+        340
+      ]
+    },
+    "corpus_words_millions": {
+      "BooksCorpus": 800,
+      "English Wikipedia": 2500
+    }
+  },
+  "evidence": [
+    [
+      "Figure 1",
+      "related.tex（图体），bert.tex（正文解释）",
+      "预训练和微调共享编码器结构，序列读出 C 和逐位置读出 T_i 可接不同输出层。"
+    ],
+    [
+      "Figure 2",
+      "bert.tex",
+      "词元、句段、位置嵌入逐位置相加。"
+    ],
+    [
+      "Table 2",
+      "squad_tab.tex",
+      "SQuAD 1.1 Dev，Single，无额外 TriviaQA；BASE EM/F1 = 80.8/88.5，LARGE = 84.1/90.9。"
+    ]
+  ],
+  "equations": [
+    {
+      "source": "experiment.tex §4.2，行内原式，无编号",
+      "latex": "P_i = \\frac{e^{S{\\cdot}T_i}}{\\sum_j e^{S{\\cdot}T_j}}",
+      "domain": "j 遍历原文位置；终点以 E 替换 S。"
+    },
+    {
+      "source": "experiment.tex §4.2，行内原式，无编号",
+      "latex": "S{\\cdot}T_i + E{\\cdot}T_j",
+      "domain": "取 j ≥ i 的最高分跨度。训练最大化正确两端的对数似然之和。"
+    },
+    {
+      "source": "bert.tex §3.1 与 bert_details.tex 训练段的文字定义，以下为等价教学记号，无原式编号",
+      "latex": "\\mathcal L=-\\frac1{|M|}\\sum_{(b,i)\\in M}\\log p(x_{b,i}\\mid\\tilde x_b)-\\frac1B\\sum_{b=1}^B\\log p(y_b\\mid C_b)",
+      "domain": "B 为批内句对数，M 为全批被选中的 (句对, 位置) 集合；两个均值各用自己的分母。"
+    }
+  ],
+  "steps": [
+    "构造句段对：50% 取原文紧邻下段，50% 从语料随机抽段，以来源标注 IsNext 或 NotNext。",
+    "拼 [CLS] A [SEP] B [SEP]，从普通 WordPiece 位置随机选约 15% 为集合 M，保存原词。",
+    "在 M 内分别以 80%、10%、10% 换成 [MASK]、随机词元、原词。",
+    "三种嵌入相加后送入深层双向 Transformer，M 中的最终向量预测原词，[CLS] 的最终表示供句对分类。",
+    "两项平均交叉熵相加；问答微调换成起终点头，联合更新头与编码器。"
+  ],
+  "running_example": {
+    "label": "示例",
+    "document": [
+      "他在银行存入现金",
+      "他随后取走回执"
+    ],
+    "random_from_other_document": "雨停了",
+    "question": "他在银行做了什么",
+    "tokens": [
+      "他",
+      "在",
+      "银行",
+      "存入",
+      "现金"
+    ],
+    "note": "自拟中文语料，按五个词组演示索引，未运行真实分词器或检查点。原论文预训练用英文；五格视图省略特殊标记。",
+    "index_origin": 1,
+    "target": 3,
+    "attention_row": [
+      0.05,
+      0.1,
+      0.1,
+      0.25,
+      0.5
+    ],
+    "attention_note": "仅示范某层某头第三行的归一化系数；与输出词概率分属两个分布。",
+    "selected_fraction": 0.15,
+    "conditional_routes": [
+      0.8,
+      0.1,
+      0.1
+    ],
+    "route_fractions_of_all": [
+      0.12,
+      0.015,
+      0.015
+    ],
+    "true_token_probability": 0.6,
+    "true_pair_probability": 0.8,
+    "losses_rounded_2dp": [
+      "0.51",
+      "0.22",
+      "0.73"
+    ],
+    "loss_scope": "单句对单目标；自然对数，先相加再舍入。百格比例尺仅演示抽样比例。",
+    "qa_start_logits": [
+      0,
+      0,
+      1,
+      3,
+      1
+    ],
+    "qa_end_logits": [
+      0,
+      0,
+      1,
+      1,
+      3
+    ],
+    "qa_best": {
+      "indices": [
+        4,
+        5
+      ],
+      "score": "6.00",
+      "answer": "存入现金"
+    }
+  }
+}

@@ -1,0 +1,322 @@
+[
+  {
+    "scene_id": "scene_01_shared_ffn",
+    "beat_id": "1.01",
+    "narration_zh": "图二里的这两个词，进入的是同一个编码器。",
+    "subtitle_zh": "图二里的这两个词，进入的是同一个编码器。",
+    "visual_action": "在左区上下排开 More、Parameters，细线合到 Self-Attention；图源角标 Fig. 2。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_01_shared_ffn",
+    "beat_id": "1.02",
+    "narration_zh": "两条输入各取这两个词，一共得到四个位置。",
+    "subtitle_zh": "两条输入各取这两个词，一共得到四个位置。",
+    "visual_action": "Transform 两个词框为两行两列，依次附 x_1 至 x_4；位置序按行读，点亮「示例」。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_01_shared_ffn",
+    "beat_id": "1.03",
+    "narration_zh": "注意力更新之后，每个位置都有自己的向量。",
+    "subtitle_zh": "注意力更新之后，每个位置都有自己的向量。",
+    "visual_action": "词框内各长出一支蓝箭头，离开注意力框；四枚编号跟随箭头。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_01_shared_ffn",
+    "beat_id": "1.04",
+    "narration_zh": "在稠密层里，四个向量都经过同一组权重。",
+    "subtitle_zh": "在稠密层里，四个向量都经过同一组权重。",
+    "visual_action": "四支箭头平行穿过中央一个 FFN 矩形，右侧原位落下四个空心输出点。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_01_shared_ffn",
+    "beat_id": "1.05",
+    "narration_zh": "现在把前馈层展开，让两个专家各有一组权重。",
+    "subtitle_zh": "现在把前馈层展开，让两个专家各有一组权重。",
+    "visual_action": "Transform 单框为上下两块，分别嵌入 E_1、E_2；两组权重用不同纹向。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_01_shared_ffn",
+    "beat_id": "1.06",
+    "narration_zh": "每个位置都有两条可走的路，终点是不同专家。",
+    "subtitle_zh": "每个位置都有两条可走的路，终点是不同专家。",
+    "visual_action": "每次点亮一个输入，向两位专家各拉一条候选虚线；移至下一输入时收起前一对线。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_01_shared_ffn",
+    "beat_id": "1.07",
+    "narration_zh": "究竟走哪条路，要由当前位置的向量决定。",
+    "subtitle_zh": "究竟走哪条路，要由当前位置的向量决定。",
+    "visual_action": "在分叉处画 Router，四枚向量依序穿过；候选边维持低透明度。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_01_shared_ffn",
+    "beat_id": "1.08",
+    "narration_zh": "先沿着第一个位置，看路由器怎样做选择。",
+    "subtitle_zh": "先沿着第一个位置，看路由器怎样做选择。",
+    "visual_action": "其余三行降至两成墨色，Transform 第一行至中轴；保留 More 与 x_1。",
+    "pause_after_sec": 0.5
+  },
+  {
+    "scene_id": "scene_02_top_one_gate",
+    "beat_id": "2.01",
+    "narration_zh": "同一张权重矩阵，把每个向量映成两个分数。",
+    "subtitle_zh": "同一张权重矩阵，把每个向量映成两个分数。",
+    "visual_action": "左区画 x_1 与双行矩阵 W_r，两条内积线收至中央 h=W_rx_1。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_02_top_one_gate",
+    "beat_id": "2.02",
+    "narration_zh": "每一行给出一个分数，对应一位候选专家。",
+    "subtitle_zh": "每一行给出一个分数，对应一位候选专家。",
+    "visual_action": "分数列显示 ln 4 与 0，行末与 E_1、E_2 对齐。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_02_top_one_gate",
+    "beat_id": "2.03",
+    "narration_zh": "把两个分数分别取指数，就得到了四和一。",
+    "subtitle_zh": "把两个分数分别取指数，就得到了四和一。",
+    "visual_action": "Transform 两行分数为长度比四比一的两条琥珀色横条，端点标 4、1。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_02_top_one_gate",
+    "beat_id": "2.04",
+    "narration_zh": "再除以两项的和，两条概率加起来正好是一。",
+    "subtitle_zh": "再除以两项的和，两条概率加起来正好是一。",
+    "visual_action": "同尺度压缩两条至 0.80、0.20；下方 MathTex 写式(1)。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_02_top_one_gate",
+    "beat_id": "2.05",
+    "narration_zh": "第一条占了八成，这个位置选中第一位专家。",
+    "subtitle_zh": "第一条占了八成，这个位置选中第一位专家。",
+    "visual_action": "第一条描紫边并延伸实线至 E_1；第二条保留刻度，断开执行边。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_02_top_one_gate",
+    "beat_id": "2.06",
+    "narration_zh": "第二位专家虽然得了分，这一次却不参与计算。",
+    "subtitle_zh": "第二位专家虽然得了分，这一次却不参与计算。",
+    "visual_action": "E_2 灰框无脉冲；蓝点只穿 E_1，输出端伸出绿色向量 (2,1)，标为专家分支。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_02_top_one_gate",
+    "beat_id": "2.07",
+    "narration_zh": "选中的概率还要乘到这位专家的输出上。",
+    "subtitle_zh": "选中的概率还要乘到这位专家的输出上。",
+    "visual_action": "从 0.80 端点拉琥珀色虚线至乘号，Transform 绿箭头为原长八成。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_02_top_one_gate",
+    "beat_id": "2.08",
+    "narration_zh": "两个输出分量于是变成一点六和零点八。",
+    "subtitle_zh": "两个输出分量于是变成一点六和零点八。",
+    "visual_action": "同起点叠放缩短前的细轮廓，箭端写 (1.60,0.80)，底边给出式(2)的单项形式。",
+    "pause_after_sec": 0.5
+  },
+  {
+    "scene_id": "scene_03_expert_capacity",
+    "beat_id": "3.01",
+    "narration_zh": "把四个位置放回一张表，每行只圈最大项。",
+    "subtitle_zh": "把四个位置放回一张表，每行只圈最大项。",
+    "visual_action": "按编号恢复四行概率 (.80,.20)、(.60,.40)、(.70,.30)、(.30,.70)，逐行圈出最大项。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_03_expert_capacity",
+    "beat_id": "3.02",
+    "narration_zh": "沿着圈出的列重排，前三个位置选了同一位。",
+    "subtitle_zh": "沿着圈出的列重排，前三个位置选了同一位。",
+    "visual_action": "Transform 四枚行号至左右两列队列，左列 x_1,x_2,x_3；右列 x_4。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_03_expert_capacity",
+    "beat_id": "3.03",
+    "narration_zh": "批次有四个位置，均分给两位就是每位两个。",
+    "subtitle_zh": "批次有四个位置，均分给两位就是每位两个。",
+    "visual_action": "两列各画两个实槽；容量尺写 T/N=4/2，红线横过两个队列的第二格边。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_03_expert_capacity",
+    "beat_id": "3.04",
+    "narration_zh": "容量系数取一，每位专家最多接下两个位置。",
+    "subtitle_zh": "容量系数取一，每位专家最多接下两个位置。",
+    "visual_action": "在线端标 C=2；沿输入序把 x_1、x_2 放进左槽，把 x_4 放进右槽。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_03_expert_capacity",
+    "beat_id": "3.05",
+    "narration_zh": "左列第三个位置越线，右列却还有一个空位。",
+    "subtitle_zh": "左列第三个位置越线，右列却还有一个空位。",
+    "visual_action": "红环套住 x_3，右侧第二格用空心框；两列之间维持间隔，无转派箭头。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_03_expert_capacity",
+    "beat_id": "3.06",
+    "narration_zh": "越线的向量直接沿残差连接回到原来的位置。",
+    "subtitle_zh": "越线的向量直接沿残差连接回到原来的位置。",
+    "visual_action": "x_3 沿外侧红弧绕过专家，到右侧第三输出点；其分支增量标 0。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_03_expert_capacity",
+    "beat_id": "3.07",
+    "narration_zh": "其余三个位置把加权输出加回各自的输入。",
+    "subtitle_zh": "其余三个位置把加权输出加回各自的输入。",
+    "visual_action": "另外三个绿色增量落到对应加号，输出点恢复次序；x_3 只接输入。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_03_expert_capacity",
+    "beat_id": "3.08",
+    "narration_zh": "若再多留一格，溢出消失，两列却要留出六格。",
+    "subtitle_zh": "若再多留一格，溢出消失，两列却要留出六格。",
+    "visual_action": "Transform 容量线至第三格，标 c=1.50、C=3；左满右空两格，再将容量线复位。",
+    "pause_after_sec": 0.5
+  },
+  {
+    "scene_id": "scene_04_load_balance",
+    "beat_id": "4.01",
+    "narration_zh": "先看容量截断之前，每位专家被选中了几次。",
+    "subtitle_zh": "先看容量截断之前，每位专家被选中了几次。",
+    "visual_action": "Transform 两列队列回四枚圈选标记；把越线的 x_3 也计入左列。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_04_load_balance",
+    "beat_id": "4.02",
+    "narration_zh": "四个位置里有三个选左边，实际选择占四分之三。",
+    "subtitle_zh": "四个位置里有三个选左边，实际选择占四分之三。",
+    "visual_action": "在上排同尺度柱轴画 f=(0.75,0.25)，两柱下钉住专家编号。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_04_load_balance",
+    "beat_id": "4.03",
+    "narration_zh": "再看路由器给出的概率，这次每个分量都算。",
+    "subtitle_zh": "再看路由器给出的概率，这次每个分量都算。",
+    "visual_action": "上排硬计数缩成两枚数签。下排在 y=-1.40 至 0.50 展开四行概率；保持两列编号对齐。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_04_load_balance",
+    "beat_id": "4.04",
+    "narration_zh": "第一列的概率取平均，给第一位的份额是六成。",
+    "subtitle_zh": "第一列的概率取平均，给第一位的份额是六成。",
+    "visual_action": "四个左格沿同列合并，显示 2.40/4=0.60；右列折为 0.40，形成第二排柱。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_04_load_balance",
+    "beat_id": "4.05",
+    "narration_zh": "把两排中同一位专家的柱子配成一对。",
+    "subtitle_zh": "把两排中同一位专家的柱子配成一对。",
+    "visual_action": "将数签展开为柱；沿同列复制两段柱长，旋转一段作宽，另一段作高。两张矩形用相同的长度刻度。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_04_load_balance",
+    "beat_id": "4.06",
+    "narration_zh": "左边相乘是零点四五，右边相乘是零点一。",
+    "subtitle_zh": "左边相乘是零点四五，右边相乘是零点一。",
+    "visual_action": "矩形按同一单位面积填紫色，面积分别标 0.45、0.10。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_04_load_balance",
+    "beat_id": "4.07",
+    "narration_zh": "乘积之和再乘专家数和系数，就得到辅助损失。",
+    "subtitle_zh": "乘积之和再乘专家数和系数，就得到辅助损失。",
+    "visual_action": "保留两个独立矩形，用括线相加得 0.55；公式带显示 0.01×2×0.55=0.011。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_04_load_balance",
+    "beat_id": "4.08",
+    "narration_zh": "梯度沿平均概率回传，选得越多的列，系数越大。",
+    "subtitle_zh": "梯度沿平均概率回传，选得越多的列，系数越大。",
+    "visual_action": "损失向平均概率反向连线，标偏导 αNf_i，依次为 .015、.005；硬选择端画止线。末拍收回为带编号的四行。",
+    "pause_after_sec": 0.5
+  },
+  {
+    "scene_id": "scene_05_device_traffic",
+    "beat_id": "5.01",
+    "narration_zh": "保留这四个位置，把同样大小的专家增到四位。",
+    "subtitle_zh": "保留这四个位置，把同样大小的专家增到四位。",
+    "visual_action": "从四行编号引出原有两位专家，再补两框；输入次序固定，四位专家均可参与路由。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_05_device_traffic",
+    "beat_id": "5.02",
+    "narration_zh": "每位专家的参数量固定，专家参数总量随之翻倍。",
+    "subtitle_zh": "每位专家的参数量固定，专家参数总量随之翻倍。",
+    "visual_action": "每框填 M，计数 2M → 4M；切换为 S+N(M+d)，S 标共享、d 标输入宽、路由无偏置。拍尾收式。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_05_device_traffic",
+    "beat_id": "5.03",
+    "narration_zh": "路由器现在给四项打分，每行仍只选一项。",
+    "subtitle_zh": "路由器现在给四项打分，每行仍只选一项。",
+    "visual_action": "原两列各切出两成移至新列，表宽变四列；逐行框出原来两列中的赢家。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_05_device_traffic",
+    "beat_id": "5.04",
+    "narration_zh": "每个位置至多算一位专家，溢出的位置算零位。",
+    "subtitle_zh": "每个位置至多算一位专家，溢出的位置算零位。",
+    "visual_action": "容量系数仍为一；四队列各一槽，仅 x_1、x_4 入槽，执行计数逐行亮 1,0,0,1。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_05_device_traffic",
+    "beat_id": "5.05",
+    "narration_zh": "输入都在首台设备，第四个位置要跨设备往返。",
+    "subtitle_zh": "输入都在首台设备，第四个位置要跨设备往返。",
+    "visual_action": "四专家依次移入 A 至 D；A 内 x_1 原地计算，x_4 从 A 去 B，沿另一轨回 A，实心向量各计一次。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_05_device_traffic",
+    "beat_id": "5.06",
+    "narration_zh": "往返各传一个有效向量，空槽也可能占带宽。",
+    "subtitle_zh": "往返各传一个有效向量，空槽也可能占带宽。",
+    "visual_action": "保留 x_4 的往返实心点和 1+1；C、D 槽补空轮廓，分别标有效载荷与填充。拍尾退场。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_05_device_traffic",
+    "beat_id": "5.07",
+    "narration_zh": "论文表一里，两种模型的训练吞吐相差多少？",
+    "subtitle_zh": "论文表一里，两种模型的训练吞吐相差多少？",
+    "visual_action": "切去示例角标。表 1 角标配 128 专家、容量系数 1；同零点双条标 MoE-Base 860、Switch-Base 1000，单位为样本/秒。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_05_device_traffic",
+    "beat_id": "5.08",
+    "narration_zh": "每秒从八百六十到一千。下一集追问，时间花在哪？",
+    "subtitle_zh": "每秒从八百六十到一千。下一集追问，时间花在哪？",
+    "visual_action": "沿双条依次点亮端值。双条退场，浮现图 2 编码器轮廓；放大 Switch FFN，依序点亮调度、专家、返回三段，末端留问号。",
+    "pause_after_sec": 0.5
+  }
+]

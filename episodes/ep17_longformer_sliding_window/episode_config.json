@@ -1,0 +1,47 @@
+{
+  "ep_code": "EP 17",
+  "slug": "ep17-longformer-sliding-window",
+  "title_zh": "Longformer 如何让远处的词交换信息",
+  "subtitle_zh": "在注意力矩阵上画出滑动窗口与全局连接",
+  "paper_tag": "EP 17  ·  LONGFORMER: THE LONG-DOCUMENT TRANSFORMER (BELTAGY ET AL., 2020)",
+  "series_tag": "LLM Visual Academy · 暖白学术数形结合系列",
+  "arxiv_id": "2004.05150",
+  "scenes": [
+    {
+      "scene_id": "scene_01_dense_scores",
+      "file": "scene_01_dense_scores.py",
+      "class_name": "Scene01DenseScores"
+    },
+    {
+      "scene_id": "scene_02_sliding_band",
+      "file": "scene_02_sliding_band.py",
+      "class_name": "Scene02SlidingBand"
+    },
+    {
+      "scene_id": "scene_03_receptive_field",
+      "file": "scene_03_receptive_field.py",
+      "class_name": "Scene03ReceptiveField"
+    },
+    {
+      "scene_id": "scene_04_global_relay",
+      "file": "scene_04_global_relay.py",
+      "class_name": "Scene04GlobalRelay"
+    },
+    {
+      "scene_id": "scene_05_question_span",
+      "file": "scene_05_question_span.py",
+      "class_name": "Scene05QuestionSpan"
+    }
+  ],
+  "thumbnail_time_sec": 191.5,
+  "gif_clips": [
+    {
+      "start": 8,
+      "duration": 3.5
+    },
+    {
+      "start": 98,
+      "duration": 4.2
+    }
+  ]
+}

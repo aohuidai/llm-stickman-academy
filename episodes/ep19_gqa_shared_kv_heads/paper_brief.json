@@ -1,0 +1,149 @@
+{
+  "paper": {
+    "title": "GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints",
+    "authors": [
+      "Joshua Ainslie",
+      "James Lee-Thorp",
+      "Michiel de Jong",
+      "Yury Zemlyanskiy",
+      "Federico Lebrón",
+      "Sumit Sanghai"
+    ],
+    "year": 2023,
+    "arxiv": "2305.13245",
+    "source_root": "../papers/2305.13245/src"
+  },
+  "equation_numbers": [],
+  "formula_note": "main.tex 无带编号的核心公式。以下用片中记号展开 §2 的定义与逐头注意力计算。 h 为零基索引，G 整除 H，g=g(h)。对单个查询沿 T 个可见位置做 softmax；示例省略位置偏置，取 d_k=d_v=d。",
+  "formulas": [
+    "g(h)=floor(h/(H/G))，h 从 0 起，等大连续组",
+    "a_h=softmax(q_h K_g^T/sqrt(d))，o_h=a_h V_g",
+    "W'_K,g=(G/H) sum_{h in g} W_K,h；W'_V,g 同式独立求均值",
+    "单层单序列且 d_k=d_v=d：缓存键和值各为 [G,T,d]，共 2GTd 个标量（不计分片副本、权重及暂存区）。"
+  ],
+  "algorithm": [
+    "加载公开 T5.1.1 MHA 检查点。",
+    "将 decoder self-attention 和 cross-attention 的查询头分组；encoder self-attention 保持原结构。",
+    "每组分别平均键和值的投影矩阵；沿用各查询投影。",
+    "沿原预训练数据、配方和学习率计划追加 α 比例的原训练步数；主实验 α=0.05，约 600 TPUv3 chip-days。随后按任务微调，贪心解码。"
+  ],
+  "figures": {
+    "1": "figures/reycling.tex：MHA 到 MQA 的投影均值。",
+    "2": "figures/gmq_architecture.tex：H、G、1 个 KV 头。",
+    "3": "figures/results.tex：时间与任务质量。源图横轴标 ms，与表 1 同组数值标 s 冲突；分镜统一使用表 1，两者不混算。",
+    "4": "figures/conversion_methods.tex：T5-Large MQA，α=0.05；Mean 55.55、First 55.45、Random 55.23。",
+    "5": "figures/uptraining_steps.tex：α=0,0.05,0.1 时 GQA-8 分别为 56.713,57.4,57.56，MQA 为 53.93,56.92,57.153；MHA 基线 57.537。",
+    "6": "figures/time_vs_groups.tex：输入 2048、输出 512；G=1,4,8,16,32,64 对应 0.489,0.476,0.514,0.594,0.800,2.531 s；64 与 MHA 重合。"
+  },
+  "table_1": {
+    "source": "tables/main_results.tex",
+    "columns": [
+      "model",
+      "T_infer (s)",
+      "Average",
+      "CNN R1",
+      "arXiv R1",
+      "PubMed R1",
+      "MediaSum R1",
+      "MultiNews R1",
+      "WMT BLEU",
+      "TriviaQA F1"
+    ],
+    "rows": [
+      [
+        "MHA-Large",
+        0.37,
+        46,
+        42.9,
+        44.6,
+        46.2,
+        35.5,
+        46.6,
+        27.7,
+        78.2
+      ],
+      [
+        "MHA-XXL",
+        1.51,
+        47.2,
+        43.8,
+        45.6,
+        47.5,
+        36.4,
+        46.9,
+        28.4,
+        81.9
+      ],
+      [
+        "MQA-XXL",
+        0.24,
+        46.6,
+        43,
+        45,
+        46.9,
+        36.1,
+        46.5,
+        28.5,
+        81.3
+      ],
+      [
+        "GQA-8-XXL",
+        0.28,
+        47.1,
+        43.5,
+        45.4,
+        47.7,
+        36.3,
+        47.2,
+        28.4,
+        81.6
+      ]
+    ],
+    "timing": "xprof；每样本每 TPUv4 芯片，8 TPU，各模型分别优化并行策略，每 TPU 取能容纳且不超过 32 的最大 batch。"
+  },
+  "running_example": {
+    "label": "示例",
+    "problem": "给定 The / cat / sat 三个教学时间步，在 sat 处计算下一词预测所用的一层解码器自注意力。词与隐藏状态是教学构造，不是论文样本。",
+    "shape": "B=1,T=3,H=8,d=1；三行隐藏状态 X=I_3，每头投影 3×1。",
+    "weights": "每组四列按顺序在基列每个分量上分别加 -3,-1,1,3。K 基列分别为 [1,0,-1]、[0,1,0]；V 基列为 [2,4,6]、[1,3,5]。八个 W_Q 列首两项均为 0，末项依次为 1,-1,2,-2,1,-1,2,-2。",
+    "group_one": {
+      "K": [
+        1,
+        0,
+        -1
+      ],
+      "V": [
+        2,
+        4,
+        6
+      ],
+      "queries": [
+        1,
+        -1
+      ],
+      "probabilities_2dp": [
+        [
+          0.67,
+          0.24,
+          0.09
+        ],
+        [
+          0.09,
+          0.24,
+          0.67
+        ]
+      ],
+      "outputs_2dp": [
+        2.85,
+        5.15
+      ],
+      "rounding": "输出由未舍入的 softmax 权重计算。"
+    },
+    "cache_elements": [
+      48,
+      12,
+      6
+    ],
+    "handoff": "末幕将同一个分组问题放回论文 XXL；教学 8:2:1 与实验 64:8:1 分尺绘制。 收起实测图后回到示例的查询行块，接 EP20 FlashAttention-2 的工作划分。"
+  }
+}

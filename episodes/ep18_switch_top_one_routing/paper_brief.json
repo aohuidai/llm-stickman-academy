@@ -1,0 +1,196 @@
+{
+  "paper": {
+    "title": "Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity",
+    "authors": [
+      "William Fedus",
+      "Barret Zoph",
+      "Noam Shazeer"
+    ],
+    "arxiv": "2101.03961",
+    "preprint_year": 2021,
+    "source": "论文目录下 src/21-0998.tex；编号与 paper_text.txt 对照。"
+  },
+  "equations": [
+    {
+      "number": 1,
+      "latex": "p_i(x) = \\frac{e^{h(x)_i}}{\\sum_j^N e^{h(x)_j}}."
+    },
+    {
+      "number": 2,
+      "latex": "y = \\sum_{i \\in \\mathcal{T}} p_i(x) E_i(x)."
+    },
+    {
+      "number": 3,
+      "latex": "\\text{expert capacity} = \\biggr(\\frac{\\text{tokens per batch}}{\\text{number of experts}}\\biggr) \\times \\text{capacity factor}."
+    },
+    {
+      "number": 4,
+      "latex": "\\text{loss} = \\alpha \\cdot N \\cdot \\sum_{i=1}^{N} f_i \\cdot P_i"
+    },
+    {
+      "number": 5,
+      "latex": "f_i = \\frac{1}{T}\\sum_{x \\in \\mathcal{B}} \\mathbbm{1} \\{\\text{argmax}\\: p(x) = i\\}"
+    },
+    {
+      "number": 6,
+      "latex": "P_i = \\frac{1}{T}\\sum_{x \\in \\mathcal{B}} p_i(x)."
+    }
+  ],
+  "paper_evidence": {
+    "Figure 2": "编码器中用 switching FFN 取代 dense FFN；图中 More 与 Parameters 分别独立路由，图示有四位专家。",
+    "Figure 3": "固定容量、溢出与留白槽位。",
+    "Table 1": {
+      "setting": "128 experts，隔一个 FFN 使用专家。100k steps 的 negative log perplexity；time to quality 阈值 -1.50，单位 hours；speed 单位 examples/sec。 同为 32 个 TPUv3 核。",
+      "columns": [
+        "model",
+        "capacity factor",
+        "quality",
+        "hours",
+        "examples/sec"
+      ],
+      "rows": [
+        [
+          "Switch-Base",
+          1,
+          -1.561,
+          62.8,
+          1000
+        ],
+        [
+          "MoE-Base",
+          1,
+          -1.572,
+          80.1,
+          860
+        ]
+      ],
+      "dimension": "Switch-Base+ 的 model hidden-size 从 768 增至 896。 表注同时给出注意力头数从 14 增至 16。"
+    },
+    "implementation": "附录伪代码 dispatch_tensor 与 combine_tensor 的轴为 [num_cores,tokens_per_core,num_experts,expert_capacity]。expert_inputs 调度后的轴为 [num_experts,num_cores,expert_capacity,d_model]。"
+  },
+  "algorithm": [
+    "从注意力后的每个位置取 x，计算 h=W_r x 和式(1)。",
+    "逐行 argmax 固定目标；按式(5)(6)用全部输入统计 f,P。",
+    "按目标专家和组内输入顺序确定槽位，以式(3)容量截断，未入槽位置的专家分支为零。",
+    "调度到专家设备，执行相应 FFN；返回源位置，以获选概率缩放分支并作残差加法。",
+    "在训练目标中加入式(4)；梯度经 P 传回路由器。"
+  ],
+  "running_example": {
+    "label": "示例",
+    "anchor": "图2的词例，两条上下文中的相同两个词共四个位置；上下文向量及路由均为教学设定，非图2原始激活。",
+    "tokens": [
+      "More",
+      "Parameters",
+      "More",
+      "Parameters"
+    ],
+    "probabilities": [
+      [
+        "0.80",
+        "0.20"
+      ],
+      [
+        "0.60",
+        "0.40"
+      ],
+      [
+        "0.70",
+        "0.30"
+      ],
+      [
+        "0.30",
+        "0.70"
+      ]
+    ],
+    "first_logits": [
+      "ln 4",
+      "0"
+    ],
+    "first_expert_output": [
+      2,
+      1
+    ],
+    "first_weighted_output": [
+      "1.60",
+      "0.80"
+    ],
+    "chosen": [
+      1,
+      1,
+      1,
+      2
+    ],
+    "capacity_factor": "1.00",
+    "capacity": 2,
+    "executed": [
+      1,
+      1,
+      0,
+      1
+    ],
+    "alternative": {
+      "factor": "1.50",
+      "capacity": 3,
+      "executed": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "empty": 2
+    },
+    "f": [
+      "0.75",
+      "0.25"
+    ],
+    "P": [
+      "0.60",
+      "0.40"
+    ],
+    "products": [
+      "0.45",
+      "0.10"
+    ],
+    "alpha": "0.01",
+    "loss": "0.011",
+    "loss_precision": "保留三位以精确表示乘积。",
+    "scale": {
+      "probabilities": [
+        [
+          "0.64",
+          "0.16",
+          "0.16",
+          "0.04"
+        ],
+        [
+          "0.48",
+          "0.32",
+          "0.12",
+          "0.08"
+        ],
+        [
+          "0.56",
+          "0.24",
+          "0.14",
+          "0.06"
+        ],
+        [
+          "0.24",
+          "0.56",
+          "0.06",
+          "0.14"
+        ]
+      ],
+      "construction": "原两项各分出20%给新专家，四列依次为 .8a,.8b,.2a,.2b。",
+      "capacity": 1,
+      "executed": [
+        1,
+        0,
+        0,
+        1
+      ],
+      "parameters": "共享参数 S，单专家 M，路由输入宽 d，无偏置；该层及共享部分合计 S+N(M+d)，N 从2到4。",
+      "traffic": "四位置同属源设备 A 的一个路由组；专家依次属 A、B、C、D。两种规模均仅 x4 跨设备，去回各一个 d 维有效向量；固定形状通信还可能搬运填充。"
+    }
+  }
+}

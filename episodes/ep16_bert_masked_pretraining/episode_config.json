@@ -1,0 +1,47 @@
+{
+  "ep_code": "EP 16",
+  "slug": "ep16-bert-masked-pretraining",
+  "title_zh": "BERT 如何用左右文补全一个词",
+  "subtitle_zh": "从一个遮住的词，看懂双向注意力、预训练损失与微调",
+  "paper_tag": "EP 16  |  BERT  |  Devlin et al. (2018)",
+  "series_tag": "LLM Visual Academy · 暖白学术数形结合系列",
+  "arxiv_id": "1810.04805",
+  "scenes": [
+    {
+      "scene_id": "scene_01_context_clues",
+      "file": "scene_01_context_clues.py",
+      "class_name": "Scene01ContextClues"
+    },
+    {
+      "scene_id": "scene_02_visibility_matrix",
+      "file": "scene_02_visibility_matrix.py",
+      "class_name": "Scene02VisibilityMatrix"
+    },
+    {
+      "scene_id": "scene_03_masked_targets",
+      "file": "scene_03_masked_targets.py",
+      "class_name": "Scene03MaskedTargets"
+    },
+    {
+      "scene_id": "scene_04_sentence_pair",
+      "file": "scene_04_sentence_pair.py",
+      "class_name": "Scene04SentencePair"
+    },
+    {
+      "scene_id": "scene_05_span_readout",
+      "file": "scene_05_span_readout.py",
+      "class_name": "Scene05SpanReadout"
+    }
+  ],
+  "thumbnail_time_sec": 122.6,
+  "gif_clips": [
+    {
+      "start": 8,
+      "duration": 3.5
+    },
+    {
+      "start": 98,
+      "duration": 4.2
+    }
+  ]
+}

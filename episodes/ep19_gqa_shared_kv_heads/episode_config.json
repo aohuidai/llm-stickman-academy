@@ -1,0 +1,47 @@
+{
+  "ep_code": "EP 19",
+  "slug": "ep19-gqa-shared-kv-heads",
+  "title_zh": "GQA 怎样让查询头共享键和值",
+  "subtitle_zh": "八头示例看缓存，实测数据看速度与质量",
+  "paper_tag": "EP 19  ·  GQA (AINSLIE ET AL., 2023)",
+  "series_tag": "LLM Visual Academy · 暖白学术数形结合系列",
+  "arxiv_id": "2305.13245",
+  "scenes": [
+    {
+      "scene_id": "scene_01_decode_cache",
+      "file": "scene_01_decode_cache.py",
+      "class_name": "Scene01DecodeCache"
+    },
+    {
+      "scene_id": "scene_02_shared_scores",
+      "file": "scene_02_shared_scores.py",
+      "class_name": "Scene02SharedScores"
+    },
+    {
+      "scene_id": "scene_03_count_elements",
+      "file": "scene_03_count_elements.py",
+      "class_name": "Scene03CountElements"
+    },
+    {
+      "scene_id": "scene_04_pool_checkpoint",
+      "file": "scene_04_pool_checkpoint.py",
+      "class_name": "Scene04PoolCheckpoint"
+    },
+    {
+      "scene_id": "scene_05_measured_tradeoff",
+      "file": "scene_05_measured_tradeoff.py",
+      "class_name": "Scene05MeasuredTradeoff"
+    }
+  ],
+  "thumbnail_time_sec": 23.2,
+  "gif_clips": [
+    {
+      "start": 8,
+      "duration": 3.5
+    },
+    {
+      "start": 98,
+      "duration": 4.2
+    }
+  ]
+}
