@@ -1,0 +1,134 @@
+{
+  "paper": {
+    "title": "Attention Is All You Need",
+    "citation": "Vaswani et al., NeurIPS 2017 · arXiv:1706.03762",
+    "source_root": "../papers/1706.03762/src (relative to repo)",
+    "sources": [
+      "introduction.tex",
+      "model_architecture.tex",
+      "sqrt_d_trick.tex",
+      "why_self_attention.tex",
+      "visualizations.tex"
+    ]
+  },
+  "symbols": {
+    "n": "序列长度",
+    "d": "表征宽度",
+    "k": "卷积核宽度；向量 k 表示键",
+    "r": "局部自注意力邻域大小",
+    "d_model": "模型宽度",
+    "h": "头数",
+    "N": "每个栈的层数",
+    "d_k": "每头查询和键的维度",
+    "d_v": "每头值的维度",
+    "X": "本片编码器自注意力输入，n × d_model",
+    "q_i": "Q 的第 i 行，位置 i 的查询；脚注的 q_i 则表示单个查询的第 i 个分量",
+    "k_j": "位置 j 的键",
+    "v_j": "位置 j 的值",
+    "Q": "单头投影后 n × d_k",
+    "K": "单头投影后 n × d_k",
+    "V": "单头投影后 n × d_v",
+    "A": "逐行 softmax 得到的 n × n 权重",
+    "W_i_Q": "W_i^Q ∈ ℝ^(d_model × d_k)",
+    "W_i_K": "W_i^K ∈ ℝ^(d_model × d_k)",
+    "W_i_V": "W_i^V ∈ ℝ^(d_model × d_v)",
+    "W_O": "W^O ∈ ℝ^(h d_v × d_model)"
+  },
+  "base": {
+    "d_model": 512,
+    "h": 8,
+    "d_k": 64,
+    "d_v": 64,
+    "N": 6
+  },
+  "equation_1": {
+    "source": "model_architecture.tex §3.2.1",
+    "latex": "\\mathrm{Attention}(Q,K,V)=\\mathrm{softmax}\\left(\\frac{QK^T}{\\sqrt{d_k}}\\right)V",
+    "row": "z_i = Σ_j A_ij v_j"
+  },
+  "multihead": "head_i = Attention(X W_i^Q, X W_i^K, X W_i^V); MultiHead = Concat(head_1,…,head_h) W^O（编码器自注意力特例）",
+  "table_1": {
+    "source": "why_self_attention.tex / tab:op_complexities",
+    "columns": [
+      "层",
+      "单层复杂度",
+      "最少串行操作",
+      "最大路径长度"
+    ],
+    "rows": [
+      [
+        "Self-Attention",
+        "O(n²d)",
+        "O(1)",
+        "O(1)"
+      ],
+      [
+        "Recurrent",
+        "O(nd²)",
+        "O(n)",
+        "O(n)"
+      ],
+      [
+        "Convolutional",
+        "O(knd²)",
+        "O(1)",
+        "O(log_k(n))"
+      ],
+      [
+        "Self-Attention (restricted)",
+        "O(rnd)",
+        "O(1)",
+        "O(n/r)"
+      ]
+    ],
+    "note": "卷积对数路径对应膨胀卷积。路径长度衡量信息经过的操作数，未给出固定衰减率。"
+  },
+  "footnote_4": {
+    "source": "model_architecture.tex §3.2.1 脚注；sqrt_d_trick.tex 补充解释",
+    "assumption": "q、k 的所有分量相互独立，各自均值 0、方差 1。",
+    "steps": [
+      "E[q_i k_i]=0",
+      "E[(q_i k_i)²]=E[q_i²]E[k_i²]=1",
+      "Var(q_i k_i)=1；不同维乘积协方差为 0",
+      "E[q·k]=0；Var(q·k)=Σ_i Var(q_i k_i)=d_k",
+      "Var((q·k)/√d_k)=1"
+    ],
+    "scope": "方差结论依赖上述假设。较大分差可令 softmax 饱和。脚注未假定训练所得分数为正态。"
+  },
+  "figures": {
+    "2": {
+      "files": [
+        "Figures/ModalNet-19.png",
+        "Figures/ModalNet-20.png"
+      ],
+      "left": "QKᵀ → Scale → 可选 Mask → Softmax → 与 V 相乘",
+      "right": "不同线性投影 → 并行注意力 → Concat → Linear",
+      "architecture": "总架构为 Figure 1。编码器自注意力、解码器因果自注意力、编码器至解码器注意力。"
+    },
+    "3": {
+      "file": "vis/making_more_difficult5_new.pdf",
+      "layer": 5,
+      "sentence": "It is in this spirit that a majority of American governments have passed new laws since 2009 making the registration or voting process more difficult.",
+      "observation": "只画 making 的注意力；多种颜色代表多个头，跨位置联系补全 making ... more difficult。"
+    },
+    "4": {
+      "files": [
+        "vis/anaphora_resolution_new.pdf",
+        "vis/anaphora_resolution2_new.pdf"
+      ],
+      "layer": 5,
+      "sentence": "The Law will never be perfect, but its application should be just - this is what we are missing, in my opinion.",
+      "excerpt": "The Law will never be perfect, but its application should be just.",
+      "intervening_tokens": [
+        "will",
+        "never",
+        "be",
+        "perfect",
+        ",",
+        "but"
+      ],
+      "observation": "上图展示第五头全部注意力；下图只取 its，展示第五和第六头。尖锐的分布提示可能参与指代消解。"
+    }
+  },
+  "teaching_examples": "二维坐标、五词矩阵、概率及斜率仪为可复算教学示例；原图仅提供注意力可视化。"
+}

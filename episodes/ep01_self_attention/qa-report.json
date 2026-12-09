@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "checks": {
+    "resolution": true,
+    "fps": true,
+    "duration": true,
+    "audio": true,
+    "silence": true
+  },
+  "width": 1920,
+  "height": 1080,
+  "fps": 60.0,
+  "duration": 191.783333,
+  "audio_codec": "aac",
+  "silences": [],
+  "size_bytes": 10818426,
+  "size_mib": 10.32,
+  "build_wall_sec": 182.1,
+  "static_rules_violations": {
+    "scene_01_hook.py": [],
+    "scene_02_qkv_geometry.py": [],
+    "scene_03_sqrt_dk.py": [],
+    "scene_04_value_multihead.py": [],
+    "scene_05_synthesis.py": []
+  }
+}

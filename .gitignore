@@ -1,16 +1,11 @@
-# Heavy generated media & build caches (full MP4 videos are published via GitHub Releases)
-episodes/*/output/*.mp4
-episodes/*/output/*.wav
-episodes/*/output/*.mp3
-episodes/*/output/cache/
-episodes/*/work/
-episodes/**/audio/audio/**/*.mp3
-episodes/**/audio/audio/**/*.ogg
-episodes/**/audio/audio/**/*.wav
 __pycache__/
 *.pyc
-.DS_Store
-*.log
+media/
+media_preview/
+output/
+releases/
+*.mp4
+*.mp3
+*.wav
 *.tmp
-node_modules/
-.venv/
+.DS_Store
