@@ -1,0 +1,162 @@
+[
+  {
+    "scene_id": "scene_01_contiguous_cache",
+    "beat_id": "1.01",
+    "narration_zh": "论文把这段提示分成七个词元。模型为每个位置保存键和值，后续位置都能查询。",
+    "subtitle_zh": "七个位置，各留一对键值",
+    "visual_action": "左栏逐词显现 Four score and seven / years ago our；每词下垂两条细线，把词框 Transform 为一上一下的金绿矩形。右栏的七对矩形沿地址递增贴紧。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_contiguous_cache",
+    "beat_id": "1.02",
+    "narration_zh": "这个一百三十亿参数的模型用半精度保存键值。四十层加起来，每个词元要占八十一万九千二百字节。",
+    "subtitle_zh": "OPT-13B 每词占 800 KiB",
+    "visual_action": "右栏只展开首末两层，中间用省略号和 40 层括线相连。下沿全宽显示 $2\\times5120\\times40\\times2=819200\\,\\mathrm{B}$；依次点亮键值、宽度、层数、每元素字节数。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_contiguous_cache",
+    "beat_id": "1.03",
+    "narration_zh": "输出长度未知，连续分配要先留出增长空间。生成停止，超出终点的部分就浪费了。",
+    "subtitle_zh": "当前位置、最终长度、分配上限",
+    "visual_action": "右栏 Transform 为连续地址尺；七格之后接空心预留格。先落当前位置刻线，再落假定终点；两线之间画虚点，终点到段末加红斜纹。使用「示例」角标，不给长度估计值。 虚点括线标「预留」，红斜纹标「内部碎片」。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_contiguous_cache",
+    "beat_id": "1.04",
+    "narration_zh": "段间还会留下塞不进新请求的空隙。论文测到，三种连续分配策略中，真正存着词状态的空间只占两到四成。",
+    "subtitle_zh": "连续分配：有效 KV 占 20.4%–38.2%",
+    "visual_action": "示例段缩窄，旁置两段灰区，中间的双向括线短于待插入矩形；段间标「外部碎片」，再退去示意尺。右栏切为 Fig. 2 三条同尺度百分比轨，实心部分依次为 $20.4,26.8,38.2\\%$（分别标 Max、Pow2、Oracle，百分号各条单列）。",
+    "pause_after_sec": 0.65
+  },
+  {
+    "scene_id": "scene_02_block_table",
+    "beat_id": "2.01",
+    "narration_zh": "操作系统让连续的虚拟地址映到分散的物理页。用在这七个词上，可以每四个位置编成一个逻辑块。",
+    "subtitle_zh": "每块四格，逻辑顺序连续",
+    "visual_action": "左栏旧词列 Transform 为上下两行四格，末格空心；括线按顺序标 $L_0,L_1$。右栏排八行等高物理块，每行四槽，自上而下标 $P_0$ 至 $P_7$。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_block_table",
+    "beat_id": "2.02",
+    "narration_zh": "头四个词落在七号物理块，后三个落在一号。块表为每行记下物理块号，还有已经写了几格。",
+    "subtitle_zh": "块表记录物理块号与已填格数",
+    "visual_action": "中栏显出 Block Table，两行 $(7,4),(1,3)$ 分别接左右端；右侧终点固定在不同高度。七对金绿条依箭头落位，地址间隔内的行保持低对比。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_block_table",
+    "beat_id": "2.03",
+    "narration_zh": "查一个词的位置，先找逻辑块，再沿表找到物理块，块内的偏移原样保留。",
+    "subtitle_zh": "第七词 → 一号块的第三格",
+    "visual_action": "锁住其余六格；从 our 的左框向表第二行扫光，箭头到 $P_1$ 后沿槽移动两格。下沿显 $6=1\\times4+2$；位置及偏移从零起算。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_block_table",
+    "beat_id": "2.04",
+    "narration_zh": "查询分别和各块的键打分，所有有效位置共用一个归一化分母。各块的值按权重相加，仍然得到同一个注意力输出。",
+    "subtitle_zh": "跨块归一，再加权求和",
+    "visual_action": "保留 our 与两个有效块，淡出其余物理行和块表。七个有效槽各落一项 $\\exp(s)$ 到同一求和线，空槽跳过；把合计 $Z$ 回连两块的除法节点。两组值按对应权重加和，汇为一点；下沿显 $o_i=\\sum_j V_j A_{ij}^{\\top}$、Eq. (4)。此处用七词演示等价性，原图 5 的查询词为 forth。",
+    "pause_after_sec": 0.65
+  },
+  {
+    "scene_id": "scene_03_on_demand",
+    "beat_id": "3.01",
+    "narration_zh": "预填充已经给出第一个续词。下一轮把它送回模型，才把它自己的键值写进缓存。",
+    "subtitle_zh": "先采出 fathers，下一轮写入键值",
+    "visual_action": "复位同一张表；左栏末格上方出现 fathers 虚框。将词框向下 Transform 为金绿双条，右侧 $P_1$ 第四槽响应该光标，暂不改变计数。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_on_demand",
+    "beat_id": "3.02",
+    "narration_zh": "一号块还有一格，正好容下第八个位置。表里只改已填格数，前七个位置的地址都不用动。",
+    "subtitle_zh": "第八格写入，仍占两块",
+    "visual_action": "双条填实 $P_1$ 末槽，中栏 $(1,3)$ Transform 为 $(1,4)$。下沿八格容量尺填满；$P_7$ 的轮廓留作位置参照。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_on_demand",
+    "beat_id": "3.03",
+    "narration_zh": "读入第九个词才需要新块。把三号块接到表尾，原来两块仍在原处，读取顺序由表决定。",
+    "subtitle_zh": "第九词 brought 触发第三次块分配",
+    "visual_action": "左栏 brought 延成第三行，右侧 $P_3$ 的轮廓转深；中栏先追加 $(3,0)$，写亮首槽时同步更新为 $(3,1)$。逐行扫过 $7\\to1\\to3$，物理行静止。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_on_demand",
+    "beat_id": "3.04",
+    "narration_zh": "这时十二格里写了九格。尚未使用的三格都在尾块，继续生成就能接着写；请求结束，块便可以交还。",
+    "subtitle_zh": "示例：九词占十二格，尾空三格",
+    "visual_action": "下沿容量尺 Transform 为三段四格；用红括线只量最后三槽，显 $9/12=75.00\\%$。结束时三行指针收回，物理块转为空框；贴边保留七词快照缩图。",
+    "pause_after_sec": 0.65
+  },
+  {
+    "scene_id": "scene_04_shared_prefix",
+    "beat_id": "4.01",
+    "narration_zh": "回到七词提示。同时采样两个答案，两张表先指向同样的两块，提示的键值只存一份。",
+    "subtitle_zh": "两张表共享七词前缀",
+    "visual_action": "快照放大回到 $(7,4),(1,3)$；左栏分成 A1、A2，中栏把表复制成上下两份，右栏实体保持两块。紫色引用角标同步由一变二。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_shared_prefix",
+    "beat_id": "4.02",
+    "narration_zh": "两条分支都能读同一份键值。第一条要写尾块时，块上还有两个引用，得先复制一份。",
+    "subtitle_zh": "写入共享尾块前，先复制",
+    "visual_action": "沿两条线分别送出 fathers 与 mothers 虚框，先在 $P_1$ 空槽前停住；闪亮引用数 $2$。复制整块轮廓及三个已填槽至 $P_3$，保留 $P_7$ 原位。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_shared_prefix",
+    "beat_id": "4.03",
+    "narration_zh": "第一条分支改指三号块，第二条留在一号块。现在各写各的末格，最前面的四个词仍由两条分支共读。",
+    "subtitle_zh": "两份尾块，一份完整首块",
+    "visual_action": "A1 第二行箭头 Transform 到 $P_3$；$P_1,P_3$ 各标 $1$，A1 的 fathers 写入三号块，随后 A2 的 mothers 写入一号块；两表的已填格数各随写入变四。$P_7$ 标 $2$；下沿显 $3\\times4=12$ 对照独占时 $4\\times4=16$，标「示例」。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_shared_prefix",
+    "beat_id": "4.04",
+    "narration_zh": "束搜索也能共享候选序列的共同历史。跨请求复用固定的系统提示时，同样可以让多张表指向已有的前缀块。",
+    "subtitle_zh": "共享边界随共同前缀而定",
+    "visual_action": "保留首块，尾部分歧画成 Beam search 树；剪去一枝并将独占块引用减至零。再将同一首块框成 Shared prefix，左端换为两张请求表，共指该框；两个机制类比沿用七词示例，不标作原图复刻。 切换前留存双分支快照供下幕复用。",
+    "pause_after_sec": 0.65
+  },
+  {
+    "scene_id": "scene_05_serving_rate",
+    "beat_id": "5.01",
+    "narration_zh": "回到服务端。省下的块可以留给等待中的请求，同一轮就能同时推进更多序列。",
+    "subtitle_zh": "空闲块可接纳等待请求",
+    "visual_action": "用上幕保留的双分支快照恢复三个实体块，旁边以虚线框出独占方案多需的第四块。将仅需一块的等待请求连到空位，批次括线随之延伸。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_serving_rate",
+    "beat_id": "5.02",
+    "narration_zh": "在共享对话数据上，这款一百三十亿参数模型平均每批的请求数，是按最大长度预留时的四点三倍。",
+    "subtitle_zh": "ShareGPT：平均批量为 Orca (Max) 的 4.3 倍",
+    "visual_action": "示例框缩入左页；右页另起实测坐标，从零画两条等高横柱，基线 Orca (Max) 为 $1$，vLLM 为 $4.3$，标 OPT-13B、ShareGPT、Fig. 13a；长度按同一线性比例。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_serving_rate",
+    "beat_id": "5.03",
+    "narration_zh": "按每个输出词元折算延迟。在延迟相近时，三个模型能承受的请求率分别落在基线的一点七到二点七倍之间。",
+    "subtitle_zh": "相近延迟：请求率为 Oracle 的 1.7–2.7 倍",
+    "visual_action": "清除批量坐标，右页重建请求率比值轴；Orca (Oracle) 处钉 $1$，以端点括线标 $1.7$ 至 $2.7$，角标 Fig. 12、ShareGPT、三种模型；轴旁短标「归一化延迟相近」；区间跨模型，不从示例推导。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_serving_rate",
+    "beat_id": "5.04",
+    "narration_zh": "分页让更多序列并排前进，一条序列内部仍要逐词解码。下一集看推测解码，怎样先提出一串候选，再让目标模型一起验证。",
+    "subtitle_zh": "EP07 · Speculative Decoding",
+    "visual_action": "由左侧七词前缀拉出水平时间轴，单个实心输出后接一串空心候选；括线一次罩住候选，前段落墨，首个拒绝处截断，补入一个修正采样点。实测轴淡出，留 EP07 与 Speculative Decoding。",
+    "pause_after_sec": 0.65
+  }
+]

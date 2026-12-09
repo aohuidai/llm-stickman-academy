@@ -1,0 +1,164 @@
+{
+  "paper": {
+    "title": "Fast Inference from Transformers via Speculative Decoding",
+    "authors": [
+      "Yaniv Leviathan",
+      "Matan Kalman",
+      "Yossi Matias"
+    ],
+    "citation": "ICML 2023 · arXiv:2211.17192v2",
+    "source_root": "../papers/2211.17192",
+    "sources": [
+      "src/main.tex",
+      "paper_text.txt",
+      "src/figure1.png"
+    ]
+  },
+  "running_example": {
+    "source": "Figure 1, p.2；正文 §1 与 src/figure1.png 首行",
+    "task": "lm1b 无条件语言建模；GPT-like Transformer decoder",
+    "target_parameters": "97M",
+    "draft_parameters": "6M",
+    "vocabulary": "8k tokens",
+    "trace": {
+      "prefix": [
+        "[START]",
+        "japan",
+        "'",
+        "s",
+        "benchmark"
+      ],
+      "accepted": [
+        "japan",
+        "'",
+        "s",
+        "benchmark"
+      ],
+      "rejected": "bond",
+      "correction": "n",
+      "next_word_completed": "nikkei",
+      "first_iteration_outputs": 5,
+      "whole_sentence_tokens": 38,
+      "serial_target_calls": 9
+    },
+    "reading": "词元 n 是后续 nikkei 的起始片段。38/9 计量每轮产出，不能由此换算实测墙钟倍率。"
+  },
+  "symbols": {
+    "p": "目标模型在给定前缀下的采样分布",
+    "q": "草稿模型在相同前缀下的采样分布",
+    "gamma": "一轮候选长度",
+    "V": "共享词表大小；验证输出有 gamma+1 行、V 列",
+    "beta": "给定前缀时接受草稿的总概率，等于各词 min(p,q) 之和",
+    "alpha": "跨前缀平均 E[beta]",
+    "c": "Definition 3.7，单步草稿与目标耗时之比"
+  },
+  "algorithm_1": [
+    "固定 prefix；对 i=1,…,γ，从 q_i=M_q(prefix,x_<i) 逐位抽 x_i。",
+    "并行前向计算 p_i=M_p(prefix,x_<i)，i=1,…,γ+1。",
+    "各候选独立抽 r_i~U(0,1)。依序取首个 r_i>p_i(x_i)/q_i(x_i) 的位置 k，保留此前 n=k−1 个；全过则 n=γ。",
+    "若 n<γ，在第 n+1 行从 norm(max(0,p−q)) 补抽 t，废弃后续草稿；全过则 t~p_{γ+1}。返回 prefix 拼接已接受候选及 t。"
+  ],
+  "equations": [
+    [
+      "§2.3 / Appendix A.1，无独立式号",
+      "a(x)=min(1,p(x)/q(x)); p'(x)=norm(max(0,p(x)-q(x)))"
+    ],
+    [
+      "Theorem 3.5 及其证明",
+      "β=1−D_LK(p,q)=Σ_x min(p(x),q(x))"
+    ],
+    [
+      "Corollary 3.6",
+      "α=E_prefix[β]=E_prefix[Σ_x min(p(x),q(x))]=1−E_prefix[D_LK(p,q)]"
+    ],
+    [
+      "Appendix A.1，无独立式号",
+      "m(x)=min(p(x),q(x)); P(X=x)=m(x)+(1−β)p'(x)=p(x)"
+    ],
+    [
+      "Equation (1), Figure 2",
+      "E(# generated tokens)=(1−α^(γ+1))/(1−α)"
+    ],
+    [
+      "Theorem 3.8",
+      "S=(1−α^(γ+1))/((1−α)(γc+1))"
+    ]
+  ],
+  "conditions": [
+    "q(x)=0 的候选不会从草稿抽出，其目标质量由残差承担。β=1 时无需补抽。",
+    "所有前缀的单步等价经概率链式法则得到序列等价。此证明无需独立同分布假设。",
+    "式 (1) 假设各步 β 独立同分布。α=1 时按有限和取 γ+1。定理 3.8 另假定并发算力足够、并行验证耗时等于单步、生成足够长。"
+  ],
+  "empirical": [
+    {
+      "source": "Table 3, §4.2",
+      "target": "GPT-like (97M)",
+      "draft": "GPT-like (6M)",
+      "temp": 1,
+      "alpha": 0.89
+    },
+    {
+      "source": "Table 2, §4.1；墙钟实测参照",
+      "task": "WMT EnDe",
+      "target": "T5-XXL (11B)",
+      "draft": "T5-small (77M)",
+      "hardware": "single TPU-v4",
+      "batch": 1,
+      "temp": 1,
+      "gamma": 7,
+      "alpha": 0.62,
+      "speedup": "2.6X"
+    }
+  ],
+  "example": {
+    "label": "示例",
+    "scope": "Figure 1 的同一前缀处另设四词教学词表，概率与随机数均为构造值。",
+    "tokens": [
+      "bond",
+      "n",
+      "index",
+      "rate"
+    ],
+    "q": [
+      "0.40",
+      "0.20",
+      "0.20",
+      "0.20"
+    ],
+    "p": [
+      "0.20",
+      "0.35",
+      "0.25",
+      "0.20"
+    ],
+    "a": [
+      "0.50",
+      "1.00",
+      "1.00",
+      "1.00"
+    ],
+    "m": [
+      "0.20",
+      "0.20",
+      "0.20",
+      "0.20"
+    ],
+    "beta": "0.80",
+    "d": [
+      "0.00",
+      "0.15",
+      "0.05",
+      "0.00"
+    ],
+    "reject_probability": "0.20",
+    "p_prime": [
+      "0.00",
+      "0.75",
+      "0.25",
+      "0.00"
+    ],
+    "uniform_accept": "0.70",
+    "uniform_correction": "0.60",
+    "outcome": "bond 拒绝；按上述词序的残差累积分布抽到 n。"
+  }
+}

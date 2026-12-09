@@ -1,0 +1,47 @@
+{
+  "ep_code": "EP 06",
+  "slug": "ep06-paged-attention",
+  "title_zh": "PagedAttention 如何管理 KV 缓存",
+  "subtitle_zh": "从连续分配到块表映射与写时复制",
+  "paper_tag": "EP 06  ·  PAGEDATTENTION (KWON ET AL., SOSP 2023)",
+  "series_tag": "LLM Visual Academy · 暖白学术数形结合系列",
+  "arxiv_id": "2309.06180",
+  "scenes": [
+    {
+      "scene_id": "scene_01_contiguous_cache",
+      "file": "scene_01_contiguous_cache.py",
+      "class_name": "Scene01ContiguousCache"
+    },
+    {
+      "scene_id": "scene_02_block_table",
+      "file": "scene_02_block_table.py",
+      "class_name": "Scene02BlockTable"
+    },
+    {
+      "scene_id": "scene_03_on_demand",
+      "file": "scene_03_on_demand.py",
+      "class_name": "Scene03OnDemand"
+    },
+    {
+      "scene_id": "scene_04_shared_prefix",
+      "file": "scene_04_shared_prefix.py",
+      "class_name": "Scene04SharedPrefix"
+    },
+    {
+      "scene_id": "scene_05_serving_rate",
+      "file": "scene_05_serving_rate.py",
+      "class_name": "Scene05ServingRate"
+    }
+  ],
+  "thumbnail_time_sec": 12,
+  "gif_clips": [
+    {
+      "start": 8,
+      "duration": 3.5
+    },
+    {
+      "start": 98,
+      "duration": 4.2
+    }
+  ]
+}

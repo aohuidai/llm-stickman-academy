@@ -1,0 +1,47 @@
+{
+  "ep_code": "EP 07",
+  "slug": "ep07-speculative-decoding",
+  "title_zh": "投机解码如何保持目标分布",
+  "subtitle_zh": "从并行验证到首拒后的残差采样",
+  "paper_tag": "LEVIATHAN ET AL. (ICML 2023) · SPECULATIVE DECODING",
+  "series_tag": "LLM Visual Academy · 暖白学术数形结合系列",
+  "arxiv_id": "2211.17192",
+  "scenes": [
+    {
+      "scene_id": "scene_01_memory_wall",
+      "file": "scene_01_memory_wall.py",
+      "class_name": "Scene01MemoryWall"
+    },
+    {
+      "scene_id": "scene_02_draft_verification",
+      "file": "scene_02_draft_verification.py",
+      "class_name": "Scene02DraftVerification"
+    },
+    {
+      "scene_id": "scene_03_residual_sampling",
+      "file": "scene_03_residual_sampling.py",
+      "class_name": "Scene03ResidualSampling"
+    },
+    {
+      "scene_id": "scene_04_distribution_proof",
+      "file": "scene_04_distribution_proof.py",
+      "class_name": "Scene04DistributionProof"
+    },
+    {
+      "scene_id": "scene_05_expected_speedup",
+      "file": "scene_05_expected_speedup.py",
+      "class_name": "Scene05ExpectedSpeedup"
+    }
+  ],
+  "thumbnail_time_sec": 12,
+  "gif_clips": [
+    {
+      "start": 8,
+      "duration": 3.5
+    },
+    {
+      "start": 98,
+      "duration": 4.2
+    }
+  ]
+}

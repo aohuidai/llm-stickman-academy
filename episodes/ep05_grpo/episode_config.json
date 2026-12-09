@@ -1,0 +1,47 @@
+{
+  "ep_code": "EP 05",
+  "slug": "ep05-grpo",
+  "title_zh": "从 PPO 到 GRPO：用组内奖励估计优势",
+  "subtitle_zh": "同题采样、优势标准化与参考策略约束",
+  "paper_tag": "EP 05  ·  DEEPSEEKMATH (SHAO ET AL., 2024)",
+  "series_tag": "LLM Visual Academy · 暖白学术数形结合系列",
+  "arxiv_id": "2402.03300",
+  "scenes": [
+    {
+      "scene_id": "scene_01_figure_four",
+      "file": "scene_01_figure_four.py",
+      "class_name": "Scene01FigureFour"
+    },
+    {
+      "scene_id": "scene_02_prefix_value",
+      "file": "scene_02_prefix_value.py",
+      "class_name": "Scene02PrefixValue"
+    },
+    {
+      "scene_id": "scene_03_group_advantage",
+      "file": "scene_03_group_advantage.py",
+      "class_name": "Scene03GroupAdvantage"
+    },
+    {
+      "scene_id": "scene_04_clipped_objective",
+      "file": "scene_04_clipped_objective.py",
+      "class_name": "Scene04ClippedObjective"
+    },
+    {
+      "scene_id": "scene_05_step_credit",
+      "file": "scene_05_step_credit.py",
+      "class_name": "Scene05StepCredit"
+    }
+  ],
+  "thumbnail_time_sec": 12,
+  "gif_clips": [
+    {
+      "start": 8,
+      "duration": 3.5
+    },
+    {
+      "start": 98,
+      "duration": 4.2
+    }
+  ]
+}

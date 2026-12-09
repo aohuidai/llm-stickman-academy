@@ -1,0 +1,122 @@
+{
+  "paper": {
+    "title": "Efficient Memory Management for Large Language Model Serving with PagedAttention",
+    "citation": "Kwon et al., SOSP 2023 · arXiv:2309.06180v1",
+    "source_root": "../papers/2309.06180",
+    "sources": [
+      "src/main.tex",
+      "src/intro.tex",
+      "paper_text.txt §§2–4, 6.1–6.3",
+      "src/eval.tex",
+      "src/figures/parallel-decoding.pdf",
+      "paper.pdf"
+    ]
+  },
+  "symbols": {
+    "i": "当前位置（公式从 1 起算，图的地址从 0 起算）",
+    "d": "单头公式中查询与键向量的维度；5120 是 OPT-13B 跨头的隐藏宽度。",
+    "B": "每块可存的 token 数",
+    "K_j": "以各位置键向量为列的块",
+    "V_j": "以各位置值向量为列的块",
+    "A_ij": "第 i 个查询在第 j 块上的一行权重"
+  },
+  "equations": {
+    "(1)": "P(x)=P(x_1)\\cdot P(x_2\\mid x_1)\\cdots P(x_n\\mid x_1,\\ldots,x_{n-1})",
+    "(2)": "q_i=W_qx_i,\\quad k_i=W_kx_i,\\quad v_i=W_vx_i",
+    "(3)": "a_{ij}=\\frac{\\exp(q_i^\\top k_j/\\sqrt d)}{\\sum_{t=1}^{i}\\exp(q_i^\\top k_t/\\sqrt d)},\\quad o_i=\\sum_{j=1}^{i}a_{ij}v_j",
+    "(4)_printed": "A_{ij}=\\frac{\\exp(q_i^\\top K_j/\\sqrt d)}{\\sum_{t=1}^{\\lceil i/B\\rceil}\\exp(q_i^\\top K_t\\mathbf{1}/\\sqrt d)},\\quad o_i=\\sum_{j=1}^{\\lceil i/B\\rceil}V_j A_{ij}^\\top",
+    "(4)_reading": "v1 印刷式把全一向量写在指数内。按式 (3) 展开，实际分母为所有有效位置各自取指数后再求和，尾块空槽不参与；画面只印输出等式。",
+    "(4)_normalizer": "Z_i=\\sum_{t=1}^{\\lceil i/B\\rceil}\\sum_{r=1}^{\\min(B,i-(t-1)B)}\\exp(q_i^\\top k_{(t-1)B+r}/\\sqrt d)"
+  },
+  "table_1": {
+    "model": "OPT-13B",
+    "gpu": "1 × A100, 40 GB",
+    "parameter_size": "26 GB",
+    "kv_memory": "12 GB",
+    "max_slots": "15.7K",
+    "per_token": "§3: 2 × 5120 × 40 × 2 bytes = 819200 bytes = 800 KiB（论文写作 800 KB）；2048 tokens 时原文约 1.6 GB。"
+  },
+  "figures": {
+    "2": "§6.2 平均 KV cache usage。Token states 占比：Orca (Max) 20.4%、(Pow2) 26.8%、(Oracle) 38.2%、vLLM 96.3%。",
+    "3": "已写至最终长度之间是为后续生成的预留，最终长度至预分配上限是内部碎片，分配段间难以复用的空间是外部碎片。",
+    "4": "调度器、块分配器、块表与 GPU workers 的系统总览。",
+    "5": "forth 的查询分别读取不连续的键值块。",
+    "6": "单请求块表的地址翻译与增量更新。",
+    "7": "两个请求的 KV 块同时驻留。",
+    "8": "两个采样分支共享块；A1 写时复制。",
+    "9": "束搜索中多条候选共享提示和已生成的共同历史。",
+    "10": "机器翻译共享提示；系统提示为同机制应用。",
+    "12": "基本采样，ShareGPT，不同模型、相近 normalized latency 下 vLLM 可承受请求率为 Orca (Oracle) 的 1.7–2.7 倍。指标为逐请求端到端延迟除以输出长度后取平均。",
+    "13": "ShareGPT，OPT-13B：vLLM 平均并批请求数为 Orca (Oracle) 的 2.2 倍、Orca (Max) 的 4.3 倍。"
+  },
+  "running_example": {
+    "source": "Fig. 6、8 同一 Request A，按图中 token 划分",
+    "prompt": "Four score and seven years ago our",
+    "block_size": 4,
+    "table_columns": [
+      "physical",
+      "filled"
+    ],
+    "prefill": [
+      [
+        7,
+        4
+      ],
+      [
+        1,
+        3
+      ]
+    ],
+    "after_fathers": [
+      [
+        7,
+        4
+      ],
+      [
+        1,
+        4
+      ]
+    ],
+    "after_brought": [
+      [
+        7,
+        4
+      ],
+      [
+        1,
+        4
+      ],
+      [
+        3,
+        1
+      ]
+    ],
+    "fork": "回到 prefill；A1、A2 的 P7、P1 引用数均为 2。复制 P1 到新 P3，A1 改指 P3 写 fathers，A2 向独占 P1 写 mothers；P7 仍有两个引用。"
+  },
+  "algorithm": [
+    "按本轮调度的有效序列分配所需固定块；预填充计算提示 KV 及首个输出。",
+    "追加先检查尾块余量；已满才申请新块并更新块表。",
+    "译出逻辑块的物理号，保留块内偏移；内核读各有效位置并按全序列权重汇总值。",
+    "分支继承块表并增加引用；写共享尾块前复制、改表、减旧引用，再写入私有槽。",
+    "请求结束或候选淘汰后释放引用，计数归零的块回到空闲池。"
+  ],
+  "derived_example": {
+    "label": "示例",
+    "offset": "divmod(6,4) = (1,2)",
+    "physical_capacity": [
+      8,
+      8,
+      12
+    ],
+    "tail_free": [
+      1,
+      0,
+      3
+    ],
+    "nine_token_occupancy": "75.00%",
+    "fork_slots_shared": 12,
+    "fork_slots_private": 16,
+    "fork_slot_reduction": "25.00%",
+    "scope": "由图中状态推算，单次快照；Fig. 2、12、13 的数据来自工作负载测量。"
+  }
+}

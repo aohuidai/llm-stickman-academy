@@ -1,0 +1,162 @@
+[
+  {
+    "scene_id": "scene_01_figure_four",
+    "beat_id": "1.01",
+    "narration_zh": "珍妮的鸭每天产十六枚蛋。早餐吃三枚，烤松饼用四枚，余下每枚卖两美元。她每天能卖多少钱？",
+    "subtitle_zh": "余下的蛋每枚卖两美元",
+    "visual_action": "蓝框 q 内依次落下十六个圆；划出三枚、四枚，余下九枚移成一行。右列九个点各向下连两格，收成金额 18。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_figure_four",
+    "beat_id": "1.02",
+    "narration_zh": "策略模型沿前缀逐个选词，写出算式。奖励模型读完整条回答，给这次解题打分。",
+    "subtitle_zh": "奖励模型读完回答再打分",
+    "visual_action": "Transform 九枚圆为第一行的算式 16-3-4=9，再接 9×2=18。算式缩为输出带；蓝色 Policy Model 连到输出带，再分线至 Reward Model 与 Reference Model。",
+    "pause_after_sec": 0.4
+  },
+  {
+    "scene_id": "scene_01_figure_four",
+    "beat_id": "1.03",
+    "narration_zh": "论文图四的上半幅还有两条线。参考模型提供比较概率，价值模型逐个前缀估计后续得分。",
+    "subtitle_zh": "价值模型逐个前缀估分",
+    "visual_action": "按 Fig. 4 重绘 PPO 上栏；金色奖励线与参考策略的 KL 线汇入 r，紫色 Value Model 逐格输出 v，两线接 GAE，优势箭头回到策略。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_01_figure_four",
+    "beat_id": "1.04",
+    "narration_zh": "下半幅从同一道题分出多条回答。价值模型退场，这组回答的平均分接过基线的工作。",
+    "subtitle_zh": "同题多次采样，组分提供基线",
+    "visual_action": "将 PPO 收为左栏四个角色的轮廓，保留 Value→GAE 支路。右栏从 q 经旧策略扇出四行，四个奖励汇入组均值线。参考线绕开均值线接目标。",
+    "pause_after_sec": 0.65
+  },
+  {
+    "scene_id": "scene_02_prefix_value",
+    "beat_id": "2.01",
+    "narration_zh": "为什么拿掉价值模型？它通常跟策略模型规模相近，两套可训练参数都需要显存。",
+    "subtitle_zh": "两套规模相近的可训练参数",
+    "visual_action": "保留左栏 PPO；把 Policy Model 与 Value Model 的框 Transform 成两块等宽参数阵列，加近似号。右区四条回答淡至细轮廓。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_prefix_value",
+    "beat_id": "2.02",
+    "narration_zh": "再看估分本身。写到剩九枚时，下一步可能乘二，也可能把单价加上去。相同前缀通往两个不同结局。",
+    "subtitle_zh": "同一前缀，两个结局",
+    "visual_action": "Transform 参数网格为前缀格；第一、四行共享的 16-3-4=9 对齐。画两条分叉边，端点分别写 9×2=18、9+2=11。",
+    "pause_after_sec": 0.4
+  },
+  {
+    "scene_id": "scene_02_prefix_value",
+    "beat_id": "2.03",
+    "narration_zh": "如果只核对最终金额，十八得一分，十一得零分。在分叉之前，价值网络估计的是按策略继续生成时，预期能得到多少分。",
+    "subtitle_zh": "前缀价值取决于后续策略",
+    "visual_action": "保留两条已画分支，省略号表示其他续写。两端亮出 1、0，箭头沿分支回到共享前缀；根节点显 Vψ(s)≈Eπ[R末∣s]，角签「仅末奖」。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_02_prefix_value",
+    "beat_id": "2.04",
+    "narration_zh": "末尾一次判分，很难教准沿途每个位置。只用同题回答，能算出什么？",
+    "subtitle_zh": "末尾有分，沿途仍需估计",
+    "visual_action": "空心点沿两个前缀排开，仅末端奖点着色；由末向前扫过虚线，Transform 两端点为右区四行的首尾两个槽。",
+    "pause_after_sec": 0.65
+  },
+  {
+    "scene_id": "scene_03_group_advantage",
+    "beat_id": "3.01",
+    "narration_zh": "旧策略对这道题采四次。前两条先扣掉自用的蛋，再算收入，都得到十八；第三条漏扣四枚，第四条错用了加法。",
+    "subtitle_zh": "四条回答，两条得到十八",
+    "visual_action": "四行逐笔显 16-3-4=9→9×2=18、3+4=7→(16-7)×2=18、16-3=13→13×2=26、16-3-4=9→9+2=11。右列判分。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_group_advantage",
+    "beat_id": "3.02",
+    "narration_zh": "按答案对错给一分或零分。这组分数的平均值是零点五。把每个分数减去均值，四个端点就落在零线两边。",
+    "subtitle_zh": "四个分数共用一条均值线",
+    "visual_action": "保持四行顺序，把奖点投到 0 至 1 的水平尺上，0.50 处画竖线。以均值线为共同起点向四个奖点画有向条，两条向右、两条向左，端点标 +0.50、+0.50、−0.50、−0.50。",
+    "pause_after_sec": 0.4
+  },
+  {
+    "scene_id": "scene_03_group_advantage",
+    "beat_id": "3.03",
+    "narration_zh": "再除以组内标准差。这里用总体标准差，也是零点五。两条正确回答的优势都是正一，两条错误回答都是负一。",
+    "subtitle_zh": "除以标准差，得到正一和负一",
+    "visual_action": "以零线为锚 Transform 刻度；下带呈 σ=√[(4×0.50²)/4]=0.50 与 Â=(r−μ)/σ，四个端点同步改标 +1、+1、−1、−1。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_03_group_advantage",
+    "beat_id": "3.04",
+    "narration_zh": "结果监督把优势送回整行。正值推动所选词元的概率上升，负值推动它下降。",
+    "subtitle_zh": "把每行的优势送回该行各词元",
+    "visual_action": "将末格优势 TransformFromCopy 回铺各行，正值用实心上箭头，负值用空心下箭头；框住第一、四行分叉后各自选中的运算符。",
+    "pause_after_sec": 0.65
+  },
+  {
+    "scene_id": "scene_04_clipped_objective",
+    "beat_id": "4.01",
+    "narration_zh": "这些回答来自旧策略。更新时，用当前策略选中那个词元的概率除以旧概率，衡量它在同一前缀下变得多常见。",
+    "subtitle_zh": "当前概率除以采样时的旧概率",
+    "visual_action": "Transform 第一行乘号选点至左区概率尺；两点标 0.40→0.52。右区横轴 ρ，新旧比 1.30 的虚线落向目标曲线。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_clipped_objective",
+    "beat_id": "4.02",
+    "narration_zh": "先看正优势。假设裁剪幅度是两成，概率比到了一点三，原项和裁剪项取小，目标就停在一点二的平台上。",
+    "subtitle_zh": "正优势的上侧出现平台",
+    "visual_action": "右区画 min(ρ,clip(ρ,0.8,1.2))，实线沿斜率一至 1.20 后转平。虚线交点由 (1.30,1.30) 竖降至 (1.30,1.20)。",
+    "pause_after_sec": 0.4
+  },
+  {
+    "scene_id": "scene_04_clipped_objective",
+    "beat_id": "4.03",
+    "narration_zh": "负优势的平台在另一侧。裁剪限制继续改善的收益。参考策略则用来衡量当前分布偏离了多少。",
+    "subtitle_zh": "负优势的平台在下界以左",
+    "visual_action": "Transform 曲线为 min(−ρ,−clip(ρ,0.8,1.2))；第四行加号从 0.40 到 0.28，点落 (0.70,−0.80)。旧策略尺淡出，参考线入场。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_04_clipped_objective",
+    "beat_id": "4.04",
+    "narration_zh": "参考概率除以当前概率，记作一个比值。减去它的自然对数，再减一。按当前策略取平均，就得到当前策略相对参考策略的散度。",
+    "subtitle_zh": "散度项直接进入优化目标",
+    "visual_action": "退掉裁剪坐标轴，另起 u=πref/πθ 的正半轴，画 u−log u−1，相切于 (1,0)。显示按当前分布取期望的符号，再将单词元估计缩为紫色扣项，与裁剪项并列。行内取均值后四行再取均值。末帧恢复四行轮廓，点亮第四行。",
+    "pause_after_sec": 0.65
+  },
+  {
+    "scene_id": "scene_05_step_credit",
+    "beat_id": "5.01",
+    "narration_zh": "回到那条算出十一的回答。只看结果，连扣掉七枚蛋这一步也收到负优势。要区分哪一步出了错，可以在每一步末尾打分。",
+    "subtitle_zh": "算对余量，也可能算错收入",
+    "visual_action": "Transform 第四行的两个负箭头为步骤括号，第一括号围 16-3-4=9，第二括号围 9+2=11；各放一个奖点 1、0。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_step_credit",
+    "beat_id": "5.02",
+    "narration_zh": "先把同组所有步骤的分数一起标准化。对某个词元，从它所在位置往后，把尚未经过的步骤终点分数加起来。",
+    "subtitle_zh": "每个词元累加当前及后续步骤分",
+    "visual_action": "在固定的四行两列写入步骤分 [[1,1],[1,1],[0,0],[1,0]]。一个框圈住八格，显 μ=5/8；原位换成标准分（1→+0.77，0→−1.29）。只高亮第四行，括号从两格收至末格。",
+    "pause_after_sec": 0.4
+  },
+  {
+    "scene_id": "scene_05_step_credit",
+    "beat_id": "5.03",
+    "narration_zh": "第一段加两项，第二段只取末项。回到论文实测，七十亿参数模型在竞赛数学题集上，无工具准确率为百分之五十一点七。",
+    "subtitle_zh": "MATH 无工具准确率为 51.7%",
+    "visual_action": "第四行两段显 −0.52、−1.29。缩至左区，右区以 Table 5 为题签，DeepSeekMath-RL 7B 下只排 MATH 与 51.7%；表框和示例框间留白。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_05_step_credit",
+    "beat_id": "5.04",
+    "narration_zh": "回到采样时的四条分支。生成每个新词元，都要读取前缀的键和值。回答长短不同，下一集看分页注意力怎样给这些缓存分配显存。",
+    "subtitle_zh": "下一集，给键值缓存分页",
+    "visual_action": "Transform 四行步骤框为四条 KV 格带，保留题目根节点；将各带按固定格数分块，连向右侧离散物理页，停在 PagedAttention。",
+    "pause_after_sec": 0.65
+  }
+]
