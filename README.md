@@ -149,6 +149,16 @@ llm-stickman-academy/
 
 🎬 **完整成片下载 / 在线观看**：[GitHub Release `v0.6-ep06-paged-attention`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v0.6-ep06-paged-attention)
 
+### Season 2 · EP07 · DeepSeek MLA（多头潜在注意力显存压缩）
+
+[![出差要带一整柜衣服吗？](previews/ep07_deepseek_mla/thumbnail.png)](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v0.7-ep07-deepseek-mla)
+
+![键上投影吸收进查询投影的白板演示](previews/ep07_deepseek_mla/preview.gif)
+
+[分镜总览](previews/ep07_deepseek_mla/contact-sheet.png) · [中文脚本](episodes/ep07_deepseek_mla/script.md) · [字幕](episodes/ep07_deepseek_mla/ep07-deepseek-mla.srt) · [发布资料](episodes/ep07_deepseek_mla/publishing-kit.md) · [质量报告](episodes/ep07_deepseek_mla/qa-report.json)
+
+🎬 **完整成片下载 / 在线观看**：[GitHub Release `v0.7-ep07-deepseek-mla`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v0.7-ep07-deepseek-mla)
+
 ## ⚙️ 技术栈与致谢
 
 - 导演方法论与 B 模式授权音频库：[`kaomei/stickman-video-director`](https://github.com/kaomei/stickman-video-director)（技能代码采用 MIT License）

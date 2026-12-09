@@ -1,0 +1,2440 @@
+{
+  "sha256": "1b111d50a4ca72b04f27610ae85c81e51ec5a8d562408cfd4175b6fde334688b",
+  "streams": [
+    {
+      "index": 0,
+      "codec_name": "h264",
+      "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+      "profile": "High",
+      "codec_type": "video",
+      "codec_tag_string": "avc1",
+      "codec_tag": "0x31637661",
+      "width": 1280,
+      "height": 720,
+      "coded_width": 1280,
+      "coded_height": 720,
+      "closed_captions": 0,
+      "film_grain": 0,
+      "has_b_frames": 2,
+      "pix_fmt": "yuv420p",
+      "level": 31,
+      "chroma_location": "left",
+      "field_order": "progressive",
+      "refs": 1,
+      "is_avc": "true",
+      "nal_length_size": "4",
+      "id": "0x1",
+      "r_frame_rate": "24/1",
+      "avg_frame_rate": "24/1",
+      "time_base": "1/12288",
+      "start_pts": 0,
+      "start_time": "0.000000",
+      "duration_ts": 2209280,
+      "duration": "179.791667",
+      "bit_rate": "61255",
+      "bits_per_raw_sample": "8",
+      "nb_frames": "4315",
+      "extradata_size": 46,
+      "disposition": {
+        "default": 1,
+        "dub": 0,
+        "original": 0,
+        "comment": 0,
+        "lyrics": 0,
+        "karaoke": 0,
+        "forced": 0,
+        "hearing_impaired": 0,
+        "visual_impaired": 0,
+        "clean_effects": 0,
+        "attached_pic": 0,
+        "timed_thumbnails": 0,
+        "non_diegetic": 0,
+        "captions": 0,
+        "descriptions": 0,
+        "metadata": 0,
+        "dependent": 0,
+        "still_image": 0
+      },
+      "tags": {
+        "language": "und",
+        "handler_name": "VideoHandler",
+        "vendor_id": "[0][0][0][0]",
+        "encoder": "Lavc60.31.102 libx264"
+      }
+    },
+    {
+      "index": 1,
+      "codec_name": "aac",
+      "codec_long_name": "AAC (Advanced Audio Coding)",
+      "profile": "LC",
+      "codec_type": "audio",
+      "codec_tag_string": "mp4a",
+      "codec_tag": "0x6134706d",
+      "sample_fmt": "fltp",
+      "sample_rate": "48000",
+      "channels": 2,
+      "channel_layout": "stereo",
+      "bits_per_sample": 0,
+      "initial_padding": 0,
+      "id": "0x2",
+      "r_frame_rate": "0/0",
+      "avg_frame_rate": "0/0",
+      "time_base": "1/48000",
+      "start_pts": 0,
+      "start_time": "0.000000",
+      "duration_ts": 8629968,
+      "duration": "179.791000",
+      "bit_rate": "164637",
+      "nb_frames": "8429",
+      "extradata_size": 5,
+      "disposition": {
+        "default": 1,
+        "dub": 0,
+        "original": 0,
+        "comment": 0,
+        "lyrics": 0,
+        "karaoke": 0,
+        "forced": 0,
+        "hearing_impaired": 0,
+        "visual_impaired": 0,
+        "clean_effects": 0,
+        "attached_pic": 0,
+        "timed_thumbnails": 0,
+        "non_diegetic": 0,
+        "captions": 0,
+        "descriptions": 0,
+        "metadata": 0,
+        "dependent": 0,
+        "still_image": 0
+      },
+      "tags": {
+        "language": "und",
+        "handler_name": "SoundHandler",
+        "vendor_id": "[0][0][0][0]"
+      }
+    }
+  ],
+  "duration_seconds": 179.79166666666666,
+  "frames_decoded": 4315,
+  "audio": {
+    "integrated_lufs": -16.5,
+    "true_peak_dbtp": -1.9
+  },
+  "caption_checks": [
+    {
+      "text": "明早出差，你会把整个衣柜搬上火车吗？",
+      "start": 0.1,
+      "end": 4.0625,
+      "bbox": [
+        352,
+        657,
+        928,
+        689
+      ],
+      "worst_mask_iou": 0.9485,
+      "frames_seen": 95
+    },
+    {
+      "text": "多头注意力生成下一个词时，倒真有点像这样。",
+      "start": 4.0625,
+      "end": 8.525,
+      "bbox": [
+        304,
+        657,
+        976,
+        689
+      ],
+      "worst_mask_iou": 0.945,
+      "frames_seen": 107
+    },
+    {
+      "text": "每来一个词元，每一层都要留下各个头的键和值。",
+      "start": 8.525,
+      "end": 12.875,
+      "bbox": [
+        288,
+        657,
+        992,
+        690
+      ],
+      "worst_mask_iou": 0.9472,
+      "frames_seen": 104
+    },
+    {
+      "text": "下次提问，用键找线索，再按相关程度取回值。",
+      "start": 12.875,
+      "end": 17.775,
+      "bbox": [
+        304,
+        658,
+        976,
+        689
+      ],
+      "worst_mask_iou": 0.9424,
+      "frames_seen": 118
+    },
+    {
+      "text": "对话越长，旧行李越多，每走一步还得再翻一遍。",
+      "start": 17.775,
+      "end": 22.5375,
+      "bbox": [
+        288,
+        658,
+        992,
+        689
+      ],
+      "worst_mask_iou": 0.9439,
+      "frames_seen": 114
+    },
+    {
+      "text": "换个打包法，让各个头共用一个真空压缩袋。",
+      "start": 22.5375,
+      "end": 26.7625,
+      "bbox": [
+        320,
+        657,
+        960,
+        689
+      ],
+      "worst_mask_iou": 0.9473,
+      "frames_seen": 102
+    },
+    {
+      "text": "这是深度求索第二代模型里的多头潜在注意力。",
+      "start": 26.7625,
+      "end": 31.1,
+      "bbox": [
+        304,
+        658,
+        976,
+        689
+      ],
+      "worst_mask_iou": 0.937,
+      "frames_seen": 104
+    },
+    {
+      "text": "来看袋里装的东西，输入是当前词元的隐藏状态。",
+      "start": 31.1,
+      "end": 35.3375,
+      "bbox": [
+        288,
+        658,
+        992,
+        689
+      ],
+      "worst_mask_iou": 0.9412,
+      "frames_seen": 102
+    },
+    {
+      "text": "一次学出来的下投影，把它变成较短的潜在向量。",
+      "start": 35.3375,
+      "end": 39.5375,
+      "bbox": [
+        288,
+        658,
+        992,
+        689
+      ],
+      "worst_mask_iou": 0.9445,
+      "frames_seen": 100
+    },
+    {
+      "text": "键和值共用这份底稿，所以叫低秩联合压缩。",
+      "start": 39.5375,
+      "end": 43.9875,
+      "bbox": [
+        320,
+        658,
+        960,
+        690
+      ],
+      "worst_mask_iou": 0.9471,
+      "frames_seen": 107
+    },
+    {
+      "text": "各个头的上投影不同，同一份底稿也能读出不同的键和值。",
+      "start": 43.9875,
+      "end": 49.1375,
+      "bbox": [
+        224,
+        657,
+        1056,
+        689
+      ],
+      "worst_mask_iou": 0.9475,
+      "frames_seen": 124
+    },
+    {
+      "text": "袋子的大小在训练时就定好了，它也限制了能表达的信息。",
+      "start": 49.1375,
+      "end": 54.175,
+      "bbox": [
+        224,
+        658,
+        1056,
+        689
+      ],
+      "worst_mask_iou": 0.9422,
+      "frames_seen": 121
+    },
+    {
+      "text": "如果每问一次都要拆开所有旧袋子，岂不是又忙回去了？",
+      "start": 54.175,
+      "end": 58.975,
+      "bbox": [
+        240,
+        658,
+        1040,
+        690
+      ],
+      "worst_mask_iou": 0.9438,
+      "frames_seen": 115
+    },
+    {
+      "text": "先看一个头，只考虑内容，新查询记作小写的扣。",
+      "start": 58.975,
+      "end": 63.3125,
+      "bbox": [
+        288,
+        657,
+        992,
+        689
+      ],
+      "worst_mask_iou": 0.9483,
+      "frames_seen": 104
+    },
+    {
+      "text": "旧词的内容键，等于键的上投影矩阵乘以旧词的底稿。",
+      "start": 63.3125,
+      "end": 68.0875,
+      "bbox": [
+        256,
+        658,
+        1024,
+        689
+      ],
+      "worst_mask_iou": 0.9446,
+      "frames_seen": 115
+    },
+    {
+      "text": "点积像一道连乘题，改变括号就能改变计算顺序。",
+      "start": 68.0875,
+      "end": 72.8625,
+      "bbox": [
+        288,
+        658,
+        992,
+        689
+      ],
+      "worst_mask_iou": 0.9406,
+      "frames_seen": 114
+    },
+    {
+      "text": "选中蓝色的键上投影，转置后拖到绿色的查询矩阵旁边。",
+      "start": 72.8625,
+      "end": 77.9875,
+      "bbox": [
+        240,
+        657,
+        1040,
+        689
+      ],
+      "worst_mask_iou": 0.9449,
+      "frames_seen": 123
+    },
+    {
+      "text": "两块合起来，就得到直接面向底稿的查询投影。",
+      "start": 77.9875,
+      "end": 82.1125,
+      "bbox": [
+        304,
+        658,
+        976,
+        689
+      ],
+      "worst_mask_iou": 0.943,
+      "frames_seen": 99
+    },
+    {
+      "text": "新查询只变换一次，就能逐个和旧袋里的向量打分。",
+      "start": 82.1125,
+      "end": 86.5125,
+      "bbox": [
+        272,
+        657,
+        1008,
+        689
+      ],
+      "worst_mask_iou": 0.9489,
+      "frames_seen": 106
+    },
+    {
+      "text": "这里的等号是精确的，整个过程无需还原完整的内容键。",
+      "start": 86.5125,
+      "end": 91.3625,
+      "bbox": [
+        240,
+        657,
+        1040,
+        689
+      ],
+      "worst_mask_iou": 0.9438,
+      "frames_seen": 116
+    },
+    {
+      "text": "值也有类似的次序，先对底稿加权求和，再做值的上投影。",
+      "start": 91.3625,
+      "end": 96.625,
+      "bbox": [
+        224,
+        658,
+        1056,
+        689
+      ],
+      "worst_mask_iou": 0.9396,
+      "frames_seen": 126
+    },
+    {
+      "text": "可是词序怎么办？普通旋转位置编码会按位置旋转键和查询。",
+      "start": 96.625,
+      "end": 102.575,
+      "bbox": [
+        208,
+        658,
+        1072,
+        690
+      ],
+      "worst_mask_iou": 0.9416,
+      "frames_seen": 143
+    },
+    {
+      "text": "两次旋转之间留下相对角度，它随两个词的位置差而变。",
+      "start": 102.575,
+      "end": 107.8,
+      "bbox": [
+        240,
+        657,
+        1040,
+        689
+      ],
+      "worst_mask_iou": 0.9445,
+      "frames_seen": 126
+    },
+    {
+      "text": "把旋转夹在连乘中间，刚才那对矩阵就不能直接合并了。",
+      "start": 107.8,
+      "end": 113.35,
+      "bbox": [
+        240,
+        658,
+        1040,
+        689
+      ],
+      "worst_mask_iou": 0.9447,
+      "frames_seen": 133
+    },
+    {
+      "text": "论文把内容和位置拆成两路，给每个旧袋子另挂一张行李签。",
+      "start": 113.35,
+      "end": 119.0875,
+      "bbox": [
+        208,
+        657,
+        1072,
+        689
+      ],
+      "worst_mask_iou": 0.9441,
+      "frames_seen": 138
+    },
+    {
+      "text": "签上是旋转后的位置键，各个头共用，每个头有自己的位置查询。",
+      "start": 119.0875,
+      "end": 124.8,
+      "bbox": [
+        176,
+        657,
+        1104,
+        689
+      ],
+      "worst_mask_iou": 0.9443,
+      "frames_seen": 137
+    },
+    {
+      "text": "把内容点积加上位置点积，再按拼接后的键维度开方缩放。",
+      "start": 124.8,
+      "end": 130.1,
+      "bbox": [
+        224,
+        658,
+        1056,
+        689
+      ],
+      "worst_mask_iou": 0.9449,
+      "frames_seen": 127
+    },
+    {
+      "text": "对可见的历史位置做归一化，才得到取值用的注意力权重。",
+      "start": 130.1,
+      "end": 135.2875,
+      "bbox": [
+        224,
+        658,
+        1056,
+        689
+      ],
+      "worst_mask_iou": 0.9406,
+      "frames_seen": 124
+    },
+    {
+      "text": "来算每层每词的缓存，普通多头要存头数乘以键和值的维度之和。",
+      "start": 135.2875,
+      "end": 141.2625,
+      "bbox": [
+        176,
+        658,
+        1104,
+        690
+      ],
+      "worst_mask_iou": 0.9434,
+      "frames_seen": 144
+    },
+    {
+      "text": "论文里的大模型只需五百一十二维底稿，加六十四维位置键。",
+      "start": 141.2625,
+      "end": 146.4,
+      "bbox": [
+        208,
+        658,
+        1072,
+        689
+      ],
+      "worst_mask_iou": 0.9307,
+      "frames_seen": 123
+    },
+    {
+      "text": "同样用十六位精度，五百七十六个数合计一千一百五十二字节。",
+      "start": 146.4,
+      "end": 151.625,
+      "bbox": [
+        192,
+        657,
+        1088,
+        689
+      ],
+      "worst_mask_iou": 0.9292,
+      "frames_seen": 125
+    },
+    {
+      "text": "序列翻倍，袋子也翻倍；省下的是每个词的缓存与读取量。",
+      "start": 151.625,
+      "end": 157.4375,
+      "bbox": [
+        224,
+        657,
+        1056,
+        689
+      ],
+      "worst_mask_iou": 0.9462,
+      "frames_seen": 140
+    },
+    {
+      "text": "临上车再查一遍，袋子留下内容底稿，行李签留下位置信息。",
+      "start": 157.4375,
+      "end": 162.75,
+      "bbox": [
+        208,
+        658,
+        1072,
+        689
+      ],
+      "worst_mask_iou": 0.9467,
+      "frames_seen": 127
+    },
+    {
+      "text": "查询这边提前接过上投影，翻旧行李时就能直接算分。",
+      "start": 162.75,
+      "end": 168.1625,
+      "bbox": [
+        256,
+        658,
+        1024,
+        689
+      ],
+      "worst_mask_iou": 0.9458,
+      "frames_seen": 130
+    },
+    {
+      "text": "实际跑多快，还要看批量、硬件和注意力算子的实现。",
+      "start": 168.1625,
+      "end": 173.4125,
+      "bbox": [
+        256,
+        658,
+        1024,
+        689
+      ],
+      "worst_mask_iou": 0.9333,
+      "frames_seen": 126
+    },
+    {
+      "text": "再看到显存账单，先问每层每个词到底留下了哪些数。",
+      "start": 173.4125,
+      "end": 178.7,
+      "bbox": [
+        256,
+        657,
+        1024,
+        689
+      ],
+      "worst_mask_iou": 0.9472,
+      "frames_seen": 127
+    }
+  ],
+  "diagram_bounds_px": [
+    106,
+    56,
+    1150,
+    561
+  ],
+  "min_paper_fraction": 0.96624,
+  "editor_drag_evidence": [
+    {
+      "owner_id": "W_UK",
+      "scene": "absorption",
+      "semantic_reason": "转置的键上投影吸收进查询投影",
+      "select_interval_seconds": [
+        72.965,
+        73.63125
+      ],
+      "motion_interval_seconds": [
+        73.63125,
+        76.96249999999999
+      ],
+      "land_interval_seconds": [
+        76.96249999999999,
+        77.5775
+      ],
+      "release_interval_seconds": [
+        77.5775,
+        77.88499999999999
+      ],
+      "source_bounds_px": [
+        117,
+        302,
+        299,
+        382
+      ],
+      "intermediate_bounds_px": [
+        364,
+        302,
+        546,
+        382
+      ],
+      "destination_bounds_px": [
+        611,
+        302,
+        793,
+        382
+      ],
+      "sample_times": [
+        72.965,
+        75.296875,
+        76.96249999999999
+      ],
+      "encoded_frame_bounds": [
+        {
+          "frame": 1749,
+          "time_seconds": 72.875,
+          "bounds_px": [
+            118,
+            303,
+            298,
+            380
+          ]
+        },
+        {
+          "frame": 1750,
+          "time_seconds": 72.91667,
+          "bounds_px": [
+            118,
+            303,
+            298,
+            380
+          ]
+        },
+        {
+          "frame": 1751,
+          "time_seconds": 72.95833,
+          "bounds_px": [
+            118,
+            303,
+            298,
+            380
+          ]
+        },
+        {
+          "frame": 1752,
+          "time_seconds": 73.0,
+          "bounds_px": [
+            118,
+            303,
+            298,
+            380
+          ]
+        },
+        {
+          "frame": 1753,
+          "time_seconds": 73.04167,
+          "bounds_px": [
+            118,
+            303,
+            298,
+            380
+          ]
+        },
+        {
+          "frame": 1754,
+          "time_seconds": 73.08333,
+          "bounds_px": [
+            118,
+            303,
+            298,
+            380
+          ]
+        },
+        {
+          "frame": 1755,
+          "time_seconds": 73.125,
+          "bounds_px": [
+            118,
+            303,
+            298,
+            380
+          ]
+        },
+        {
+          "frame": 1756,
+          "time_seconds": 73.16667,
+          "bounds_px": [
+            118,
+            303,
+            298,
+            380
+          ]
+        },
+        {
+          "frame": 1757,
+          "time_seconds": 73.20833,
+          "bounds_px": [
+            118,
+            303,
+            298,
+            380
+          ]
+        },
+        {
+          "frame": 1758,
+          "time_seconds": 73.25,
+          "bounds_px": [
+            118,
+            303,
+            298,
+            380
+          ]
+        },
+        {
+          "frame": 1759,
+          "time_seconds": 73.29167,
+          "bounds_px": [
+            118,
+            303,
+            298,
+            380
+          ]
+        },
+        {
+          "frame": 1760,
+          "time_seconds": 73.33333,
+          "bounds_px": [
+            118,
+            303,
+            298,
+            380
+          ]
+        },
+        {
+          "frame": 1761,
+          "time_seconds": 73.375,
+          "bounds_px": [
+            118,
+            303,
+            298,
+            380
+          ]
+        },
+        {
+          "frame": 1762,
+          "time_seconds": 73.41667,
+          "bounds_px": [
+            118,
+            303,
+            298,
+            380
+          ]
+        },
+        {
+          "frame": 1763,
+          "time_seconds": 73.45833,
+          "bounds_px": [
+            118,
+            303,
+            298,
+            380
+          ]
+        },
+        {
+          "frame": 1764,
+          "time_seconds": 73.5,
+          "bounds_px": [
+            118,
+            303,
+            298,
+            380
+          ]
+        },
+        {
+          "frame": 1765,
+          "time_seconds": 73.54167,
+          "bounds_px": [
+            118,
+            303,
+            298,
+            380
+          ]
+        },
+        {
+          "frame": 1766,
+          "time_seconds": 73.58333,
+          "bounds_px": [
+            118,
+            303,
+            298,
+            380
+          ]
+        },
+        {
+          "frame": 1767,
+          "time_seconds": 73.625,
+          "bounds_px": [
+            118,
+            303,
+            298,
+            380
+          ]
+        },
+        {
+          "frame": 1768,
+          "time_seconds": 73.66667,
+          "bounds_px": [
+            118,
+            303,
+            298,
+            380
+          ]
+        },
+        {
+          "frame": 1769,
+          "time_seconds": 73.70833,
+          "bounds_px": [
+            119,
+            304,
+            299,
+            380
+          ]
+        },
+        {
+          "frame": 1770,
+          "time_seconds": 73.75,
+          "bounds_px": [
+            120,
+            304,
+            300,
+            380
+          ]
+        },
+        {
+          "frame": 1771,
+          "time_seconds": 73.79167,
+          "bounds_px": [
+            121,
+            304,
+            301,
+            380
+          ]
+        },
+        {
+          "frame": 1772,
+          "time_seconds": 73.83333,
+          "bounds_px": [
+            123,
+            304,
+            303,
+            380
+          ]
+        },
+        {
+          "frame": 1773,
+          "time_seconds": 73.875,
+          "bounds_px": [
+            126,
+            303,
+            306,
+            380
+          ]
+        },
+        {
+          "frame": 1774,
+          "time_seconds": 73.91667,
+          "bounds_px": [
+            128,
+            303,
+            308,
+            380
+          ]
+        },
+        {
+          "frame": 1775,
+          "time_seconds": 73.95833,
+          "bounds_px": [
+            131,
+            304,
+            311,
+            380
+          ]
+        },
+        {
+          "frame": 1776,
+          "time_seconds": 74.0,
+          "bounds_px": [
+            135,
+            304,
+            315,
+            380
+          ]
+        },
+        {
+          "frame": 1777,
+          "time_seconds": 74.04167,
+          "bounds_px": [
+            139,
+            304,
+            319,
+            380
+          ]
+        },
+        {
+          "frame": 1778,
+          "time_seconds": 74.08333,
+          "bounds_px": [
+            143,
+            304,
+            323,
+            380
+          ]
+        },
+        {
+          "frame": 1779,
+          "time_seconds": 74.125,
+          "bounds_px": [
+            147,
+            304,
+            327,
+            380
+          ]
+        },
+        {
+          "frame": 1780,
+          "time_seconds": 74.16667,
+          "bounds_px": [
+            152,
+            304,
+            332,
+            380
+          ]
+        },
+        {
+          "frame": 1781,
+          "time_seconds": 74.20833,
+          "bounds_px": [
+            157,
+            304,
+            337,
+            380
+          ]
+        },
+        {
+          "frame": 1782,
+          "time_seconds": 74.25,
+          "bounds_px": [
+            163,
+            304,
+            343,
+            380
+          ]
+        },
+        {
+          "frame": 1783,
+          "time_seconds": 74.29167,
+          "bounds_px": [
+            169,
+            304,
+            349,
+            380
+          ]
+        },
+        {
+          "frame": 1784,
+          "time_seconds": 74.33333,
+          "bounds_px": [
+            175,
+            304,
+            355,
+            380
+          ]
+        },
+        {
+          "frame": 1785,
+          "time_seconds": 74.375,
+          "bounds_px": [
+            181,
+            304,
+            361,
+            380
+          ]
+        },
+        {
+          "frame": 1786,
+          "time_seconds": 74.41667,
+          "bounds_px": [
+            187,
+            304,
+            367,
+            380
+          ]
+        },
+        {
+          "frame": 1787,
+          "time_seconds": 74.45833,
+          "bounds_px": [
+            194,
+            304,
+            374,
+            380
+          ]
+        },
+        {
+          "frame": 1788,
+          "time_seconds": 74.5,
+          "bounds_px": [
+            201,
+            304,
+            381,
+            380
+          ]
+        },
+        {
+          "frame": 1789,
+          "time_seconds": 74.54167,
+          "bounds_px": [
+            209,
+            304,
+            389,
+            380
+          ]
+        },
+        {
+          "frame": 1790,
+          "time_seconds": 74.58333,
+          "bounds_px": [
+            216,
+            304,
+            396,
+            380
+          ]
+        },
+        {
+          "frame": 1791,
+          "time_seconds": 74.625,
+          "bounds_px": [
+            224,
+            303,
+            404,
+            380
+          ]
+        },
+        {
+          "frame": 1792,
+          "time_seconds": 74.66667,
+          "bounds_px": [
+            232,
+            303,
+            412,
+            380
+          ]
+        },
+        {
+          "frame": 1793,
+          "time_seconds": 74.70833,
+          "bounds_px": [
+            240,
+            303,
+            420,
+            380
+          ]
+        },
+        {
+          "frame": 1794,
+          "time_seconds": 74.75,
+          "bounds_px": [
+            248,
+            303,
+            428,
+            380
+          ]
+        },
+        {
+          "frame": 1795,
+          "time_seconds": 74.79167,
+          "bounds_px": [
+            256,
+            303,
+            436,
+            380
+          ]
+        },
+        {
+          "frame": 1796,
+          "time_seconds": 74.83333,
+          "bounds_px": [
+            265,
+            304,
+            445,
+            380
+          ]
+        },
+        {
+          "frame": 1797,
+          "time_seconds": 74.875,
+          "bounds_px": [
+            273,
+            304,
+            453,
+            380
+          ]
+        },
+        {
+          "frame": 1798,
+          "time_seconds": 74.91667,
+          "bounds_px": [
+            282,
+            304,
+            462,
+            380
+          ]
+        },
+        {
+          "frame": 1799,
+          "time_seconds": 74.95833,
+          "bounds_px": [
+            291,
+            304,
+            471,
+            380
+          ]
+        },
+        {
+          "frame": 1800,
+          "time_seconds": 75.0,
+          "bounds_px": [
+            300,
+            304,
+            480,
+            380
+          ]
+        },
+        {
+          "frame": 1801,
+          "time_seconds": 75.04167,
+          "bounds_px": [
+            309,
+            304,
+            489,
+            380
+          ]
+        },
+        {
+          "frame": 1802,
+          "time_seconds": 75.08333,
+          "bounds_px": [
+            318,
+            304,
+            498,
+            380
+          ]
+        },
+        {
+          "frame": 1803,
+          "time_seconds": 75.125,
+          "bounds_px": [
+            327,
+            304,
+            507,
+            380
+          ]
+        },
+        {
+          "frame": 1804,
+          "time_seconds": 75.16667,
+          "bounds_px": [
+            336,
+            304,
+            516,
+            380
+          ]
+        },
+        {
+          "frame": 1805,
+          "time_seconds": 75.20833,
+          "bounds_px": [
+            345,
+            304,
+            525,
+            380
+          ]
+        },
+        {
+          "frame": 1806,
+          "time_seconds": 75.25,
+          "bounds_px": [
+            355,
+            304,
+            535,
+            380
+          ]
+        },
+        {
+          "frame": 1807,
+          "time_seconds": 75.29167,
+          "bounds_px": [
+            364,
+            304,
+            544,
+            380
+          ]
+        },
+        {
+          "frame": 1808,
+          "time_seconds": 75.33333,
+          "bounds_px": [
+            373,
+            304,
+            553,
+            380
+          ]
+        },
+        {
+          "frame": 1809,
+          "time_seconds": 75.375,
+          "bounds_px": [
+            382,
+            304,
+            562,
+            380
+          ]
+        },
+        {
+          "frame": 1810,
+          "time_seconds": 75.41667,
+          "bounds_px": [
+            392,
+            304,
+            572,
+            380
+          ]
+        },
+        {
+          "frame": 1811,
+          "time_seconds": 75.45833,
+          "bounds_px": [
+            401,
+            304,
+            581,
+            381
+          ]
+        },
+        {
+          "frame": 1812,
+          "time_seconds": 75.5,
+          "bounds_px": [
+            410,
+            304,
+            590,
+            381
+          ]
+        },
+        {
+          "frame": 1813,
+          "time_seconds": 75.54167,
+          "bounds_px": [
+            419,
+            304,
+            599,
+            381
+          ]
+        },
+        {
+          "frame": 1814,
+          "time_seconds": 75.58333,
+          "bounds_px": [
+            428,
+            304,
+            608,
+            381
+          ]
+        },
+        {
+          "frame": 1815,
+          "time_seconds": 75.625,
+          "bounds_px": [
+            437,
+            304,
+            617,
+            381
+          ]
+        },
+        {
+          "frame": 1816,
+          "time_seconds": 75.66667,
+          "bounds_px": [
+            446,
+            304,
+            626,
+            380
+          ]
+        },
+        {
+          "frame": 1817,
+          "time_seconds": 75.70833,
+          "bounds_px": [
+            455,
+            304,
+            635,
+            381
+          ]
+        },
+        {
+          "frame": 1818,
+          "time_seconds": 75.75,
+          "bounds_px": [
+            463,
+            304,
+            643,
+            381
+          ]
+        },
+        {
+          "frame": 1819,
+          "time_seconds": 75.79167,
+          "bounds_px": [
+            472,
+            304,
+            652,
+            381
+          ]
+        },
+        {
+          "frame": 1820,
+          "time_seconds": 75.83333,
+          "bounds_px": [
+            480,
+            304,
+            660,
+            381
+          ]
+        },
+        {
+          "frame": 1821,
+          "time_seconds": 75.875,
+          "bounds_px": [
+            488,
+            304,
+            668,
+            380
+          ]
+        },
+        {
+          "frame": 1822,
+          "time_seconds": 75.91667,
+          "bounds_px": [
+            497,
+            304,
+            677,
+            380
+          ]
+        },
+        {
+          "frame": 1823,
+          "time_seconds": 75.95833,
+          "bounds_px": [
+            504,
+            304,
+            684,
+            380
+          ]
+        },
+        {
+          "frame": 1824,
+          "time_seconds": 76.0,
+          "bounds_px": [
+            512,
+            304,
+            692,
+            381
+          ]
+        },
+        {
+          "frame": 1825,
+          "time_seconds": 76.04167,
+          "bounds_px": [
+            520,
+            304,
+            700,
+            381
+          ]
+        },
+        {
+          "frame": 1826,
+          "time_seconds": 76.08333,
+          "bounds_px": [
+            527,
+            304,
+            707,
+            381
+          ]
+        },
+        {
+          "frame": 1827,
+          "time_seconds": 76.125,
+          "bounds_px": [
+            534,
+            304,
+            714,
+            381
+          ]
+        },
+        {
+          "frame": 1828,
+          "time_seconds": 76.16667,
+          "bounds_px": [
+            541,
+            304,
+            721,
+            381
+          ]
+        },
+        {
+          "frame": 1829,
+          "time_seconds": 76.20833,
+          "bounds_px": [
+            548,
+            304,
+            728,
+            381
+          ]
+        },
+        {
+          "frame": 1830,
+          "time_seconds": 76.25,
+          "bounds_px": [
+            554,
+            304,
+            734,
+            381
+          ]
+        },
+        {
+          "frame": 1831,
+          "time_seconds": 76.29167,
+          "bounds_px": [
+            560,
+            304,
+            740,
+            380
+          ]
+        },
+        {
+          "frame": 1832,
+          "time_seconds": 76.33333,
+          "bounds_px": [
+            566,
+            304,
+            746,
+            380
+          ]
+        },
+        {
+          "frame": 1833,
+          "time_seconds": 76.375,
+          "bounds_px": [
+            571,
+            304,
+            751,
+            380
+          ]
+        },
+        {
+          "frame": 1834,
+          "time_seconds": 76.41667,
+          "bounds_px": [
+            577,
+            304,
+            757,
+            380
+          ]
+        },
+        {
+          "frame": 1835,
+          "time_seconds": 76.45833,
+          "bounds_px": [
+            581,
+            304,
+            761,
+            380
+          ]
+        },
+        {
+          "frame": 1836,
+          "time_seconds": 76.5,
+          "bounds_px": [
+            586,
+            304,
+            766,
+            380
+          ]
+        },
+        {
+          "frame": 1837,
+          "time_seconds": 76.54167,
+          "bounds_px": [
+            590,
+            304,
+            770,
+            380
+          ]
+        },
+        {
+          "frame": 1838,
+          "time_seconds": 76.58333,
+          "bounds_px": [
+            594,
+            304,
+            774,
+            380
+          ]
+        },
+        {
+          "frame": 1839,
+          "time_seconds": 76.625,
+          "bounds_px": [
+            598,
+            304,
+            778,
+            380
+          ]
+        },
+        {
+          "frame": 1840,
+          "time_seconds": 76.66667,
+          "bounds_px": [
+            601,
+            304,
+            781,
+            380
+          ]
+        },
+        {
+          "frame": 1841,
+          "time_seconds": 76.70833,
+          "bounds_px": [
+            604,
+            304,
+            784,
+            380
+          ]
+        },
+        {
+          "frame": 1842,
+          "time_seconds": 76.75,
+          "bounds_px": [
+            606,
+            304,
+            786,
+            380
+          ]
+        },
+        {
+          "frame": 1843,
+          "time_seconds": 76.79167,
+          "bounds_px": [
+            608,
+            304,
+            788,
+            380
+          ]
+        },
+        {
+          "frame": 1844,
+          "time_seconds": 76.83333,
+          "bounds_px": [
+            610,
+            304,
+            790,
+            380
+          ]
+        },
+        {
+          "frame": 1845,
+          "time_seconds": 76.875,
+          "bounds_px": [
+            611,
+            304,
+            791,
+            380
+          ]
+        },
+        {
+          "frame": 1846,
+          "time_seconds": 76.91667,
+          "bounds_px": [
+            612,
+            304,
+            792,
+            380
+          ]
+        },
+        {
+          "frame": 1847,
+          "time_seconds": 76.95833,
+          "bounds_px": [
+            612,
+            304,
+            792,
+            380
+          ]
+        },
+        {
+          "frame": 1848,
+          "time_seconds": 77.0,
+          "bounds_px": [
+            612,
+            304,
+            792,
+            380
+          ]
+        },
+        {
+          "frame": 1849,
+          "time_seconds": 77.04167,
+          "bounds_px": [
+            612,
+            304,
+            792,
+            380
+          ]
+        },
+        {
+          "frame": 1850,
+          "time_seconds": 77.08333,
+          "bounds_px": [
+            612,
+            304,
+            792,
+            380
+          ]
+        },
+        {
+          "frame": 1851,
+          "time_seconds": 77.125,
+          "bounds_px": [
+            612,
+            304,
+            792,
+            380
+          ]
+        },
+        {
+          "frame": 1852,
+          "time_seconds": 77.16667,
+          "bounds_px": [
+            612,
+            304,
+            792,
+            380
+          ]
+        },
+        {
+          "frame": 1853,
+          "time_seconds": 77.20833,
+          "bounds_px": [
+            612,
+            304,
+            792,
+            380
+          ]
+        },
+        {
+          "frame": 1854,
+          "time_seconds": 77.25,
+          "bounds_px": [
+            612,
+            304,
+            792,
+            380
+          ]
+        },
+        {
+          "frame": 1855,
+          "time_seconds": 77.29167,
+          "bounds_px": [
+            612,
+            304,
+            792,
+            380
+          ]
+        },
+        {
+          "frame": 1856,
+          "time_seconds": 77.33333,
+          "bounds_px": [
+            612,
+            304,
+            792,
+            380
+          ]
+        },
+        {
+          "frame": 1857,
+          "time_seconds": 77.375,
+          "bounds_px": [
+            612,
+            304,
+            792,
+            380
+          ]
+        },
+        {
+          "frame": 1858,
+          "time_seconds": 77.41667,
+          "bounds_px": [
+            612,
+            304,
+            792,
+            380
+          ]
+        },
+        {
+          "frame": 1859,
+          "time_seconds": 77.45833,
+          "bounds_px": [
+            612,
+            304,
+            792,
+            380
+          ]
+        },
+        {
+          "frame": 1860,
+          "time_seconds": 77.5,
+          "bounds_px": [
+            612,
+            304,
+            792,
+            380
+          ]
+        },
+        {
+          "frame": 1861,
+          "time_seconds": 77.54167,
+          "bounds_px": [
+            612,
+            304,
+            792,
+            380
+          ]
+        },
+        {
+          "frame": 1862,
+          "time_seconds": 77.58333,
+          "bounds_px": [
+            612,
+            304,
+            792,
+            380
+          ]
+        },
+        {
+          "frame": 1863,
+          "time_seconds": 77.625,
+          "bounds_px": [
+            612,
+            304,
+            792,
+            380
+          ]
+        },
+        {
+          "frame": 1864,
+          "time_seconds": 77.66667,
+          "bounds_px": [
+            612,
+            304,
+            792,
+            380
+          ]
+        },
+        {
+          "frame": 1865,
+          "time_seconds": 77.70833,
+          "bounds_px": [
+            612,
+            304,
+            792,
+            380
+          ]
+        },
+        {
+          "frame": 1866,
+          "time_seconds": 77.75,
+          "bounds_px": [
+            612,
+            304,
+            792,
+            380
+          ]
+        },
+        {
+          "frame": 1867,
+          "time_seconds": 77.79167,
+          "bounds_px": [
+            612,
+            304,
+            792,
+            380
+          ]
+        },
+        {
+          "frame": 1868,
+          "time_seconds": 77.83333,
+          "bounds_px": [
+            612,
+            304,
+            792,
+            380
+          ]
+        },
+        {
+          "frame": 1869,
+          "time_seconds": 77.875,
+          "bounds_px": [
+            612,
+            304,
+            792,
+            380
+          ]
+        },
+        {
+          "frame": 1870,
+          "time_seconds": 77.91667,
+          "bounds_px": [
+            612,
+            304,
+            792,
+            380
+          ]
+        },
+        {
+          "frame": 1871,
+          "time_seconds": 77.95833,
+          "bounds_px": [
+            612,
+            304,
+            792,
+            380
+          ]
+        },
+        {
+          "frame": 1872,
+          "time_seconds": 78.0,
+          "bounds_px": [
+            612,
+            304,
+            792,
+            380
+          ]
+        },
+        {
+          "frame": 1873,
+          "time_seconds": 78.04167,
+          "bounds_px": [
+            612,
+            304,
+            792,
+            380
+          ]
+        },
+        {
+          "frame": 1874,
+          "time_seconds": 78.08333,
+          "bounds_px": [
+            612,
+            304,
+            792,
+            380
+          ]
+        },
+        {
+          "frame": 1875,
+          "time_seconds": 78.125,
+          "bounds_px": [
+            612,
+            304,
+            792,
+            380
+          ]
+        },
+        {
+          "frame": 1876,
+          "time_seconds": 78.16667,
+          "bounds_px": [
+            612,
+            304,
+            792,
+            380
+          ]
+        }
+      ],
+      "distinct_positions": 79,
+      "writing_paused": true,
+      "resumed_writing": true
+    }
+  ],
+  "sheet_frame_indices": [
+    539,
+    1178,
+    1747,
+    1767,
+    1808,
+    1848,
+    1870,
+    2191,
+    2994,
+    3638,
+    3905,
+    4287
+  ],
+  "gif_bytes": 125876,
+  "stroke_schedule": {
+    "status": "pass",
+    "stroke_count": 489,
+    "scene_count": 6,
+    "peak_simultaneous_writing": 1,
+    "overlap_seconds_per_scene_summed": 0,
+    "overlap_intervals": [],
+    "scope": "Declared real-path writing intervals only; no rendered-video, drag or perceptual-rhythm approval.",
+    "input": "/opt/stickman-llm-studio/project/episodes/ep07_deepseek_mla/stroke-ledger.json"
+  },
+  "alignment": {
+    "voice": "zh-CN-YunxiNeural",
+    "rate": "+0%",
+    "duration": 178.752,
+    "audio_sha256": "e706dce4c13dee51b20128fc55d50ebdc993f9559c49e791784992a11693ba5c",
+    "raw_boundaries": [
+      {
+        "type": "SentenceBoundary",
+        "offset": 1000000,
+        "duration": 40125000,
+        "text": "明早出差，你会把整个衣柜搬上火车吗？"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 40625000,
+        "duration": 44625000,
+        "text": "多头注意力生成下一个词时，倒真有点像这样。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 85250000,
+        "duration": 43500000,
+        "text": "每来一个词元，每一层都要留下各个头的键和值。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 128750000,
+        "duration": 49000000,
+        "text": "下次提问，用键找线索，再按相关程度取回值。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 177750000,
+        "duration": 47625000,
+        "text": "对话越长，旧行李越多，每走一步还得再翻一遍。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 225375000,
+        "duration": 42250000,
+        "text": "换个打包法，让各个头共用一个真空压缩袋。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 267625000,
+        "duration": 43375000,
+        "text": "这是深度求索第二代模型里的多头潜在注意力。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 311000000,
+        "duration": 42375000,
+        "text": "来看袋里装的东西，输入是当前词元的隐藏状态。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 353375000,
+        "duration": 42000000,
+        "text": "一次学出来的下投影，把它变成较短的潜在向量。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 395375000,
+        "duration": 44500000,
+        "text": "键和值共用这份底稿，所以叫低秩联合压缩。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 439875000,
+        "duration": 51500000,
+        "text": "各个头的上投影不同，同一份底稿也能读出不同的键和值。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 491375000,
+        "duration": 50375000,
+        "text": "袋子的大小在训练时就定好了，它也限制了能表达的信息。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 541750000,
+        "duration": 48000000,
+        "text": "如果每问一次都要拆开所有旧袋子，岂不是又忙回去了？"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 589750000,
+        "duration": 43375000,
+        "text": "先看一个头，只考虑内容，新查询记作小写的扣。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 633125000,
+        "duration": 47750000,
+        "text": "旧词的内容键，等于键的上投影矩阵乘以旧词的底稿。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 680875000,
+        "duration": 47750000,
+        "text": "点积像一道连乘题，改变括号就能改变计算顺序。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 728625000,
+        "duration": 51250000,
+        "text": "选中蓝色的键上投影，转置后拖到绿色的查询矩阵旁边。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 779875000,
+        "duration": 41250000,
+        "text": "两块合起来，就得到直接面向底稿的查询投影。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 821125000,
+        "duration": 44000000,
+        "text": "新查询只变换一次，就能逐个和旧袋里的向量打分。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 865125000,
+        "duration": 48500000,
+        "text": "这里的等号是精确的，整个过程无需还原完整的内容键。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 913625000,
+        "duration": 52625000,
+        "text": "值也有类似的次序，先对底稿加权求和，再做值的上投影。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 966250000,
+        "duration": 18250000,
+        "text": "可是词序怎么办？"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 984500000,
+        "duration": 41250000,
+        "text": "普通旋转位置编码会按位置旋转键和查询。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1025750000,
+        "duration": 52250000,
+        "text": "两次旋转之间留下相对角度，它随两个词的位置差而变。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1078000000,
+        "duration": 55500000,
+        "text": "把旋转夹在连乘中间，刚才那对矩阵就不能直接合并了。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1133500000,
+        "duration": 57375000,
+        "text": "论文把内容和位置拆成两路，给每个旧袋子另挂一张行李签。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1190875000,
+        "duration": 57125000,
+        "text": "签上是旋转后的位置键，各个头共用，每个头有自己的位置查询。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1248000000,
+        "duration": 53000000,
+        "text": "把内容点积加上位置点积，再按拼接后的键维度开方缩放。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1301000000,
+        "duration": 51875000,
+        "text": "对可见的历史位置做归一化，才得到取值用的注意力权重。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1352875000,
+        "duration": 59750000,
+        "text": "来算每层每词的缓存，普通多头要存头数乘以键和值的维度之和。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1412625000,
+        "duration": 51375000,
+        "text": "论文里的大模型只需五百一十二维底稿，加六十四维位置键。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1464000000,
+        "duration": 52250000,
+        "text": "同样用十六位精度，五百七十六个数合计一千一百五十二字节。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1516250000,
+        "duration": 58125000,
+        "text": "序列翻倍，袋子也翻倍；省下的是每个词的缓存与读取量。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1574375000,
+        "duration": 53125000,
+        "text": "临上车再查一遍，袋子留下内容底稿，行李签留下位置信息。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1627500000,
+        "duration": 54125000,
+        "text": "查询这边提前接过上投影，翻旧行李时就能直接算分。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1681625000,
+        "duration": 52500000,
+        "text": "实际跑多快，还要看批量、硬件和注意力算子的实现。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1734125000,
+        "duration": 52875000,
+        "text": "再看到显存账单，先问每层每个词到底留下了哪些数。"
+      }
+    ],
+    "cues": [
+      {
+        "text": "明早出差，你会把整个衣柜搬上火车吗？",
+        "start": 0.1,
+        "end": 4.0625
+      },
+      {
+        "text": "多头注意力生成下一个词时，倒真有点像这样。",
+        "start": 4.0625,
+        "end": 8.525
+      },
+      {
+        "text": "每来一个词元，每一层都要留下各个头的键和值。",
+        "start": 8.525,
+        "end": 12.875
+      },
+      {
+        "text": "下次提问，用键找线索，再按相关程度取回值。",
+        "start": 12.875,
+        "end": 17.775
+      },
+      {
+        "text": "对话越长，旧行李越多，每走一步还得再翻一遍。",
+        "start": 17.775,
+        "end": 22.5375
+      },
+      {
+        "text": "换个打包法，让各个头共用一个真空压缩袋。",
+        "start": 22.5375,
+        "end": 26.7625
+      },
+      {
+        "text": "这是深度求索第二代模型里的多头潜在注意力。",
+        "start": 26.7625,
+        "end": 31.1
+      },
+      {
+        "text": "来看袋里装的东西，输入是当前词元的隐藏状态。",
+        "start": 31.1,
+        "end": 35.3375
+      },
+      {
+        "text": "一次学出来的下投影，把它变成较短的潜在向量。",
+        "start": 35.3375,
+        "end": 39.5375
+      },
+      {
+        "text": "键和值共用这份底稿，所以叫低秩联合压缩。",
+        "start": 39.5375,
+        "end": 43.9875
+      },
+      {
+        "text": "各个头的上投影不同，同一份底稿也能读出不同的键和值。",
+        "start": 43.9875,
+        "end": 49.1375
+      },
+      {
+        "text": "袋子的大小在训练时就定好了，它也限制了能表达的信息。",
+        "start": 49.1375,
+        "end": 54.175
+      },
+      {
+        "text": "如果每问一次都要拆开所有旧袋子，岂不是又忙回去了？",
+        "start": 54.175,
+        "end": 58.975
+      },
+      {
+        "text": "先看一个头，只考虑内容，新查询记作小写的扣。",
+        "start": 58.975,
+        "end": 63.3125
+      },
+      {
+        "text": "旧词的内容键，等于键的上投影矩阵乘以旧词的底稿。",
+        "start": 63.3125,
+        "end": 68.0875
+      },
+      {
+        "text": "点积像一道连乘题，改变括号就能改变计算顺序。",
+        "start": 68.0875,
+        "end": 72.8625
+      },
+      {
+        "text": "选中蓝色的键上投影，转置后拖到绿色的查询矩阵旁边。",
+        "start": 72.8625,
+        "end": 77.9875
+      },
+      {
+        "text": "两块合起来，就得到直接面向底稿的查询投影。",
+        "start": 77.9875,
+        "end": 82.1125
+      },
+      {
+        "text": "新查询只变换一次，就能逐个和旧袋里的向量打分。",
+        "start": 82.1125,
+        "end": 86.5125
+      },
+      {
+        "text": "这里的等号是精确的，整个过程无需还原完整的内容键。",
+        "start": 86.5125,
+        "end": 91.3625
+      },
+      {
+        "text": "值也有类似的次序，先对底稿加权求和，再做值的上投影。",
+        "start": 91.3625,
+        "end": 96.625
+      },
+      {
+        "text": "可是词序怎么办？普通旋转位置编码会按位置旋转键和查询。",
+        "start": 96.625,
+        "end": 102.575
+      },
+      {
+        "text": "两次旋转之间留下相对角度，它随两个词的位置差而变。",
+        "start": 102.575,
+        "end": 107.8
+      },
+      {
+        "text": "把旋转夹在连乘中间，刚才那对矩阵就不能直接合并了。",
+        "start": 107.8,
+        "end": 113.35
+      },
+      {
+        "text": "论文把内容和位置拆成两路，给每个旧袋子另挂一张行李签。",
+        "start": 113.35,
+        "end": 119.0875
+      },
+      {
+        "text": "签上是旋转后的位置键，各个头共用，每个头有自己的位置查询。",
+        "start": 119.0875,
+        "end": 124.8
+      },
+      {
+        "text": "把内容点积加上位置点积，再按拼接后的键维度开方缩放。",
+        "start": 124.8,
+        "end": 130.1
+      },
+      {
+        "text": "对可见的历史位置做归一化，才得到取值用的注意力权重。",
+        "start": 130.1,
+        "end": 135.2875
+      },
+      {
+        "text": "来算每层每词的缓存，普通多头要存头数乘以键和值的维度之和。",
+        "start": 135.2875,
+        "end": 141.2625
+      },
+      {
+        "text": "论文里的大模型只需五百一十二维底稿，加六十四维位置键。",
+        "start": 141.2625,
+        "end": 146.4
+      },
+      {
+        "text": "同样用十六位精度，五百七十六个数合计一千一百五十二字节。",
+        "start": 146.4,
+        "end": 151.625
+      },
+      {
+        "text": "序列翻倍，袋子也翻倍；省下的是每个词的缓存与读取量。",
+        "start": 151.625,
+        "end": 157.4375
+      },
+      {
+        "text": "临上车再查一遍，袋子留下内容底稿，行李签留下位置信息。",
+        "start": 157.4375,
+        "end": 162.75
+      },
+      {
+        "text": "查询这边提前接过上投影，翻旧行李时就能直接算分。",
+        "start": 162.75,
+        "end": 168.1625
+      },
+      {
+        "text": "实际跑多快，还要看批量、硬件和注意力算子的实现。",
+        "start": 168.1625,
+        "end": 173.4125
+      },
+      {
+        "text": "再看到显存账单，先问每层每个词到底留下了哪些数。",
+        "start": 173.4125,
+        "end": 178.7
+      }
+    ]
+  },
+  "mix": {
+    "music_id": "bgm-carefree",
+    "music_sha256": "8433b770a630d9b1594fd484442c677907ece899a4d149954cd2e74fd733e311",
+    "narration_lufs": -16.5,
+    "ducked_music_lufs": -42.5,
+    "effects": [
+      {
+        "id": "kenney-interface-back-001",
+        "time": 72.965,
+        "reason": "选中键上投影",
+        "peak_target_dbfs": -19.0
+      },
+      {
+        "id": "kenney-rpg-book-place1",
+        "time": 76.96249999999999,
+        "reason": "查询矩阵吸收落位",
+        "peak_target_dbfs": -19.0
+      }
+    ],
+    "master": {
+      "integrated_lufs": -16.5,
+      "true_peak_dbtp": -1.9
+    }
+  },
+  "encoded_mix_evidence": {
+    "sample_rate": 48000,
+    "stereo_frames_compared": 8630000,
+    "correlations": {
+      "master": 0.9997,
+      "music": 0.91646,
+      "sfx_1": 0.97738,
+      "sfx_2": 0.9903
+    },
+    "method": "Full-duration AAC versus PCM master. Subtracted leveled voice to check the ducked music outside effect windows. Subtracted both voice and bed to check each planned effect in its licensed recording duration."
+  },
+  "chapters": [
+    [
+      0,
+      "整柜出差"
+    ],
+    [
+      541,
+      "真空袋与低秩压缩"
+    ],
+    [
+      1300,
+      "矩阵吸收"
+    ],
+    [
+      2319,
+      "解耦旋转位置编码"
+    ],
+    [
+      3247,
+      "每词缓存账单"
+    ],
+    [
+      3778,
+      "出发前核对"
+    ]
+  ],
+  "automated_media_checks": "pass",
+  "normal_speed_audiovisual_review": "pending",
+  "silence_check": {
+    "threshold_dbfs": -55,
+    "minimum_seconds": 3,
+    "detected_intervals": 0
+  },
+  "perceptual_completeness_gate": {
+    "exit_code": 1,
+    "detail": "Real picture playback and encoded-audio listening must be recorded"
+  }
+}

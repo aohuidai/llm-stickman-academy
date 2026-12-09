@@ -3,7 +3,7 @@
   "style": "B9 · Whiteboard Sketch (Code Engine)",
   "primary_model": "gpt-6.2-astra",
   "fast_model": "gpt-6.2-sol",
-  "current_milestone": "ep06_paged_attention",
+  "current_milestone": "ep07_deepseek_mla",
   "milestones": {
     "M1_engine_and_ep01_pilot": "done",
     "M2_ep01_transformer_full": "done",
@@ -12,7 +12,8 @@
     "M5_ep04_ppo_vs_dpo": "done",
     "M6_ep05_grpo_reasoning": "done",
     "M7_docs_and_repo_polish": "done",
-    "ep06_paged_attention": "rendered_and_verified_pending_audiovisual_review"
+    "ep06_paged_attention": "rendered_and_verified_pending_audiovisual_review",
+    "ep07_deepseek_mla": "rendered_and_verified_pending_audiovisual_review"
   },
   "episodes": {
     "ep01_transformer": {
@@ -241,8 +242,29 @@
       "drag_distinct_positions": 78,
       "director_visual_review": "Contact sheet and cover inspected. The blue card lands inside P2, both fork rows retain P5, and the cover text fits.",
       "delivery_completeness": 1
+    },
+    "ep07_deepseek_mla": {
+      "duration_seconds": 179.79166666666666,
+      "frames_decoded": 4315,
+      "sha256": "1b111d50a4ca72b04f27610ae85c81e51ec5a8d562408cfd4175b6fde334688b",
+      "audio": {
+        "integrated_lufs": -16.5,
+        "true_peak_dbtp": -1.9
+      },
+      "gif_bytes": 125876,
+      "automated_media_checks": "pass",
+      "normal_speed_audiovisual_review": "pending",
+      "video": "episodes/ep07_deepseek_mla/output/ep07-deepseek-mla.mp4",
+      "preview_directory": "previews/ep07_deepseek_mla",
+      "qa_report": "episodes/ep07_deepseek_mla/qa-report.json",
+      "unit_tests_passed": 5,
+      "captions": 36,
+      "peak_simultaneous_writing": 1,
+      "drag_distinct_positions": 79,
+      "director_visual_review": "Inspected contact sheet and cover. Wardrobe and traveller are separated; blue projection lands inside the query group. Final board and cover labels fit.",
+      "delivery_completeness": 1
     }
   },
-  "last_updated": "2026-12-09T09:23:42.751065+00:00",
+  "last_updated": "2026-12-09T09:36:21.711805+00:00",
   "notes": "Season 1 (EP01–EP05) + M7 repo polish all completed, verified by hard gates & Director visual inspection, and published to GitHub Releases."
 }

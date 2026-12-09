@@ -1,0 +1,260 @@
+{
+  "component": "captions",
+  "style": "B9",
+  "ratio": "16:9",
+  "output_sha256": "1b111d50a4ca72b04f27610ae85c81e51ec5a8d562408cfd4175b6fde334688b",
+  "items": [
+    {
+      "id": "caption-1",
+      "start": 0.1,
+      "end": 4.0625,
+      "text": "明早出差，你会把整个衣柜搬上火车吗？",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-2",
+      "start": 4.0625,
+      "end": 8.525,
+      "text": "多头注意力生成下一个词时，倒真有点像这样。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-3",
+      "start": 8.525,
+      "end": 12.875,
+      "text": "每来一个词元，每一层都要留下各个头的键和值。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-4",
+      "start": 12.875,
+      "end": 17.775,
+      "text": "下次提问，用键找线索，再按相关程度取回值。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-5",
+      "start": 17.775,
+      "end": 22.5375,
+      "text": "对话越长，旧行李越多，每走一步还得再翻一遍。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-6",
+      "start": 22.5375,
+      "end": 26.7625,
+      "text": "换个打包法，让各个头共用一个真空压缩袋。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-7",
+      "start": 26.7625,
+      "end": 31.1,
+      "text": "这是深度求索第二代模型里的多头潜在注意力。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-8",
+      "start": 31.1,
+      "end": 35.3375,
+      "text": "来看袋里装的东西，输入是当前词元的隐藏状态。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-9",
+      "start": 35.3375,
+      "end": 39.5375,
+      "text": "一次学出来的下投影，把它变成较短的潜在向量。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-10",
+      "start": 39.5375,
+      "end": 43.9875,
+      "text": "键和值共用这份底稿，所以叫低秩联合压缩。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-11",
+      "start": 43.9875,
+      "end": 49.1375,
+      "text": "各个头的上投影不同，同一份底稿也能读出不同的键和值。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-12",
+      "start": 49.1375,
+      "end": 54.175,
+      "text": "袋子的大小在训练时就定好了，它也限制了能表达的信息。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-13",
+      "start": 54.175,
+      "end": 58.975,
+      "text": "如果每问一次都要拆开所有旧袋子，岂不是又忙回去了？",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-14",
+      "start": 58.975,
+      "end": 63.3125,
+      "text": "先看一个头，只考虑内容，新查询记作小写的扣。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-15",
+      "start": 63.3125,
+      "end": 68.0875,
+      "text": "旧词的内容键，等于键的上投影矩阵乘以旧词的底稿。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-16",
+      "start": 68.0875,
+      "end": 72.8625,
+      "text": "点积像一道连乘题，改变括号就能改变计算顺序。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-17",
+      "start": 72.8625,
+      "end": 77.9875,
+      "text": "选中蓝色的键上投影，转置后拖到绿色的查询矩阵旁边。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-18",
+      "start": 77.9875,
+      "end": 82.1125,
+      "text": "两块合起来，就得到直接面向底稿的查询投影。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-19",
+      "start": 82.1125,
+      "end": 86.5125,
+      "text": "新查询只变换一次，就能逐个和旧袋里的向量打分。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-20",
+      "start": 86.5125,
+      "end": 91.3625,
+      "text": "这里的等号是精确的，整个过程无需还原完整的内容键。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-21",
+      "start": 91.3625,
+      "end": 96.625,
+      "text": "值也有类似的次序，先对底稿加权求和，再做值的上投影。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-22",
+      "start": 96.625,
+      "end": 102.575,
+      "text": "可是词序怎么办？普通旋转位置编码会按位置旋转键和查询。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-23",
+      "start": 102.575,
+      "end": 107.8,
+      "text": "两次旋转之间留下相对角度，它随两个词的位置差而变。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-24",
+      "start": 107.8,
+      "end": 113.35,
+      "text": "把旋转夹在连乘中间，刚才那对矩阵就不能直接合并了。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-25",
+      "start": 113.35,
+      "end": 119.0875,
+      "text": "论文把内容和位置拆成两路，给每个旧袋子另挂一张行李签。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-26",
+      "start": 119.0875,
+      "end": 124.8,
+      "text": "签上是旋转后的位置键，各个头共用，每个头有自己的位置查询。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-27",
+      "start": 124.8,
+      "end": 130.1,
+      "text": "把内容点积加上位置点积，再按拼接后的键维度开方缩放。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-28",
+      "start": 130.1,
+      "end": 135.2875,
+      "text": "对可见的历史位置做归一化，才得到取值用的注意力权重。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-29",
+      "start": 135.2875,
+      "end": 141.2625,
+      "text": "来算每层每词的缓存，普通多头要存头数乘以键和值的维度之和。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-30",
+      "start": 141.2625,
+      "end": 146.4,
+      "text": "论文里的大模型只需五百一十二维底稿，加六十四维位置键。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-31",
+      "start": 146.4,
+      "end": 151.625,
+      "text": "同样用十六位精度，五百七十六个数合计一千一百五十二字节。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-32",
+      "start": 151.625,
+      "end": 157.4375,
+      "text": "序列翻倍，袋子也翻倍；省下的是每个词的缓存与读取量。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-33",
+      "start": 157.4375,
+      "end": 162.75,
+      "text": "临上车再查一遍，袋子留下内容底稿，行李签留下位置信息。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-34",
+      "start": 162.75,
+      "end": 168.1625,
+      "text": "查询这边提前接过上投影，翻旧行李时就能直接算分。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-35",
+      "start": 168.1625,
+      "end": 173.4125,
+      "text": "实际跑多快，还要看批量、硬件和注意力算子的实现。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-36",
+      "start": 173.4125,
+      "end": 178.7,
+      "text": "再看到显存账单，先问每层每个词到底留下了哪些数。",
+      "purpose": "Spoken Mandarin semantic line"
+    }
+  ]
+}
