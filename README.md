@@ -137,6 +137,18 @@ llm-stickman-academy/
 
 ---
 
+### Season 2 · EP06 · KV Cache 与 PagedAttention（vLLM 显存分页术）
+
+从十把椅子只坐四人的餐桌，到逻辑页表里的五号、二号物理块。跟着一次分叉，看两个回答怎样共用前缀，又在追加词元时各写各的尾页。
+
+[![查看 EP06 封面](previews/ep06_paged_attention/thumbnail.png)](previews/ep06_paged_attention/thumbnail.png)
+
+![将新 KV 块拖入空闲物理页](previews/ep06_paged_attention/preview.gif)
+
+[关键帧](previews/ep06_paged_attention/contact-sheet.png) · [脚本](episodes/ep06_paged_attention/script.md) · [中文字幕](episodes/ep06_paged_attention/ep06-paged-attention.srt) · [发布包](episodes/ep06_paged_attention/publishing-kit.md) · [质检](episodes/ep06_paged_attention/qa-report.json)
+
+🎬 **完整成片下载 / 在线观看**：[GitHub Release `v0.6-ep06-paged-attention`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v0.6-ep06-paged-attention)
+
 ## ⚙️ 技术栈与致谢
 
 - 导演方法论与 B 模式授权音频库：[`kaomei/stickman-video-director`](https://github.com/kaomei/stickman-video-director)（技能代码采用 MIT License）

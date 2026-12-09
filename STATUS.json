@@ -3,7 +3,7 @@
   "style": "B9 · Whiteboard Sketch (Code Engine)",
   "primary_model": "gpt-6.2-astra",
   "fast_model": "gpt-6.2-sol",
-  "current_milestone": "ALL_COMPLETED",
+  "current_milestone": "ep06_paged_attention",
   "milestones": {
     "M1_engine_and_ep01_pilot": "done",
     "M2_ep01_transformer_full": "done",
@@ -11,7 +11,8 @@
     "M4_ep03_rope_gqa_moe": "done",
     "M5_ep04_ppo_vs_dpo": "done",
     "M6_ep05_grpo_reasoning": "done",
-    "M7_docs_and_repo_polish": "done"
+    "M7_docs_and_repo_polish": "done",
+    "ep06_paged_attention": "rendered_and_verified_pending_audiovisual_review"
   },
   "episodes": {
     "ep01_transformer": {
@@ -219,8 +220,29 @@
       "drag_distinct_positions": 69,
       "director_visual_review": "Inspected the encoded contact sheet and thumbnail. The four score cards are separated, the ruler labels remain visible across landing, and the cover title and example fit.",
       "delivery_completeness": 1
+    },
+    "ep06_paged_attention": {
+      "duration_seconds": 178.54166666666666,
+      "frames_decoded": 4285,
+      "sha256": "233a1b12fbb41cb2e474d8931ddf6f5089c76768965a8cd22ad52e90eb2cabff",
+      "audio": {
+        "integrated_lufs": -16.4,
+        "true_peak_dbtp": -1.7
+      },
+      "gif_bytes": 109786,
+      "automated_media_checks": "pass",
+      "normal_speed_audiovisual_review": "pending",
+      "video": "episodes/ep06_paged_attention/output/ep06-paged-attention.mp4",
+      "preview_directory": "previews/ep06_paged_attention",
+      "qa_report": "episodes/ep06_paged_attention/qa-report.json",
+      "unit_tests_passed": 5,
+      "captions": 34,
+      "peak_simultaneous_writing": 1,
+      "drag_distinct_positions": 78,
+      "director_visual_review": "Contact sheet and cover inspected. The blue card lands inside P2, both fork rows retain P5, and the cover text fits.",
+      "delivery_completeness": 1
     }
   },
-  "last_updated": "2026-12-09T07:06:54.776323+00:00",
+  "last_updated": "2026-12-09T09:23:42.751065+00:00",
   "notes": "Season 1 (EP01–EP05) + M7 repo polish all completed, verified by hard gates & Director visual inspection, and published to GitHub Releases."
 }

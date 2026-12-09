@@ -1,0 +1,246 @@
+{
+  "component": "captions",
+  "style": "B9",
+  "ratio": "16:9",
+  "output_sha256": "233a1b12fbb41cb2e474d8931ddf6f5089c76768965a8cd22ad52e90eb2cabff",
+  "items": [
+    {
+      "id": "caption-1",
+      "start": 0.1,
+      "end": 3.8125,
+      "text": "明明有六把空椅子，老板为什么还让你等位？",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-2",
+      "start": 3.8125,
+      "end": 8.8625,
+      "text": "看这家餐厅的规矩，每桌一来客人，就先圈出十把椅子。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-3",
+      "start": 8.8625,
+      "end": 13.325,
+      "text": "第一桌只来了四个人，剩下六把，别人一把也坐不了。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-4",
+      "start": 13.325,
+      "end": 18.1625,
+      "text": "这桌预留座位浪费了百分之六十，门口却排起了队。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-5",
+      "start": 18.1625,
+      "end": 22.775,
+      "text": "换成语言模型，每桌就是一条正在生成答案的请求。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-6",
+      "start": 22.775,
+      "end": 26.825,
+      "text": "模型每读一个词元，都在每层留下它的键和值。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-7",
+      "start": 26.825,
+      "end": 32.7875,
+      "text": "下次生成时，新查询可以直接读取这些旧记录，这就是键值缓存。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-8",
+      "start": 32.7875,
+      "end": 37.575,
+      "text": "可是谁也不知道，这一桌最后会坐四个人，还是十个人。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-9",
+      "start": 37.575,
+      "end": 43.425,
+      "text": "如果按长度上限一次圈出连续显存，空位就会一直被占着。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-10",
+      "start": 43.425,
+      "end": 49.075,
+      "text": "请求陆续离开，还会留下大小不一的洞，总量够也未必连成片。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-11",
+      "start": 49.075,
+      "end": 53.8875,
+      "text": "能不能让客人照旧按桌点菜，椅子却哪里有空就坐哪里？",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-12",
+      "start": 53.8875,
+      "end": 58.9375,
+      "text": "借用操作系统分页的主意，我们给位置编两套号码。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-13",
+      "start": 58.9375,
+      "end": 64.25,
+      "text": "在请求眼里，词元依次排队，每四个位置编成一个逻辑块。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-14",
+      "start": 64.25,
+      "end": 69.6375,
+      "text": "在显存里，也切出同样大的物理块，编号只代表存放位置。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-15",
+      "start": 69.6375,
+      "end": 74.95,
+      "text": "看请求甲，头四个词元已经住进物理五号，页表记下这一笔。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-16",
+      "start": 74.95,
+      "end": 79.525,
+      "text": "第五个词元来了，五号已经坐满，隔壁也没有空位。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-17",
+      "start": 79.525,
+      "end": 84.8,
+      "text": "选中新生成的键值卡，拖进远处空着的二号槽，松手。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-18",
+      "start": 84.8,
+      "end": 90.7,
+      "text": "给甲的第二个逻辑块补上箭头，指向二号，逻辑顺序就接上了。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-19",
+      "start": 90.7,
+      "end": 96.2125,
+      "text": "注意力内核按表找到五号和二号，读取旧键值来算下一步。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-20",
+      "start": 96.2125,
+      "end": 101.3125,
+      "text": "同一段提示要采样两个回答，这时让乙从甲的状态分叉。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-21",
+      "start": 101.3125,
+      "end": 107.2875,
+      "text": "两张表都指向五号和二号，连最后那块没写满的也先共用。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-22",
+      "start": 107.2875,
+      "end": 112.075,
+      "text": "轮到乙追加，直接写二号就会把甲的缓存一起改掉。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-23",
+      "start": 112.075,
+      "end": 117.2875,
+      "text": "先把二号已有的键值复制到八号，再让乙的表指向八号。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-24",
+      "start": 117.2875,
+      "end": 122.1625,
+      "text": "现在只往八号追加，甲仍读二号，这叫写时复制。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-25",
+      "start": 122.1625,
+      "end": 127.5875,
+      "text": "五号已经装满，以后只读，两条分支还可以继续共用它。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-26",
+      "start": 127.5875,
+      "end": 133.225,
+      "text": "每页四个位置，九个词元要三页，最后一页还空三个位置。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-27",
+      "start": 133.225,
+      "end": 138.975,
+      "text": "一般地，把长度除以块大小，向上取整，就是单条请求的块数。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-28",
+      "start": 138.975,
+      "end": 144.3625,
+      "text": "末块最多空出块大小减一个位置，前面装满的块没有这笔损耗。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-29",
+      "start": 144.3625,
+      "end": 149.9,
+      "text": "小块能减少尾部浪费，大块则让页表更短，管理次数更少。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-30",
+      "start": 149.9,
+      "end": 155.1,
+      "text": "分页保留了原来的注意力计算，读历史键值的工作仍然要做。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-31",
+      "start": 155.1,
+      "end": 159.9,
+      "text": "回到门口，老板现在只在有人入座时，才添一组椅子。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-32",
+      "start": 159.9,
+      "end": 165.05,
+      "text": "请求看到连续的上下文，内核凭页表找到分散的键值。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-33",
+      "start": 165.05,
+      "end": 171.4,
+      "text": "相同前缀先共用，分支动笔才复制，结束时收回无人引用的块。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-34",
+      "start": 171.4,
+      "end": 177.4375,
+      "text": "省出的显存能容纳更多同时生成的请求，这才是这张页表的价值。",
+      "purpose": "Spoken Mandarin semantic line"
+    }
+  ]
+}

@@ -1,0 +1,2420 @@
+{
+  "sha256": "233a1b12fbb41cb2e474d8931ddf6f5089c76768965a8cd22ad52e90eb2cabff",
+  "streams": [
+    {
+      "index": 0,
+      "codec_name": "h264",
+      "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+      "profile": "High",
+      "codec_type": "video",
+      "codec_tag_string": "avc1",
+      "codec_tag": "0x31637661",
+      "width": 1280,
+      "height": 720,
+      "coded_width": 1280,
+      "coded_height": 720,
+      "closed_captions": 0,
+      "film_grain": 0,
+      "has_b_frames": 2,
+      "pix_fmt": "yuv420p",
+      "level": 31,
+      "chroma_location": "left",
+      "field_order": "progressive",
+      "refs": 1,
+      "is_avc": "true",
+      "nal_length_size": "4",
+      "id": "0x1",
+      "r_frame_rate": "24/1",
+      "avg_frame_rate": "24/1",
+      "time_base": "1/12288",
+      "start_pts": 0,
+      "start_time": "0.000000",
+      "duration_ts": 2193920,
+      "duration": "178.541667",
+      "bit_rate": "57988",
+      "bits_per_raw_sample": "8",
+      "nb_frames": "4285",
+      "extradata_size": 46,
+      "disposition": {
+        "default": 1,
+        "dub": 0,
+        "original": 0,
+        "comment": 0,
+        "lyrics": 0,
+        "karaoke": 0,
+        "forced": 0,
+        "hearing_impaired": 0,
+        "visual_impaired": 0,
+        "clean_effects": 0,
+        "attached_pic": 0,
+        "timed_thumbnails": 0,
+        "non_diegetic": 0,
+        "captions": 0,
+        "descriptions": 0,
+        "metadata": 0,
+        "dependent": 0,
+        "still_image": 0
+      },
+      "tags": {
+        "language": "und",
+        "handler_name": "VideoHandler",
+        "vendor_id": "[0][0][0][0]",
+        "encoder": "Lavc60.31.102 libx264"
+      }
+    },
+    {
+      "index": 1,
+      "codec_name": "aac",
+      "codec_long_name": "AAC (Advanced Audio Coding)",
+      "profile": "LC",
+      "codec_type": "audio",
+      "codec_tag_string": "mp4a",
+      "codec_tag": "0x6134706d",
+      "sample_fmt": "fltp",
+      "sample_rate": "48000",
+      "channels": 2,
+      "channel_layout": "stereo",
+      "bits_per_sample": 0,
+      "initial_padding": 0,
+      "id": "0x2",
+      "r_frame_rate": "0/0",
+      "avg_frame_rate": "0/0",
+      "time_base": "1/48000",
+      "start_pts": 0,
+      "start_time": "0.000000",
+      "duration_ts": 8569968,
+      "duration": "178.541000",
+      "bit_rate": "165004",
+      "nb_frames": "8371",
+      "extradata_size": 5,
+      "disposition": {
+        "default": 1,
+        "dub": 0,
+        "original": 0,
+        "comment": 0,
+        "lyrics": 0,
+        "karaoke": 0,
+        "forced": 0,
+        "hearing_impaired": 0,
+        "visual_impaired": 0,
+        "clean_effects": 0,
+        "attached_pic": 0,
+        "timed_thumbnails": 0,
+        "non_diegetic": 0,
+        "captions": 0,
+        "descriptions": 0,
+        "metadata": 0,
+        "dependent": 0,
+        "still_image": 0
+      },
+      "tags": {
+        "language": "und",
+        "handler_name": "SoundHandler",
+        "vendor_id": "[0][0][0][0]"
+      }
+    }
+  ],
+  "duration_seconds": 178.54166666666666,
+  "frames_decoded": 4285,
+  "audio": {
+    "integrated_lufs": -16.4,
+    "true_peak_dbtp": -1.7
+  },
+  "caption_checks": [
+    {
+      "text": "明明有六把空椅子，老板为什么还让你等位？",
+      "start": 0.1,
+      "end": 3.8125,
+      "bbox": [
+        320,
+        658,
+        960,
+        689
+      ],
+      "worst_mask_iou": 0.9385,
+      "frames_seen": 89
+    },
+    {
+      "text": "看这家餐厅的规矩，每桌一来客人，就先圈出十把椅子。",
+      "start": 3.8125,
+      "end": 8.8625,
+      "bbox": [
+        240,
+        658,
+        1040,
+        689
+      ],
+      "worst_mask_iou": 0.9428,
+      "frames_seen": 121
+    },
+    {
+      "text": "第一桌只来了四个人，剩下六把，别人一把也坐不了。",
+      "start": 8.8625,
+      "end": 13.325,
+      "bbox": [
+        256,
+        657,
+        1024,
+        689
+      ],
+      "worst_mask_iou": 0.9464,
+      "frames_seen": 107
+    },
+    {
+      "text": "这桌预留座位浪费了百分之六十，门口却排起了队。",
+      "start": 13.325,
+      "end": 18.1625,
+      "bbox": [
+        272,
+        658,
+        1008,
+        689
+      ],
+      "worst_mask_iou": 0.939,
+      "frames_seen": 116
+    },
+    {
+      "text": "换成语言模型，每桌就是一条正在生成答案的请求。",
+      "start": 18.1625,
+      "end": 22.775,
+      "bbox": [
+        272,
+        658,
+        1008,
+        689
+      ],
+      "worst_mask_iou": 0.9379,
+      "frames_seen": 111
+    },
+    {
+      "text": "模型每读一个词元，都在每层留下它的键和值。",
+      "start": 22.775,
+      "end": 26.825,
+      "bbox": [
+        304,
+        657,
+        976,
+        690
+      ],
+      "worst_mask_iou": 0.9464,
+      "frames_seen": 97
+    },
+    {
+      "text": "下次生成时，新查询可以直接读取这些旧记录，这就是键值缓存。",
+      "start": 26.825,
+      "end": 32.7875,
+      "bbox": [
+        176,
+        658,
+        1104,
+        689
+      ],
+      "worst_mask_iou": 0.9455,
+      "frames_seen": 143
+    },
+    {
+      "text": "可是谁也不知道，这一桌最后会坐四个人，还是十个人。",
+      "start": 32.7875,
+      "end": 37.575,
+      "bbox": [
+        240,
+        657,
+        1040,
+        689
+      ],
+      "worst_mask_iou": 0.9407,
+      "frames_seen": 115
+    },
+    {
+      "text": "如果按长度上限一次圈出连续显存，空位就会一直被占着。",
+      "start": 37.575,
+      "end": 43.425,
+      "bbox": [
+        224,
+        658,
+        1056,
+        689
+      ],
+      "worst_mask_iou": 0.9493,
+      "frames_seen": 141
+    },
+    {
+      "text": "请求陆续离开，还会留下大小不一的洞，总量够也未必连成片。",
+      "start": 43.425,
+      "end": 49.075,
+      "bbox": [
+        192,
+        658,
+        1088,
+        689
+      ],
+      "worst_mask_iou": 0.9411,
+      "frames_seen": 135
+    },
+    {
+      "text": "能不能让客人照旧按桌点菜，椅子却哪里有空就坐哪里？",
+      "start": 49.075,
+      "end": 53.8875,
+      "bbox": [
+        240,
+        658,
+        1040,
+        689
+      ],
+      "worst_mask_iou": 0.9401,
+      "frames_seen": 116
+    },
+    {
+      "text": "借用操作系统分页的主意，我们给位置编两套号码。",
+      "start": 53.8875,
+      "end": 58.9375,
+      "bbox": [
+        272,
+        658,
+        1008,
+        689
+      ],
+      "worst_mask_iou": 0.9402,
+      "frames_seen": 121
+    },
+    {
+      "text": "在请求眼里，词元依次排队，每四个位置编成一个逻辑块。",
+      "start": 58.9375,
+      "end": 64.25,
+      "bbox": [
+        224,
+        657,
+        1056,
+        689
+      ],
+      "worst_mask_iou": 0.9459,
+      "frames_seen": 127
+    },
+    {
+      "text": "在显存里，也切出同样大的物理块，编号只代表存放位置。",
+      "start": 64.25,
+      "end": 69.6375,
+      "bbox": [
+        224,
+        658,
+        1056,
+        689
+      ],
+      "worst_mask_iou": 0.9433,
+      "frames_seen": 130
+    },
+    {
+      "text": "看请求甲，头四个词元已经住进物理五号，页表记下这一笔。",
+      "start": 69.6375,
+      "end": 74.95,
+      "bbox": [
+        208,
+        657,
+        1072,
+        689
+      ],
+      "worst_mask_iou": 0.9403,
+      "frames_seen": 127
+    },
+    {
+      "text": "第五个词元来了，五号已经坐满，隔壁也没有空位。",
+      "start": 74.95,
+      "end": 79.525,
+      "bbox": [
+        272,
+        657,
+        1008,
+        689
+      ],
+      "worst_mask_iou": 0.9397,
+      "frames_seen": 110
+    },
+    {
+      "text": "选中新生成的键值卡，拖进远处空着的二号槽，松手。",
+      "start": 79.525,
+      "end": 84.8,
+      "bbox": [
+        256,
+        658,
+        1024,
+        689
+      ],
+      "worst_mask_iou": 0.9413,
+      "frames_seen": 127
+    },
+    {
+      "text": "给甲的第二个逻辑块补上箭头，指向二号，逻辑顺序就接上了。",
+      "start": 84.8,
+      "end": 90.7,
+      "bbox": [
+        192,
+        657,
+        1088,
+        689
+      ],
+      "worst_mask_iou": 0.9449,
+      "frames_seen": 141
+    },
+    {
+      "text": "注意力内核按表找到五号和二号，读取旧键值来算下一步。",
+      "start": 90.7,
+      "end": 96.2125,
+      "bbox": [
+        224,
+        658,
+        1056,
+        689
+      ],
+      "worst_mask_iou": 0.9444,
+      "frames_seen": 133
+    },
+    {
+      "text": "同一段提示要采样两个回答，这时让乙从甲的状态分叉。",
+      "start": 96.2125,
+      "end": 101.3125,
+      "bbox": [
+        240,
+        657,
+        1040,
+        689
+      ],
+      "worst_mask_iou": 0.9451,
+      "frames_seen": 122
+    },
+    {
+      "text": "两张表都指向五号和二号，连最后那块没写满的也先共用。",
+      "start": 101.3125,
+      "end": 107.2875,
+      "bbox": [
+        224,
+        658,
+        1056,
+        690
+      ],
+      "worst_mask_iou": 0.9423,
+      "frames_seen": 143
+    },
+    {
+      "text": "轮到乙追加，直接写二号就会把甲的缓存一起改掉。",
+      "start": 107.2875,
+      "end": 112.075,
+      "bbox": [
+        272,
+        658,
+        1008,
+        689
+      ],
+      "worst_mask_iou": 0.9485,
+      "frames_seen": 115
+    },
+    {
+      "text": "先把二号已有的键值复制到八号，再让乙的表指向八号。",
+      "start": 112.075,
+      "end": 117.2875,
+      "bbox": [
+        240,
+        658,
+        1040,
+        689
+      ],
+      "worst_mask_iou": 0.9487,
+      "frames_seen": 125
+    },
+    {
+      "text": "现在只往八号追加，甲仍读二号，这叫写时复制。",
+      "start": 117.2875,
+      "end": 122.1625,
+      "bbox": [
+        288,
+        658,
+        992,
+        690
+      ],
+      "worst_mask_iou": 0.9466,
+      "frames_seen": 117
+    },
+    {
+      "text": "五号已经装满，以后只读，两条分支还可以继续共用它。",
+      "start": 122.1625,
+      "end": 127.5875,
+      "bbox": [
+        240,
+        658,
+        1040,
+        689
+      ],
+      "worst_mask_iou": 0.9399,
+      "frames_seen": 131
+    },
+    {
+      "text": "每页四个位置，九个词元要三页，最后一页还空三个位置。",
+      "start": 127.5875,
+      "end": 133.225,
+      "bbox": [
+        224,
+        657,
+        1056,
+        689
+      ],
+      "worst_mask_iou": 0.9455,
+      "frames_seen": 135
+    },
+    {
+      "text": "一般地，把长度除以块大小，向上取整，就是单条请求的块数。",
+      "start": 133.225,
+      "end": 138.975,
+      "bbox": [
+        192,
+        658,
+        1088,
+        689
+      ],
+      "worst_mask_iou": 0.9394,
+      "frames_seen": 138
+    },
+    {
+      "text": "末块最多空出块大小减一个位置，前面装满的块没有这笔损耗。",
+      "start": 138.975,
+      "end": 144.3625,
+      "bbox": [
+        192,
+        657,
+        1088,
+        689
+      ],
+      "worst_mask_iou": 0.9383,
+      "frames_seen": 129
+    },
+    {
+      "text": "小块能减少尾部浪费，大块则让页表更短，管理次数更少。",
+      "start": 144.3625,
+      "end": 149.9,
+      "bbox": [
+        224,
+        658,
+        1056,
+        690
+      ],
+      "worst_mask_iou": 0.9411,
+      "frames_seen": 133
+    },
+    {
+      "text": "分页保留了原来的注意力计算，读历史键值的工作仍然要做。",
+      "start": 149.9,
+      "end": 155.1,
+      "bbox": [
+        208,
+        658,
+        1072,
+        689
+      ],
+      "worst_mask_iou": 0.9436,
+      "frames_seen": 125
+    },
+    {
+      "text": "回到门口，老板现在只在有人入座时，才添一组椅子。",
+      "start": 155.1,
+      "end": 159.9,
+      "bbox": [
+        256,
+        658,
+        1024,
+        689
+      ],
+      "worst_mask_iou": 0.9442,
+      "frames_seen": 115
+    },
+    {
+      "text": "请求看到连续的上下文，内核凭页表找到分散的键值。",
+      "start": 159.9,
+      "end": 165.05,
+      "bbox": [
+        256,
+        658,
+        1024,
+        689
+      ],
+      "worst_mask_iou": 0.9462,
+      "frames_seen": 124
+    },
+    {
+      "text": "相同前缀先共用，分支动笔才复制，结束时收回无人引用的块。",
+      "start": 165.05,
+      "end": 171.4,
+      "bbox": [
+        192,
+        657,
+        1088,
+        689
+      ],
+      "worst_mask_iou": 0.9421,
+      "frames_seen": 152
+    },
+    {
+      "text": "省出的显存能容纳更多同时生成的请求，这才是这张页表的价值。",
+      "start": 171.4,
+      "end": 177.4375,
+      "bbox": [
+        176,
+        658,
+        1104,
+        689
+      ],
+      "worst_mask_iou": 0.9469,
+      "frames_seen": 145
+    }
+  ],
+  "diagram_bounds_px": [
+    98,
+    55,
+    1183,
+    566
+  ],
+  "min_paper_fraction": 0.96445,
+  "editor_drag_evidence": [
+    {
+      "owner_id": "new",
+      "scene": "page-table",
+      "semantic_reason": "把甲的第五个词元所在的新逻辑块放进物理二号槽",
+      "select_interval_seconds": [
+        79.63050000000001,
+        80.369
+      ],
+      "motion_interval_seconds": [
+        80.369,
+        83.6395
+      ],
+      "land_interval_seconds": [
+        83.6395,
+        84.32525
+      ],
+      "release_interval_seconds": [
+        84.32525,
+        84.69449999999999
+      ],
+      "source_bounds_px": [
+        415,
+        463,
+        537,
+        529
+      ],
+      "intermediate_bounds_px": [
+        704,
+        403,
+        826,
+        469
+      ],
+      "destination_bounds_px": [
+        993,
+        343,
+        1115,
+        409
+      ],
+      "sample_times": [
+        79.63050000000001,
+        82.00425,
+        83.6395
+      ],
+      "encoded_frame_bounds": [
+        {
+          "frame": 1909,
+          "time_seconds": 79.54167,
+          "bounds_px": [
+            416,
+            464,
+            536,
+            527
+          ]
+        },
+        {
+          "frame": 1910,
+          "time_seconds": 79.58333,
+          "bounds_px": [
+            416,
+            464,
+            536,
+            527
+          ]
+        },
+        {
+          "frame": 1911,
+          "time_seconds": 79.625,
+          "bounds_px": [
+            416,
+            464,
+            536,
+            527
+          ]
+        },
+        {
+          "frame": 1912,
+          "time_seconds": 79.66667,
+          "bounds_px": [
+            416,
+            464,
+            536,
+            527
+          ]
+        },
+        {
+          "frame": 1913,
+          "time_seconds": 79.70833,
+          "bounds_px": [
+            416,
+            464,
+            536,
+            527
+          ]
+        },
+        {
+          "frame": 1914,
+          "time_seconds": 79.75,
+          "bounds_px": [
+            416,
+            464,
+            536,
+            527
+          ]
+        },
+        {
+          "frame": 1915,
+          "time_seconds": 79.79167,
+          "bounds_px": [
+            416,
+            464,
+            536,
+            527
+          ]
+        },
+        {
+          "frame": 1916,
+          "time_seconds": 79.83333,
+          "bounds_px": [
+            416,
+            464,
+            536,
+            527
+          ]
+        },
+        {
+          "frame": 1917,
+          "time_seconds": 79.875,
+          "bounds_px": [
+            416,
+            464,
+            536,
+            527
+          ]
+        },
+        {
+          "frame": 1918,
+          "time_seconds": 79.91667,
+          "bounds_px": [
+            416,
+            464,
+            536,
+            527
+          ]
+        },
+        {
+          "frame": 1919,
+          "time_seconds": 79.95833,
+          "bounds_px": [
+            416,
+            464,
+            536,
+            527
+          ]
+        },
+        {
+          "frame": 1920,
+          "time_seconds": 80.0,
+          "bounds_px": [
+            416,
+            464,
+            536,
+            527
+          ]
+        },
+        {
+          "frame": 1921,
+          "time_seconds": 80.04167,
+          "bounds_px": [
+            416,
+            464,
+            536,
+            527
+          ]
+        },
+        {
+          "frame": 1922,
+          "time_seconds": 80.08333,
+          "bounds_px": [
+            416,
+            464,
+            536,
+            527
+          ]
+        },
+        {
+          "frame": 1923,
+          "time_seconds": 80.125,
+          "bounds_px": [
+            416,
+            464,
+            536,
+            527
+          ]
+        },
+        {
+          "frame": 1924,
+          "time_seconds": 80.16667,
+          "bounds_px": [
+            416,
+            464,
+            536,
+            527
+          ]
+        },
+        {
+          "frame": 1925,
+          "time_seconds": 80.20833,
+          "bounds_px": [
+            416,
+            464,
+            536,
+            527
+          ]
+        },
+        {
+          "frame": 1926,
+          "time_seconds": 80.25,
+          "bounds_px": [
+            416,
+            464,
+            536,
+            527
+          ]
+        },
+        {
+          "frame": 1927,
+          "time_seconds": 80.29167,
+          "bounds_px": [
+            416,
+            464,
+            536,
+            527
+          ]
+        },
+        {
+          "frame": 1928,
+          "time_seconds": 80.33333,
+          "bounds_px": [
+            416,
+            464,
+            536,
+            527
+          ]
+        },
+        {
+          "frame": 1929,
+          "time_seconds": 80.375,
+          "bounds_px": [
+            416,
+            464,
+            536,
+            527
+          ]
+        },
+        {
+          "frame": 1930,
+          "time_seconds": 80.41667,
+          "bounds_px": [
+            416,
+            464,
+            536,
+            527
+          ]
+        },
+        {
+          "frame": 1931,
+          "time_seconds": 80.45833,
+          "bounds_px": [
+            417,
+            464,
+            537,
+            527
+          ]
+        },
+        {
+          "frame": 1932,
+          "time_seconds": 80.5,
+          "bounds_px": [
+            419,
+            464,
+            539,
+            526
+          ]
+        },
+        {
+          "frame": 1933,
+          "time_seconds": 80.54167,
+          "bounds_px": [
+            421,
+            464,
+            541,
+            526
+          ]
+        },
+        {
+          "frame": 1934,
+          "time_seconds": 80.58333,
+          "bounds_px": [
+            423,
+            464,
+            543,
+            526
+          ]
+        },
+        {
+          "frame": 1935,
+          "time_seconds": 80.625,
+          "bounds_px": [
+            426,
+            462,
+            546,
+            525
+          ]
+        },
+        {
+          "frame": 1936,
+          "time_seconds": 80.66667,
+          "bounds_px": [
+            429,
+            462,
+            549,
+            524
+          ]
+        },
+        {
+          "frame": 1937,
+          "time_seconds": 80.70833,
+          "bounds_px": [
+            433,
+            460,
+            553,
+            523
+          ]
+        },
+        {
+          "frame": 1938,
+          "time_seconds": 80.75,
+          "bounds_px": [
+            438,
+            460,
+            558,
+            522
+          ]
+        },
+        {
+          "frame": 1939,
+          "time_seconds": 80.79167,
+          "bounds_px": [
+            442,
+            460,
+            562,
+            522
+          ]
+        },
+        {
+          "frame": 1940,
+          "time_seconds": 80.83333,
+          "bounds_px": [
+            448,
+            458,
+            568,
+            520
+          ]
+        },
+        {
+          "frame": 1941,
+          "time_seconds": 80.875,
+          "bounds_px": [
+            453,
+            456,
+            573,
+            519
+          ]
+        },
+        {
+          "frame": 1942,
+          "time_seconds": 80.91667,
+          "bounds_px": [
+            459,
+            456,
+            579,
+            518
+          ]
+        },
+        {
+          "frame": 1943,
+          "time_seconds": 80.95833,
+          "bounds_px": [
+            466,
+            454,
+            586,
+            517
+          ]
+        },
+        {
+          "frame": 1944,
+          "time_seconds": 81.0,
+          "bounds_px": [
+            472,
+            452,
+            592,
+            515
+          ]
+        },
+        {
+          "frame": 1945,
+          "time_seconds": 81.04167,
+          "bounds_px": [
+            479,
+            452,
+            599,
+            514
+          ]
+        },
+        {
+          "frame": 1946,
+          "time_seconds": 81.08333,
+          "bounds_px": [
+            487,
+            449,
+            607,
+            512
+          ]
+        },
+        {
+          "frame": 1947,
+          "time_seconds": 81.125,
+          "bounds_px": [
+            494,
+            448,
+            614,
+            511
+          ]
+        },
+        {
+          "frame": 1948,
+          "time_seconds": 81.16667,
+          "bounds_px": [
+            502,
+            446,
+            622,
+            509
+          ]
+        },
+        {
+          "frame": 1949,
+          "time_seconds": 81.20833,
+          "bounds_px": [
+            511,
+            444,
+            631,
+            507
+          ]
+        },
+        {
+          "frame": 1950,
+          "time_seconds": 81.25,
+          "bounds_px": [
+            519,
+            444,
+            639,
+            506
+          ]
+        },
+        {
+          "frame": 1951,
+          "time_seconds": 81.29167,
+          "bounds_px": [
+            528,
+            442,
+            648,
+            504
+          ]
+        },
+        {
+          "frame": 1952,
+          "time_seconds": 81.33333,
+          "bounds_px": [
+            537,
+            440,
+            657,
+            502
+          ]
+        },
+        {
+          "frame": 1953,
+          "time_seconds": 81.375,
+          "bounds_px": [
+            546,
+            438,
+            666,
+            500
+          ]
+        },
+        {
+          "frame": 1954,
+          "time_seconds": 81.41667,
+          "bounds_px": [
+            556,
+            436,
+            676,
+            498
+          ]
+        },
+        {
+          "frame": 1955,
+          "time_seconds": 81.45833,
+          "bounds_px": [
+            566,
+            434,
+            686,
+            496
+          ]
+        },
+        {
+          "frame": 1956,
+          "time_seconds": 81.5,
+          "bounds_px": [
+            576,
+            432,
+            696,
+            494
+          ]
+        },
+        {
+          "frame": 1957,
+          "time_seconds": 81.54167,
+          "bounds_px": [
+            586,
+            430,
+            706,
+            492
+          ]
+        },
+        {
+          "frame": 1958,
+          "time_seconds": 81.58333,
+          "bounds_px": [
+            596,
+            428,
+            716,
+            490
+          ]
+        },
+        {
+          "frame": 1959,
+          "time_seconds": 81.625,
+          "bounds_px": [
+            606,
+            424,
+            726,
+            487
+          ]
+        },
+        {
+          "frame": 1960,
+          "time_seconds": 81.66667,
+          "bounds_px": [
+            617,
+            422,
+            737,
+            485
+          ]
+        },
+        {
+          "frame": 1961,
+          "time_seconds": 81.70833,
+          "bounds_px": [
+            627,
+            420,
+            747,
+            483
+          ]
+        },
+        {
+          "frame": 1962,
+          "time_seconds": 81.75,
+          "bounds_px": [
+            638,
+            418,
+            758,
+            481
+          ]
+        },
+        {
+          "frame": 1963,
+          "time_seconds": 81.79167,
+          "bounds_px": [
+            649,
+            416,
+            769,
+            479
+          ]
+        },
+        {
+          "frame": 1964,
+          "time_seconds": 81.83333,
+          "bounds_px": [
+            660,
+            414,
+            780,
+            476
+          ]
+        },
+        {
+          "frame": 1965,
+          "time_seconds": 81.875,
+          "bounds_px": [
+            671,
+            412,
+            791,
+            474
+          ]
+        },
+        {
+          "frame": 1966,
+          "time_seconds": 81.91667,
+          "bounds_px": [
+            682,
+            410,
+            802,
+            472
+          ]
+        },
+        {
+          "frame": 1967,
+          "time_seconds": 81.95833,
+          "bounds_px": [
+            693,
+            408,
+            813,
+            470
+          ]
+        },
+        {
+          "frame": 1968,
+          "time_seconds": 82.0,
+          "bounds_px": [
+            704,
+            404,
+            824,
+            467
+          ]
+        },
+        {
+          "frame": 1969,
+          "time_seconds": 82.04167,
+          "bounds_px": [
+            715,
+            402,
+            835,
+            465
+          ]
+        },
+        {
+          "frame": 1970,
+          "time_seconds": 82.08333,
+          "bounds_px": [
+            726,
+            400,
+            846,
+            463
+          ]
+        },
+        {
+          "frame": 1971,
+          "time_seconds": 82.125,
+          "bounds_px": [
+            737,
+            398,
+            857,
+            460
+          ]
+        },
+        {
+          "frame": 1972,
+          "time_seconds": 82.16667,
+          "bounds_px": [
+            748,
+            396,
+            868,
+            458
+          ]
+        },
+        {
+          "frame": 1973,
+          "time_seconds": 82.20833,
+          "bounds_px": [
+            759,
+            394,
+            879,
+            456
+          ]
+        },
+        {
+          "frame": 1974,
+          "time_seconds": 82.25,
+          "bounds_px": [
+            770,
+            392,
+            890,
+            454
+          ]
+        },
+        {
+          "frame": 1975,
+          "time_seconds": 82.29167,
+          "bounds_px": [
+            780,
+            388,
+            900,
+            451
+          ]
+        },
+        {
+          "frame": 1976,
+          "time_seconds": 82.33333,
+          "bounds_px": [
+            791,
+            386,
+            911,
+            449
+          ]
+        },
+        {
+          "frame": 1977,
+          "time_seconds": 82.375,
+          "bounds_px": [
+            802,
+            384,
+            922,
+            447
+          ]
+        },
+        {
+          "frame": 1978,
+          "time_seconds": 82.41667,
+          "bounds_px": [
+            812,
+            382,
+            932,
+            445
+          ]
+        },
+        {
+          "frame": 1979,
+          "time_seconds": 82.45833,
+          "bounds_px": [
+            822,
+            380,
+            942,
+            443
+          ]
+        },
+        {
+          "frame": 1980,
+          "time_seconds": 82.5,
+          "bounds_px": [
+            832,
+            378,
+            952,
+            441
+          ]
+        },
+        {
+          "frame": 1981,
+          "time_seconds": 82.54167,
+          "bounds_px": [
+            842,
+            376,
+            962,
+            438
+          ]
+        },
+        {
+          "frame": 1982,
+          "time_seconds": 82.58333,
+          "bounds_px": [
+            852,
+            374,
+            972,
+            436
+          ]
+        },
+        {
+          "frame": 1983,
+          "time_seconds": 82.625,
+          "bounds_px": [
+            862,
+            372,
+            982,
+            434
+          ]
+        },
+        {
+          "frame": 1984,
+          "time_seconds": 82.66667,
+          "bounds_px": [
+            871,
+            370,
+            991,
+            433
+          ]
+        },
+        {
+          "frame": 1985,
+          "time_seconds": 82.70833,
+          "bounds_px": [
+            880,
+            368,
+            1000,
+            431
+          ]
+        },
+        {
+          "frame": 1986,
+          "time_seconds": 82.75,
+          "bounds_px": [
+            889,
+            366,
+            1009,
+            429
+          ]
+        },
+        {
+          "frame": 1987,
+          "time_seconds": 82.79167,
+          "bounds_px": [
+            898,
+            364,
+            1018,
+            427
+          ]
+        },
+        {
+          "frame": 1988,
+          "time_seconds": 82.83333,
+          "bounds_px": [
+            906,
+            362,
+            1026,
+            425
+          ]
+        },
+        {
+          "frame": 1989,
+          "time_seconds": 82.875,
+          "bounds_px": [
+            914,
+            362,
+            1034,
+            424
+          ]
+        },
+        {
+          "frame": 1990,
+          "time_seconds": 82.91667,
+          "bounds_px": [
+            922,
+            359,
+            1042,
+            422
+          ]
+        },
+        {
+          "frame": 1991,
+          "time_seconds": 82.95833,
+          "bounds_px": [
+            928,
+            358,
+            1049,
+            420
+          ]
+        },
+        {
+          "frame": 1992,
+          "time_seconds": 83.0,
+          "bounds_px": [
+            936,
+            356,
+            1056,
+            419
+          ]
+        },
+        {
+          "frame": 1993,
+          "time_seconds": 83.04167,
+          "bounds_px": [
+            943,
+            356,
+            1063,
+            418
+          ]
+        },
+        {
+          "frame": 1994,
+          "time_seconds": 83.08333,
+          "bounds_px": [
+            950,
+            354,
+            1070,
+            416
+          ]
+        },
+        {
+          "frame": 1995,
+          "time_seconds": 83.125,
+          "bounds_px": [
+            956,
+            352,
+            1076,
+            415
+          ]
+        },
+        {
+          "frame": 1996,
+          "time_seconds": 83.16667,
+          "bounds_px": [
+            961,
+            352,
+            1081,
+            414
+          ]
+        },
+        {
+          "frame": 1997,
+          "time_seconds": 83.20833,
+          "bounds_px": [
+            967,
+            350,
+            1087,
+            413
+          ]
+        },
+        {
+          "frame": 1998,
+          "time_seconds": 83.25,
+          "bounds_px": [
+            971,
+            350,
+            1091,
+            412
+          ]
+        },
+        {
+          "frame": 1999,
+          "time_seconds": 83.29167,
+          "bounds_px": [
+            976,
+            348,
+            1096,
+            411
+          ]
+        },
+        {
+          "frame": 2000,
+          "time_seconds": 83.33333,
+          "bounds_px": [
+            980,
+            348,
+            1100,
+            410
+          ]
+        },
+        {
+          "frame": 2001,
+          "time_seconds": 83.375,
+          "bounds_px": [
+            983,
+            346,
+            1103,
+            409
+          ]
+        },
+        {
+          "frame": 2002,
+          "time_seconds": 83.41667,
+          "bounds_px": [
+            986,
+            346,
+            1106,
+            409
+          ]
+        },
+        {
+          "frame": 2003,
+          "time_seconds": 83.45833,
+          "bounds_px": [
+            989,
+            346,
+            1109,
+            408
+          ]
+        },
+        {
+          "frame": 2004,
+          "time_seconds": 83.5,
+          "bounds_px": [
+            991,
+            346,
+            1111,
+            408
+          ]
+        },
+        {
+          "frame": 2005,
+          "time_seconds": 83.54167,
+          "bounds_px": [
+            992,
+            344,
+            1112,
+            407
+          ]
+        },
+        {
+          "frame": 2006,
+          "time_seconds": 83.58333,
+          "bounds_px": [
+            993,
+            344,
+            1113,
+            407
+          ]
+        },
+        {
+          "frame": 2007,
+          "time_seconds": 83.625,
+          "bounds_px": [
+            994,
+            344,
+            1114,
+            407
+          ]
+        },
+        {
+          "frame": 2008,
+          "time_seconds": 83.66667,
+          "bounds_px": [
+            994,
+            344,
+            1114,
+            407
+          ]
+        },
+        {
+          "frame": 2009,
+          "time_seconds": 83.70833,
+          "bounds_px": [
+            994,
+            344,
+            1114,
+            407
+          ]
+        },
+        {
+          "frame": 2010,
+          "time_seconds": 83.75,
+          "bounds_px": [
+            994,
+            344,
+            1114,
+            407
+          ]
+        },
+        {
+          "frame": 2011,
+          "time_seconds": 83.79167,
+          "bounds_px": [
+            994,
+            344,
+            1114,
+            407
+          ]
+        },
+        {
+          "frame": 2012,
+          "time_seconds": 83.83333,
+          "bounds_px": [
+            994,
+            344,
+            1114,
+            407
+          ]
+        },
+        {
+          "frame": 2013,
+          "time_seconds": 83.875,
+          "bounds_px": [
+            994,
+            344,
+            1114,
+            407
+          ]
+        },
+        {
+          "frame": 2014,
+          "time_seconds": 83.91667,
+          "bounds_px": [
+            994,
+            344,
+            1114,
+            407
+          ]
+        },
+        {
+          "frame": 2015,
+          "time_seconds": 83.95833,
+          "bounds_px": [
+            994,
+            344,
+            1114,
+            407
+          ]
+        },
+        {
+          "frame": 2016,
+          "time_seconds": 84.0,
+          "bounds_px": [
+            994,
+            344,
+            1114,
+            407
+          ]
+        },
+        {
+          "frame": 2017,
+          "time_seconds": 84.04167,
+          "bounds_px": [
+            994,
+            344,
+            1114,
+            407
+          ]
+        },
+        {
+          "frame": 2018,
+          "time_seconds": 84.08333,
+          "bounds_px": [
+            994,
+            344,
+            1114,
+            407
+          ]
+        },
+        {
+          "frame": 2019,
+          "time_seconds": 84.125,
+          "bounds_px": [
+            994,
+            344,
+            1114,
+            407
+          ]
+        },
+        {
+          "frame": 2020,
+          "time_seconds": 84.16667,
+          "bounds_px": [
+            994,
+            344,
+            1114,
+            407
+          ]
+        },
+        {
+          "frame": 2021,
+          "time_seconds": 84.20833,
+          "bounds_px": [
+            994,
+            344,
+            1114,
+            407
+          ]
+        },
+        {
+          "frame": 2022,
+          "time_seconds": 84.25,
+          "bounds_px": [
+            994,
+            344,
+            1114,
+            407
+          ]
+        },
+        {
+          "frame": 2023,
+          "time_seconds": 84.29167,
+          "bounds_px": [
+            994,
+            344,
+            1114,
+            407
+          ]
+        },
+        {
+          "frame": 2024,
+          "time_seconds": 84.33333,
+          "bounds_px": [
+            994,
+            344,
+            1114,
+            407
+          ]
+        },
+        {
+          "frame": 2025,
+          "time_seconds": 84.375,
+          "bounds_px": [
+            994,
+            344,
+            1114,
+            407
+          ]
+        },
+        {
+          "frame": 2026,
+          "time_seconds": 84.41667,
+          "bounds_px": [
+            994,
+            344,
+            1114,
+            407
+          ]
+        },
+        {
+          "frame": 2027,
+          "time_seconds": 84.45833,
+          "bounds_px": [
+            994,
+            344,
+            1114,
+            407
+          ]
+        },
+        {
+          "frame": 2028,
+          "time_seconds": 84.5,
+          "bounds_px": [
+            994,
+            344,
+            1114,
+            407
+          ]
+        },
+        {
+          "frame": 2029,
+          "time_seconds": 84.54167,
+          "bounds_px": [
+            994,
+            344,
+            1114,
+            407
+          ]
+        },
+        {
+          "frame": 2030,
+          "time_seconds": 84.58333,
+          "bounds_px": [
+            994,
+            344,
+            1114,
+            407
+          ]
+        },
+        {
+          "frame": 2031,
+          "time_seconds": 84.625,
+          "bounds_px": [
+            994,
+            344,
+            1114,
+            407
+          ]
+        },
+        {
+          "frame": 2032,
+          "time_seconds": 84.66667,
+          "bounds_px": [
+            994,
+            344,
+            1114,
+            407
+          ]
+        },
+        {
+          "frame": 2033,
+          "time_seconds": 84.70833,
+          "bounds_px": [
+            994,
+            344,
+            1114,
+            407
+          ]
+        },
+        {
+          "frame": 2034,
+          "time_seconds": 84.75,
+          "bounds_px": [
+            994,
+            344,
+            1114,
+            407
+          ]
+        },
+        {
+          "frame": 2035,
+          "time_seconds": 84.79167,
+          "bounds_px": [
+            994,
+            344,
+            1114,
+            407
+          ]
+        },
+        {
+          "frame": 2036,
+          "time_seconds": 84.83333,
+          "bounds_px": [
+            994,
+            344,
+            1114,
+            407
+          ]
+        },
+        {
+          "frame": 2037,
+          "time_seconds": 84.875,
+          "bounds_px": [
+            994,
+            344,
+            1114,
+            407
+          ]
+        },
+        {
+          "frame": 2038,
+          "time_seconds": 84.91667,
+          "bounds_px": [
+            994,
+            344,
+            1114,
+            407
+          ]
+        },
+        {
+          "frame": 2039,
+          "time_seconds": 84.95833,
+          "bounds_px": [
+            994,
+            344,
+            1114,
+            407
+          ]
+        }
+      ],
+      "distinct_positions": 78,
+      "writing_paused": true,
+      "resumed_writing": true
+    }
+  ],
+  "sheet_frame_indices": [
+    434,
+    1176,
+    1797,
+    1928,
+    1969,
+    2008,
+    2034,
+    2308,
+    2573,
+    3061,
+    3721,
+    4257
+  ],
+  "gif_bytes": 109786,
+  "stroke_schedule": {
+    "status": "pass",
+    "stroke_count": 457,
+    "scene_count": 7,
+    "peak_simultaneous_writing": 1,
+    "overlap_seconds_per_scene_summed": 0,
+    "overlap_intervals": [],
+    "scope": "Declared real-path writing intervals only; no rendered-video, drag or perceptual-rhythm approval.",
+    "input": "/opt/stickman-llm-studio/project/episodes/ep06_paged_attention/stroke-ledger.json"
+  },
+  "alignment": {
+    "voice": "zh-CN-YunxiNeural",
+    "rate": "+0%",
+    "duration": 177.504,
+    "audio_sha256": "c23b1793162e187dec7a1898378b5473c8e61f8496d6a81df6cdf21759158e21",
+    "raw_boundaries": [
+      {
+        "type": "SentenceBoundary",
+        "offset": 1000000,
+        "duration": 37625000,
+        "text": "明明有六把空椅子，老板为什么还让你等位？"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 38125000,
+        "duration": 50500000,
+        "text": "看这家餐厅的规矩，每桌一来客人，就先圈出十把椅子。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 88625000,
+        "duration": 44625000,
+        "text": "第一桌只来了四个人，剩下六把，别人一把也坐不了。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 133250000,
+        "duration": 48375000,
+        "text": "这桌预留座位浪费了百分之六十，门口却排起了队。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 181625000,
+        "duration": 46125000,
+        "text": "换成语言模型，每桌就是一条正在生成答案的请求。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 227750000,
+        "duration": 40500000,
+        "text": "模型每读一个词元，都在每层留下它的键和值。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 268250000,
+        "duration": 59625000,
+        "text": "下次生成时，新查询可以直接读取这些旧记录，这就是键值缓存。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 327875000,
+        "duration": 47875000,
+        "text": "可是谁也不知道，这一桌最后会坐四个人，还是十个人。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 375750000,
+        "duration": 58500000,
+        "text": "如果按长度上限一次圈出连续显存，空位就会一直被占着。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 434250000,
+        "duration": 56500000,
+        "text": "请求陆续离开，还会留下大小不一的洞，总量够也未必连成片。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 490750000,
+        "duration": 48125000,
+        "text": "能不能让客人照旧按桌点菜，椅子却哪里有空就坐哪里？"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 538875000,
+        "duration": 50500000,
+        "text": "借用操作系统分页的主意，我们给位置编两套号码。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 589375000,
+        "duration": 53125000,
+        "text": "在请求眼里，词元依次排队，每四个位置编成一个逻辑块。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 642500000,
+        "duration": 53875000,
+        "text": "在显存里，也切出同样大的物理块，编号只代表存放位置。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 696375000,
+        "duration": 53125000,
+        "text": "看请求甲，头四个词元已经住进物理五号，页表记下这一笔。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 749500000,
+        "duration": 45750000,
+        "text": "第五个词元来了，五号已经坐满，隔壁也没有空位。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 795250000,
+        "duration": 52750000,
+        "text": "选中新生成的键值卡，拖进远处空着的二号槽，松手。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 848000000,
+        "duration": 59000000,
+        "text": "给甲的第二个逻辑块补上箭头，指向二号，逻辑顺序就接上了。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 907000000,
+        "duration": 55125000,
+        "text": "注意力内核按表找到五号和二号，读取旧键值来算下一步。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 962125000,
+        "duration": 51000000,
+        "text": "同一段提示要采样两个回答，这时让乙从甲的状态分叉。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1013125000,
+        "duration": 59750000,
+        "text": "两张表都指向五号和二号，连最后那块没写满的也先共用。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1072875000,
+        "duration": 47875000,
+        "text": "轮到乙追加，直接写二号就会把甲的缓存一起改掉。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1120750000,
+        "duration": 52125000,
+        "text": "先把二号已有的键值复制到八号，再让乙的表指向八号。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1172875000,
+        "duration": 48750000,
+        "text": "现在只往八号追加，甲仍读二号，这叫写时复制。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1221625000,
+        "duration": 54250000,
+        "text": "五号已经装满，以后只读，两条分支还可以继续共用它。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1275875000,
+        "duration": 56375000,
+        "text": "每页四个位置，九个词元要三页，最后一页还空三个位置。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1332250000,
+        "duration": 57500000,
+        "text": "一般地，把长度除以块大小，向上取整，就是单条请求的块数。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1389750000,
+        "duration": 53875000,
+        "text": "末块最多空出块大小减一个位置，前面装满的块没有这笔损耗。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1443625000,
+        "duration": 55375000,
+        "text": "小块能减少尾部浪费，大块则让页表更短，管理次数更少。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1499000000,
+        "duration": 52000000,
+        "text": "分页保留了原来的注意力计算，读历史键值的工作仍然要做。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1551000000,
+        "duration": 48000000,
+        "text": "回到门口，老板现在只在有人入座时，才添一组椅子。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1599000000,
+        "duration": 51500000,
+        "text": "请求看到连续的上下文，内核凭页表找到分散的键值。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1650500000,
+        "duration": 63500000,
+        "text": "相同前缀先共用，分支动笔才复制，结束时收回无人引用的块。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1714000000,
+        "duration": 60375000,
+        "text": "省出的显存能容纳更多同时生成的请求，这才是这张页表的价值。"
+      }
+    ],
+    "cues": [
+      {
+        "text": "明明有六把空椅子，老板为什么还让你等位？",
+        "start": 0.1,
+        "end": 3.8125
+      },
+      {
+        "text": "看这家餐厅的规矩，每桌一来客人，就先圈出十把椅子。",
+        "start": 3.8125,
+        "end": 8.8625
+      },
+      {
+        "text": "第一桌只来了四个人，剩下六把，别人一把也坐不了。",
+        "start": 8.8625,
+        "end": 13.325
+      },
+      {
+        "text": "这桌预留座位浪费了百分之六十，门口却排起了队。",
+        "start": 13.325,
+        "end": 18.1625
+      },
+      {
+        "text": "换成语言模型，每桌就是一条正在生成答案的请求。",
+        "start": 18.1625,
+        "end": 22.775
+      },
+      {
+        "text": "模型每读一个词元，都在每层留下它的键和值。",
+        "start": 22.775,
+        "end": 26.825
+      },
+      {
+        "text": "下次生成时，新查询可以直接读取这些旧记录，这就是键值缓存。",
+        "start": 26.825,
+        "end": 32.7875
+      },
+      {
+        "text": "可是谁也不知道，这一桌最后会坐四个人，还是十个人。",
+        "start": 32.7875,
+        "end": 37.575
+      },
+      {
+        "text": "如果按长度上限一次圈出连续显存，空位就会一直被占着。",
+        "start": 37.575,
+        "end": 43.425
+      },
+      {
+        "text": "请求陆续离开，还会留下大小不一的洞，总量够也未必连成片。",
+        "start": 43.425,
+        "end": 49.075
+      },
+      {
+        "text": "能不能让客人照旧按桌点菜，椅子却哪里有空就坐哪里？",
+        "start": 49.075,
+        "end": 53.8875
+      },
+      {
+        "text": "借用操作系统分页的主意，我们给位置编两套号码。",
+        "start": 53.8875,
+        "end": 58.9375
+      },
+      {
+        "text": "在请求眼里，词元依次排队，每四个位置编成一个逻辑块。",
+        "start": 58.9375,
+        "end": 64.25
+      },
+      {
+        "text": "在显存里，也切出同样大的物理块，编号只代表存放位置。",
+        "start": 64.25,
+        "end": 69.6375
+      },
+      {
+        "text": "看请求甲，头四个词元已经住进物理五号，页表记下这一笔。",
+        "start": 69.6375,
+        "end": 74.95
+      },
+      {
+        "text": "第五个词元来了，五号已经坐满，隔壁也没有空位。",
+        "start": 74.95,
+        "end": 79.525
+      },
+      {
+        "text": "选中新生成的键值卡，拖进远处空着的二号槽，松手。",
+        "start": 79.525,
+        "end": 84.8
+      },
+      {
+        "text": "给甲的第二个逻辑块补上箭头，指向二号，逻辑顺序就接上了。",
+        "start": 84.8,
+        "end": 90.7
+      },
+      {
+        "text": "注意力内核按表找到五号和二号，读取旧键值来算下一步。",
+        "start": 90.7,
+        "end": 96.2125
+      },
+      {
+        "text": "同一段提示要采样两个回答，这时让乙从甲的状态分叉。",
+        "start": 96.2125,
+        "end": 101.3125
+      },
+      {
+        "text": "两张表都指向五号和二号，连最后那块没写满的也先共用。",
+        "start": 101.3125,
+        "end": 107.2875
+      },
+      {
+        "text": "轮到乙追加，直接写二号就会把甲的缓存一起改掉。",
+        "start": 107.2875,
+        "end": 112.075
+      },
+      {
+        "text": "先把二号已有的键值复制到八号，再让乙的表指向八号。",
+        "start": 112.075,
+        "end": 117.2875
+      },
+      {
+        "text": "现在只往八号追加，甲仍读二号，这叫写时复制。",
+        "start": 117.2875,
+        "end": 122.1625
+      },
+      {
+        "text": "五号已经装满，以后只读，两条分支还可以继续共用它。",
+        "start": 122.1625,
+        "end": 127.5875
+      },
+      {
+        "text": "每页四个位置，九个词元要三页，最后一页还空三个位置。",
+        "start": 127.5875,
+        "end": 133.225
+      },
+      {
+        "text": "一般地，把长度除以块大小，向上取整，就是单条请求的块数。",
+        "start": 133.225,
+        "end": 138.975
+      },
+      {
+        "text": "末块最多空出块大小减一个位置，前面装满的块没有这笔损耗。",
+        "start": 138.975,
+        "end": 144.3625
+      },
+      {
+        "text": "小块能减少尾部浪费，大块则让页表更短，管理次数更少。",
+        "start": 144.3625,
+        "end": 149.9
+      },
+      {
+        "text": "分页保留了原来的注意力计算，读历史键值的工作仍然要做。",
+        "start": 149.9,
+        "end": 155.1
+      },
+      {
+        "text": "回到门口，老板现在只在有人入座时，才添一组椅子。",
+        "start": 155.1,
+        "end": 159.9
+      },
+      {
+        "text": "请求看到连续的上下文，内核凭页表找到分散的键值。",
+        "start": 159.9,
+        "end": 165.05
+      },
+      {
+        "text": "相同前缀先共用，分支动笔才复制，结束时收回无人引用的块。",
+        "start": 165.05,
+        "end": 171.4
+      },
+      {
+        "text": "省出的显存能容纳更多同时生成的请求，这才是这张页表的价值。",
+        "start": 171.4,
+        "end": 177.4375
+      }
+    ]
+  },
+  "mix": {
+    "music_id": "bgm-carefree",
+    "music_sha256": "8433b770a630d9b1594fd484442c677907ece899a4d149954cd2e74fd733e311",
+    "narration_lufs": -16.4,
+    "ducked_music_lufs": -42.4,
+    "effects": [
+      {
+        "id": "kenney-interface-back-001",
+        "time": 79.63050000000001,
+        "reason": "选中新键值块",
+        "peak_target_dbfs": -19.0
+      },
+      {
+        "id": "kenney-rpg-book-place1",
+        "time": 83.6395,
+        "reason": "物理二号槽落位",
+        "peak_target_dbfs": -19.0
+      }
+    ],
+    "master": {
+      "integrated_lufs": -16.4,
+      "true_peak_dbtp": -1.9
+    }
+  },
+  "encoded_mix_evidence": {
+    "sample_rate": 48000,
+    "stereo_frames_compared": 8570000,
+    "correlations": {
+      "master": 0.99973,
+      "music": 0.92732,
+      "sfx_1": 0.98989,
+      "sfx_2": 0.98887
+    },
+    "method": "Full-duration AAC versus PCM master. Subtracted leveled voice to check the ducked music outside effect windows. Subtracted both voice and bed to check each planned effect in its licensed recording duration."
+  },
+  "chapters": [
+    [
+      0,
+      "餐厅等位"
+    ],
+    [
+      436,
+      "键值缓存"
+    ],
+    [
+      1293,
+      "页表与物理槽"
+    ],
+    [
+      2309,
+      "共享前缀"
+    ],
+    [
+      2690,
+      "写时复制"
+    ],
+    [
+      3062,
+      "尾页账单"
+    ],
+    [
+      3722,
+      "按需分配"
+    ]
+  ],
+  "automated_media_checks": "pass",
+  "normal_speed_audiovisual_review": "pending",
+  "silence_check": {
+    "threshold_dbfs": -55,
+    "minimum_seconds": 3,
+    "detected_intervals": 0
+  },
+  "perceptual_completeness_gate": {
+    "exit_code": 1,
+    "detail": "Real picture playback and encoded-audio listening must be recorded"
+  }
+}

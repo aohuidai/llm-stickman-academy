@@ -1,0 +1,40 @@
+{
+  "component": "sfx",
+  "style": "B9",
+  "ratio": "16:9",
+  "output_sha256": "233a1b12fbb41cb2e474d8931ddf6f5089c76768965a8cd22ad52e90eb2cabff",
+  "items": [
+    {
+      "id": "effect-1",
+      "start": 79.63050000000001,
+      "end": 79.69437800000001,
+      "purpose": "选中新键值块",
+      "source": {
+        "file": "/opt/stickman-llm-studio/project/episodes/ep06_paged_attention/audio/audio/kenney-interface/back_001.ogg",
+        "sha256": "07db973f79f6ae0f2edc34561e7592e24d0577455919fb602cb8ecc0da991dcf"
+      },
+      "license_evidence": {
+        "file": "/opt/stickman-llm-studio/project/episodes/ep06_paged_attention/audio/licenses/CC0-1.0-legalcode.html.txt",
+        "sha256": "b43732f4c1463b087cf10d4daf8d8766514b2bf8f21bc5ef50905f95be227726"
+      },
+      "rights_status": "cleared_for_declared_use",
+      "declared_use": "Synchronization, public distribution on Bilibili and YouTube with music attribution."
+    },
+    {
+      "id": "effect-2",
+      "start": 83.6395,
+      "end": 83.916208,
+      "purpose": "物理二号槽落位",
+      "source": {
+        "file": "/opt/stickman-llm-studio/project/episodes/ep06_paged_attention/audio/audio/kenney-rpg/bookPlace1.ogg",
+        "sha256": "26f3ce60fbde85b678b0ad7f6624d80535fe540d88232ad1e38e47a96662d977"
+      },
+      "license_evidence": {
+        "file": "/opt/stickman-llm-studio/project/episodes/ep06_paged_attention/audio/licenses/CC0-1.0-legalcode.html.txt",
+        "sha256": "b43732f4c1463b087cf10d4daf8d8766514b2bf8f21bc5ef50905f95be227726"
+      },
+      "rights_status": "cleared_for_declared_use",
+      "declared_use": "Synchronization, public distribution on Bilibili and YouTube with music attribution."
+    }
+  ]
+}
