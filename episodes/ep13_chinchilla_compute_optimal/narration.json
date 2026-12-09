@@ -1,0 +1,322 @@
+[
+  {
+    "scene_id": "scene_01_budget_area",
+    "beat_id": "1.01",
+    "narration_zh": "训练戈弗的这笔算力，能换一种用法吗？",
+    "subtitle_zh": "训练戈弗的这笔算力，能换一种用法吗？",
+    "visual_action": "在左区升起预算刻尺，在右区立起未填数的 N、D 两轴；预算刻尺只亮 Gopher 那一格。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_budget_area",
+    "beat_id": "1.02",
+    "narration_zh": "先数模型的参数，再数训练读过的词元。",
+    "subtitle_zh": "先数模型的参数，再数训练读过的词元。",
+    "visual_action": "横轴 N 着蓝，纵轴 D 着琥珀；Gopher 的两个投影依次落到轴上。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_budget_area",
+    "beat_id": "1.03",
+    "narration_zh": "把这两个数相乘，就得到图中矩形的面积。",
+    "subtitle_zh": "把这两个数相乘，就得到图中矩形的面积。",
+    "visual_action": "从原点向实心点长出半透明矩形；两条邻边分别贴住两轴。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_budget_area",
+    "beat_id": "1.04",
+    "narration_zh": "训练所需的浮点运算数，大约是面积的六倍。",
+    "subtitle_zh": "训练所需的浮点运算数，大约是面积的六倍。",
+    "visual_action": "左区从 ND 变为 C≈6ND，六这个因子用墨色，矩形保留。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_budget_area",
+    "beat_id": "1.05",
+    "narration_zh": "预算锁定之后，矩形可以变形，面积却相同。",
+    "subtitle_zh": "预算锁定之后，矩形可以变形，面积却相同。",
+    "visual_action": "只补出当前点左侧的双曲线弧；用一个 N 游标驱动两边，逐帧令 D=84000/N（两轴单位十亿）。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_budget_area",
+    "beat_id": "1.06",
+    "narration_zh": "参数减半，就能把训练词元数增加到两倍。",
+    "subtitle_zh": "参数减半，就能把训练词元数增加到两倍。",
+    "visual_action": "游标从 280 降到 140，矩形从 (280,300) 连续变到 (140,600)，投影同步滑动；面积读数锁定。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_budget_area",
+    "beat_id": "1.07",
+    "narration_zh": "把这样的组合连起来，就得到一条等算力线。",
+    "subtitle_zh": "把这样的组合连起来，就得到一条等算力线。",
+    "visual_action": "补齐双曲线可见段，矩形淡去；两个端点之间留一根沿曲线的方向箭头。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_budget_area",
+    "beat_id": "1.08",
+    "narration_zh": "线上有许多选择，哪个能把损失压得最低？",
+    "subtitle_zh": "线上有许多选择，哪个能把损失压得最低？",
+    "visual_action": "沿线点亮三个空心候选点，左区把近似式 Transform 为式 (1) 的约束最小化。",
+    "pause_after_sec": 0.5
+  },
+  {
+    "scene_id": "scene_02_loss_valley",
+    "beat_id": "2.01",
+    "narration_zh": "直接试遍戈弗的预算太贵，先缩小训练规模。",
+    "subtitle_zh": "直接试遍戈弗的预算太贵，先缩小训练规模。",
+    "visual_action": "左区保留 Gopher 预算角标；右区收起大图，展开 C=6×10¹⁹ 的示例预算切片。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_loss_valley",
+    "beat_id": "2.02",
+    "narration_zh": "沿着这条线，每个模型都有自己的训练长度。",
+    "subtitle_zh": "沿着这条线，每个模型都有自己的训练长度。",
+    "visual_action": "左区列三对 (N,D)，从同一乘积拆成 (0.25,40)、(0.50,20)、(1,10)，单位十亿。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_loss_valley",
+    "beat_id": "2.03",
+    "narration_zh": "横轴改记参数量，纵轴改记训练结束时的损失。",
+    "subtitle_zh": "横轴改记参数量，纵轴改记训练结束时的损失。",
+    "visual_action": "Transform 为横轴 log N、纵轴线性损失的坐标框，把三组 N 投影为基线短刻。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_loss_valley",
+    "beat_id": "2.04",
+    "narration_zh": "在数据充足时，论文用平滑的训练损失估计测试损失。",
+    "subtitle_zh": "在数据充足时，论文用平滑的训练损失估计测试损失。",
+    "visual_action": "左区以 Fig. 3 和 L 标记原文口径；右区另挂「示例」及 L̂，三个空心点升到式 (10) 的预测高度。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_loss_valley",
+    "beat_id": "2.05",
+    "narration_zh": "在左侧增加参数，模型容量扩大，损失先下降。",
+    "subtitle_zh": "在左侧增加参数，模型容量扩大，损失先下降。",
+    "visual_action": "左端蓝点沿解析曲线向中间滑动，左区突出式 (2) 中随 N 下降的一项。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_loss_valley",
+    "beat_id": "2.06",
+    "narration_zh": "再往右走，分给每个模型的训练词元越来越少。",
+    "subtitle_zh": "再往右走，分给每个模型的训练词元越来越少。",
+    "visual_action": "高亮换至 D 的损失项；指针右移至十亿参数处，词元栏缩至一百亿。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_loss_valley",
+    "beat_id": "2.07",
+    "narration_zh": "两项合起来，就能看见损失曲线中间的谷底。",
+    "subtitle_zh": "两项合起来，就能看见损失曲线中间的谷底。",
+    "visual_action": "补全式 (10) 切片，谷底画短水平切线；两边点比最低点高。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_loss_valley",
+    "beat_id": "2.08",
+    "narration_zh": "论文用抛物线拟合各档实测点，估计谷底位置。",
+    "subtitle_zh": "论文用抛物线拟合各档实测点，估计谷底位置。",
+    "visual_action": "右侧解析谷底落紫环；左区替换为图 3 左栏单档局部原图，保留实测点和抛物线，标「论文」；左右谷底依次闪亮。",
+    "pause_after_sec": 0.5
+  },
+  {
+    "scene_id": "scene_03_optimal_path",
+    "beat_id": "3.01",
+    "narration_zh": "现在增加预算，仍然用同一把损失标尺比较。",
+    "subtitle_zh": "现在增加预算，仍然用同一把损失标尺比较。",
+    "visual_action": "固定上一幕损失轴，原曲线变细；左区排列三档示例 C，首档点亮。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_optimal_path",
+    "beat_id": "3.02",
+    "narration_zh": "在新的预算下，每个参数量都能配到更多词元。",
+    "subtitle_zh": "在新的预算下，每个参数量都能配到更多词元。",
+    "visual_action": "高亮第二档，竖直对齐同一个 N，第二条曲线落在第一条下方。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_optimal_path",
+    "beat_id": "3.03",
+    "narration_zh": "第二个谷底更低，对应的模型也比原先更大。",
+    "subtitle_zh": "第二个谷底更低，对应的模型也比原先更大。",
+    "visual_action": "紫环副本 Transform 至第二曲线最低处，两点向横轴投下虚线。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_optimal_path",
+    "beat_id": "3.04",
+    "narration_zh": "再提高一档算力，谷底继续向右下方移动。",
+    "subtitle_zh": "再提高一档算力，谷底继续向右下方移动。",
+    "visual_action": "画第三条切片，第三枚环沿谷底位移方向出现；三环保持不同高度。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_optimal_path",
+    "beat_id": "3.05",
+    "narration_zh": "记下每个谷底的参数量，再算回对应的词元数。",
+    "subtitle_zh": "记下每个谷底的参数量，再算回对应的词元数。",
+    "visual_action": "将三枚环复制到左区三行数对；用 D=C/(6N) 把横坐标转换为第二列。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_optimal_path",
+    "beat_id": "3.06",
+    "narration_zh": "回到参数和词元的平面，每个预算只留一个点。",
+    "subtitle_zh": "回到参数和词元的平面，每个预算只留一个点。",
+    "visual_action": "右区 Transform 成 log N、log D 平面；三枚环各自移到对应数对坐标。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_optimal_path",
+    "beat_id": "3.07",
+    "narration_zh": "把这些点连起来，就能追踪预算增加时的选择。",
+    "subtitle_zh": "把这些点连起来，就能追踪预算增加时的选择。",
+    "visual_action": "由小到大画紫色折线；每点穿过一段斜率为负一的等预算线。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_optimal_path",
+    "beat_id": "3.08",
+    "narration_zh": "论文取了九档算力，沿这样的轨迹向大模型外推。",
+    "subtitle_zh": "论文取了九档算力，沿这样的轨迹向大模型外推。",
+    "visual_action": "三点示例退场；换图 3 中栏局部，框出九档预算范围，沿拟合线延至戈弗预算竖线，与交点对齐；落点标作预测。",
+    "pause_after_sec": 0.5
+  },
+  {
+    "scene_id": "scene_04_power_laws",
+    "beat_id": "4.01",
+    "narration_zh": "接下来把预算放到横轴，单独观察两个最优量。",
+    "subtitle_zh": "接下来把预算放到横轴，单独观察两个最优量。",
+    "visual_action": "承接预算竖线，将图 3 中、右栏重排为上下两图，共用预算轴；上图纵轴为最优 N，下图为最优 D。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_power_laws",
+    "beat_id": "4.02",
+    "narration_zh": "横纵轴都取对数，幂律就变成一条直线。",
+    "subtitle_zh": "横纵轴都取对数，幂律就变成一条直线。",
+    "visual_action": "改用 Fig. 3 的幂律拟合，纵轴改为相对首档的倍率；两图在同一横坐标起笔。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_power_laws",
+    "beat_id": "4.03",
+    "narration_zh": "直线的斜率，告诉我们预算增长会怎样分配。",
+    "subtitle_zh": "直线的斜率，告诉我们预算增长会怎样分配。",
+    "visual_action": "各添一个同宽斜率三角形；两段竖边分别着蓝与琥珀，保持上下同尺。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_power_laws",
+    "beat_id": "4.04",
+    "narration_zh": "按等算力线拟合，参数量的斜率是零点四九。",
+    "subtitle_zh": "按等算力线拟合，参数量的斜率是零点四九。",
+    "visual_action": "上图三角旁写 a=0.49，左区亮表 2 第二行第一列。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_power_laws",
+    "beat_id": "4.05",
+    "narration_zh": "训练词元数的斜率略大一些，是零点五一。",
+    "subtitle_zh": "训练词元数的斜率略大一些，是零点五一。",
+    "visual_action": "下图三角旁写 b=0.51，第二列同亮；投影端点几乎等高。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_power_laws",
+    "beat_id": "4.06",
+    "narration_zh": "换用训练曲线的下包络，两条斜率都约为一半。",
+    "subtitle_zh": "换用训练曲线的下包络，两条斜率都约为一半。",
+    "visual_action": "左区增补表 2 第一行；两图叠灰色半次幂参照线。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_power_laws",
+    "beat_id": "4.07",
+    "narration_zh": "直接拟合损失函数，两条斜率也接近一半。",
+    "subtitle_zh": "直接拟合损失函数，两条斜率也接近一半。",
+    "visual_action": "左区增补第三行 0.46、0.54；用短线段标出两种偏离方向。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_power_laws",
+    "beat_id": "4.08",
+    "narration_zh": "所以预算翻四倍时，两者都应当大致翻一倍。",
+    "subtitle_zh": "所以预算翻四倍时，两者都应当大致翻一倍。",
+    "visual_action": "共用游标从 1 移到 4；左区显 4^0.49 和 4^0.51 的倍率，箭头停在纵轴约 2 处。",
+    "pause_after_sec": 0.5
+  },
+  {
+    "scene_id": "scene_05_budget_test",
+    "beat_id": "5.01",
+    "narration_zh": "回到戈弗的预算，预测的模型该有多少参数？",
+    "subtitle_zh": "回到戈弗的预算，预测的模型该有多少参数？",
+    "visual_action": "右区重建线性 N、D 图；恢复图 2 采用的戈弗预算标记 5.76×10²³ FLOPs。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_budget_test",
+    "beat_id": "5.02",
+    "narration_zh": "三种估计合起来，范围约为四百亿到七百亿。",
+    "subtitle_zh": "三种估计合起来，范围约为四百亿到七百亿。",
+    "visual_action": "在横轴 40 至 70 十亿间铺紫色窄带，上边界净空；左区以括号标区间。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_budget_test",
+    "beat_id": "5.03",
+    "narration_zh": "研究者取了区间上端，训练七百亿参数的龙猫。",
+    "subtitle_zh": "研究者取了区间上端，训练七百亿参数的龙猫。",
+    "visual_action": "Chinchilla 菱形在 N=70 的竖线上升起；先亮参数投影，保留预测带。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_budget_test",
+    "beat_id": "5.04",
+    "narration_zh": "它在训练中一共读过一点四万亿个词元。",
+    "subtitle_zh": "它在训练中一共读过一点四万亿个词元。",
+    "visual_action": "菱形停在 (70,1400)，琥珀水平线把 D 坐标送回纵轴。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_budget_test",
+    "beat_id": "5.05",
+    "narration_zh": "戈弗有两千八百亿参数，只读了三千亿个词元。",
+    "subtitle_zh": "戈弗有两千八百亿参数，只读了三千亿个词元。",
+    "visual_action": "Gopher 实心圆落在 (280,300)；两点并列保留，近似预算线用虚线。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_budget_test",
+    "beat_id": "5.06",
+    "narration_zh": "五样本评测取五十七项任务的平均准确率。",
+    "subtitle_zh": "五样本评测取五十七项任务的平均准确率。",
+    "visual_action": "右图 Transform 为共用百分比横尺的双条，左边保留两个模型的名称与点形，标 MMLU、5-shot。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_budget_test",
+    "beat_id": "5.07",
+    "narration_zh": "戈弗平均六成，龙猫达到百分之六十七点六。",
+    "subtitle_zh": "戈弗平均六成，龙猫达到百分之六十七点六。",
+    "visual_action": "两条从零生长到 60.0% 与 67.6%，端点间拉红色差值括号 7.6 pp（表 6）。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_budget_test",
+    "beat_id": "5.08",
+    "narration_zh": "规模选定后，下一集看前馈层怎样按输入调节通道。",
+    "subtitle_zh": "规模选定后，下一集看前馈层怎样按输入调节通道。",
+    "visual_action": "收起评测条，重现图 1 参数面板的三法预测与戈弗预算竖线的交会区，保留 70B 菱形；随后匹配切到模型内部，前馈层的两路投影汇入逐元素乘号，标 SwiGLU。",
+    "pause_after_sec": 0.5
+  }
+]

@@ -1,0 +1,47 @@
+{
+  "ep_code": "EP 15",
+  "slug": "ep15-albert-parameter-sharing",
+  "title_zh": "ALBERT：更深的网络如何复用同一组参数",
+  "subtitle_zh": "拆开词嵌入矩阵，再沿深度追踪共享权重下的隐藏状态",
+  "paper_tag": "EP 15  ·  ALBERT  ·  LAN ET AL.  ·  ICLR 2020",
+  "series_tag": "LLM Visual Academy · 暖白学术数形结合系列",
+  "arxiv_id": "1909.11942",
+  "scenes": [
+    {
+      "scene_id": "scene_01_embedding_table",
+      "file": "scene_01_embedding_table.py",
+      "class_name": "Scene01EmbeddingTable"
+    },
+    {
+      "scene_id": "scene_02_embedding_rank",
+      "file": "scene_02_embedding_rank.py",
+      "class_name": "Scene02EmbeddingRank"
+    },
+    {
+      "scene_id": "scene_03_shared_block",
+      "file": "scene_03_shared_block.py",
+      "class_name": "Scene03SharedBlock"
+    },
+    {
+      "scene_id": "scene_04_state_trajectory",
+      "file": "scene_04_state_trajectory.py",
+      "class_name": "Scene04StateTrajectory"
+    },
+    {
+      "scene_id": "scene_05_sentence_order",
+      "file": "scene_05_sentence_order.py",
+      "class_name": "Scene05SentenceOrder"
+    }
+  ],
+  "thumbnail_time_sec": 12.0,
+  "gif_clips": [
+    {
+      "start": 8.0,
+      "duration": 3.5
+    },
+    {
+      "start": 98.0,
+      "duration": 4.2
+    }
+  ]
+}

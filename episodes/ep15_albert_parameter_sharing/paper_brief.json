@@ -1,0 +1,222 @@
+{
+  "paper": {
+    "title": "ALBERT: A Lite BERT for Self-supervised Learning of Language Representations",
+    "citation": "Zhenzhong Lan et al., arXiv:1909.11942 (2019), ICLR 2020.",
+    "source_root": "../papers/1909.11942",
+    "sources": [
+      "src/iclr2019_conference.tex",
+      "src/models_experiments.tex",
+      "paper_text.txt"
+    ]
+  },
+  "symbols": {
+    "V": "词表条目数",
+    "E": "词嵌入宽度",
+    "H": "隐藏宽度",
+    "L": "编码层数"
+  },
+  "formulae": [
+    {
+      "source": "§3.1 Factorized embedding parameterization",
+      "number": null,
+      "tex": [
+        "O(V \\times H)",
+        "O(V \\times E + E \\times H)"
+      ],
+      "meaning": "原文为行内式，无编号。只计词表与线性投影矩阵。"
+    },
+    {
+      "source": "数学推导／非论文编号公式",
+      "tex": [
+        "W=UP",
+        "\\operatorname{rank}(UP)\\leq\\min(V,E,H)",
+        "h_{l+1}=F_\\theta(h_l)"
+      ],
+      "meaning": "每个输出行都是 P 各行的线性组合；共享编码器接收上一层整段序列状态。"
+    }
+  ],
+  "evidence": {
+    "Table 1": {
+      "label": "table:model_architecture",
+      "columns": [
+        "Parameters",
+        "Layers",
+        "Hidden",
+        "Embedding",
+        "Parameter-sharing"
+      ],
+      "BERT-base": [
+        "108M",
+        12,
+        768,
+        768,
+        false
+      ],
+      "ALBERT-base": [
+        "12M",
+        12,
+        768,
+        128,
+        true
+      ],
+      "derived_heads": "按 §3.1 的 H/64，两个 base 配置均有 12 个注意力头，每头 64 维。"
+    },
+    "Figure 1": {
+      "label": "fig:l2_cos_sim",
+      "measurement": "BERT-large 与 ALBERT-large 各层输入输出间的 L2 距离与余弦相似度（角度表示）。作者指出 ALBERT 的变化更平滑，两项指标到 24 层仍未收敛到零。"
+    },
+    "Table 4": {
+      "label": "table:paramter-sharing",
+      "condition": "ALBERT-base, E=128",
+      "columns": [
+        "Parameters",
+        "RACE",
+        "Avg"
+      ],
+      "not-shared": [
+        "89M",
+        67.9,
+        81.6
+      ],
+      "shared-attention": [
+        "64M",
+        67.6,
+        81.7
+      ],
+      "shared-FFN": [
+        "38M",
+        64.4,
+        80.2
+      ],
+      "all-shared": [
+        "12M",
+        64.0,
+        80.1
+      ]
+    },
+    "Table 5": {
+      "label": "table:sop",
+      "condition": "ALBERT-base；保留 MLM，变动句间目标",
+      "columns": [
+        "SOP accuracy (%)",
+        "RACE",
+        "Avg"
+      ],
+      "None": [
+        53.3,
+        61.7,
+        79.0
+      ],
+      "NSP": [
+        52.0,
+        62.3,
+        79.2
+      ],
+      "SOP": [
+        86.5,
+        64.0,
+        80.1
+      ]
+    }
+  },
+  "algorithm": [
+    "从同一文档取连续两段，正例顺序拼接，负例先交换再拼接。用 SentencePiece 查窄词向量，经输入投影进入编码器。",
+    "在十二个深度位置顺序调用同一编码块；默认共享层内全部参数，包括注意力与 FFN。",
+    "同一次预训练联合优化 MLM 与 SOP；SOP 二分类标签来自输入片段的排列顺序。"
+  ],
+  "running_example": {
+    "source": "论文摘要首两句原文；用作真实连续文本，未声称为预训练样本。",
+    "A": "Increasing model size when pretraining natural language representations often results in improved performance on downstream tasks.",
+    "B": "However, at some point further model increases become harder due to GPU/TPU memory limitations and longer training times.",
+    "focus": [
+      "model",
+      "size"
+    ],
+    "scope": "画面以原词定位两个位置；不指定实际 SentencePiece ID。其余位置折叠。",
+    "counts": {
+      "V": 30000,
+      "E": 128,
+      "H": 768,
+      "dense": 23040000,
+      "lookup": 3840000,
+      "projection": 98304,
+      "factored": 3938304
+    }
+  },
+  "teaching_example": {
+    "label": "示例",
+    "scope": "仅模拟两行词表及共享变换；省略位置、段嵌入与归一化。旋转是确定性演示算子，未拟合模型隐藏状态。",
+    "U": [
+      [
+        "1.00"
+      ],
+      [
+        "2.00"
+      ]
+    ],
+    "P": [
+      [
+        "1.00",
+        "0.00",
+        "1.00"
+      ]
+    ],
+    "shared_row_vector_matrix": [
+      [
+        "0.00",
+        "1.00",
+        "0.00"
+      ],
+      [
+        "-1.00",
+        "0.00",
+        "0.00"
+      ],
+      [
+        "0.00",
+        "0.00",
+        "1.00"
+      ]
+    ],
+    "states": [
+      [
+        [
+          "1.00",
+          "0.00",
+          "1.00"
+        ],
+        [
+          "2.00",
+          "0.00",
+          "2.00"
+        ]
+      ],
+      [
+        [
+          "0.00",
+          "1.00",
+          "1.00"
+        ],
+        [
+          "0.00",
+          "2.00",
+          "2.00"
+        ]
+      ],
+      [
+        [
+          "-1.00",
+          "0.00",
+          "1.00"
+        ],
+        [
+          "-2.00",
+          "0.00",
+          "2.00"
+        ]
+      ]
+    ],
+    "projection": "每行取前两列",
+    "effective_rank": 1
+  }
+}

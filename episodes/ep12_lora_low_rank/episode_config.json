@@ -1,0 +1,47 @@
+{
+  "ep_code": "EP 12",
+  "slug": "ep12-lora-low-rank",
+  "title_zh": "LoRA：用低秩矩阵微调大模型",
+  "subtitle_zh": "冻结原权重，看两个小矩阵如何改变输出方向",
+  "paper_tag": "EP 12  ·  LoRA  ·  HU ET AL. (2021)",
+  "series_tag": "LLM Visual Academy · 暖白学术数形结合系列",
+  "arxiv_id": "2106.09685",
+  "scenes": [
+    {
+      "scene_id": "scene_01_query_grid",
+      "file": "scene_01_query_grid.py",
+      "class_name": "Scene01QueryGrid"
+    },
+    {
+      "scene_id": "scene_02_rank_one",
+      "file": "scene_02_rank_one.py",
+      "class_name": "Scene02RankOne"
+    },
+    {
+      "scene_id": "scene_03_rank_plane",
+      "file": "scene_03_rank_plane.py",
+      "class_name": "Scene03RankPlane"
+    },
+    {
+      "scene_id": "scene_04_parameter_area",
+      "file": "scene_04_parameter_area.py",
+      "class_name": "Scene04ParameterArea"
+    },
+    {
+      "scene_id": "scene_05_merge_weights",
+      "file": "scene_05_merge_weights.py",
+      "class_name": "Scene05MergeWeights"
+    }
+  ],
+  "thumbnail_time_sec": 90.4,
+  "gif_clips": [
+    {
+      "start": 8.0,
+      "duration": 3.5
+    },
+    {
+      "start": 98.0,
+      "duration": 4.2
+    }
+  ]
+}

@@ -1,0 +1,322 @@
+[
+  {
+    "scene_id": "scene_01_embedding_table",
+    "beat_id": "1.01",
+    "narration_zh": "论文摘要一开头，就谈到了模型大小。",
+    "subtitle_zh": "论文摘要一开头，就谈到了模型大小。",
+    "visual_action": "左侧上下叠 A、B 原句卡，窗口只露 A 的 model size 和 B 的 However；省略处画细断线，蓝框扣住 model。",
+    "pause_after_sec": 0.4
+  },
+  {
+    "scene_id": "scene_01_embedding_table",
+    "beat_id": "1.02",
+    "narration_zh": "先看模型这个词，它的向量是怎么查出来的？",
+    "subtitle_zh": "先看模型这个词，它的向量是怎么查出来的？",
+    "visual_action": "TransformFromCopy 把 model 框移到中央查表入口，接一条水平引线；size 留琥珀色定位点。",
+    "pause_after_sec": 0.4
+  },
+  {
+    "scene_id": "scene_01_embedding_table",
+    "beat_id": "1.03",
+    "narration_zh": "这张表有三万行，每行对应一个词表条目。",
+    "subtitle_zh": "这张表有三万行，每行对应一个词表条目。",
+    "visual_action": "中央展开矩形网格，纵向只画六行及断轴；左侧尺寸括号 MathTex V=30000。",
+    "pause_after_sec": 0.4
+  },
+  {
+    "scene_id": "scene_01_embedding_table",
+    "beat_id": "1.04",
+    "narration_zh": "沿着蓝线找到一行，就取到了词的初始向量。",
+    "subtitle_zh": "沿着蓝线找到一行，就取到了词的初始向量。",
+    "visual_action": "蓝线落到第三条可见行；该行复制到右侧成为横条，行号不标，避免冒充真实编号。",
+    "pause_after_sec": 0.4
+  },
+  {
+    "scene_id": "scene_01_embedding_table",
+    "beat_id": "1.05",
+    "narration_zh": "这里的隐藏层宽度是七百六十八维。",
+    "subtitle_zh": "这里的隐藏层宽度是七百六十八维。",
+    "visual_action": "网格上沿加水平括号 H=768；右侧横条对齐该括号的两端比例，角标 BERT-base。",
+    "pause_after_sec": 0.4
+  },
+  {
+    "scene_id": "scene_01_embedding_table",
+    "beat_id": "1.06",
+    "narration_zh": "如果隐藏层再宽一列，表里每行都得加一格。",
+    "subtitle_zh": "如果隐藏层再宽一列，表里每行都得加一格。",
+    "visual_action": "固定左边界，Transform 网格到多一列的形状；新增一列用红色，底部显示 ΔH=1。",
+    "pause_after_sec": 0.4
+  },
+  {
+    "scene_id": "scene_01_embedding_table",
+    "beat_id": "1.07",
+    "narration_zh": "只加这一列，整个词表就多出三万个参数。",
+    "subtitle_zh": "只加这一列，整个词表就多出三万个参数。",
+    "visual_action": "从新增列拉纵括号，底部计数从零变到 ΔN=30000；原参数量 23040000 留灰。",
+    "pause_after_sec": 0.4
+  },
+  {
+    "scene_id": "scene_01_embedding_table",
+    "beat_id": "1.08",
+    "narration_zh": "能让词条保持窄小，再把它送进宽隐藏层吗？",
+    "subtitle_zh": "能让词条保持窄小，再把它送进宽隐藏层吗？",
+    "visual_action": "撤销假设列；缩短蓝色横条，保留右端原宽度的虚轮廓，两者之间留出空槽。",
+    "pause_after_sec": 0.4
+  },
+  {
+    "scene_id": "scene_02_embedding_rank",
+    "beat_id": "2.01",
+    "narration_zh": "现在给每个词条留一百二十八个坐标。",
+    "subtitle_zh": "现在给每个词条留一百二十八个坐标。",
+    "visual_action": "蓝色词表 Transform 成窄矩阵 U，纵边不动；上括号改为 E=128，选中行跟随收窄。",
+    "pause_after_sec": 0.4
+  },
+  {
+    "scene_id": "scene_02_embedding_rank",
+    "beat_id": "2.02",
+    "narration_zh": "查到的这一小行，再乘上一张共用的投影表。",
+    "subtitle_zh": "查到的这一小行，再乘上一张共用的投影表。",
+    "visual_action": "空槽长出绿色矩阵 P，标 E×H；从蓝行向 P 的行画扇形连线，右侧现 H 宽输出。",
+    "pause_after_sec": 0.4
+  },
+  {
+    "scene_id": "scene_02_embedding_rank",
+    "beat_id": "2.03",
+    "narration_zh": "两张表加起来，参数量还不到原来的五分之一。",
+    "subtitle_zh": "两张表加起来，参数量还不到原来的五分之一。",
+    "visual_action": "下栏以 VE+EH 起笔，依次替换为 3840000+98304、3938304；最后显示新旧之比 17.09%。仅计两矩阵。",
+    "pause_after_sec": 0.4
+  },
+  {
+    "scene_id": "scene_02_embedding_rank",
+    "beat_id": "2.04",
+    "narration_zh": "这会限制哪些向量？先把每个词条缩到一维。",
+    "subtitle_zh": "这会限制哪些向量？先把每个词条缩到一维。",
+    "visual_action": "上方钉住两块矩阵轮廓；主体 Transform 成示例 U 的两行 1.00、2.00，用蓝、琥珀对应 model、size。",
+    "pause_after_sec": 0.4
+  },
+  {
+    "scene_id": "scene_02_embedding_rank",
+    "beat_id": "2.05",
+    "narration_zh": "让两个数各自乘上同一个三维方向向量。",
+    "subtitle_zh": "让两个数各自乘上同一个三维方向向量。",
+    "visual_action": "显示 P=[1.00,0.00,1.00]；按行扫过外积，每次把同一行 P 复制到右侧并缩放。",
+    "pause_after_sec": 0.4
+  },
+  {
+    "scene_id": "scene_02_embedding_rank",
+    "beat_id": "2.06",
+    "narration_zh": "数值可以不同，两个词却只能落在同一直线上。",
+    "subtitle_zh": "数值可以不同，两个词却只能落在同一直线上。",
+    "visual_action": "两行结果 Transform 成三维轴测图中的点 (1,0,1)、(2,0,2)，用经过原点的细直线贯穿。",
+    "pause_after_sec": 0.4
+  },
+  {
+    "scene_id": "scene_02_embedding_rank",
+    "beat_id": "2.07",
+    "narration_zh": "一般地，能走的方向数最多等于瓶颈的宽度。",
+    "subtitle_zh": "一般地，能走的方向数最多等于瓶颈的宽度。",
+    "visual_action": "直线淡成 P 的行空间示意，底栏显示 rank(UP)≤E；锁住两个词点作为下一幕输入。",
+    "pause_after_sec": 0.4
+  },
+  {
+    "scene_id": "scene_02_embedding_rank",
+    "beat_id": "2.08",
+    "narration_zh": "这条秩的上界，只约束刚刚算出的词嵌入表。",
+    "subtitle_zh": "这条秩的上界，只约束刚刚算出的词嵌入表。",
+    "visual_action": "细框仅围住 UP；向右接编码块外轮廓，秩标签贴回框内，编码块外不加秩标。",
+    "pause_after_sec": 0.4
+  },
+  {
+    "scene_id": "scene_03_shared_block",
+    "beat_id": "3.01",
+    "narration_zh": "沿着这两个词的位置，把编码器按深度展开。",
+    "subtitle_zh": "沿着这两个词的位置，把编码器按深度展开。",
+    "visual_action": "左边继承蓝琥珀两行；中部横向铺十二个窄层框，底部逐框连实箭头。",
+    "pause_after_sec": 0.4
+  },
+  {
+    "scene_id": "scene_03_shared_block",
+    "beat_id": "3.02",
+    "narration_zh": "先让每一层使用各自的编码参数。",
+    "subtitle_zh": "先让每一层使用各自的编码参数。",
+    "visual_action": "十二层上方各落一枚紫色权重方片，垂直细线各接一层；方片分别标下标。",
+    "pause_after_sec": 0.4
+  },
+  {
+    "scene_id": "scene_03_shared_block",
+    "beat_id": "3.03",
+    "narration_zh": "每经过一层，就调用一次对应的编码块。",
+    "subtitle_zh": "每经过一层，就调用一次对应的编码块。",
+    "visual_action": "双色脉冲穿过十二框，右侧调用计数从 0 到 12，权重方片保持静止。",
+    "pause_after_sec": 0.4
+  },
+  {
+    "scene_id": "scene_03_shared_block",
+    "beat_id": "3.04",
+    "narration_zh": "改用跨层共享，每一层都引用同一套权重。",
+    "subtitle_zh": "改用跨层共享，每一层都引用同一套权重。",
+    "visual_action": "淡出独立参数片，保留十二层框；新建一个 θ，通过一条水平分支线接回每层。两种架构之间不画权重相加或求平均。",
+    "pause_after_sec": 0.4
+  },
+  {
+    "scene_id": "scene_03_shared_block",
+    "beat_id": "3.05",
+    "narration_zh": "注意力和前馈网络，都从这套权重取参数。",
+    "subtitle_zh": "注意力和前馈网络，都从这套权重取参数。",
+    "visual_action": "共享节点原位展开 Attention、FFN 与省略点，水平分支线只保留首尾及当前点亮的接头。",
+    "pause_after_sec": 0.4
+  },
+  {
+    "scene_id": "scene_03_shared_block",
+    "beat_id": "3.06",
+    "narration_zh": "独立参数只存一套，前向仍要走完十二层。",
+    "subtitle_zh": "独立参数只存一套，前向仍要走完十二层。",
+    "visual_action": "紫色参数括号显示 1，绿色调用尺显示 12；第二次脉冲依次走完原来的十二个框。",
+    "pause_after_sec": 0.4
+  },
+  {
+    "scene_id": "scene_03_shared_block",
+    "beat_id": "3.07",
+    "narration_zh": "固定嵌入宽度，只改变跨层共享的方式。",
+    "subtitle_zh": "固定嵌入宽度，只改变跨层共享的方式。",
+    "visual_action": "先收起层框，仅在左栏保留两框和 θ；右栏展开 Table 4、ALBERT-base、E=128，两条参数柱共用零点。",
+    "pause_after_sec": 0.4
+  },
+  {
+    "scene_id": "scene_03_shared_block",
+    "beat_id": "3.08",
+    "narration_zh": "全模型的参数量，从八千九百万降到一千二百万。",
+    "subtitle_zh": "全模型的参数量，从八千九百万降到一千二百万。",
+    "visual_action": "两柱标 not-shared 89M、all-shared 12M；保留 θ 与前两个层框，其余退到背景。",
+    "pause_after_sec": 0.4
+  },
+  {
+    "scene_id": "scene_04_state_trajectory",
+    "beat_id": "4.01",
+    "narration_zh": "再看前两次调用，两个词的位置会怎样变？",
+    "subtitle_zh": "再看前两次调用，两个词的位置会怎样变？",
+    "visual_action": "左侧两层加粗，θ 双线相接；右侧把上一幕两个输入行的前两列投到平面。",
+    "pause_after_sec": 0.4
+  },
+  {
+    "scene_id": "scene_04_state_trajectory",
+    "beat_id": "4.02",
+    "narration_zh": "只看前两个坐标，两个词的起点都在横轴上。",
+    "subtitle_zh": "只看前两个坐标，两个词的起点都在横轴上。",
+    "visual_action": "平面原点不动，蓝点落 (1,0)，琥珀点落 (2,0)；两点旁各保留词色刻线。",
+    "pause_after_sec": 0.4
+  },
+  {
+    "scene_id": "scene_04_state_trajectory",
+    "beat_id": "4.03",
+    "narration_zh": "固定一个变换，把横纵坐标逆时针转过直角。",
+    "subtitle_zh": "固定一个变换，把横纵坐标逆时针转过直角。",
+    "visual_action": "左下显示 F(x,y,z)=(-y,x,z)；原点画直角弧，紫色 θ 原位锁定。",
+    "pause_after_sec": 0.4
+  },
+  {
+    "scene_id": "scene_04_state_trajectory",
+    "beat_id": "4.04",
+    "narration_zh": "第一次调用之后，两个点都转到了纵轴上。",
+    "subtitle_zh": "第一次调用之后，两个点都转到了纵轴上。",
+    "visual_action": "沿同心四分之一圆同时旋转，落点 (0,1)、(0,2)；保留空心起点和细弧。",
+    "pause_after_sec": 0.4
+  },
+  {
+    "scene_id": "scene_04_state_trajectory",
+    "beat_id": "4.05",
+    "narration_zh": "第二层接到的输入，就是第一层交出的结果。",
+    "subtitle_zh": "第二层接到的输入，就是第一层交出的结果。",
+    "visual_action": "第一层输出双点复制到第二层入口；从原始横轴指向第二层的辅助虚线隐去。",
+    "pause_after_sec": 0.4
+  },
+  {
+    "scene_id": "scene_04_state_trajectory",
+    "beat_id": "4.06",
+    "narration_zh": "同一个变换再做一次，两点落到横轴负侧。",
+    "subtitle_zh": "同一个变换再做一次，两点落到横轴负侧。",
+    "visual_action": "再走等半径四分之一圆，落点 (-1,0)、(-2,0)；三次位置以空心、半填和实心区分。",
+    "pause_after_sec": 0.4
+  },
+  {
+    "scene_id": "scene_04_state_trajectory",
+    "beat_id": "4.07",
+    "narration_zh": "权重始终相同，沿深度传下去的状态却在变。",
+    "subtitle_zh": "权重始终相同，沿深度传下去的状态却在变。",
+    "visual_action": "沿两色轨迹逆向点亮三组落点；θ 保持单枚，底部标 h₂=F(F(h₀))。",
+    "pause_after_sec": 0.4
+  },
+  {
+    "scene_id": "scene_04_state_trajectory",
+    "beat_id": "4.08",
+    "narration_zh": "论文也量过相邻层的距离，到二十四层仍未归零。",
+    "subtitle_zh": "论文也量过相邻层的距离，到二十四层仍未归零。",
+    "visual_action": "退去旋转轨迹和示例角标；右栏单列 Figure 1(a)、ALBERT-large，以层 24 的输入输出连线标出 L2 距离大于零，只标不等式。",
+    "pause_after_sec": 0.4
+  },
+  {
+    "scene_id": "scene_05_sentence_order",
+    "beat_id": "5.01",
+    "narration_zh": "回到开头那两句，第一句说扩大模型往往有效。",
+    "subtitle_zh": "回到开头那两句，第一句说扩大模型往往有效。",
+    "visual_action": "平面退场；沿用蓝琥珀词标复原 A、B 两卡，A 的 model size 加细框，卡不铺满整段英文。",
+    "pause_after_sec": 0.4
+  },
+  {
+    "scene_id": "scene_05_sentence_order",
+    "beat_id": "5.02",
+    "narration_zh": "第二句转谈内存和训练时间，给前句加上限制。",
+    "subtitle_zh": "第二句转谈内存和训练时间，给前句加上限制。",
+    "visual_action": "B 卡展开 However 与 memory 两处原词，弧线从 However 连回 A；卡边保持原顺序。",
+    "pause_after_sec": 0.4
+  },
+  {
+    "scene_id": "scene_05_sentence_order",
+    "beat_id": "5.03",
+    "narration_zh": "保留原文次序，就得到句序预测的一个正例。",
+    "subtitle_zh": "保留原文次序，就得到句序预测的一个正例。",
+    "visual_action": "两卡合成带箭头的 A→B，右端绿色正号；左下保留文档边框表示同一来源。",
+    "pause_after_sec": 0.4
+  },
+  {
+    "scene_id": "scene_05_sentence_order",
+    "beat_id": "5.04",
+    "narration_zh": "把这两段对调，话题没换，却构成了负例。",
+    "subtitle_zh": "把这两段对调，话题没换，却构成了负例。",
+    "visual_action": "复制卡组，沿上下错开的弧线路径交换位置成 B→A；右端红色负号。",
+    "pause_after_sec": 0.4
+  },
+  {
+    "scene_id": "scene_05_sentence_order",
+    "beat_id": "5.05",
+    "narration_zh": "固定嵌入宽度，共享后平均分下降了一点五分。",
+    "subtitle_zh": "固定嵌入宽度，共享后平均分下降了一点五分。",
+    "visual_action": "卡组缩回左上；右侧 Table 4、E=128，同轴点图标 not-shared 81.6、all-shared 80.1，轴题 Avg。",
+    "pause_after_sec": 0.4
+  },
+  {
+    "scene_id": "scene_05_sentence_order",
+    "beat_id": "5.06",
+    "narration_zh": "保留掩码预测，再把下一句预测换成句序预测。",
+    "subtitle_zh": "保留掩码预测，再把下一句预测换成句序预测。",
+    "visual_action": "清空表四数据轴，Transform 为 Table 5 的两行 NSP、SOP；保留 MLM，训练条件只切换句间目标。",
+    "pause_after_sec": 0.4
+  },
+  {
+    "scene_id": "scene_05_sentence_order",
+    "beat_id": "5.07",
+    "narration_zh": "句序准确率从百分之五十二升到八十六点五。",
+    "subtitle_zh": "句序准确率从百分之五十二升到八十六点五。",
+    "visual_action": "同一面板分列 SOP 准确率与 RACE，各列内 NSP、SOP 共轴。先点亮 52.0%、86.5%，再显 RACE 62.3、64.0；行名只写一遍。",
+    "pause_after_sec": 0.4
+  },
+  {
+    "scene_id": "scene_05_sentence_order",
+    "beat_id": "5.08",
+    "narration_zh": "这三项改动里，哪些真正减少了训练计算量？",
+    "subtitle_zh": "这三项改动里，哪些真正减少了训练计算量？",
+    "visual_action": "撤去表五，保留同文换序卡；窄表接投影、共享块循环十二次、同文换序卡依次对齐。循环旁留下计算量问号，引向下集。",
+    "pause_after_sec": 0.4
+  }
+]

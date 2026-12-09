@@ -1,0 +1,322 @@
+[
+  {
+    "scene_id": "scene_01_relu_plane",
+    "beat_id": "1.01",
+    "narration_zh": "固定序列中的一个位置，把它的向量画成一个点。",
+    "subtitle_zh": "固定序列中的一个位置，把它的向量画成一个点。",
+    "visual_action": "左框建立等比例平面，横纵轴为 x₁、x₂；点从 (2,1) 显影，套墨色空心环，挂「示例」。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_01_relu_plane",
+    "beat_id": "1.02",
+    "narration_zh": "只取两个输入坐标，就能画出整条通道的响应。",
+    "subtitle_zh": "只取两个输入坐标，就能画出整条通道的响应。",
+    "visual_action": "右框展开式 (2)，框住 W₁ 的第一列；列向量 (1,0)ᵀ Transform 成左框原点处的蓝色法向箭头。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_01_relu_plane",
+    "beat_id": "1.03",
+    "narration_zh": "沿水平虚线向左移，横向投影从正值变成负值。",
+    "subtitle_zh": "沿水平虚线向左移，横向投影从正值变成负值。",
+    "visual_action": "点沿虚线 x₂=1 从右移到左；垂足贴住横轴，右框有向线段 z 从 2 缩到 0，再伸向 −2。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_01_relu_plane",
+    "beat_id": "1.04",
+    "narration_zh": "投影等于零的位置，恰好排成一条竖线。",
+    "subtitle_zh": "投影等于零的位置，恰好排成一条竖线。",
+    "visual_action": "复制原点垂足为上下两端，Transform 成整条 x₁=0 细线；扫描线与它的交点留空心刻度。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_01_relu_plane",
+    "beat_id": "1.05",
+    "narration_zh": "整流函数把负值截到零，左半边都没有响应。",
+    "subtitle_zh": "整流函数把负值截到零，左半边都没有响应。",
+    "visual_action": "右框 z 线段 Transform 为 max(z,0) 点；左框按 max(x₁,0) 着色，左半平面保持纸白。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_01_relu_plane",
+    "beat_id": "1.06",
+    "narration_zh": "把点向右移过分界线，通道输出才开始增长。",
+    "subtitle_zh": "把点向右移过分界线，通道输出才开始增长。",
+    "visual_action": "跟点从 (−2,1) 回到 (2,1)；右框同步描出水平段接斜率为一的射线，垂线停在折线右端。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_01_relu_plane",
+    "beat_id": "1.07",
+    "narration_zh": "保持横坐标不变，上下移动也不会改变读数。",
+    "subtitle_zh": "保持横坐标不变，上下移动也不会改变读数。",
+    "visual_action": "点沿 x₁=2 下滑一格再回升，垂足保持不动；该直线的蓝色深度与右框读数 2.00 同时锁定。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_01_relu_plane",
+    "beat_id": "1.08",
+    "narration_zh": "如果还要区分这些点，这条通道能怎样改写？",
+    "subtitle_zh": "如果还要区分这些点，这条通道能怎样改写？",
+    "visual_action": "冻结 x=(2,1) 的实心点和 (2,0) 的空圈；右框从同一个 x 节点分出第二支空箭头。",
+    "pause_after_sec": 0.5
+  },
+  {
+    "scene_id": "scene_02_sigmoid_gate",
+    "beat_id": "2.01",
+    "narration_zh": "让同一个输入再做一次投影，这次读取纵坐标。",
+    "subtitle_zh": "让同一个输入再做一次投影，这次读取纵坐标。",
+    "visual_action": "空箭头 Transform 成 V 的第一列 (0,1)ᵀ，左框补金色竖箭头，点向纵轴落垂线。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_02_sigmoid_gate",
+    "beat_id": "2.02",
+    "narration_zh": "同一个点在两个方向上，分别读出二和一。",
+    "subtitle_zh": "同一个点在两个方向上，分别读出二和一。",
+    "visual_action": "右框拆成上下两轨，蓝 z=2.00 与金 v=1.00 对齐；左框两条垂线的端点飞到对应轨首。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_02_sigmoid_gate",
+    "beat_id": "2.03",
+    "narration_zh": "先把横向投影送进一条平滑上升的曲线。",
+    "subtitle_zh": "先把横向投影送进一条平滑上升的曲线。",
+    "visual_action": "右上轨的整流折线 Transform 为 σ(z)=1/(1+e⁻ᶻ)，沿 z=2 向上接蓝点，读数约 0.88。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_02_sigmoid_gate",
+    "beat_id": "2.04",
+    "narration_zh": "曲线两端渐渐变平，门值始终落在零和一之间。",
+    "subtitle_zh": "曲线两端渐渐变平，门值始终落在零和一之间。",
+    "visual_action": "右上叠两条水平虚线 g=0、g=1；沿曲线向两端追踪，游标回到 z=2。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_02_sigmoid_gate",
+    "beat_id": "2.05",
+    "narration_zh": "第二路保留原来的数值，在对应通道乘上门值。",
+    "subtitle_zh": "第二路保留原来的数值，在对应通道乘上门值。",
+    "visual_action": "下轨金条绕开曲线，两轨以 ⊗ 汇合；复制 v=1.00 金条，按 σ(2) 缩放为绿色条约 0.88；轨首短标 GLU。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_02_sigmoid_gate",
+    "beat_id": "2.06",
+    "narration_zh": "现在沿竖线往下走，门值保持在同一高度。",
+    "subtitle_zh": "现在沿竖线往下走，门值保持在同一高度。",
+    "visual_action": "沿 x₁=2 的等值线从 (2,1) 滑至 (2,0)，右上蓝点不动；金条缩短至零，绿条同步归零。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_02_sigmoid_gate",
+    "beat_id": "2.07",
+    "narration_zh": "继续走到负半轴，乘积也跟着第二路变负。",
+    "subtitle_zh": "继续走到负半轴，乘积也跟着第二路变负。",
+    "visual_action": "点至 (2,−1)，金条朝负向伸至 −1.00，绿条朝同向伸至约 −0.88；两条共用零刻度。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_02_sigmoid_gate",
+    "beat_id": "2.08",
+    "narration_zh": "回到原点右上方，保留这两路读数作对照。",
+    "subtitle_zh": "回到原点右上方，保留这两路读数作对照。",
+    "visual_action": "点回 (2,1)，金条恢复到一；保留上轨曲线，在 g、h 两把尺上各以灰圈记录约 0.88。",
+    "pause_after_sec": 0.5
+  },
+  {
+    "scene_id": "scene_03_swish_scan",
+    "beat_id": "3.01",
+    "narration_zh": "只换掉门上的函数，第二路仍然读取纵坐标。",
+    "subtitle_zh": "只换掉门上的函数，第二路仍然读取纵坐标。",
+    "visual_action": "保留两根投影箭头；右框的 σ 曲线作淡色参照，复制曲线作 Transform 的起始对象。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_03_swish_scan",
+    "beat_id": "3.02",
+    "narration_zh": "把原先的门值乘回横向投影，就得到了新曲线。",
+    "subtitle_zh": "把原先的门值乘回横向投影，就得到了新曲线。",
+    "visual_action": "在同一横轴上把副本 Transform 成 s(z)=zσ(z)；逐条伸缩 z=−2,0,2 的采样线段，标 Swish₁；角标由 GLU 换为 SwiGLU。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_03_swish_scan",
+    "beat_id": "3.03",
+    "narration_zh": "沿着水平线向左扫，第二路的读数始终是一。",
+    "subtitle_zh": "沿着水平线向左扫，第二路的读数始终是一。",
+    "visual_action": "左框点自 (2,1) 沿虚线滑到 (−2,1)；右框金条 v=1.00 固定，蓝游标同步到 z=−2。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_03_swish_scan",
+    "beat_id": "3.04",
+    "narration_zh": "此时横向投影为负，门值也降到了零线以下。",
+    "subtitle_zh": "此时横向投影为负，门值也降到了零线以下。",
+    "visual_action": "右框于 (−2,s(−2)) 竖起红色负向短条，标 −0.24（约值）；左框相应负值带加斜纹。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_03_swish_scan",
+    "beat_id": "3.05",
+    "narration_zh": "走到分界线，两路相乘的结果就在这里过零。",
+    "subtitle_zh": "走到分界线，两路相乘的结果就在这里过零。",
+    "visual_action": "点移到 (0,1)；曲线游标穿过 (0,0)，旧门空圈标 σ(0)=0.50，新门实点标 s(0)=0。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_03_swish_scan",
+    "beat_id": "3.06",
+    "narration_zh": "再往右移，新曲线甚至能越过高度为一的线。",
+    "subtitle_zh": "再往右移，新曲线甚至能越过高度为一的线。",
+    "visual_action": "点右移，在 s(z)=1 处短停标 z≈1.28，再越线至 z=1.5；曲线高于水平线的部分加粗，左框同步移动。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_03_swish_scan",
+    "beat_id": "3.07",
+    "narration_zh": "回到起先的点，第二路的幅度已经被放大了。",
+    "subtitle_zh": "回到起先的点，第二路的幅度已经被放大了。",
+    "visual_action": "点停回 (2,1)；同一标尺上 v=1.00、h≈1.76，旧门的空圈仍在 0.88 处。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_03_swish_scan",
+    "beat_id": "3.08",
+    "narration_zh": "同一条通道既能翻转符号，也能把幅度放大。",
+    "subtitle_zh": "同一条通道既能翻转符号，也能把幅度放大。",
+    "visual_action": "右框把负区、过零点、增益大于一的区段各向左框投下细竖线；最后只保留左框门值场。",
+    "pause_after_sec": 0.5
+  },
+  {
+    "scene_id": "scene_04_channel_product",
+    "beat_id": "4.01",
+    "narration_zh": "把扫描线铺满平面，每个位置都有自己的门值。",
+    "subtitle_zh": "把扫描线铺满平面，每个位置都有自己的门值。",
+    "visual_action": "门值场 Transform 到左幅正方形，按 s(x₁) 画竖色带；输入点 (2,1) 用双环定位。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_04_channel_product",
+    "beat_id": "4.02",
+    "narration_zh": "第二路沿纵向变化，同一高度的点颜色相同。",
+    "subtitle_zh": "第二路沿纵向变化，同一高度的点颜色相同。",
+    "visual_action": "中幅复制左幅坐标与双环，按 x₂ 改成水平色带，环下方标 v₁=1.00。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_04_channel_product",
+    "beat_id": "4.03",
+    "narration_zh": "把两张图按坐标对齐，只乘同一位置的数值。",
+    "subtitle_zh": "把两张图按坐标对齐，只乘同一位置的数值。",
+    "visual_action": "三幅对齐 21×21 个采样点；仅复制双环所在的一对色块，汇入右幅同一格；其余各格直接按对应乘积显色。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_04_channel_product",
+    "beat_id": "4.04",
+    "narration_zh": "两条零线切开乘积图，跨过其中一条就会变号。",
+    "subtitle_zh": "两条零线切开乘积图，跨过其中一条就会变号。",
+    "visual_action": "右幅描出 x₁=0 和 x₂=0；沿 x₂=1、x₁=2 分别跨线，用正负号刻度点明异号象限。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_04_channel_product",
+    "beat_id": "4.05",
+    "narration_zh": "取回标记点，第一条通道的乘积约为一点七六。",
+    "subtitle_zh": "取回标记点，第一条通道的乘积约为一点七六。",
+    "visual_action": "三个环在相同位置脉动，右幅选中格 Transform 为下栏 h₁≈1.76，保留左上角输入坐标。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_04_channel_product",
+    "beat_id": "4.06",
+    "narration_zh": "第二条通道读取负的纵坐标，再乘上横坐标。",
+    "subtitle_zh": "第二条通道读取负的纵坐标，再乘上横坐标。",
+    "visual_action": "三幅依次换为 s(−x₂)、x₁、s(−x₂)x₁；沿同一环读出约 −0.27、2.00、约 −0.54，下栏新增 h₂。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_04_channel_product",
+    "beat_id": "4.07",
+    "narration_zh": "输出矩阵的第一列，把这两个通道的数值相加。",
+    "subtitle_zh": "输出矩阵的第一列，把这两个通道的数值相加。",
+    "visual_action": "热图收成行 h；展开 W₂=[[1,1],[1,−1]]；圈第一列并拉两根汇线，y₁=h₁+h₂≈1.22。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_04_channel_product",
+    "beat_id": "4.08",
+    "narration_zh": "第二列取它们的差，结果回到二维输入的宽度。",
+    "subtitle_zh": "第二列取它们的差，结果回到二维输入的宽度。",
+    "visual_action": "框 Transform 到第二列，下栏 y₂=h₁−h₂≈2.30；画从一行两格到一行两格的首尾括号，保留三块权重轮廓。",
+    "pause_after_sec": 0.5
+  },
+  {
+    "scene_id": "scene_05_matched_budget",
+    "beat_id": "5.01",
+    "narration_zh": "刚才的两路投影，加上输出投影，共用三块权重。",
+    "subtitle_zh": "刚才的两路投影，加上输出投影，共用三块权重。",
+    "visual_action": "上排保留示例 W,V,W₂ 三块 2×2 方格，下排铺基线 2×3、3×2；每格代表一个自由权重。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_05_matched_budget",
+    "beat_id": "5.02",
+    "narration_zh": "普通前馈层只有两块权重，中间可以排得更宽。",
+    "subtitle_zh": "普通前馈层只有两块权重，中间可以排得更宽。",
+    "visual_action": "上下排旋转输出矩阵的计数副本，与输入矩阵长边对齐；数格归并成等长十二格标尺，输入点仍贴在左端。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_05_matched_budget",
+    "beat_id": "5.03",
+    "narration_zh": "要让两边参数一样多，门控宽度取原来的三分之二。",
+    "subtitle_zh": "要让两边参数一样多，门控宽度取原来的三分之二。",
+    "visual_action": "上排两格宽与下排三格宽 Transform 为 m 与 d_ff 的括号；由 3dm=2d·d_ff 约去 d。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_05_matched_budget",
+    "beat_id": "5.04",
+    "narration_zh": "论文把三千零七十二个通道收窄到两千零四十八个。",
+    "subtitle_zh": "论文把三千零七十二个通道收窄到两千零四十八个。",
+    "visual_action": "示例格退场；矩形等面积放大为论文 §3.1 两组权重，短边 768，长边各标 3072、2048，共同面积标 4,718,592。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_05_matched_budget",
+    "beat_id": "5.05",
+    "narration_zh": "论文在相同预算下，比较模型补全缺失片段的表现。",
+    "subtitle_zh": "论文在相同预算下，比较模型补全缺失片段的表现。",
+    "visual_action": "两排等面积权重缩入左框；右框以缺段标记连接被删去的两个片段，角标切为 C4 留出集。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_05_matched_budget",
+    "beat_id": "5.06",
+    "narration_zh": "表一记录留出集的对数困惑度，这个值越低越好。",
+    "subtitle_zh": "表一记录留出集的对数困惑度，这个值越低越好。",
+    "visual_action": "缺段示意变为 Table 1 短训点尺，标 65,536 步、log-perplexity ↓；钉 ReLU 1.997、SwiGLU 1.944。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_05_matched_budget",
+    "beat_id": "5.07",
+    "narration_zh": "长训后，两种门控的读数都低于整流基线。",
+    "subtitle_zh": "长训后，两种门控的读数都低于整流基线。",
+    "visual_action": "短训尺整体退场，重建 524,288 步的长训尺；依次钉 ReLU 1.677、SwiGLU 1.636、GEGLU 1.633。末两点用上下引线错开。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_05_matched_budget",
+    "beat_id": "5.08",
+    "narration_zh": "下一集看另一种参数预算：多层能否共用一组权重？",
+    "subtitle_zh": "下一集看另一种参数预算：多层能否共用一组权重？",
+    "visual_action": "右尺缩成 Table 1 单个节点，同时接 GLUE、SuperGLUE、SQuAD 三个开发集短签（表 2–4）；淡出后，左框一块权重连向两个层框，角标切为「下集 ALBERT」。",
+    "pause_after_sec": 0.5
+  }
+]

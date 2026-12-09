@@ -1,0 +1,47 @@
+{
+  "ep_code": "EP 13",
+  "slug": "ep13-chinchilla-compute-optimal",
+  "title_zh": "Chinchilla：固定算力该训练多大的模型",
+  "subtitle_zh": "沿等算力曲线，寻找参数量与训练词元数的最佳配比",
+  "paper_tag": "EP 13  ·  TRAINING COMPUTE-OPTIMAL LARGE LANGUAGE MODELS (HOFFMANN ET AL., 2022)",
+  "series_tag": "LLM Visual Academy · 暖白学术数形结合系列",
+  "arxiv_id": "2203.15556",
+  "scenes": [
+    {
+      "scene_id": "scene_01_budget_area",
+      "file": "scene_01_budget_area.py",
+      "class_name": "Scene01BudgetArea"
+    },
+    {
+      "scene_id": "scene_02_loss_valley",
+      "file": "scene_02_loss_valley.py",
+      "class_name": "Scene02LossValley"
+    },
+    {
+      "scene_id": "scene_03_optimal_path",
+      "file": "scene_03_optimal_path.py",
+      "class_name": "Scene03OptimalPath"
+    },
+    {
+      "scene_id": "scene_04_power_laws",
+      "file": "scene_04_power_laws.py",
+      "class_name": "Scene04PowerLaws"
+    },
+    {
+      "scene_id": "scene_05_budget_test",
+      "file": "scene_05_budget_test.py",
+      "class_name": "Scene05BudgetTest"
+    }
+  ],
+  "thumbnail_time_sec": 104.4,
+  "gif_clips": [
+    {
+      "start": 8,
+      "duration": 3.5
+    },
+    {
+      "start": 98,
+      "duration": 4.2
+    }
+  ]
+}

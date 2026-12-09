@@ -20,7 +20,12 @@
 | 集数 | Slug | 原论文与 arXiv | 核心数形主线 | 状态 |
 | :--- | :--- | :--- | :--- | :--- |
 | **EP11** | `ep11-rmsnorm-radial-geometry` | Zhang & Sennrich, *Root Mean Square Layer Normalization* ([1910.07467](https://arxiv.org/abs/1910.07467)) | 同射线两点对比 LayerNorm 减均值方向偏转 vs RMSNorm 径向收缩至 $\sqrt{n}$ 球面、逐维增益从圆到椭圆及 WMT14 Table 4 提速实测 | ✅ 已发布 |
-| **EP12** | `ep12-lora-low-rank` | Hu et al., *LoRA: Low-Rank Adaptation of Large Language Models* ([2106.09685](https://arxiv.org/abs/2106.09685)) | 冻结权重旁路低秩分解 $\Delta W = BA$、零初始化与推理期无延迟合并、奇异值谱与秩 $r$ 容量权衡 | 🔜 生产中 |
-| **EP13** | `ep13-chinchilla-scaling` | Hoffmann et al., *Training Compute-Optimal Large Language Models* ([2203.15556](https://arxiv.org/abs/2203.15556)) | 固定算力预算 $C \approx 6ND$ 的等算力曲线包络、参数量与词元数同比例缩放与 Chinchilla vs Gopher 对比 | ⏳ 排队 |
-| **EP14** | `ep14-swiglu-gating` | Shazeer, *GLU Variants Improve Transformer* ([2002.05202](https://arxiv.org/abs/2002.05202)) | 标准两矩阵 FFN 与门控线性单元三矩阵双支路、Swish 门控乘法调制与等参数宽度 $2/3$ 缩减 | ⏳ 排队 |
-| **EP15** | `ep15-albert-sharing` | Lan et al., *ALBERT: A Lite BERT for Self-supervised Learning of Language Representations* ([1909.11942](https://arxiv.org/abs/1909.11942)) | 因式分解词嵌入矩阵 $V \times E \times H$、跨层参数共享轨迹与句子顺序预测（SOP） | ⏳ 排队 |
+| **EP12** | `ep12-lora-low-rank` | Hu et al., *LoRA: Low-Rank Adaptation of Large Language Models* ([2106.09685](https://arxiv.org/abs/2106.09685)) | 冻结权重旁路低秩分解 $\Delta W = BA$、秩 1 共线 vs 秩 2 成面几何、零初始化与推理期无延迟合并 | ✅ 已发布 |
+| **EP13** | `ep13-chinchilla-compute-optimal` | Hoffmann et al., *Training Compute-Optimal Large Language Models* ([2203.15556](https://arxiv.org/abs/2203.15556)) | 固定算力预算 $C \approx 6ND$ 的等算力曲线包络、参数量与词元数同比例缩放与 Chinchilla vs Gopher 对比 | ✅ 已发布 |
+| **EP14** | `ep14-swiglu-gated-ffn` | Shazeer, *GLU Variants Improve Transformer* ([2002.05202](https://arxiv.org/abs/2002.05202)) | 标准两矩阵 FFN 与门控线性单元三矩阵双支路、Swish 门控乘法调制与等参数宽度 $2/3$ 缩减 | ✅ 已发布 |
+| **EP15** | `ep15-albert-parameter-sharing` | Lan et al., *ALBERT: A Lite BERT for Self-supervised Learning of Language Representations* ([1909.11942](https://arxiv.org/abs/1909.11942)) | 因式分解词嵌入矩阵 $V \times E \times H$、跨层参数共享轨迹与句子顺序预测（SOP） | ✅ 已发布 |
+| **EP16** | `ep16-bert-masked-pretraining` | Devlin et al., *BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding* ([1810.04805](https://arxiv.org/abs/1810.04805)) | 双向自注意力上下文掩码语言建模（MLM `80/10/10` 策略）与下游统一微调范式 | 🔜 生产中 |
+| **EP17** | `ep17-longformer-sliding-window` | Beltagy et al., *Longformer: The Long-Document Transformer* ([2004.05150](https://arxiv.org/abs/2004.05150)) | 滑动窗口局部注意力、空洞扩张窗口与全局词元组合实现 $O(N)$ 长文档注意力稀疏模式 | ⏳ 排队 |
+| **EP18** | `ep18-switch-top-one-routing` | Fedus et al., *Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity* ([2101.03961](https://arxiv.org/abs/2101.03961)) | Top-1 单专家路由简化、专家容量因子（Capacity Factor）与可微负载均衡辅助损失 | ⏳ 排队 |
+| **EP19** | `ep19-gqa-shared-kv-heads` | Ainslie et al., *GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints* ([2305.13245](https://arxiv.org/abs/2305.13245)) | MHA 与 MQA 之间的分组键值头共享光谱、均值池化 Uptraining 与带宽-质量帕累托前沿 | ⏳ 排队 |
+| **EP20** | `ep20-flashattention-two-work-partitioning` | Dao, *FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning* ([2307.08691](https://arxiv.org/abs/2307.08691)) | 减少非矩阵乘 FLOPs、序列维并行调度与 Warp 级 Split-Q 减少共享显存通信 | ⏳ 排队 |

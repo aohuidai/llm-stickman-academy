@@ -1,0 +1,230 @@
+{
+  "paper": {
+    "title": "GLU Variants Improve Transformer",
+    "author": "Noam Shazeer",
+    "year": 2020,
+    "arxiv": "2002.05202v1",
+    "sources": [
+      "../../../papers/2002.05202/src/main.tex",
+      "../../../papers/2002.05202/paper_text.txt"
+    ]
+  },
+  "equations": [
+    {
+      "number": 1,
+      "latex": "\\textrm{FFN}(x, W_1, W_2, b_1, b_2) = \\textrm{max}(0, xW_1 + b_1)W_2 + b_2"
+    },
+    {
+      "number": 2,
+      "latex": "\\textrm{FFN}_\\textrm{ReLU}(x, W_1, W_2) = \\textrm{max}(xW_1, 0)W_2"
+    },
+    {
+      "number": 3,
+      "latex": "\\begin{split}\n\\textrm{FFN}_\\textrm{GELU}(x, W_1, W_2) & = \\textrm{GELU}(xW_1)W_2 \\\\\n\\textrm{FFN}_\\textrm{Swish}(x, W_1, W_2) & = \\textrm{Swish}_1(xW_1)W_2\n\\end{split}"
+    },
+    {
+      "number": 4,
+      "latex": "\\begin{split}\n\\textrm{GLU}(x, W, V, b, c) & = \\sigma(xW + b) \\otimes (xV + c) \\\\\n\\textrm{Bilinear}(x, W, V, b, c) & = (xW + b) \\otimes (xV + c)\n\\end{split}"
+    },
+    {
+      "number": 5,
+      "latex": "\\begin{split}\n\\textrm{ReGLU}(x, W, V, b, c) & = \\textrm{max}(0, xW + b) \\otimes (xV + c) \\\\\n\\textrm{GEGLU}(x, W, V, b, c) & = \\textrm{GELU}(xW + b) \\otimes (xV + c) \\\\\n\\textrm{SwiGLU}(x, W, V, b, c, \\beta) & = \\textrm{Swish}_\\beta(xW + b) \\otimes (xV + c) \\\\\n\\end{split}"
+    },
+    {
+      "number": 6,
+      "latex": "\\begin{split}\n\\textrm{FFN}_\\textrm{GLU}(x, W, V, W_2) & = (\\sigma(xW) \\otimes xV)W_2 \\\\\n\\textrm{FFN}_\\textrm{Bilinear}(x, W, V, W_2) & = (xW \\otimes xV)W_2 \\\\\n\\textrm{FFN}_\\textrm{ReGLU}(x, W, V, W_2) & = (\\textrm{max}(0, xW) \\otimes xV)W_2 \\\\\n\\textrm{FFN}_\\textrm{GEGLU}(x, W, V, W_2) & = (\\textrm{GELU}(xW) \\otimes xV)W_2 \\\\\n\\textrm{FFN}_\\textrm{SwiGLU}(x, W, V, W_2) & = (\\textrm{Swish}_1(xW) \\otimes xV)W_2 \\\\\n\\end{split}"
+    }
+  ],
+  "symbols": {
+    "x": "序列中一个位置的行向量，宽 d_model",
+    "W,V": "输入到门、输入到值，各 d_model × m",
+    "W2": "门控模型 m × d_model",
+    "⊗": "同一位置同一通道逐元素相乘",
+    "Swish_beta": "z σ(βz)，式 (6) 固定 β=1"
+  },
+  "architecture": {
+    "section": "3.1",
+    "encoder_layers": 12,
+    "decoder_layers": 12,
+    "d_model": 768,
+    "h": 12,
+    "d_k": 64,
+    "d_v": 64,
+    "d_ff_relu": 3072,
+    "d_ff_gated": 2048,
+    "ffn_weights_each": 4718592
+  },
+  "tables": {
+    "1": {
+      "metric": "Heldout-set log-perplexity, C4 segment-filling；越低越好",
+      "columns": [
+        "FFN",
+        "65,536 steps",
+        "括号内跨运行波动（四次短训）",
+        "524,288 steps"
+      ],
+      "rows": [
+        [
+          "ReLU",
+          "1.997",
+          "0.005",
+          "1.677"
+        ],
+        [
+          "GELU",
+          "1.983",
+          "0.005",
+          "1.679"
+        ],
+        [
+          "Swish",
+          "1.994",
+          "0.003",
+          "1.683"
+        ],
+        [
+          "GLU",
+          "1.982",
+          "0.006",
+          "1.663"
+        ],
+        [
+          "Bilinear",
+          "1.960",
+          "0.005",
+          "1.648"
+        ],
+        [
+          "GEGLU",
+          "1.942",
+          "0.004",
+          "1.633"
+        ],
+        [
+          "SwiGLU",
+          "1.944",
+          "0.010",
+          "1.636"
+        ],
+        [
+          "ReGLU",
+          "1.953",
+          "0.003",
+          "1.645"
+        ]
+      ]
+    },
+    "2": "GLUE development set",
+    "3": "SuperGLUE development set",
+    "4": "SQuAD v1.1 development set"
+  },
+  "figures": [],
+  "algorithm": [
+    "按位置取行向量 x，同时计算 z=xW 和 v=xV。",
+    "逐分量求 g=zσ(z)。",
+    "按列对齐得到 h=g⊗v。",
+    "右乘 W2，恢复模型宽度。"
+  ],
+  "running_example": {
+    "label": "示例",
+    "question": "固定 C4 缺段补全模型中的一个输入位置，考察其 FFN 如何随隐藏坐标改变输出。二维切片和权重均为教学构造，论文未公布该位置的激活。",
+    "x": [
+      2,
+      1
+    ],
+    "W": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        -1
+      ]
+    ],
+    "V": [
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        0
+      ]
+    ],
+    "W2": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        -1
+      ]
+    ],
+    "baseline": "仅观察 W1 第一列 (1,0)ᵀ；基线总宽度 3，参数计数不依赖其余列数值。",
+    "fields": [
+      "s(x1)·x2",
+      "s(−x2)·x1"
+    ],
+    "z": [
+      "2.00",
+      "-1.00"
+    ],
+    "v": [
+      "1.00",
+      "2.00"
+    ],
+    "sigmoid": [
+      "0.88",
+      "0.27"
+    ],
+    "GLU": [
+      "0.88",
+      "0.54"
+    ],
+    "swish": [
+      "1.76",
+      "-0.27"
+    ],
+    "h": [
+      "1.76",
+      "-0.54"
+    ],
+    "y": [
+      "1.22",
+      "2.30"
+    ],
+    "scan": [
+      {
+        "x": [
+          -2,
+          1
+        ],
+        "relu": 0,
+        "gate_sigmoid": "0.12",
+        "gate_swish": "-0.24"
+      },
+      {
+        "x": [
+          0,
+          1
+        ],
+        "relu": 0,
+        "gate_sigmoid": "0.50",
+        "gate_swish": "0.00"
+      },
+      {
+        "x": [
+          2,
+          1
+        ],
+        "relu": 2,
+        "gate_sigmoid": "0.88",
+        "gate_swish": "1.76"
+      }
+    ],
+    "unity_crossing": "1.28",
+    "rounding": "Python/NumPy 双精度计算，仅在展示时舍入两位；输出矩阵使用未舍入的 h。"
+  }
+}

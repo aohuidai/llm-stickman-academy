@@ -1,0 +1,260 @@
+{
+  "paper": {
+    "title": "LoRA: Low-Rank Adaptation of Large Language Models",
+    "citation": "Edward J. Hu et al. (2021), arXiv:2106.09685",
+    "sources": [
+      "../papers/2106.09685/src/iclr2022_conference.tex",
+      "../papers/2106.09685/paper_text.txt"
+    ]
+  },
+  "running_case": "GPT-3 175B 在 WikiSQL 上适配 W_q。跟踪一个查询投影；下列三枚教学输入是隐藏状态的简化示例，未经论文采样。",
+  "symbols": {
+    "W_0": "冻结的预训练投影，d × k；d=d_out，k=d_in",
+    "A": "r × k",
+    "B": "d × r",
+    "x": "k × 1",
+    "h": "d × 1",
+    "s": "原文缩放 α/r"
+  },
+  "equation_3": {
+    "source": "§4.1，式 (3)",
+    "latex": "h = W_0 x + \\Delta W x = W_0 x + BA x",
+    "scaling": "式后正文再将更新支路乘 α/r。成片用 sBA 表示含缩放的权重更新。"
+  },
+  "figure_1": "Our reparametrization：同一 x 分流至冻结权重和 A、B 两个可训练矩阵，两路输出逐坐标相加。",
+  "table_6": {
+    "source": "§7.2, tab:effect_r, Table 6",
+    "model": "GPT-3 175B",
+    "task": "WikiSQL",
+    "weights": "W_q only",
+    "metric": "validation accuracy (%)",
+    "reported_variation": "±0.5%",
+    "r": [
+      1,
+      2,
+      4,
+      8,
+      64
+    ],
+    "accuracy": [
+      68.8,
+      69.6,
+      70.5,
+      70.4,
+      70.0
+    ]
+  },
+  "real_dimensions": {
+    "source": "Introduction, §4.2",
+    "W_q": [
+      12288,
+      12288
+    ],
+    "r": 2,
+    "single_projection_counts_derived": {
+      "dense": 150994944,
+      "A_plus_B": 49152
+    }
+  },
+  "algorithm": [
+    "冻结 W_0，高斯随机初始化 A，令 B=0。",
+    "对每个输入计算 W_0x 与 (α/r)B(Ax)，逐坐标相加。",
+    "任务损失反传，优化 A、B。底座权重不更新。 初始化时 A 的任务梯度含 B 的转置，因而为零。",
+    "固定适配器后计算并存储 W_m=W_0+(α/r)BA；推理调用合并后的投影。"
+  ],
+  "example": {
+    "label": "示例",
+    "scope": "教学用的指定终值与目标，不模拟优化轨迹。两幕固定有效尺度 s=0.50 来单独展示列空间扩展；对应 α 分别为 0.50、1.00，并非论文秩消融的超参数设置。 教学投影为三行两列，秩二已满列秩。节省参数的定量比较使用真实宽度。",
+    "W_0": [
+      [
+        1,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "A": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "B": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "rank_one": "只取 A 首行及 B 首列",
+    "delta_W": [
+      [
+        0.5,
+        0.0
+      ],
+      [
+        0.0,
+        0.5
+      ],
+      [
+        0.5,
+        0.5
+      ]
+    ],
+    "W_merged": [
+      [
+        1.5,
+        1.0
+      ],
+      [
+        0.0,
+        1.5
+      ],
+      [
+        0.5,
+        0.5
+      ]
+    ],
+    "samples": [
+      {
+        "x": [
+          1,
+          0
+        ],
+        "base": [
+          1,
+          0,
+          0
+        ],
+        "coefficients": [
+          1,
+          0
+        ],
+        "rank_one_shift": [
+          0.5,
+          0.0,
+          0.5
+        ],
+        "raw_BAx": [
+          1,
+          0,
+          1
+        ],
+        "rank_two_shift": [
+          0.5,
+          0.0,
+          0.5
+        ],
+        "target": [
+          1.5,
+          0.0,
+          0.5
+        ],
+        "merged_output": [
+          1.5,
+          0.0,
+          0.5
+        ]
+      },
+      {
+        "x": [
+          -1,
+          1
+        ],
+        "base": [
+          0,
+          1,
+          0
+        ],
+        "coefficients": [
+          -1,
+          1
+        ],
+        "rank_one_shift": [
+          -0.5,
+          0.0,
+          -0.5
+        ],
+        "raw_BAx": [
+          -1,
+          1,
+          0
+        ],
+        "rank_two_shift": [
+          -0.5,
+          0.5,
+          0.0
+        ],
+        "target": [
+          -0.5,
+          1.5,
+          0.0
+        ],
+        "merged_output": [
+          -0.5,
+          1.5,
+          0.0
+        ]
+      },
+      {
+        "x": [
+          1,
+          1
+        ],
+        "base": [
+          2,
+          1,
+          0
+        ],
+        "coefficients": [
+          1,
+          1
+        ],
+        "rank_one_shift": [
+          0.5,
+          0.0,
+          0.5
+        ],
+        "raw_BAx": [
+          1,
+          1,
+          2
+        ],
+        "rank_two_shift": [
+          0.5,
+          0.5,
+          1.0
+        ],
+        "target": [
+          2.5,
+          1.5,
+          1.0
+        ],
+        "merged_output": [
+          2.5,
+          1.5,
+          1.0
+        ]
+      }
+    ],
+    "plane": "以位移为坐标，z=x+y。",
+    "verification": "NumPy 逐输入检验 (W_0+sBA)x == W_0x+sB(Ax)，二进制可精确表示所有半整数。"
+  }
+}

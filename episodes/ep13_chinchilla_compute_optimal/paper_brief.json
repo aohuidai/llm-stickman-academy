@@ -1,0 +1,160 @@
+{
+  "paper": {
+    "title": "Training Compute-Optimal Large Language Models",
+    "citation": "Jordan Hoffmann et al. (2022), arXiv:2203.15556",
+    "sources": [
+      "../papers/2203.15556/src/main.tex",
+      "../papers/2203.15556/src/commands.tex",
+      "../papers/2203.15556/paper_text.txt"
+    ]
+  },
+  "symbols": {
+    "N": "模型参数数目",
+    "D": "训练中见过的词元总数",
+    "C": "训练浮点运算总数（FLOPs）",
+    "L": "最终预训练损失；脚注 2 说明无限数据近似下以平滑训练损失估计测试损失。"
+  },
+  "equations": {
+    "1": "N_{opt}(C),D_{opt}(C)=\\arg\\min_{N,D\\ \\mathrm{s.t.}\\ \\mathrm{FLOPs}(N,D)=C} L(N,D)",
+    "2": "\\hat L(N,D)\\triangleq E+\\frac{A}{N^\\alpha}+\\frac{B}{D^\\beta}",
+    "3": "\\min_{A,B,E,\\alpha,\\beta}\\sum_{\\mathrm{Runs}\\ i}\\mathrm{Huber}_{\\delta}(\\log\\hat L(N_i,D_i)-\\log L_i)",
+    "4": "N_{opt}(C)=G(C/6)^a,\\quad D_{opt}(C)=G^{-1}(C/6)^b,\\quad G=(\\alpha A/\\beta B)^{1/(\\alpha+\\beta)},\\quad a=\\beta/(\\alpha+\\beta),\\quad b=\\alpha/(\\alpha+\\beta)",
+    "10": "L(N,D)=E+\\frac{A}{N^{0.34}}+\\frac{B}{D^{0.28}}",
+    "unnumbered": "FLOPs(N,D) ≈ 6ND；式 (4) 之前的近似，非式 (1) 本身。"
+  },
+  "figures": {
+    "1": "Overlaid predictions：三法外推",
+    "2": "Training curve envelope：逐算力取训练曲线下包络",
+    "3": "IsoFLOP curves：左图谷底，中央与右图分别投影到模型和词元",
+    "4": "Parametric fit：损失等高线及解析最优轨迹"
+  },
+  "methods": [
+    {
+      "source": "Fig. 2；Table 2",
+      "steps": [
+        "固定 N，每个规模跑四种余弦衰减周期。",
+        "平滑并插值训练损失，在 1500 个对数等距预算上取最低损失。",
+        "分别回归最优 N、D 对 C 的幂律。"
+      ],
+      "a": 0.5,
+      "b": 0.5
+    },
+    {
+      "source": "Fig. 3；Table 2",
+      "steps": [
+        "从 6e18 到 3e21 FLOPs 取九档预算，改变 N 并相应调整 D。",
+        "训练周期与目标词元数匹配，取各次训练平滑后的最终损失。",
+        "各档拟合抛物线求谷底，再对最优参数量和词元数拟合幂律。"
+      ],
+      "a": 0.49,
+      "b": 0.51
+    },
+    {
+      "source": "Fig. 4；Table 2；Eq. (2)–(4), (10)",
+      "steps": [
+        "合并前两法各次训练的最终损失。",
+        "用多初值 L-BFGS 最小化对数损失残差的 Huber 目标，δ=0.001。",
+        "将 D=C/(6N) 代入拟合损失，求一阶导为零的位置。"
+      ],
+      "a": 0.46,
+      "b": 0.54,
+      "rounded_coefficients": {
+        "E": 1.69,
+        "A": 406.4,
+        "B": 410.7,
+        "alpha": 0.34,
+        "beta": 0.28
+      },
+      "precision": "式 (10) 系数已舍入；由此生成的示例与表 2 独立报告的指数分开。"
+    }
+  ],
+  "running_example": {
+    "question": "在训练 Gopher 的算力下如何选择 N 和 D？",
+    "budget_FLOPs": 5.76e+23,
+    "budget_source": "Fig. 2 图注；Table 3 的方法一估计为 67B、1.5T；第 4 节综合判断约 40B–70B。 附录算力核算另给更精细的 6.3e23；本片复现图中外推横坐标。",
+    "columns": [
+      "N",
+      "D",
+      "layers",
+      "heads",
+      "key_value_size",
+      "d_model",
+      "MMLU_5_shot_percent"
+    ],
+    "Gopher": [
+      280000000000,
+      300000000000,
+      80,
+      128,
+      128,
+      16384,
+      60
+    ],
+    "Chinchilla": [
+      70000000000,
+      1400000000000,
+      80,
+      64,
+      128,
+      8192,
+      67.6
+    ],
+    "sources": "Table 1 训练规模；Table 4 架构；Table 6 的 57 项任务平均准确率。两者差 7.6 个百分点。摘要另写 67.5%，画面统一使用 Table 6。",
+    "limits": "6ND 用表 1 的取整规模算得 5.04e23 和 5.88e23，两点不能硬贴一条精确双曲线。论文称实际训练预算相同。两次训练还改变了优化器、分词与采样混合等，评测差值不能只归因于配比。"
+  },
+  "teaching_example": {
+    "label": "示例",
+    "construction": "同一预算选型问题的三个小规模切片，按式 (10) 的舍入系数原生采样，空心点为计算值。横轴模型规模用十亿为单位；代入公式前恢复绝对计数。式 (4) 求各档驻点。 原文式 (10) 左端记作 L，教学图以带帽符号标识预测值。",
+    "columns": [
+      "C_FLOPs",
+      "N_billion",
+      "D_billion",
+      "L_hat"
+    ],
+    "rounding": "内部使用完整精度，展示列四舍五入至两位小数。",
+    "samples": [
+      [
+        6e+19,
+        "0.25",
+        "40.00",
+        "2.70"
+      ],
+      [
+        6e+19,
+        "0.50",
+        "20.00",
+        "2.67"
+      ],
+      [
+        6e+19,
+        "1.00",
+        "10.00",
+        "2.69"
+      ]
+    ],
+    "minima": [
+      [
+        6e+19,
+        "0.51",
+        "19.53",
+        "2.67"
+      ],
+      [
+        6e+20,
+        "1.45",
+        "69.04",
+        "2.38"
+      ],
+      [
+        3e+21,
+        "3.00",
+        "166.89",
+        "2.23"
+      ]
+    ],
+    "fourfold_N_D": [
+      "1.97",
+      "2.03"
+    ]
+  }
+}

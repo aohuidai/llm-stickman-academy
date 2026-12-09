@@ -1,0 +1,322 @@
+[
+  {
+    "scene_id": "scene_01_query_grid",
+    "beat_id": "1.01",
+    "narration_zh": "三个输入经过同一个查询投影，各自会落在哪里？",
+    "subtitle_zh": "三个输入经过同一个查询投影，各自会落在哪里？",
+    "visual_action": "左区画输入方格及三枚蓝点，圆、方、菱分别标记 x_1,x_2,x_3；右区画空的三轴投影框。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_query_grid",
+    "beat_id": "1.02",
+    "narration_zh": "先把输入的两条基向量送进冻结的权重矩阵。",
+    "subtitle_zh": "先把输入的两条基向量送进冻结的权重矩阵。",
+    "visual_action": "左区两条单位边各亮一次，中间显 W_0 的三行两列，右区显两条对应基向量。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_query_grid",
+    "beat_id": "1.03",
+    "narration_zh": "一排方格沿着横轴错开，三个输入各有了落点。",
+    "subtitle_zh": "一排方格沿着横轴错开，三个输入各有了落点。",
+    "visual_action": "Transform 输入网格副本为右区 W_0 网格；三点副本沿相同映射落到 (1,0,0),(0,1,0),(2,1,0)。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_query_grid",
+    "beat_id": "1.04",
+    "narration_zh": "现在叠上任务希望这三个查询到达的位置。",
+    "subtitle_zh": "现在叠上任务希望这三个查询到达的位置。",
+    "visual_action": "逐个叠入同形红靶。圆、菱靶用竖虚线投到底面；方靶本就在底面，保留空心方框。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_query_grid",
+    "beat_id": "1.05",
+    "narration_zh": "从原来的输出连到目标，每支箭都表示一次修正。",
+    "subtitle_zh": "从原来的输出连到目标，每支箭都表示一次修正。",
+    "visual_action": "以实心点为尾、空心点为尖 GrowArrow，三箭保持对应的圆方菱尾标。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_query_grid",
+    "beat_id": "1.06",
+    "narration_zh": "我们要学的，是同一层对不同输入给出的修正。",
+    "subtitle_zh": "我们要学的，是同一层对不同输入给出的修正。",
+    "visual_action": "三支箭的副本平移到共同原点；下沿显 Δh_i=h_i^*-W_0x_i，原位轮廓保留。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_query_grid",
+    "beat_id": "1.07",
+    "narration_zh": "论文用自然语言生成数据库查询，评估适配效果。",
+    "subtitle_zh": "论文用自然语言生成数据库查询，评估适配效果。",
+    "visual_action": "保留「示例」在三点图上方；左区换 GPT-3 175B 的 W_q 框，框下仅标 WikiSQL。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_query_grid",
+    "beat_id": "1.08",
+    "narration_zh": "先给这层一个限制，只让修正沿一个方向移动。",
+    "subtitle_zh": "先给这层一个限制，只让修正沿一个方向移动。",
+    "visual_action": "左框分成底座与一条窄支路；右区只留首箭方向的紫色直线，其余靶淡至半透明。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_rank_one",
+    "beat_id": "2.01",
+    "narration_zh": "保留刚才的三个输入，先看圆点怎样产生位移。",
+    "subtitle_zh": "保留刚才的三个输入，先看圆点怎样产生位移。",
+    "visual_action": "恢复三输入蓝点和右侧靶；圆点实心，方菱空心；底座网格退至浅灰。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_rank_one",
+    "beat_id": "2.02",
+    "narration_zh": "第一个小矩阵只有一行，读出输入的第一个坐标。",
+    "subtitle_zh": "第一个小矩阵只有一行，读出输入的第一个坐标。",
+    "visual_action": "中间显 A_1=[1,0]，蓝色圆点的列向量沿行点积收束为一个琥珀色格。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_rank_one",
+    "beat_id": "2.03",
+    "narration_zh": "圆点给出正一，方点给出负一，菱点又给出正一。",
+    "subtitle_zh": "圆点给出正一，方点给出负一，菱点又给出正一。",
+    "visual_action": "Transform 同一格依次为 1,-1,1，左侧轮流给对应点加墨圈，下沿留下三个系数。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_rank_one",
+    "beat_id": "2.04",
+    "narration_zh": "第二个小矩阵只有一列，规定修正能走的方向。",
+    "subtitle_zh": "第二个小矩阵只有一列，规定修正能走的方向。",
+    "visual_action": "中区显 B_1=(1,0,1)^T；右区从共同原点画紫箭 b_1；竖虚线提示第三坐标。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_rank_one",
+    "beat_id": "2.05",
+    "narration_zh": "系数乘上这一列，再按比例缩短箭头的长度。",
+    "subtitle_zh": "系数乘上这一列，再按比例缩短箭头的长度。",
+    "visual_action": "圆点通路亮起，箭长减半。算式带显 s=α/r=1/2，示例 r=1、α=0.5。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_rank_one",
+    "beat_id": "2.06",
+    "narration_zh": "方点读出的是负数，它的箭头就沿原路反向。",
+    "subtitle_zh": "方点读出的是负数，它的箭头就沿原路反向。",
+    "visual_action": "Transform 公共原点处的半长箭为 -b_1/2；回贴方点原输出，靶与箭尖仍有间隙。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_rank_one",
+    "beat_id": "2.07",
+    "narration_zh": "菱点和圆点横坐标相等，得到的修正也相等。",
+    "subtitle_zh": "菱点和圆点横坐标相等，得到的修正也相等。",
+    "visual_action": "复制圆点半长箭并平移至菱点底座输出；两箭之间以平行虚线连尾、连尖。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_rank_one",
+    "beat_id": "2.08",
+    "narration_zh": "三支箭共用一条方向，偏向一旁的目标够不到。",
+    "subtitle_zh": "三支箭共用一条方向，偏向一旁的目标够不到。",
+    "visual_action": "把三个箭尾移回原点，再与红色目标位移叠置；为方、菱的残差各画一段红虚线。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_rank_plane",
+    "beat_id": "3.01",
+    "narration_zh": "保留原来的那一列，再添一个独立的输出方向。",
+    "subtitle_zh": "保留原来的那一列，再添一个独立的输出方向。",
+    "visual_action": "中区单列扩成 B=[b_1,b_2]，新列 (0,1,1)^T 用绿。算式带换 r=2、α=1，s 仍为 1/2。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_rank_plane",
+    "beat_id": "3.02",
+    "narration_zh": "两列都从原点出发，扫出三维空间里的一个平面。",
+    "subtitle_zh": "两列都从原点出发，扫出三维空间里的一个平面。",
+    "visual_action": "先画两列箭再补网面。算式带显 rank(BA)≤r；此例两列独立且 A 为单位阵，更新秩为二。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_rank_plane",
+    "beat_id": "3.03",
+    "narration_zh": "负责读取输入的小矩阵，也从一行扩展成两行。",
+    "subtitle_zh": "负责读取输入的小矩阵，也从一行扩展成两行。",
+    "visual_action": "Transform A_1 为单位矩阵 A；新增第二行从输入的第二坐标连到绿色系数格。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_rank_plane",
+    "beat_id": "3.04",
+    "narration_zh": "圆点的第二个系数为零，修正仍沿第一列前进。",
+    "subtitle_zh": "圆点的第二个系数为零，修正仍沿第一列前进。",
+    "visual_action": "在原点依次画 0.5b_1 与零长第二段（点），合成箭与首段重叠。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_rank_plane",
+    "beat_id": "3.05",
+    "narration_zh": "方点先沿第一列后退，再沿第二列向前移动。",
+    "subtitle_zh": "方点先沿第一列后退，再沿第二列向前移动。",
+    "visual_action": "在网面画 -0.5b_1，首尾续上 0.5b_2；合成箭尖落到 (-0.5,0.5,0)。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_rank_plane",
+    "beat_id": "3.06",
+    "narration_zh": "菱点的两个系数都为正，两段位移首尾相接。",
+    "subtitle_zh": "菱点的两个系数都为正，两段位移首尾相接。",
+    "visual_action": "Transform 上拍折线为 0.5b_1 再加 0.5b_2；从原点接到 (0.5,0.5,1)。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_rank_plane",
+    "beat_id": "3.07",
+    "narration_zh": "把合成的箭移回各自起点，三个箭尖都碰到目标。",
+    "subtitle_zh": "把合成的箭移回各自起点，三个箭尖都碰到目标。",
+    "visual_action": "三副本分别平移到 W_0x_i，恢复三个红靶；每次命中让靶圈缩至实心点大小。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_rank_plane",
+    "beat_id": "3.08",
+    "narration_zh": "限制在平面里的是修正，输出还要加回原来的位置。",
+    "subtitle_zh": "限制在平面里的是修正，输出还要加回原来的位置。",
+    "visual_action": "先留方点位移箭及淡网面，再把网面和箭一起平移到 W_0x_2；虚线只连两个箭尾，靶留在新箭尖。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_parameter_area",
+    "beat_id": "4.01",
+    "narration_zh": "这些方向怎样学出来，先看训练开始的那一刻。",
+    "subtitle_zh": "这些方向怎样学出来，先看训练开始的那一刻。",
+    "visual_action": "右图网面缩入窄矩阵 B，左区换为固定墨色 W_0 方框；右区并列展示两个可训练矩阵。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_parameter_area",
+    "beat_id": "4.02",
+    "narration_zh": "第一块矩阵用高斯随机数初始化，第二块全填零。",
+    "subtitle_zh": "第一块矩阵用高斯随机数初始化，第二块全填零。",
+    "visual_action": "把教学终值换成初始化示意，A 显高斯分布解析钟线，B 各格显 0；下沿显 B=0。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_parameter_area",
+    "beat_id": "4.03",
+    "narration_zh": "所以第一次前向计算，三个查询都留在原位置。",
+    "subtitle_zh": "所以第一次前向计算，三个查询都留在原位置。",
+    "visual_action": "B 的三个零箭头缩作点，右区短暂叠入三枚墨点和红靶，墨点停在底座输出。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_parameter_area",
+    "beat_id": "4.04",
+    "narration_zh": "底座始终冻结。第一步，第一块的任务梯度为零。",
+    "subtitle_zh": "底座始终冻结。第一步，第一块的任务梯度为零。",
+    "visual_action": "左区锁住 W_0，中区将 A 的任务梯度标零；右区点亮 B 的反传边。随后撤去初始标记，两块均标可训练。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_parameter_area",
+    "beat_id": "4.05",
+    "narration_zh": "回到真实的查询投影，用方形面积表示参数量。",
+    "subtitle_zh": "回到真实的查询投影，用方形面积表示参数量。",
+    "visual_action": "清场，左区换成单层 W_q 方阵，两边标 12288；下沿显 d_in d_out。右上角换「GPT-3 175B」。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_parameter_area",
+    "beat_id": "4.06",
+    "narration_zh": "两个窄矩阵分别按输入宽度和输出宽度计数。",
+    "subtitle_zh": "两个窄矩阵分别按输入宽度和输出宽度计数。",
+    "visual_action": "同尺绘制 r×d_in 横条和 d_out×r 竖条；用两条细引线接局部放大框，原位厚度按比例。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_parameter_area",
+    "beat_id": "4.07",
+    "narration_zh": "两块面积相加，正好是秩乘以两个宽度之和。",
+    "subtitle_zh": "两块面积相加，正好是秩乘以两个宽度之和。",
+    "visual_action": "Transform 两个面积标签为 r(d_in+d_out)；代入 12288 与 r=2，对齐 49152 和 150994944。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_parameter_area",
+    "beat_id": "4.08",
+    "narration_zh": "论文里只调查询投影，秩从一到二，验证准确率略升。",
+    "subtitle_zh": "论文里只调查询投影，秩从一到二，验证准确率略升。",
+    "visual_action": "撤下面积图和引线，原位换两点卡。列头 r=1、2，点旁标 68.8%、69.6%；角标 Table 6 · WikiSQL · W_q，下沿标验证准确率（表注 ±0.5%）。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_merge_weights",
+    "beat_id": "5.01",
+    "narration_zh": "训练结束，再沿同一个菱点走一遍前向计算。",
+    "subtitle_zh": "训练结束，再沿同一个菱点走一遍前向计算。",
+    "visual_action": "重新挂「示例」；蓝菱列向量 (1,1)^T 分作两支，上支进入墨色 W_0，下支进入 A。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_merge_weights",
+    "beat_id": "5.02",
+    "narration_zh": "上面一路经过冻结的底座，落在原网格的交点。",
+    "subtitle_zh": "上面一路经过冻结的底座，落在原网格的交点。",
+    "visual_action": "上路脉冲到右区 (2,1,0)，墨菱点出现；下路保留空心节点。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_merge_weights",
+    "beat_id": "5.03",
+    "narration_zh": "下面一路先读两个系数，再按两列方向合成位移。",
+    "subtitle_zh": "下面一路先读两个系数，再按两列方向合成位移。",
+    "visual_action": "下路依次亮 Ax=(1,1)^T、BAx=(1,1,2)^T；右区由两段首尾箭合成一箭。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_merge_weights",
+    "beat_id": "5.04",
+    "narration_zh": "秩是二，缩放系数取二分之一，再把两路相加。",
+    "subtitle_zh": "秩是二，缩放系数取二分之一，再把两路相加。",
+    "visual_action": "下路标 α=1,r=2；箭缩短一半并平移至墨菱点，箭尖落在红靶 (2.50,1.50,1.00)。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_merge_weights",
+    "beat_id": "5.05",
+    "narration_zh": "这次把缩放提前，先算出两个小矩阵贡献的权重。",
+    "subtitle_zh": "这次把缩放提前，先算出两个小矩阵贡献的权重。",
+    "visual_action": "Transform 分支内 B、A 的矩阵片为 ΔW=sBA 三行两列，逐格亮出两列半长向量。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_merge_weights",
+    "beat_id": "5.06",
+    "narration_zh": "把这块更新逐项加回底座，就得到合并后的权重。",
+    "subtitle_zh": "把这块更新逐项加回底座，就得到合并后的权重。",
+    "visual_action": "两矩阵按格相加，Transform 为 W_m，三个行对齐的和依次显现；双支路留淡影。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_merge_weights",
+    "beat_id": "5.07",
+    "narration_zh": "合并后只做一次投影，菱点恰好落回同一个目标。",
+    "subtitle_zh": "合并后只做一次投影，菱点恰好落回同一个目标。",
+    "visual_action": "菱点穿过 W_m，新绿尖覆盖原尖。圆方依次验证同靶；双支路收为单线，下沿只留 h=W_m x。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_merge_weights",
+    "beat_id": "5.08",
+    "narration_zh": "下一集换个预算：算力固定，模型和数据怎样搭配？",
+    "subtitle_zh": "下一集换个预算：算力固定，模型和数据怎样搭配？",
+    "visual_action": "从合并线拉远到注意力块，亮起 W_q，其余投影作灰色轮廓，角标 Fig. 1。整体淡出，再显 EP 13 · Chinchilla 与参数量、训练词元数两轴。",
+    "pause_after_sec": 0.35
+  }
+]

@@ -19,6 +19,58 @@
 | **EP09** | [Mamba 选择性状态空间：从固定核到输入门控](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep09-mamba-ssm) | Gu & Dao, 2023 ([arXiv:2312.00752](https://arxiv.org/abs/2312.00752)) | `3:07 · 9.68 MiB` | ✅ 已发布 |
 | **EP10** | [Mixtral 的稀疏路由：47B 总参数，每个词元激活约 13B](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep10-moe-routing) | Jiang et al., 2024 ([arXiv:2401.04088](https://arxiv.org/abs/2401.04088)) | `3:09 · 8.25 MiB` | ✅ 已发布 |
 | **EP11** | [RMSNorm：沿射线做归一化](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep11-rmsnorm) | Zhang & Sennrich, NeurIPS 2019 ([arXiv:1910.07467](https://arxiv.org/abs/1910.07467)) | `3:16 · 7.72 MiB` | ✅ 已发布 |
+| **EP12** | [LoRA：用低秩矩阵微调大模型](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep12-lora) | Hu et al., ICLR 2022 ([arXiv:2106.09685](https://arxiv.org/abs/2106.09685)) | `3:17 · 9.06 MiB` | ✅ 已发布 |
+| **EP13** | [Chinchilla：固定算力该训练多大的模型](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep13-chinchilla) | Hoffmann et al., 2022 ([arXiv:2203.15556](https://arxiv.org/abs/2203.15556)) | `3:08 · 7.39 MiB` | ✅ 已发布 |
+| **EP14** | [SwiGLU：让输入决定每个通道的增益](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep14-swiglu) | Shazeer, 2020 ([arXiv:2002.05202](https://arxiv.org/abs/2002.05202)) | `3:10 · 9.57 MiB` | ✅ 已发布 |
+| **EP15** | [ALBERT：更深的网络如何复用同一组参数](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep15-albert) | Lan et al., ICLR 2020 ([arXiv:1909.11942](https://arxiv.org/abs/1909.11942)) | `3:05 · 7.73 MiB` | ✅ 已发布 |
+
+---
+
+### [EP15 · ALBERT：更深的网络如何复用同一组参数](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep15-albert)
+
+![EP15 Cover](episodes/ep15_albert_parameter_sharing/thumbnail.png)
+
+- **成片下载**：[`ep15-albert-parameter-sharing-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep15-albert)（`1920×1080 · 60fps · 3 分 05 秒 · -16 LUFS`）
+- **原论文溯源**：Zhenzhong Lan et al., *ALBERT: A Lite BERT for Self-supervised Learning of Language Representations* (ICLR 2020 · [arXiv:1909.11942](https://arxiv.org/abs/1909.11942))
+- **全片脉络**：沿论文摘要真实连续句 `model size / However ... memory`，从 $V\times H$ 词嵌入表加宽一列增耗 `30,000` 参数切入，推导因式分解 $W=UP$ 将嵌入参数压缩至 `17.09%`（`3,938,304 / 23,040,000`）与秩上界 $\mathrm{rank}(UP)\le E$；拆解 12 层复用同一参数组 $\theta$（Table 4：`89M → 12M`）下以二维旋转算子揭示隐藏状态为何逐层演进而不塌缩（Figure 1(a)），并以同文换序句序预测（Table 5：SOP `52.0% → 86.5%`）收束。
+
+![EP15 Highlight Preview](episodes/ep15_albert_parameter_sharing/preview.gif)
+
+---
+
+### [EP14 · SwiGLU：让输入决定每个通道的增益](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep14-swiglu)
+
+![EP14 Cover](episodes/ep14_swiglu_gated_ffn/thumbnail.png)
+
+- **成片下载**：[`ep14-swiglu-gated-ffn-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep14-swiglu)（`1920×1080 · 60fps · 3 分 10 秒 · -16 LUFS`）
+- **原论文溯源**：Noam Shazeer, *GLU Variants Improve Transformer* ([arXiv:2002.05202](https://arxiv.org/abs/2002.05202))
+- **全片脉络**：以二维输入切片 $x=(2,1)$ 一竿到底，依次对比无偏置 ReLU 的单超平面截断、Sigmoid 门控 GLU 的 $(0,1)$ 调制、以及 SwiGLU（$\mathrm{Swish}_1(z)=z\sigma(z)$）如何兼具微负响应、穿过 $1$（$z\approx 1.28$）并在通道平面上形成双线性热力场乘积 $h_1\approx 1.76,\,h_2\approx -0.54$；按 §3.1 推导等参数预算 $3dm=2dd_{\mathrm{ff}}\Rightarrow m=\frac{2}{3}d_{\mathrm{ff}}$（均 `4,718,592` 权重），并回扣 Table 1 长短训留出集 log-perplexity 实证。
+
+![EP14 Highlight Preview](episodes/ep14_swiglu_gated_ffn/preview.gif)
+
+---
+
+### [EP13 · Chinchilla：固定算力该训练多大的模型](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep13-chinchilla)
+
+![EP13 Cover](episodes/ep13_chinchilla_compute_optimal/thumbnail.png)
+
+- **成片下载**：[`ep13-chinchilla-compute-optimal-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep13-chinchilla)（`1920×1080 · 60fps · 3 分 08 秒 · -16 LUFS`）
+- **原论文溯源**：Jordan Hoffmann et al., *Training Compute-Optimal Large Language Models* ([arXiv:2203.15556](https://arxiv.org/abs/2203.15556))
+- **全片脉络**：围绕「Gopher 同等算力 $C=5.76\times 10^{23}$ FLOPs 下如何配比 $N$ 与 $D$」，从 $C\approx 6ND$ 恒面积等算力双曲线出发，在小规模预算（$6\times 10^{19},\,6\times 10^{20},\,3\times 10^{21}$）上复现 Fig. 3 IsoFLOP 损失谷底与解析拟合式 (10)，沿三档最优谷底连成对数直线并对比三法幂律斜率（IsoFLOP `0.49 / 0.51`：算力翻四倍则 $N,D$ 各约翻倍），最终回扣 Chinchilla `70B / 1.4T` 在 MMLU 上以 `67.6%` 胜出 Gopher `60.0%`（`+7.6 pp`）。
+
+![EP13 Highlight Preview](episodes/ep13_chinchilla_compute_optimal/preview.gif)
+
+---
+
+### [EP12 · LoRA：用低秩矩阵微调大模型](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep12-lora)
+
+![EP12 Cover](episodes/ep12_lora_low_rank/thumbnail.png)
+
+- **成片下载**：[`ep12-lora-low-rank-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep12-lora)（`1920×1080 · 60fps · 3 分 17 秒 · -16 LUFS`）
+- **原论文溯源**：Edward J. Hu et al., *LoRA: Low-Rank Adaptation of Large Language Models* (ICLR 2022 · [arXiv:2106.09685](https://arxiv.org/abs/2106.09685))
+- **全片脉络**：以冻结查询投影 $W_0$ 与三枚输入样本的 3D 输出几何贯穿全片，直观对比秩 1 更新只能沿共线方向 $\mathrm{span}(b_1)$ 移动的局限与秩 2 双列成面（$z=x+y$）精准命中全部目标；拆解高斯初始化 $A$ 与零初始化 $B=0$ 保证初始前向等价、GPT-3 175B 单层 $W_q$ 参数量从 `150,994,944` 骤降至 `49,152`（Table 6 WikiSQL 实测），并演示部署期权重合并 $W_m=W_0+(\alpha/r)BA$ 实现推理零额外延迟。
+
+![EP12 Highlight Preview](episodes/ep12_lora_low_rank/preview.gif)
 
 ---
 
@@ -26,47 +78,25 @@
 
 ![EP11 Cover](episodes/ep11_rmsnorm_radial_geometry/thumbnail.png)
 
-- **成片下载**：[`ep11-rmsnorm-radial-geometry-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep11-rmsnorm)（`1920×1080 · 60fps · 3 分 16 秒 · -16 LUFS`）
-- **原论文溯源**：Biao Zhang & Rico Sennrich, *Root Mean Square Layer Normalization* (NeurIPS 2019 · [arXiv:1910.07467](https://arxiv.org/abs/1910.07467))
-- **全片脉络**：以同射线两点 $A=(3,1),\,B=(6,2)$ 贯穿二维几何与 512 维特征行：对比 LayerNorm 沿对角线 $y=x$ 减均值投影至 $x+y=0$ 引发的方向偏转，推导 RMSNorm 直接按 $\mathrm{RMS}(\mathbf a)=\sqrt{5}$ 沿原射线收缩到圆 $u_1^2+u_2^2=2$（$n$ 维半径 $\sqrt{n}$）、可学习增益 $g=(2,1/2)$ 将圆变形为椭圆 $z_1^2/8+2z_2^2=1$ 仍保持正缩放不变性，并回扣 Table 4 WMT14 EN–DE 提速 `6.9%`（`248s → 231s`）且 SacreBLEU 持平实测。
-
-![EP11 Highlight Preview](episodes/ep11_rmsnorm_radial_geometry/preview.gif)
-
----
+- **成片下载**：[`ep11-rmsnorm-radial-geometry-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep11-rmsnorm)（`1920×1080 · 60fps · 3 分 16 秒 · 7.72 MiB`） · [arXiv:1910.07467](https://arxiv.org/abs/1910.07467)
 
 ### [EP10 · Mixtral 的稀疏路由：47B 总参数，每个词元激活约 13B](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep10-moe-routing)
 
 ![EP10 Cover](episodes/ep10_moe_routing/thumbnail.png)
 
-- **成片下载**：[`ep10-moe-routing-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep10-moe-routing)（`1920×1080 · 60fps · 3 分 09 秒 · -16 LUFS`）
-- **原论文溯源**：Jiang et al., *Mixtral of Experts* ([arXiv:2401.04088](https://arxiv.org/abs/2401.04088))
-- **全片脉络**：从 Fig. 8 Python 缩进真例 `self.gate = gate` 切入，逐步演算出 8 专家门控打分 $\ell=xW_g$、Top-2 掩码 Softmax（$0.73/0.27$）与加权向量合流 $y=(1.46,1.08)$；按 Table 1 拆解每专家 $3dh$ 参数与共享注意力如何造成 $13/47 > 2/8$；用原论文 Fig. 7 真实向量柱高与 Table 5 Github 相邻词元复选率（`14.9% / 28.1% / 19.7%` vs `12.5%` 均匀基线）呈现路由实证，并以 Season 1 十集架构图谱收束。
-
-![EP10 Highlight Preview](episodes/ep10_moe_routing/preview.gif)
-
----
+- **成片下载**：[`ep10-moe-routing-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep10-moe-routing)（`1920×1080 · 60fps · 3 分 09 秒 · 8.25 MiB`） · [arXiv:2401.04088](https://arxiv.org/abs/2401.04088)
 
 ### [EP09 · Mamba 选择性状态空间：从固定核到输入门控](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep09-mamba-ssm)
 
 ![EP09 Cover](episodes/ep09_mamba_ssm/thumbnail.png)
 
-- **成片下载**：[`ep09-mamba-ssm-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep09-mamba-ssm)（`1920×1080 · 60fps · 3 分 07 秒 · -16 LUFS`）
-- **原论文溯源**：Albert Gu & Tri Dao, *Mamba: Linear-Time Sequence Modeling with Selective State Spaces* ([arXiv:2312.00752](https://arxiv.org/abs/2312.00752))
-- **全片脉络**：围绕 Selective Copying 穿插噪声序列，先揭示固定步长 LTI 状态空间（$\bar A=0.5$）在无关词元上盲目衰减的几何局限；再演示输入依赖的选择性步长 $\Delta_t=\mathrm{softplus}(z_t)$ 如何在噪声步近乎冻结状态、在信号步立刻覆写，拆解仿射复合结合律如何让时变递推以 $O(\log L)$ 树深度在 SRAM 内完成硬件感知并行扫描，并对应 Table 1 `56.4% → 99.8%` 实证。
-
-![EP09 Highlight Preview](episodes/ep09_mamba_ssm/preview.gif)
-
----
+- **成片下载**：[`ep09-mamba-ssm-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep09-mamba-ssm)（`1920×1080 · 60fps · 3 分 07 秒 · 9.68 MiB`） · [arXiv:2312.00752](https://arxiv.org/abs/2312.00752)
 
 ### [EP08 · DPO 直接偏好优化：从策略概率读出隐式奖励](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep08-dpo)
 
 ![EP08 Cover](episodes/ep08_dpo/thumbnail.png)
 
-- **成片下载**：[`ep08-dpo-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep08-dpo)（`1920×1080 · 60fps · 3 分 21 秒 · -16 LUFS`）
-- **原论文溯源**：Rafailov et al., *Direct Preference Optimization: Your Language Model is Secretly a Reward Model* (NeurIPS 2023 · [arXiv:2305.18290](https://arxiv.org/abs/2305.18290))
-- **全片脉络**：沿论文 Table 6 真例 `x low-cal → cut back on calories vs lose weight`，拆解 RLHF 两阶段四模型优化链条；严格推演 KL 约束最优策略闭式解 $\pi^*(y|x)\propto \pi_{\mathrm{ref}}(y|x)\exp(r(x,y)/\beta)$、反解 $r$ 后在 Bradley-Terry 差值中直接消去配分函数 $Z(x)$，并可视化梯度权重 $\sigma(\hat r_\theta(y_l)-\hat r_\theta(y_w))$ 如何自动放大误排序样本的纠正力度。
-
-![EP08 Highlight Preview](episodes/ep08_dpo/preview.gif)
+- **成片下载**：[`ep08-dpo-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep08-dpo)（`1920×1080 · 60fps · 3 分 21 秒 · 10.33 MiB`） · [arXiv:2305.18290](https://arxiv.org/abs/2305.18290)
 
 ---
 
@@ -136,9 +166,13 @@ episodes/
   ├── ep08_dpo/                  # EP08 DPO KL 约束闭式反解与隐式奖励梯度
   ├── ep09_mamba_ssm/            # EP09 Mamba 选择性状态空间与并行结合律扫描
   ├── ep10_moe_routing/          # EP10 Mixtral 8选2稀疏门控与架构全景
-  └── ep11_rmsnorm_radial_geometry/ # EP11 RMSNorm 沿射线归一化与增益椭圆
+  ├── ep11_rmsnorm_radial_geometry/    # EP11 RMSNorm 沿射线归一化与增益椭圆
+  ├── ep12_lora_low_rank/              # EP12 LoRA 低秩更新子空间与推理权重合并
+  ├── ep13_chinchilla_compute_optimal/ # EP13 Chinchilla 等算力曲线与最优缩放幂律
+  ├── ep14_swiglu_gated_ffn/           # EP14 SwiGLU 门控通道乘积与等参数预算
+  └── ep15_albert_parameter_sharing/   # EP15 ALBERT 嵌入分解、跨层复用与句序预测
 tests/
   └── test_academy_ui.py         # 组件库与质检规则单元测试
 ```
 
-完整排期见 [CURRICULUM.md](CURRICULUM.md)（Season 1 十集全员完结，现已进入 Season 2：**EP11 RMSNorm** 已发布，接下来持续推进 **EP12 LoRA** → **EP13 Chinchilla Scaling Laws** → **EP14 SwiGLU** → **EP15 ALBERT** 及自动扩列专题）。
+完整排期见 [CURRICULUM.md](CURRICULUM.md)（已连续发布 **15 集**，接下来持续推进 **EP16 BERT** → **EP17 Longformer** → **EP18 Switch Transformer** → **EP19 GQA** → **EP20 FlashAttention-2** 及自动扩列专题）。
