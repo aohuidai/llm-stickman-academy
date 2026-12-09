@@ -1,0 +1,40 @@
+{
+  "component": "sfx",
+  "style": "B9",
+  "ratio": "16:9",
+  "output_sha256": "3e74a4b043409ca15b924bfa8f8f6142a737a0676b8b371305b3080d838e4c13",
+  "items": [
+    {
+      "id": "effect-1",
+      "start": 51.580375,
+      "end": 51.644253,
+      "purpose": "选中草稿",
+      "source": {
+        "file": "/opt/stickman-llm-studio/project/episodes/ep08_speculative_decoding/audio/audio/kenney-interface/back_001.ogg",
+        "sha256": "07db973f79f6ae0f2edc34561e7592e24d0577455919fb602cb8ecc0da991dcf"
+      },
+      "license_evidence": {
+        "file": "/opt/stickman-llm-studio/project/episodes/ep08_speculative_decoding/audio/licenses/CC0-1.0-legalcode.html.txt",
+        "sha256": "b43732f4c1463b087cf10d4daf8d8766514b2bf8f21bc5ef50905f95be227726"
+      },
+      "rights_status": "cleared_for_declared_use",
+      "declared_use": "Synchronization, public distribution on Bilibili and YouTube with music attribution."
+    },
+    {
+      "id": "effect-2",
+      "start": 56.029625,
+      "end": 56.306333,
+      "purpose": "对齐验证尺",
+      "source": {
+        "file": "/opt/stickman-llm-studio/project/episodes/ep08_speculative_decoding/audio/audio/kenney-rpg/bookPlace1.ogg",
+        "sha256": "26f3ce60fbde85b678b0ad7f6624d80535fe540d88232ad1e38e47a96662d977"
+      },
+      "license_evidence": {
+        "file": "/opt/stickman-llm-studio/project/episodes/ep08_speculative_decoding/audio/licenses/CC0-1.0-legalcode.html.txt",
+        "sha256": "b43732f4c1463b087cf10d4daf8d8766514b2bf8f21bc5ef50905f95be227726"
+      },
+      "rights_status": "cleared_for_declared_use",
+      "declared_use": "Synchronization, public distribution on Bilibili and YouTube with music attribution."
+    }
+  ]
+}

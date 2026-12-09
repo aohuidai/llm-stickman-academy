@@ -159,6 +159,18 @@ llm-stickman-academy/
 
 🎬 **完整成片下载 / 在线观看**：[GitHub Release `v0.7-ep07-deepseek-mla`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v0.7-ep07-deepseek-mla)
 
+### Season 2 · EP08 · 投机采样（Speculative Decoding 无损加速）
+
+助手写下「雨、点、落、下」。教授一次批改四格，第三格被拒后，该从哪里补一个字？跟着三项概率算清这笔账。
+
+[![教授一次能审几个词？](previews/ep08_speculative_decoding/thumbnail.png)](previews/ep08_speculative_decoding/thumbnail.png)
+
+![四张候选词卡对齐并行验证尺](previews/ep08_speculative_decoding/preview.gif)
+
+[分镜总览](previews/ep08_speculative_decoding/contact-sheet.png) · [中文脚本](episodes/ep08_speculative_decoding/script.md) · [字幕](episodes/ep08_speculative_decoding/ep08-speculative-decoding.srt) · [发布资料](episodes/ep08_speculative_decoding/publishing-kit.md) · [质量报告](episodes/ep08_speculative_decoding/qa-report.json)
+
+🎬 **完整成片下载 / 在线观看**：[GitHub Release `v0.8-ep08-speculative-decoding`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v0.8-ep08-speculative-decoding)
+
 ## ⚙️ 技术栈与致谢
 
 - 导演方法论与 B 模式授权音频库：[`kaomei/stickman-video-director`](https://github.com/kaomei/stickman-video-director)（技能代码采用 MIT License）

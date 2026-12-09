@@ -3,7 +3,7 @@
   "style": "B9 · Whiteboard Sketch (Code Engine)",
   "primary_model": "gpt-6.2-astra",
   "fast_model": "gpt-6.2-sol",
-  "current_milestone": "ep07_deepseek_mla",
+  "current_milestone": "ep08_speculative_decoding",
   "milestones": {
     "M1_engine_and_ep01_pilot": "done",
     "M2_ep01_transformer_full": "done",
@@ -13,7 +13,8 @@
     "M6_ep05_grpo_reasoning": "done",
     "M7_docs_and_repo_polish": "done",
     "ep06_paged_attention": "rendered_and_verified_pending_audiovisual_review",
-    "ep07_deepseek_mla": "rendered_and_verified_pending_audiovisual_review"
+    "ep07_deepseek_mla": "rendered_and_verified_pending_audiovisual_review",
+    "ep08_speculative_decoding": "rendered_and_verified_pending_audiovisual_review"
   },
   "episodes": {
     "ep01_transformer": {
@@ -263,8 +264,29 @@
       "drag_distinct_positions": 79,
       "director_visual_review": "Inspected contact sheet and cover. Wardrobe and traveller are separated; blue projection lands inside the query group. Final board and cover labels fit.",
       "delivery_completeness": 1
+    },
+    "ep08_speculative_decoding": {
+      "duration_seconds": 189.08333333333334,
+      "frames_decoded": 4538,
+      "sha256": "3e74a4b043409ca15b924bfa8f8f6142a737a0676b8b371305b3080d838e4c13",
+      "audio": {
+        "integrated_lufs": -16.5,
+        "true_peak_dbtp": -1.8
+      },
+      "gif_bytes": 270446,
+      "automated_media_checks": "pass",
+      "normal_speed_audiovisual_review": "pending",
+      "video": "episodes/ep08_speculative_decoding/output/ep08-speculative-decoding.mp4",
+      "preview_directory": "previews/ep08_speculative_decoding",
+      "qa_report": "episodes/ep08_speculative_decoding/qa-report.json",
+      "captions": 34,
+      "peak_simultaneous_writing": 1,
+      "drag_distinct_positions": 83,
+      "unit_tests_passed": 5,
+      "director_visual_review": "Inspected encoded contact sheet and cover. Four distinct cards align below ruler ticks. Decision labels and residual rows remain separated. Final board is white.",
+      "delivery_completeness": 1
     }
   },
-  "last_updated": "2026-12-09T09:36:21.711805+00:00",
+  "last_updated": "2026-12-09T09:49:27.317366+00:00",
   "notes": "Season 1 (EP01–EP05) + M7 repo polish all completed, verified by hard gates & Director visual inspection, and published to GitHub Releases."
 }
