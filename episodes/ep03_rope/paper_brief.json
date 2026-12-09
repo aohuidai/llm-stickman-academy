@@ -1,0 +1,249 @@
+{
+  "paper": {
+    "title": "RoFormer: Enhanced Transformer with Rotary Position Embedding",
+    "citation": "Su et al., 2021 · arXiv:2104.09864",
+    "source_root": "../papers/2104.09864",
+    "sources": [
+      "src/roformer_arxiv.tex",
+      "paper_text.txt",
+      "extracted_figures/src_roformer_RoPE_v2.png",
+      "extracted_figures/src_long-term-decay.png"
+    ]
+  },
+  "symbols": {
+    "m,n": "查询、键的绝对位置",
+    "d": "偶数，旋转向量宽度",
+    "i": "零基坐标对索引；式（15）矩阵块用一基索引",
+    "q,k": "本片为未旋转的内容投影；原文式（16）左端带位置下标的是旋转后的查询和键",
+    "t": "复相位部分和取 t=m-n；实矩阵相对转角取 n-m。共轭改变相位符号，实部一致。"
+  },
+  "equations": [
+    {
+      "number": 2,
+      "source_line": 137,
+      "latex": "\t\\begin{aligned}\n\t\ta_{m,n}&=\\frac{\\exp(\\frac{\\q_m^{\\intercal}\\k_n}{\\sqrt{d}})}{\\sum_{j=1}^{N}\\exp(\\frac{\\q_m^{\\intercal}\\k_j}{\\sqrt{d}})}\\\\\n\t\t\\mathbf{o}_m&=\\sum_{n=1}^{N}a_{m,n}\\v_{n}\n\t\\end{aligned}"
+    },
+    {
+      "number": 3,
+      "source_line": 148,
+      "latex": "\tf_{t:t\\in\\{q,k,v\\}}(\\x_i,i):=\\W_{t:t\\in\\{q,k,v\\}}(\\x_i+\\p_i),"
+    },
+    {
+      "number": 11,
+      "source_line": 218,
+      "latex": "\t\\langle f_q(\\x_m, m),f_k(\\x_n, n)\\rangle=g(\\x_m,\\x_n,m-n)."
+    },
+    {
+      "number": 12,
+      "source_line": 230,
+      "latex": "\t\\begin{aligned}\n\t\tf_q(\\x_m, m) &= (\\W_q\\x_m)e^{im\\theta}\\\\\n\t\tf_k(\\x_n, n) &= (\\W_k\\x_n)e^{in\\theta}\\\\\n\t\tg(\\x_m, \\x_n, m - n) &= \\operatorname{Re}[(\\W_q\\x_m)(\\W_k\\x_n)^{*}e^{i(m - n)\\theta}]\n\t\\end{aligned}"
+    },
+    {
+      "number": 13,
+      "source_line": 240,
+      "latex": "\tf_{\\{q, k\\}}(\\x_m, m) = \\left(\n\t\\begin{array}{cc}\n\t\t\\cos{m\\theta}& -\\sin{m\\theta}  \\\\\n\t\t\\sin{m\\theta}&\\cos{m\\theta}\n\t\\end{array}\n\t\\right)\n\t\\left(\n\t\\begin{array}{cc}\n\t\tW^{(11)}_{\\{q, k\\}} & W^{(12)}_{\\{q, k\\}} \\\\\n\t\tW^{(21)}_{\\{q, k\\}} & W^{(22)}_{\\{q, k\\}}\n\t\\end{array}\n\t\\right)\n\t\\left(\n\t\\begin{array}{cc}\n\t\tx^{(1)}_m\\\\\n\t\tx^{(2)}_m\n\t\\end{array}\n\t\\right)"
+    },
+    {
+      "number": 14,
+      "source_line": 265,
+      "latex": "\tf_{\\{q, k\\}}(\\x_m, m) = \\R^d_{\\Theta, m}\\W_{\\{q, k\\}}\\x_m"
+    },
+    {
+      "number": 15,
+      "source_line": 270,
+      "latex": "\t\\R^d_{\\Theta,m} =\n\t\\begin{pmatrix}\n\t\t\\cos{m\\theta_1}& -\\sin{m\\theta_1}&0&0&\\cdots&0&0\\\\\n\t\t\\sin{m\\theta_1}&\\cos{m\\theta_1}&0&0&\\cdots&0&0 \\\\\n\t\t0&0&\\cos{m\\theta_2}& -\\sin{m\\theta_2}&\\cdots&0&0\\\\\n\t\t0&0&\\sin{m\\theta_2}&\\cos{m\\theta_2}&\\cdots&0&0 \\\\\n\t\t\\vdots&\\vdots&\\vdots&\\vdots&\\ddots&\\vdots&\\vdots\\\\\n\t\t0&0&0&0&\\cdots&\\cos{m\\theta_{d/2}}& -\\sin{m\\theta_{d/2}}\\\\\n\t\t0&0&0&0&\\cdots&\\sin{m\\theta_{d/2}}&\\cos{m\\theta_{d/2}}\n\t\\end{pmatrix}"
+    },
+    {
+      "number": 16,
+      "source_line": 284,
+      "latex": "\t\\q_m^{\\intercal}\\k_n\n\t=(\\R^d_{\\Theta, m}\\W_q\\x_m)^\\intercal(\\R^d_{\\Theta, n}\\W_k\\x_n) =\\x^\\intercal\\W_qR^d_{\\Theta, n-m}\\W_k\\x_n"
+    },
+    {
+      "number": 34,
+      "source_line": 437,
+      "latex": "\t\\R^d_{\\Theta, m}\\x =\n\t\\begin{pmatrix}\n\t\tx_1\\\\\n\t\tx_2\\\\\n\t\tx_3\\\\\n\t\tx_4\\\\\n\t\t\\vdots\\\\\n\t\tx_{d-1}\\\\\n\t\tx_d\n\t\\end{pmatrix}\n\t\\otimes\n\t\\begin{pmatrix}\n\t\t\\cos{m\\theta_1} \\\\\n\t\t\\cos{m\\theta_1} \\\\\n\t\t\\cos{m\\theta_2} \\\\\n\t\t\\cos{m\\theta_2} \\\\\n\t\t\\vdots \\\\\n\t\t\\cos{m\\theta_{d/2}} \\\\\n\t\t\\cos{m\\theta_{d/2}}\n\t\\end{pmatrix}\n\t+\n\t\\begin{pmatrix}\n\t\t-x_2\\\\\n\t\tx_1\\\\\n\t\t-x_4\\\\\n\t\tx_3\\\\\n\t\t\\vdots\\\\\n\t\t-x_d\\\\\n\t\tx_{d-1}\n\t\\end{pmatrix}\n\t\\otimes\n\t\\begin{pmatrix}\n\t\t\\sin{m\\theta_1}\\\\\n\t\t\\sin{m\\theta_1}\\\\\n\t\t\\sin{m\\theta_2}\\\\\n\t\t\\sin{m\\theta_2}\\\\\n\t\t\\vdots\\\\\n\t\t\\sin{m\\theta_{d/2}}\\\\\n\t\t\\sin{m\\theta_{d/2}}\n\t\\end{pmatrix}"
+    },
+    {
+      "number": 35,
+      "source_line": 486,
+      "latex": "\t(\\R^d_{\\Theta, m}\\W_q\\x_m)^\\intercal(\\R^d_{\\Theta, n}\\W_k\\x_n) = \\operatorname{Re}\\bigg[\\sum_{i=0}^{d/2-1}\\q_{[2i:2i+1]}\\k_{[2i:2i+1]}^{*}e^{i(m-n)\\theta_{i}}\\bigg]"
+    },
+    {
+      "number": 36,
+      "source_line": 491,
+      "latex": "\t\\sum_{i=0}^{d/2-1}\\q_{[2i:2i+1]}\\k_{[2i:2i+1]}^{*}e^{i(m-n)\\theta_{i}}=\\sum_{i=0}^{d/2-1}h_i(S_{i+1}-S_{i})=-\\sum_{i=0}^{d/2-1}S_{i+1}(h_{i+1}-h_i)."
+    },
+    {
+      "number": 37,
+      "source_line": 497,
+      "latex": "\t\\begin{aligned}\n\t\t\\bigg\\vert\\sum_{i=0}^{d/2-1}\\q_{[2i:2i+1]}\\k_{[2i:2i+1]}^{*}e^{i(m-n)\\theta_{i}}\\bigg\\vert &= \\bigg\\vert\\sum_{i=0}^{d/2-1}S_{i+1}(h_{i+1}-h_i)\\bigg\\vert\\\\\n\t\t&\\leq \\sum_{i=0}^{d/2-1}\\vert S_{i+1}\\vert\\vert(h_{i+1}-{h_i})\\vert\\\\\n\t\t&\\leq \\big(\\max_i\\vert h_{i+1}-h_i\\vert\\big)\\sum_{i=0}^{d/2-1}\\vert S_{i+1}\\vert\n\t\\end{aligned}"
+    }
+  ],
+  "editorial_notes": [
+    "式（16）末项照录原文。由中项展开时应为 x_m^T W_q^T R_(n-m) W_k x_n；画面用已投影的 q 与 k。",
+    "无位置信号的全连接自注意力对置换等变；交换演示不带因果掩码。",
+    "式（37）的内容系数是 max_i |h_(i+1)-h_i|，距离因子是各部分和模长之和；Fig. 2 用其平均量。单个点积可以回升。"
+  ],
+  "evidence": [
+    {
+      "ref": "Figure 1",
+      "caption": "Implementation of Rotary Position Embedding(RoPE).",
+      "use": "第二幕放大首个旋转块，第三幕还原分组。"
+    },
+    {
+      "ref": "Figure 2",
+      "caption": "Long-term decay of RoPE.",
+      "axes": [
+        "relative distance",
+        "relative upper bound"
+      ]
+    },
+    {
+      "ref": "Table 1",
+      "task": "WMT 2014 English-to-German",
+      "metric": "BLEU",
+      "scores": {
+        "Transformer-base": 27.3,
+        "RoFormer": 27.5
+      }
+    },
+    {
+      "ref": "Performer with RoPE / Figure 3 (right)",
+      "task": "Enwik8，字符级 Performer",
+      "layers": 12,
+      "dimensions": 768,
+      "heads": 12,
+      "batch_size": 128,
+      "max_sequence_length": 1024
+    },
+    {
+      "ref": "Table 5",
+      "task": "CAIL2019-SCM",
+      "metric": "test accuracy (%)",
+      "scores": {
+        "RoFormer-512": 68.29,
+        "RoFormer-1024": 69.79
+      }
+    }
+  ],
+  "algorithm": [
+    "按词投影 q=W_q x_m，k=W_k x_n，v=W_v x_n。",
+    "将相邻实坐标组成平面；零基频率 theta_i=10000^(-2i/d)。",
+    "角度取该词位置乘该组频率，以式（34）的逐元素正余弦乘加分别旋转查询与键。",
+    "逐组点积求和，按 sqrt(d) 缩放，对键位置做 softmax。",
+    "以所得权重加权值向量。解码缓存与 EP04 为跨集架构衔接。"
+  ],
+  "running_example": {
+    "label": "示例",
+    "source": "论文英文标题中连续的 Enhanced Transformer；按词计格。词串来自原题，所有张量、坐标与分数均为构造。",
+    "positions": {
+      "Transformer_query": 2,
+      "Enhanced_key": 1,
+      "translated_m_n": [
+        5,
+        4
+      ]
+    },
+    "d": 4,
+    "q": [
+      1,
+      0,
+      1,
+      0
+    ],
+    "both_keys": [
+      1,
+      0,
+      1,
+      0
+    ],
+    "theta": [
+      1,
+      0.01
+    ],
+    "rotated_by_position": {
+      "1": [
+        [
+          "0.54",
+          "0.84"
+        ],
+        [
+          "1.00",
+          "0.01"
+        ]
+      ],
+      "2": [
+        [
+          "-0.42",
+          "0.91"
+        ],
+        [
+          "1.00",
+          "0.02"
+        ]
+      ],
+      "4": [
+        [
+          "-0.65",
+          "-0.76"
+        ],
+        [
+          "1.00",
+          "0.04"
+        ]
+      ],
+      "5": [
+        [
+          "0.28",
+          "-0.96"
+        ],
+        [
+          "1.00",
+          "0.05"
+        ]
+      ]
+    },
+    "scores_by_distance": [
+      {
+        "t": 0,
+        "score": "2.00",
+        "phase_bound_factor": "1.50"
+      },
+      {
+        "t": 1,
+        "score": "1.54",
+        "phase_bound_factor": "1.38"
+      },
+      {
+        "t": 2,
+        "score": "0.58",
+        "phase_bound_factor": "1.05"
+      },
+      {
+        "t": 3,
+        "score": "0.01",
+        "phase_bound_factor": "0.59"
+      },
+      {
+        "t": 4,
+        "score": "0.35",
+        "phase_bound_factor": "0.90"
+      }
+    ],
+    "key_order": [
+      "Enhanced",
+      "Transformer"
+    ],
+    "scaled_logits": [
+      "0.77",
+      "1.00"
+    ],
+    "weights": [
+      "0.44",
+      "0.56"
+    ],
+    "output": "o = w v_Enhanced + (1-w) v_Transformer；值向量保留为符号。",
+    "recompute_python": "s=lambda t: math.cos(t)+math.cos(.01*t); w=1/(1+math.exp((2-s(1))/2))",
+    "rounding": "用未舍入量计算，最后保留两位。"
+  }
+}

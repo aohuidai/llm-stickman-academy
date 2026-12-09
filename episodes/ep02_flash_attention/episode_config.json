@@ -1,0 +1,47 @@
+{
+  "ep_code": "EP 02",
+  "slug": "ep02-flash-attention",
+  "title_zh": "FlashAttention：同一行输出，两条显存路径",
+  "subtitle_zh": "片上分块与在线 softmax",
+  "paper_tag": "EP 02  ·  FLASHATTENTION  (DAO ET AL., 2022)",
+  "series_tag": "LLM Visual Academy · 暖白学术数形结合系列",
+  "arxiv_id": "2205.14135",
+  "scenes": [
+    {
+      "scene_id": "scene_01_memory_hierarchy",
+      "file": "scene_01_memory_hierarchy.py",
+      "class_name": "Scene01MemoryHierarchy"
+    },
+    {
+      "scene_id": "scene_02_hbm_traffic",
+      "file": "scene_02_hbm_traffic.py",
+      "class_name": "Scene02HbmTraffic"
+    },
+    {
+      "scene_id": "scene_03_tile_loops",
+      "file": "scene_03_tile_loops.py",
+      "class_name": "Scene03TileLoops"
+    },
+    {
+      "scene_id": "scene_04_online_softmax",
+      "file": "scene_04_online_softmax.py",
+      "class_name": "Scene04OnlineSoftmax"
+    },
+    {
+      "scene_id": "scene_05_exact_attention",
+      "file": "scene_05_exact_attention.py",
+      "class_name": "Scene05ExactAttention"
+    }
+  ],
+  "thumbnail_time_sec": 12,
+  "gif_clips": [
+    {
+      "start": 8,
+      "duration": 3.5
+    },
+    {
+      "start": 98,
+      "duration": 4.2
+    }
+  ]
+}

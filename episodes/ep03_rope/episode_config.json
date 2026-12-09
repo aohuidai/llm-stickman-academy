@@ -1,0 +1,47 @@
+{
+  "ep_code": "EP 03",
+  "slug": "ep03-rope",
+  "title_zh": "RoPE 旋转位置编码的复平面几何",
+  "subtitle_zh": "固定内容时，点积怎样编码相对位移",
+  "paper_tag": "EP 03  ·  ROFORMER (SU ET AL., 2021)",
+  "series_tag": "LLM Visual Academy · 暖白学术数形结合系列",
+  "arxiv_id": "2104.09864",
+  "scenes": [
+    {
+      "scene_id": "scene_01_order_blindness",
+      "file": "scene_01_order_blindness.py",
+      "class_name": "Scene01OrderBlindness"
+    },
+    {
+      "scene_id": "scene_02_relative_rotation",
+      "file": "scene_02_relative_rotation.py",
+      "class_name": "Scene02RelativeRotation"
+    },
+    {
+      "scene_id": "scene_03_frequency_blocks",
+      "file": "scene_03_frequency_blocks.py",
+      "class_name": "Scene03FrequencyBlocks"
+    },
+    {
+      "scene_id": "scene_04_long_term_decay",
+      "file": "scene_04_long_term_decay.py",
+      "class_name": "Scene04LongTermDecay"
+    },
+    {
+      "scene_id": "scene_05_attention_flow",
+      "file": "scene_05_attention_flow.py",
+      "class_name": "Scene05AttentionFlow"
+    }
+  ],
+  "thumbnail_time_sec": 12.0,
+  "gif_clips": [
+    {
+      "start": 8,
+      "duration": 3.5
+    },
+    {
+      "start": 98,
+      "duration": 4.2
+    }
+  ]
+}

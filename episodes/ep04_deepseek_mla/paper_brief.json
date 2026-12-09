@@ -1,0 +1,133 @@
+{
+  "paper": {
+    "title": "DeepSeek-V2: A Strong, Economical, and Efficient Mixture-of-Experts Language Model",
+    "citation": "DeepSeek-AI, 2024 · arXiv:2405.04434",
+    "source_root": "../papers/2405.04434",
+    "sources": [
+      "src/main.tex",
+      "paper_text.txt",
+      "extracted_figures/src_dsattn.png"
+    ]
+  },
+  "running_example": "同一条序列中，位置 m 的查询在 DeepSeek-V2 一层里读取历史位置 n（n≤m）。一行缓存始终属于 n。原文的当前位 t 和求和指标 j 在推导中分别记作 m 和 n。全片使用真实配置，无假设激活值。",
+  "dimensions": {
+    "source": "§3.1.2 Model Hyper-Parameters",
+    "layers": 60,
+    "d": 5120,
+    "n_h": 128,
+    "d_h": 128,
+    "d_c": 512,
+    "d_c_query": 1536,
+    "d_h_R": 64
+  },
+  "equations": {
+    "9": {
+      "latex": "\\mathbf{c}_{t}^{KV} = W^{DKV} \\mathbf{h}_{t},",
+      "source": "§2.1.2"
+    },
+    "10": {
+      "latex": "\\mathbf{k}_{t}^{C} = W^{UK} \\mathbf{c}_{t}^{KV},",
+      "source": "§2.1.2"
+    },
+    "11": {
+      "latex": "\\mathbf{v}_{t}^{C} = W^{UV} \\mathbf{c}_{t}^{KV},",
+      "source": "§2.1.2"
+    },
+    "12": {
+      "latex": "\\mathbf{c}_{t}^{Q} = W^{DQ} \\mathbf{h}_{t},",
+      "source": "§2.1.2"
+    },
+    "13": {
+      "latex": "\\mathbf{q}_{t}^{C} = W^{UQ} \\mathbf{c}_{t}^{Q},",
+      "source": "§2.1.2"
+    },
+    "14": {
+      "latex": "[\\mathbf{q}_{t, 1}^{R};\\mathbf{q}_{t, 2}^{R};...;\\mathbf{q}_{t, n_{h}}^{R}] = \\mathbf{q}_{t}^{R} = \\operatorname{RoPE}({W^{QR}} \\mathbf{c}_{t}^{Q}),",
+      "source": "§2.1.3"
+    },
+    "15": {
+      "latex": "\\mathbf{k}_{t}^{R} = \\operatorname{RoPE}({W^{KR}} \\mathbf{h}_{t}),",
+      "source": "§2.1.3"
+    },
+    "16": {
+      "latex": "\\mathbf{q}_{t, i} = [\\mathbf{q}_{t, i}^{C}; \\mathbf{q}_{t, i}^{R}],",
+      "source": "§2.1.3"
+    },
+    "17": {
+      "latex": "\\mathbf{k}_{t, i} = [\\mathbf{k}_{t, i}^{C}; \\mathbf{k}_{t}^{R}],",
+      "source": "§2.1.3"
+    },
+    "18": {
+      "latex": "\\mathbf{o}_{t, i} = \\sum_{j=1}^{t} \\operatorname{Softmax}_j(\\frac{\\mathbf{q}_{t, i}^T \\mathbf{k}_{j, i}}{\\sqrt{d_{h} + d_{h}^{R}}}) \\mathbf{v}_{j, i}^{C},",
+      "source": "§2.1.3"
+    },
+    "19": {
+      "latex": "\\mathbf{u}_{t} = W^{O} [\\mathbf{o}_{t, 1};\\mathbf{o}_{t, 2};...;\\mathbf{o}_{t, n_{h}}],",
+      "source": "§2.1.3"
+    }
+  },
+  "figures": {
+    "3": {
+      "source": "fig:dsattn · figures/dsattn.pdf",
+      "order": [
+        "MHA",
+        "GQA",
+        "MQA",
+        "MLA"
+      ],
+      "focus": "固定一个历史位置，比较查询头通向缓存的连线。MLA 示意图展示内容瓶颈，完整位置分支见式 (14)–(17)。"
+    },
+    "1(b)": {
+      "baseline": "DeepSeek 67B (Dense)",
+      "model": "DeepSeek-V2",
+      "kv_cache_reduction_percent": 93.3,
+      "max_generation_throughput_ratio": 5.76
+    }
+  },
+  "tables": {
+    "1": {
+      "unit": "每词元、全层合计的元素数，与存储精度无关；l 是层数，n_g 是键值组数",
+      "MHA": "2 n_h d_h l",
+      "GQA": "2 n_g d_h l",
+      "MQA": "2 d_h l",
+      "MLA": "(d_c + d_h^R) l"
+    },
+    "2": {
+      "metric": "MMLU (Acc.), 5-shot",
+      "DeepSeek_67B": 71.3,
+      "DeepSeek_V2": 78.5,
+      "scope": "基础模型的整模型评测，不能归因于单一注意力改动。"
+    }
+  },
+  "deployment": {
+    "source": "§3.2.3 · Inference Efficiency；Figure 1(b)",
+    "hardware": "单节点 8×H800",
+    "weights": "FP8",
+    "cache": "平均 6 bits/element",
+    "workload": "取实际 DeepSeek 67B 服务的提示与生成长度分布",
+    "generation_tokens_per_second": ">50000",
+    "interpretation": "最大生成吞吐为基线的 5.76 倍，包含架构、量化与批量等部署因素。"
+  },
+  "steps": [
+    "写入：由同一隐藏状态生成内容潜变量与已旋转的共享位置键，追加至该层缓存。",
+    "读取：按头把当前内容查询投到潜在空间，匹配历史内容；位置查询匹配共享位置键。",
+    "归一化：两项点积求和，除以 sqrt(128+64)，对可见历史和当前位置做 softmax。",
+    "输出：各头按各自权重对潜变量求和，分别经吸收后的输出块投影并相加。",
+    "实现口径：式 (9)–(19) 沿用论文主推导。§3.1.2 另述潜变量后的 RMSNorm 和瓶颈处缩放；吸收在给定潜变量之后进行。"
+  ],
+  "absorption": {
+    "source": "§2.1.2 的吸收说明与附录 C 的完整公式；A_i、B_i 是本片按头展开的推导记号。",
+    "blocks": "UQ、UK、UV 取第 i 个头的行块，O 取对应列块。",
+    "query": "A_i=(W_i^{UQ})^T W_i^{UK}，内容分数=(A_i^T c_m^Q)^T c_n^{KV}",
+    "value": "B_i=W_i^O W_i^{UV}，u_m=sum_i B_i sum_n alpha_{m i n} c_n^{KV}",
+    "conflict": "直接旋转内容时，A_i 变成 (W_i^{UQ})^T R_m^T R_n W_i^{UK}。R_m^T R_n=R_{n-m} 随相对位置改变。",
+    "resolution": "解耦后，内容分数加 (q_{m,i}^R)^T k_n^R，再按式 (18) 缩放。"
+  },
+  "derived_example": {
+    "label": "示例 · 由真实配置复算",
+    "full_content_width_per_K_or_V": "128 × 128 = 16384",
+    "layer_elements": "512 + 64 = 576",
+    "all_layers": "576 × 60 = 34560",
+    "relative_bar": "以 DeepSeek 67B 部署缓存为 100%，图示 V2 剩余 6.7%。独立于元素数计算。"
+  }
+}

@@ -9,6 +9,7 @@ import argparse
 import concurrent.futures
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -17,8 +18,9 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-from .audio_pipeline import compose_video, probe
+from .audio_pipeline import compose_video, probe, stamp
 from .qa_inspector import (
+    _display_units,
     check_contact_sheet_visual,
     check_scene_static_rules,
     make_contact_sheet,
@@ -29,23 +31,107 @@ BELOW_NORMAL = getattr(subprocess, "BELOW_NORMAL_PRIORITY_CLASS", 0)
 MAX_SCENE_DURATION_DRIFT_SEC = 4.0
 
 
-def _pick_font(candidates: list[str], size: int) -> ImageFont.FreeTypeFont:
+def _pick_font(candidates: list[str], size: int, weight: int | None = None) -> ImageFont.FreeTypeFont:
     win_fonts = Path(os.environ.get("WINDIR", r"C:\Windows")) / "Fonts"
     for name in candidates:
         p = win_fonts / name
         if p.exists():
-            return ImageFont.truetype(str(p), size)
+            font = ImageFont.truetype(str(p), size)
+            if weight is not None and "VF" in p.name.upper():
+                try:
+                    font.set_variation_by_axes([weight])
+                except Exception:  # noqa: BLE001
+                    pass
+            return font
     return ImageFont.load_default(size=size)
 
 
-def _fit_text_font(draw: ImageDraw.ImageDraw, text: str, candidates: list[str], max_size: int, max_width: int, min_size: int = 20):
+def _fit_text_font(
+    draw: ImageDraw.ImageDraw,
+    text: str,
+    candidates: list[str],
+    max_size: int,
+    max_width: int,
+    min_size: int = 20,
+    weight: int | None = None,
+):
     size = max_size
     while size >= min_size:
-        font = _pick_font(candidates, size)
+        font = _pick_font(candidates, size, weight=weight)
         if draw.textlength(text, font=font) <= max_width:
             return font
         size -= 2
-    return _pick_font(candidates, min_size)
+    return _pick_font(candidates, min_size, weight=weight)
+
+
+def _split_spoken_clauses(text: str, max_units: float = 24.0) -> list[str]:
+    """Split a long spoken narration beat into natural single-line Chinese subtitle clauses."""
+    clean = " ".join(text.split())
+    if _display_units(clean) <= max_units:
+        return [clean]
+    # Primary split at sentence-ending punctuation
+    pieces = [p.strip() for p in re.split(r"(?<=[。？！；])", clean) if p.strip()]
+    clauses: list[str] = []
+    for piece in pieces:
+        if _display_units(piece) <= max_units:
+            clauses.append(piece)
+            continue
+        # Secondary split at commas / colons / pauses, then pack greedily
+        subparts = [s.strip() for s in re.split(r"(?<=[，、：])", piece) if s.strip()]
+        buf = ""
+        for sp in subparts:
+            if not buf:
+                buf = sp
+            elif _display_units(buf + sp) <= max_units:
+                buf += sp
+            else:
+                clauses.append(buf)
+                buf = sp
+        if buf:
+            clauses.append(buf)
+    # Merge tiny trailing fragments (< 5 display units) back into the previous clause if safe
+    merged: list[str] = []
+    for cl in clauses:
+        if merged and _display_units(cl) < 5.0 and _display_units(merged[-1] + cl) <= max_units + 2.0:
+            merged[-1] += cl
+        else:
+            merged.append(cl)
+    # Strip trailing weak comma/period for cleaner caption aesthetics while keeping ? / !
+    return [re.sub(r"[，。；、]+$", "", c).strip() or c for c in merged]
+
+
+def build_synced_srt(timings: dict, out_srt: Path, max_units: float = 24.0) -> Path:
+    """Build a synchronized single-line SRT; expand compressed summary captions to verbatim spoken clauses."""
+    cues: list[str] = []
+    idx = 1
+    for scene in timings["scenes"]:
+        scene_start = float(scene["start"])
+        for beat in scene["beats"]:
+            b_start = scene_start + float(beat["start"])
+            b_end = scene_start + float(beat["end"])
+            narr = " ".join((beat.get("narration_zh") or beat.get("text", "")).split())
+            sub = " ".join((beat.get("subtitle_zh") or narr).split())
+            dur = max(0.05, b_end - b_start)
+            # If subtitle is an overly compressed summary (<65% of spoken narration and beat > 5.5s), expand verbatim
+            if dur >= 5.0 and len(sub) < 0.65 * len(narr):
+                segments = _split_spoken_clauses(narr, max_units=max_units)
+            elif _display_units(sub) > max_units + 2.0:
+                segments = _split_spoken_clauses(sub, max_units=max_units)
+            else:
+                segments = [sub]
+
+            weights = [max(1.0, _display_units(seg)) for seg in segments]
+            total_w = sum(weights)
+            cursor = b_start
+            for k, (seg, w) in enumerate(zip(segments, weights)):
+                seg_end = b_end if k == len(segments) - 1 else cursor + dur * (w / total_w)
+                if seg_end <= cursor:
+                    seg_end = cursor + 0.05
+                cues.append(f"{idx}\n{stamp(round(cursor * 1000))} --> {stamp(round(seg_end * 1000))}\n{seg}\n")
+                idx += 1
+                cursor = seg_end
+    out_srt.write_text("\n".join(cues), encoding="utf-8")
+    return out_srt
 
 
 def render_one_scene(
@@ -164,10 +250,11 @@ def make_editorial_thumbnail(ep_dir: Path, master_mp4: Path, cfg: dict, duration
     serif = _fit_text_font(
         draw,
         title_zh,
-        ["Source Han Serif SC Heavy (TrueType).ttf", "NotoSerifSC-VF.ttf", "Noto Sans SC Bold (TrueType).otf"],
-        88,
+        ["NotoSerifSC-VF.ttf", "Noto Sans SC Bold (TrueType).otf", "Source Han Serif SC Heavy (TrueType).ttf"],
+        86,
         1720,
         44,
+        weight=800,
     )
     sans_sub = _fit_text_font(
         draw,
@@ -313,10 +400,10 @@ def build_episode(
     )
 
     master_wav = audio_dir / timings["audio_path"]
-    srt_path = audio_dir / "narration.srt"
+    srt_path = build_synced_srt(timings, audio_dir / "narration_synced.srt", max_units=24.0)
     final_mp4 = ep_dir / "output" / f"{slug}-1080p60.mp4"
     scene_cues = tuple(float(s["start"]) for s in timings["scenes"])
-    print(f"[COMPOSE] Mastering {final_mp4.name} (-16 LUFS + subtitles) ...", flush=True)
+    print(f"[COMPOSE] Mastering {final_mp4.name} (-16 LUFS + synced subtitles) ...", flush=True)
     compose_video(stitched_mp4, master_wav, srt_path, final_mp4, cue_times=scene_cues)
 
     (ep_dir / f"{slug}.srt").write_bytes(srt_path.read_bytes())

@@ -1,0 +1,181 @@
+{
+  "paper": {
+    "title": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness",
+    "authors": "Tri Dao, Daniel Y. Fu, Stefano Ermon, Atri Rudra, Christopher Ré",
+    "year": 2022,
+    "arxiv_id": "2205.14135",
+    "source_root": "../../../papers/2205.14135",
+    "numbering": "paper_text.txt 对照本地 PDF；TeX 位于 src/。"
+  },
+  "formulas": [
+    {
+      "source": "§2.2, src/src/background.tex，无编号",
+      "tex": "S=QK^\\top\\in\\mathbb R^{N\\times N},\\quad P=\\operatorname{softmax}(S)\\in\\mathbb R^{N\\times N},\\quad O=PV\\in\\mathbb R^{N\\times d}",
+      "note": "Q,K,V 形状均为 N×d，按行归一化。沿用原文省略缩放的写法，示例 d=1。"
+    },
+    {
+      "source": "Appendix B, Eq. (1)",
+      "tex": "L_i=\\sum_j e^{q_i^\\top k_j}"
+    },
+    {
+      "source": "Appendix B, Eq. (2)",
+      "tex": "o_i=P_{i:}V=\\sum_j P_{ij}v_j=\\sum_j\\frac{e^{q_i^\\top k_j}}{L_i}v_j"
+    },
+    {
+      "source": "§3.1 无独立式号；Algorithm 1 lines 10–13，逐行标量写法",
+      "tex": [
+        "\\tilde m=\\max_j s_j,\\quad w_j=e^{s_j-\\tilde m},\\quad\\tilde\\ell=\\sum_j w_j",
+        "m'=\\max(m,\\tilde m),\\quad a=e^{m-m'},\\quad b=e^{\\tilde m-m'}",
+        "\\ell'=a\\ell+b\\tilde\\ell,\\quad o'=(a\\ell o+b\\sum_j w_jv_j)/\\ell'"
+      ],
+      "note": "L 是直接取指数的和；稳定分母 ℓ=e^{-m}L。中间 o 是已归一化的行输出。"
+    }
+  ],
+  "hardware": {
+    "source": "Figure 1 左图",
+    "gpu": "A100",
+    "HBM": "40 GB, 1.5 TB/s",
+    "SRAM": "20 MB（全芯片合计）, 19 TB/s",
+    "per_SM": "§2.1，108 个 SM，每个 192 KB；19 TB/s 是全芯片估计带宽。"
+  },
+  "algorithm": {
+    "baseline": "Algorithm 0: 将 S 写入 HBM，再读 S、写 P，再读 P 与 V 相乘。",
+    "source": "Algorithm 1, src/src/algo.tex",
+    "steps": [
+      "1–4: Bc=ceil(M/(4d)), Br=min(Bc,d)。初始化 O=0, ℓ=0, m=−∞。Q/O 按 Br 行，K/V 按 Bc 行，统计量随 Q 分块。",
+      "5–8: 外层 j 加载 Kj,Vj 各一次；内层 i 加载 Qi,Oi,ℓi,mi。",
+      "9–11: SRAM 内计算 Sij=Qi Kj^T，形状 Br×Bc；求每行块最大值、指数与和，合并基准。",
+      "12–16: 写回归一化 Oi 及 ℓi,mi；遍历结束返回 O。反向按需重算 S、P 块。"
+    ]
+  },
+  "bounds": {
+    "theorem_1": "精确输出，O(N²d) FLOPs，O(N) 额外显存；输出本身为 N×d。",
+    "theorem_2": "d ≤ M ≤ Nd 时，Algorithm 0 与 Algorithm 1 分别为 Θ(Nd+N²) 与 Θ(N²d²/M) 次 HBM 元素访问。M 按元素数计。"
+  },
+  "measurements": [
+    {
+      "source": "Figure 2 左，GPT-2 medium，A100，前向加反向",
+      "shape": {
+        "batch": 64,
+        "heads": 16,
+        "N": 1024,
+        "d": 64
+      },
+      "order": [
+        "Standard",
+        "FlashAttention"
+      ],
+      "GFLOPs": [
+        66.6,
+        75.2
+      ],
+      "HBM_read_write_GB": [
+        40.3,
+        4.4
+      ],
+      "runtime_ms": [
+        41.7,
+        7.3
+      ]
+    },
+    {
+      "source": "Figure 5，附录：A100 上随序列长度和 masking/dropout 配置变化",
+      "shape": {
+        "batch": 8,
+        "heads": 12,
+        "d": 64
+      },
+      "result": "相对 standard PyTorch attention 通常 2–4×；注意力算子口径。"
+    },
+    {
+      "source": "Table 3, Long-Range Arena",
+      "result": "Transformer 与 dense FlashAttention 平均得分 59.3、59.8；FlashAttention 的 Speedup 列为 2.4×。"
+    }
+  ],
+  "running_example": {
+    "label": "示例",
+    "tokens": [
+      "风",
+      "吹",
+      "过",
+      "桥"
+    ],
+    "N": 4,
+    "d": 1,
+    "Br": 1,
+    "Bc": 2,
+    "Q": [
+      0,
+      1,
+      0,
+      1
+    ],
+    "K": [
+      "0",
+      "ln 2",
+      "ln 4",
+      "0"
+    ],
+    "V": [
+      0,
+      2,
+      3,
+      0
+    ],
+    "assumptions": "手选教学块形，非实测 GPU 分块；无掩码、无 dropout。",
+    "focus_row": 4,
+    "global": {
+      "exp_scores": [
+        1,
+        2,
+        4,
+        1
+      ],
+      "L": 8,
+      "P_exact": [
+        "1/8",
+        "1/4",
+        "1/2",
+        "1/8"
+      ],
+      "weighted_sum": 16,
+      "o": "2.00"
+    },
+    "blocks": [
+      {
+        "m": "ln 2",
+        "weights": [
+          "0.50",
+          "1.00"
+        ],
+        "ell": "1.50",
+        "u": "2.00",
+        "o": "4/3 ≈ 1.33"
+      },
+      {
+        "m": "ln 4",
+        "weights": [
+          "1.00",
+          "0.25"
+        ],
+        "ell": "1.25",
+        "u": "3.00"
+      }
+    ],
+    "merge": {
+      "a": "0.50",
+      "b": "1.00",
+      "ell": "2.00",
+      "u": "4.00",
+      "o": "2.00",
+      "exact_difference": 0
+    },
+    "all_output": [
+      "1.25",
+      "2.00",
+      "1.25",
+      "2.00"
+    ],
+    "precision": "用 e^(ln k)=k 与有理数进行精确验算。算法数学等价；一般浮点实现受舍入顺序影响。"
+  }
+}

@@ -1,0 +1,162 @@
+[
+  {
+    "scene_id": "scene_01_memory_wall",
+    "beat_id": "1.01",
+    "narration_zh": "生成下一个词时，蓝色查询只用一次，历史位置的键和值却要留给后面每一步。",
+    "subtitle_zh": "查询用一次，历史键值反复读",
+    "visual_action": "左区排三行历史格，行末省略号；右区当前查询向历史行逐一画蓝线。Transform 空行框为金绿双格，沿时间轴追加一行。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_memory_wall",
+    "beat_id": "1.02",
+    "narration_zh": "沿着同一行数键值对。多头注意力给每个头各存一对，序列越长，这样的行就越多。",
+    "subtitle_zh": "每个头各存一对键值",
+    "visual_action": "Transform 选中行至中区放大框；其余行降至灰线。上带对齐 Figure 3 原图四栏，下带逐头配对，省略号保留头轴。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_memory_wall",
+    "beat_id": "1.03",
+    "narration_zh": "看论文第三幅图。分组查询让一组头共用键值，多查询再把所有头接到同一对键值上。",
+    "subtitle_zh": "从组内共享到全头共享",
+    "visual_action": "沿原图 MHA、GQA、MQA 横移细框；下带 Transform 金绿格为分组簇再合为一对，蓝色查询端点数保持一致。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_memory_wall",
+    "beat_id": "1.04",
+    "narration_zh": "最右边是多头潜在注意力。能否只存一份内容，让每个头读出不同的键和值？",
+    "subtitle_zh": "一份内容如何供多个头读取",
+    "visual_action": "细框落入 MLA；下带共享键值对 Transform 为紫色潜在列，向金、绿两组读出口分叉。保留历史行左侧刻线。",
+    "pause_after_sec": 0.65
+  },
+  {
+    "scene_id": "scene_02_joint_compression",
+    "beat_id": "2.01",
+    "narration_zh": "写这一行时，把五千一百二十维的隐藏状态送进一个学出来的线性投影，得到五百一十二维。",
+    "subtitle_zh": "隐藏状态投影到五百一十二维",
+    "visual_action": "左区历史刻线接宽列 h_n；中区画扁矩阵 W^{DKV}，右区 Transform 列副本为 c_n^{KV}。两端用括线各标真实维度。 先淡去图三与读出口，再由 n 的刻线拉出 h_n；此处按式 (9) 画主投影。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_joint_compression",
+    "beat_id": "2.02",
+    "narration_zh": "同一根短向量经过两套升维矩阵，一套给出各个头的内容键，一套给出内容值。两条支路共用这五百一十二维。",
+    "subtitle_zh": "键和值从同一潜在向量读出",
+    "visual_action": "把紫列移到左区；中区上下排 W^{UK},W^{UV}，右区排两根长条，各沿头轴分块并以括号标 128×128。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_joint_compression",
+    "beat_id": "2.03",
+    "narration_zh": "把两个投影上下拼起来看，所有键和值都从同一个低维空间生成。各个头可以学不同的投影，共享的是输入。",
+    "subtitle_zh": "各头保留独立的读出矩阵",
+    "visual_action": "Transform 两矩阵为竖直拼接块，左乘箭头始终连向同一紫列；沿两块分别抽出第 i 头的金框和绿框，照亮不同出口。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_joint_compression",
+    "beat_id": "2.04",
+    "narration_zh": "只看内容分支，每行只写入这根短向量。查询也会压缩，但当前这一步用完，就可以放下。",
+    "subtitle_zh": "内容入缓存，查询只在当前步使用",
+    "visual_action": "上下拼块淡出；紫列 Transform 为历史行的内容段。上带临时展开 h_m→c_m^Q→q_{m,i}^C，在中间向量下标维度 1536；蓝线绕开缓存框。",
+    "pause_after_sec": 0.65
+  },
+  {
+    "scene_id": "scene_03_matrix_absorption",
+    "beat_id": "3.01",
+    "narration_zh": "展开一个头的内容点积。两根向量之间出现两个固定矩阵，一个来自查询，一个来自键。",
+    "subtitle_zh": "展开一个头的内容点积",
+    "visual_action": "历史行停在下带。上带 Transform 点积为 (c_m^Q)^T(W_i^{UQ})^T W_i^{UK}c_n^{KV}，分片着色；两矩阵下方各画一条括线。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_matrix_absorption",
+    "beat_id": "3.02",
+    "narration_zh": "把括号移到这两个矩阵外面，乘法次序照旧。先算好它们的乘积，当前查询就能直接和每行缓存算分。",
+    "subtitle_zh": "结合律让查询直接匹配潜在向量",
+    "visual_action": "Transform 两括线为一条，矩阵块合成 A_i；蓝箭头从当前查询经过 A_i 的转置指向各紫行，收走金色长键列。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_matrix_absorption",
+    "beat_id": "3.03",
+    "narration_zh": "各位置共用同一个值投影，所以可以先用这个头的注意力权重，把历史潜在向量加起来。",
+    "subtitle_zh": "每个头先加权汇总历史内容",
+    "visual_action": "上带淡去 A_i，先显示单头求和式；下带只留两条历史行与当前行 m，按各自权重调线宽。把 W_i^{UV} 从求和内移出，同色权重与行一一对应。权重取自完整分数，第四幕展开。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_matrix_absorption",
+    "beat_id": "3.04",
+    "narration_zh": "输出投影也按头分块。每一块和对应的值投影预先相乘，各头的结果相加，就得到了原来的输出。",
+    "subtitle_zh": "值投影与对应的输出块合并",
+    "visual_action": "把上带求和式缩为单头紫色汇总列；只示范一个 W_i^O W_i^{UV} 合成 B_i，旁边以省略号表示其余头。各头经各自的块后相加成 u_m；淡出输出图，留下 n 行和内容因子括线。",
+    "pause_after_sec": 0.65
+  },
+  {
+    "scene_id": "scene_04_decoupled_rope",
+    "beat_id": "4.01",
+    "narration_zh": "如果直接旋转内容键和查询，两次旋转在点积里合成一次相对旋转，正好落在两个固定矩阵之间。",
+    "subtitle_zh": "相对旋转插入固定矩阵之间",
+    "visual_action": "恢复 A_i 两个因子。Transform 两个二维旋转圆盘为中间一块 R_{n-m}；上带标 R_m^T R_n=R_{n-m}，蓝针定在查询位 m。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_decoupled_rope",
+    "beat_id": "4.02",
+    "narration_zh": "移到相邻位置，夹在中间的旋转角就变了。一个预先算好的矩阵，没法同时代替这两种乘积。",
+    "subtitle_zh": "换一个历史位置，夹角随之改变",
+    "visual_action": "下带金框从 n 滑到 n+1；Transform 圆盘指针为下一角度，上带同步替换相对位置下标；原来跨两因子的括线在圆盘处断开。 比较时取 n<m；保留 n 的刻线，拍尾金框退回 n。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_decoupled_rope",
+    "beat_id": "4.03",
+    "narration_zh": "把位置分出一支。每个头都有自己的位置查询，而同一个历史位置只生成一个旋转键，供所有头共用。",
+    "subtitle_zh": "各头有位置查询，共享一个位置键",
+    "visual_action": "先在上带恢复内容因子括线，再收成 A_i。下带分两拍：蓝色 c_m^Q 经 W_i^{QR}、R_m 接到各头的位置查询；金色 h_n 经 W^{KR}、R_n 生成唯一 k_n^R，向两头扇出。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_decoupled_rope",
+    "beat_id": "4.04",
+    "narration_zh": "两支各算一个点积，相加再缩放，才得到归一化用的分数。现在补全那行缓存，内容旁边还要留下六十四维位置键。",
+    "subtitle_zh": "缓存一行等于五百一十二加六十四维",
+    "visual_action": "收起矩阵和圆盘，居中叠放内容与位置两个点积，先相加，再除以 \\sqrt{128+64}。把各位置分数排成一行，沿 n=1,…,m 做 softmax，输出第三幕同色权重。淡出公式，金格贴到紫行右侧，两段宽 8:1（紫:金）。",
+    "pause_after_sec": 0.65
+  },
+  {
+    "scene_id": "scene_05_deployment",
+    "beat_id": "5.01",
+    "narration_zh": "一行共五百七十六个元素。跨六十层，每个词元合计三万四千五百六十个。实际占多少显存，还要看每个元素存几位。",
+    "subtitle_zh": "每词元跨层合计 34560 个元素",
+    "visual_action": "左区双段行叠成层栈，省略中间层；中右区括线先合计 576，再 Transform 为 576×60=34560，角标 Table 1。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_deployment",
+    "beat_id": "5.02",
+    "narration_zh": "部署时，相较上一代六百七十亿参数模型，新模型每个词元的缓存占用下降了百分之九十三点三。",
+    "subtitle_zh": "相对 DeepSeek 67B，缓存下降 93.3%",
+    "visual_action": "收起层栈，只留 n 行刻线；据 Figure 1(b) 的 KB/token 重绘相对条，共用零点，67B=100%，V2=6.7%。V2 条末外侧标平均 6 bit/元素。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_deployment",
+    "beat_id": "5.03",
+    "narration_zh": "在单机八张加速卡上，论文报告最大生成吞吐达到旧模型的五点七六倍。这里也计入了量化和批处理带来的收益。",
+    "subtitle_zh": "整机最大生成吞吐为基线的 5.76 倍",
+    "visual_action": "先撤缓存轴；沿用模型顺序，在中区新建归一化吞吐轴，条长比 1:5.76，下方标 8×H800。定格后整轴淡出。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_deployment",
+    "beat_id": "5.04",
+    "narration_zh": "原论文还用稀疏专家控制计算量。同题采样多个答案，怎样利用组内奖励差异？下一集看组相对策略优化。",
+    "subtitle_zh": "下一集：同题多答与组内相对奖励",
+    "visual_action": "先呈现整模型 MMLU 两点（Table 2，5-shot，准确率 0–100%，67B 为 71.3，V2 为 78.5）；V2 点旁标 MoE。清轴后从同一提示分出三条采样轨迹，以双段缓存行作每条的首格；末端奖励点沿共同标尺错落，组均线穿过，括线收至 EP 05 · GRPO。奖励点只示意。",
+    "pause_after_sec": 0.65
+  }
+]

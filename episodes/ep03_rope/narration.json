@@ -1,0 +1,162 @@
+[
+  {
+    "scene_id": "scene_01_order_blindness",
+    "beat_id": "1.01",
+    "narration_zh": "论文标题里，增强这个词紧挨着变换器。两词一起往后挪，变换器回头看它的分数会变吗？",
+    "subtitle_zh": "两词同移，分数会变吗？",
+    "visual_action": "左栏用两枚词牌 Enhanced、Transformer 排在位置尺 1、2；从蓝色 Transformer 向琥珀色 Enhanced 拉弦。右栏复制到 4、5，弦长锁定。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_order_blindness",
+    "beat_id": "1.02",
+    "narration_zh": "先拿掉位置信号，让两个词彼此可见。交换它们的顺序，同一对查询和键仍给出原来的分数，只是换了格子。",
+    "subtitle_zh": "交换词序，分数随词移动",
+    "visual_action": "右栏显示无掩码点积阵，行标查询、列标键；按词标出两条轴，追踪 Transformer 行与 Enhanced 列的交格。交换两轴的词签及格子再复位；同值同色，靠边框识别格子。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_order_blindness",
+    "beat_id": "1.03",
+    "narration_zh": "先给词向量加上位置向量，再投影。把点积展开，词的内容和对方的绝对位置也会相乘。",
+    "subtitle_zh": "加性编码引入交叉项",
+    "visual_action": "右栏 Transform 为 $(x_m+p_m)^TA(x_n+p_n)$，$A=W_q^TW_k$；下带展开四项，两条细线分别连到 $x_m^TAp_n,p_m^TAx_n$。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_order_blindness",
+    "beat_id": "1.04",
+    "narration_zh": "我们要保留两个词的内容，还要让位置只通过两词相隔的步数进入点积。怎样才能做到？",
+    "subtitle_zh": "固定内容，位置只留下位移",
+    "visual_action": "淡出展开式；下带另起标注「目标」的 $g(x_m,x_n,m-n)$。位置尺先显示查询 2、键 1，再同移到 5、4，括弧宽度不动；复位后切入左栏单位圆。",
+    "pause_after_sec": 0.55
+  },
+  {
+    "scene_id": "scene_02_relative_rotation",
+    "beat_id": "2.01",
+    "narration_zh": "把查询的前两个坐标当成平面上的一支箭头。示例里键的箭头也从同一方向出发。",
+    "subtitle_zh": "先取一对坐标",
+    "visual_action": "左栏两支单位箭头重合于正实轴，蓝箭实心、琥珀箭空心。右栏示 $q^{(0)}=k^{(0)}=(1,0)^T$；保留两词角标。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_relative_rotation",
+    "beat_id": "2.02",
+    "narration_zh": "第一组坐标每走一格，就逆时针转一弧度。查询在第二格，键在第一格，各自沿圆弧停在自己的位置。",
+    "subtitle_zh": "每格旋转一弧度",
+    "visual_action": "Rotate 蓝箭 2 rad、琥珀箭 1 rad；用垂线将键端点投影到查询轴，下带 $\\cos(1)\\approx0.54$。右栏从 Fig. 1 提取首个旋转块重绘。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_relative_rotation",
+    "beat_id": "2.03",
+    "narration_zh": "两词都往后移三格。两支箭头一起转过三弧度，夹角仍旧一样，投影的长度也就没有变。",
+    "subtitle_zh": "共同转角保持投影",
+    "visual_action": "Transform 位置对 $(2,1)\\to(5,4)$；同心弧和投影线随箭头刚性旋转，留浅色起始轮廓；右栏两个分数上下对齐。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_relative_rotation",
+    "beat_id": "2.04",
+    "narration_zh": "沿着查询反向转回起点，键只剩一个顺时针的转角。写成矩阵，就是查询的旋转转置乘上键的旋转。",
+    "subtitle_zh": "反转查询，留下有向位移",
+    "visual_action": "整组 Rotate 回查询水平；右栏 TransformMatchingTex 将 $(R_mq)^T(R_nk)$ 化为 $q^TR_{n-m}k$，下带 $n-m=-1$，顺时针弧带箭头。 拍末保留相对角，位置尺复位到原词对 2、1。",
+    "pause_after_sec": 0.55
+  },
+  {
+    "scene_id": "scene_03_frequency_blocks",
+    "beat_id": "3.01",
+    "narration_zh": "展开四维示例。把相邻两个坐标框成一组，两组各自旋转，一组里的数不会跑到另一组去。",
+    "subtitle_zh": "相邻坐标分组旋转",
+    "visual_action": "左栏原圆缩至上半部，下方复制等径圆；右栏四维列向量 $(1,0,1,0)^T$ 旁生成四乘四矩阵，对角两块紫框，非对角块为零。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_frequency_blocks",
+    "beat_id": "3.02",
+    "narration_zh": "第一组快，第二组慢。词牌同样走一格，第二支指针只扫过百分之一弧度。",
+    "subtitle_zh": "相同位移，不同角速度",
+    "visual_action": "右栏 Transform 为 $\\theta_i=10000^{-2i/d}$，$i=0,1$；两个圆同步按位置 1、2 落针；慢圆增设角度放大窗，按 $50\\times$ 绘弧。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_frequency_blocks",
+    "beat_id": "3.03",
+    "narration_zh": "快指针对相邻位置的变化更敏感，慢指针要走更远才转过同样的角度。各组各记相位差。",
+    "subtitle_zh": "快慢两组，共享一把位置尺",
+    "visual_action": "下带两根尺分别展开，$1\\cdot1=1$ 与 $100\\cdot0.01=1$ 对齐；两圆同角弧短暂叠合，尺端回到原词对。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_frequency_blocks",
+    "beat_id": "3.04",
+    "narration_zh": "这两组查询都是单位向量，两段有向投影相加，就是四维点积。实现旋转时，原坐标乘余弦，交换并变号的坐标乘正弦，再相加。",
+    "subtitle_zh": "各组投影相加",
+    "visual_action": "右栏还原两个旋转块，Transform 为 $u\\cos\\phi+(-b,a)^T\\sin\\phi$，$u=(a,b)^T$；下带 $\\cos(1)+\\cos(0.01)\\approx1.54$。",
+    "pause_after_sec": 0.55
+  },
+  {
+    "scene_id": "scene_04_long_term_decay",
+    "beat_id": "4.01",
+    "narration_zh": "如果把这两个词逐渐拉开，快慢两组的投影有时同向，有时反向。相加之后，有一部分就会抵消。",
+    "subtitle_zh": "相位错开，投影抵消",
+    "visual_action": "将上一幕顺时针相对箭头沿实轴镜像，标 $t=m-n$，实轴投影不动。两组单位相位首尾相接，右栏示 $s(t)=\\cos t+\\cos(0.01t)$；原词对先重合，再扫描 $t=0,1,2,3$。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_long_term_decay",
+    "beat_id": "4.02",
+    "narration_zh": "再多隔一格，快指针绕过半圈，合起来的分数反而回升。单看一对词，距离加大并不保证分数逐步下降。",
+    "subtitle_zh": "第三步到第四步，分数回升",
+    "visual_action": "右栏 Transform 为示例折线，横轴 $t=0,\\ldots,4$，纵轴 $s(t)$；末段红描边，标出 $0.01\\to0.35$，与左栏实轴投影同步。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_long_term_decay",
+    "beat_id": "4.03",
+    "narration_zh": "再看论文的曲线。按频率依次接上单位箭头，每接一次就量一下起点到端点的长度，最后取平均。",
+    "subtitle_zh": "取相位部分和的平均长度",
+    "visual_action": "折线退场；左栏保留两支首尾相接箭头，从原点分别连到两端，标 $|S_1|,|S_2|$；右栏从两项均值 Transform 为 $B(t)=\\frac{2}{d}\\sum_{j=1}^{d/2}|S_j|$。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_long_term_decay",
+    "beat_id": "4.04",
+    "narration_zh": "横轴是距离，纵轴是点积上界里跟频率有关的因子。曲线起伏着走低，具体分数还取决于内容。",
+    "subtitle_zh": "原图展示上界中的距离因子",
+    "visual_action": "右栏原比例贴论文 Fig. 2，保留刻度及英文轴名；游标从左到右，停在局部回升处。左栏下方标式（37），撤去示例折线的红色数签。",
+    "pause_after_sec": 0.55
+  },
+  {
+    "scene_id": "scene_05_attention_flow",
+    "beat_id": "5.01",
+    "narration_zh": "把位置尺收回原来的两格。查询分别给前一个词和自己打分。两个点积先除以头维度的平方根，再取指数，按行归一化。",
+    "subtitle_zh": "两项打分，逐行归一化",
+    "visual_action": "左栏两词归位；右栏两列依次标 Enhanced、Transformer，显示本例两个未旋转键均与查询相同。将点积行除以 $\\sqrt{4}$，得到近似 $[0.77,1.00]$；绿色值向量在左栏待用。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_attention_flow",
+    "beat_id": "5.02",
+    "narration_zh": "前一个词得到约四成四的权重，其余归给自己。值向量沿两条边汇合，旋转已经在打分时完成。",
+    "subtitle_zh": "权重决定值的汇合比例",
+    "visual_action": "右栏用 $\\mathrm{softmax}$ 将两格变为约 $[0.44,0.56]$ 的权重条；同列绿色值沿边汇入 $o_m$。输出定格后，在下带用一行呈现 Table 1：WMT14 En-De · BLEU · Transformer-base 27.3 · RoFormer 27.5。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_attention_flow",
+    "beat_id": "5.03",
+    "narration_zh": "角度可以继续算下去，长文本的效果还得实测。在相似案例匹配任务上，截断长度翻倍，测试准确率提高了。",
+    "subtitle_zh": "角度可延伸，外推需实测",
+    "visual_action": "撤下翻译结果与右栏权重条。左栏固定键，让查询沿虚线尺远移；右栏切到 Table 5，CAIL2019-SCM，两行按「截断长度 / 测试准确率」对齐：512 / 68.29%，1024 / 69.79%，两行均为 RoFormer。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_attention_flow",
+    "beat_id": "5.04",
+    "narration_zh": "解码时，新查询还要逐个读取过去的键和值。序列长了，这些缓存也跟着增长。下一集看深度求索怎样压缩它们。",
+    "subtitle_zh": "下一集：多头潜在注意力",
+    "visual_action": "右栏 Transform 为逐格增长的键值缓存，蓝查询依次连向旧键；紫色窄列只画轮廓，引出 DeepSeek MLA。页眉收在 EP 04 与 MLA。",
+    "pause_after_sec": 0.55
+  }
+]
