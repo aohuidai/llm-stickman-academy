@@ -97,23 +97,41 @@ llm-stickman-academy/
 
 🎬 **完整成片下载 / 在线观看**：[GitHub Release `v0.2-ep02-flash-attention`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v0.2-ep02-flash-attention)（含 `ep02-flash-attention.mp4` 720p 成片）。
 
-### EP03 · 一个词经过大模型，会遇到谁？
+### EP03 · 一个词经过大模型，会遇到谁？（RoPE / GQA / MoE）
 
-跟着两根钟针一起换座，把八个查询头拖进两个键值共享组，再看路由器为一个词选出两位专家。
+3 分 04 秒中文白板动画。跟着两根时钟指针一起换座看懂 RoPE 相对位置不变性，把八个查询头逐一拖进两个 KV 共享组对比 MHA/GQA/MQA，再看路由器门卫按需唤醒 Top-2 专家火柴人。
 
-![八个查询头分组](previews/ep03_rope_gqa_moe/preview.gif)
+[![查看 EP03 封面](previews/ep03_rope_gqa_moe/thumbnail.png)](previews/ep03_rope_gqa_moe/thumbnail.png)
 
-[关键帧](previews/ep03_rope_gqa_moe/contact-sheet.png) · [封面](previews/ep03_rope_gqa_moe/thumbnail.png) · [中文字幕](episodes/ep03_rope_gqa_moe/ep03-rope-gqa-moe.srt) · [发布文案](episodes/ep03_rope_gqa_moe/publishing-kit.md) · [质检记录](episodes/ep03_rope_gqa_moe/qa-report.json)
+![八个查询头分组拖动动画节选](previews/ep03_rope_gqa_moe/preview.gif)
 
-### EP04 · 为什么问模型一道题，它却接着出题？
+[全片关键帧](previews/ep03_rope_gqa_moe/contact-sheet.png) · [脚本](episodes/ep03_rope_gqa_moe/script.md) · [中文字幕](episodes/ep03_rope_gqa_moe/ep03-rope-gqa-moe.srt) · [发布文案与章节](episodes/ep03_rope_gqa_moe/publishing-kit.md) · [自动质检](episodes/ep03_rope_gqa_moe/qa-report.json) · [B9 审看记录](episodes/ep03_rope_gqa_moe/b9-review.json)
 
-从“冰为什么浮在水上”出发，看同一道题的两份回答怎样成为偏好数据。PPO 让演员采样、裁判打分、参考模型约束偏移、教练估计回报。DPO 把奖励反解式拖入 Bradley–Terry 比较式，同题常数相消，直接用胜负回答相对参考策略的对数概率比训练。
+🎬 **完整成片下载 / 在线观看**：[GitHub Release `v0.3-ep03-rope-gqa-moe`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v0.3-ep03-rope-gqa-moe)（含 `ep03-rope-gqa-moe.mp4` 720p 成片）。
 
-[拖拽预览](previews/ep04_ppo_vs_dpo/preview.gif) · [关键帧](previews/ep04_ppo_vs_dpo/contact-sheet.png) · [封面](previews/ep04_ppo_vs_dpo/thumbnail.png) · [中文字幕](episodes/ep04_ppo_vs_dpo/ep04-ppo-vs-dpo.srt) · [发布文案](episodes/ep04_ppo_vs_dpo/publishing-kit.md) · [质检记录](episodes/ep04_ppo_vs_dpo/qa-report.json)
+### EP04 · 为什么问模型一道题，它却接着出题？（RLHF / PPO vs DPO）
 
-### EP05 · 四份答案，一把尺子
+2 分 58 秒中文白板动画。从“冰为什么浮在水上”出发，拆解 PPO 的四位搭档（演员/裁判/参考安全绳/价值教练），再亲手把奖励反解式拖入 Bradley–Terry 比较公式完成配分常数相消，推导出直接偏好优化（DPO）。
 
-[拖拽预览](previews/ep05_grpo_reasoning/preview.gif) · [关键帧](previews/ep05_grpo_reasoning/contact-sheet.png) · [封面](previews/ep05_grpo_reasoning/thumbnail.png) · [中文字幕](episodes/ep05_grpo_reasoning/ep05-grpo-reasoning.srt) · [发布文案](episodes/ep05_grpo_reasoning/publishing-kit.md) · [质检记录](episodes/ep05_grpo_reasoning/qa-report.json)
+[![查看 EP04 封面](previews/ep04_ppo_vs_dpo/thumbnail.png)](previews/ep04_ppo_vs_dpo/thumbnail.png)
+
+![DPO 反解奖励公式拖入比较式动画节选](previews/ep04_ppo_vs_dpo/preview.gif)
+
+[全片关键帧](previews/ep04_ppo_vs_dpo/contact-sheet.png) · [脚本](episodes/ep04_ppo_vs_dpo/script.md) · [中文字幕](episodes/ep04_ppo_vs_dpo/ep04-ppo-vs-dpo.srt) · [发布文案与章节](episodes/ep04_ppo_vs_dpo/publishing-kit.md) · [自动质检](episodes/ep04_ppo_vs_dpo/qa-report.json) · [B9 审看记录](episodes/ep04_ppo_vs_dpo/b9-review.json)
+
+🎬 **完整成片下载 / 在线观看**：[GitHub Release `v0.4-ep04-ppo-vs-dpo`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v0.4-ep04-ppo-vs-dpo)（含 `ep04-ppo-vs-dpo.mp4` 720p 成片）。
+
+### EP05 · 四份答案，一把尺子（GRPO 与推理模型顿悟时刻）
+
+3 分 05 秒中文白板动画。直击长思维链训练中 Critic 估分员占去一半显存的痛点，展示 DeepSeekMath / DeepSeek-R1 如何同题采样四解、用可验证规则打分 `[0, 0, 2, 2]`、整组拖到组内相对标尺算出 `[-1, -1, +1, +1]` 优势从而彻底撤掉 Critic，并以 `R1-ZERO` 顿悟验算与第一季五集全图收官。
+
+[![查看 EP05 封面](previews/ep05_grpo_reasoning/thumbnail.png)](previews/ep05_grpo_reasoning/thumbnail.png)
+
+![GRPO 四张分数卡拖到组内相对标尺动画节选](previews/ep05_grpo_reasoning/preview.gif)
+
+[全片关键帧](previews/ep05_grpo_reasoning/contact-sheet.png) · [脚本](episodes/ep05_grpo_reasoning/script.md) · [中文字幕](episodes/ep05_grpo_reasoning/ep05-grpo-reasoning.srt) · [发布文案与章节](episodes/ep05_grpo_reasoning/publishing-kit.md) · [自动质检](episodes/ep05_grpo_reasoning/qa-report.json) · [B9 审看记录](episodes/ep05_grpo_reasoning/b9-review.json)
+
+🎬 **完整成片下载 / 在线观看**：[GitHub Release `v0.5-ep05-grpo-reasoning`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v0.5-ep05-grpo-reasoning)（含 `ep05-grpo-reasoning.mp4` 720p 成片）。
 
 > 已发布的 1280×720 成片见 [GitHub Releases](https://github.com/aohuidai/llm-stickman-academy/releases)。
 

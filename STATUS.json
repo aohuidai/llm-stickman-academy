@@ -8,9 +8,9 @@
     "M1_engine_and_ep01_pilot": "done",
     "M2_ep01_transformer_full": "done",
     "M3_ep02_flash_attention": "done",
-    "M4_ep03_rope_gqa_moe": "in_progress",
-    "M5_ep04_ppo_vs_dpo": "in_progress",
-    "M6_ep05_grpo_reasoning": "in_progress",
+    "M4_ep03_rope_gqa_moe": "done",
+    "M5_ep04_ppo_vs_dpo": "done",
+    "M6_ep05_grpo_reasoning": "done",
     "M7_docs_and_repo_polish": "done"
   },
   "episodes": {
@@ -222,5 +222,5 @@
     }
   },
   "last_updated": "2026-12-09T07:06:54.776323+00:00",
-  "notes": "M7 documentation and repository audit complete. EP01–EP05 and the EP01 pilot are rendered and passed automated media checks. Normal-speed picture playback and encoded-audio listening remain pending in the episode QA reports."
+  "notes": "Season 1 (EP01–EP05) + M7 repo polish all completed, verified by hard gates & Director visual inspection, and published to GitHub Releases."
 }
