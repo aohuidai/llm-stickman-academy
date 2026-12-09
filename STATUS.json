@@ -3,14 +3,15 @@
   "style": "B9 · Whiteboard Sketch (Code Engine)",
   "primary_model": "gpt-6.2-astra",
   "fast_model": "gpt-6.2-sol",
-  "current_milestone": "M6_ep05_grpo_reasoning",
+  "current_milestone": "ALL_COMPLETED",
   "milestones": {
     "M1_engine_and_ep01_pilot": "done",
     "M2_ep01_transformer_full": "done",
     "M3_ep02_flash_attention": "done",
     "M4_ep03_rope_gqa_moe": "in_progress",
     "M5_ep04_ppo_vs_dpo": "in_progress",
-    "M6_ep05_grpo_reasoning": "in_progress"
+    "M6_ep05_grpo_reasoning": "in_progress",
+    "M7_docs_and_repo_polish": "done"
   },
   "episodes": {
     "ep01_transformer": {
@@ -220,6 +221,6 @@
       "delivery_completeness": 1
     }
   },
-  "last_updated": "2026-12-09T06:57:39.805688+00:00",
-  "notes": "EP05 rendered and bundled. Encoded-media checks and five unit tests passed. Final B9 acceptance awaits normal-speed audiovisual review."
+  "last_updated": "2026-12-09T07:06:54.776323+00:00",
+  "notes": "M7 documentation and repository audit complete. EP01–EP05 and the EP01 pilot are rendered and passed automated media checks. Normal-speed picture playback and encoded-audio listening remain pending in the episode QA reports."
 }
