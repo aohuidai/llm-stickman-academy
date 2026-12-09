@@ -1,0 +1,18 @@
+{
+  "project": "llm-stickman-academy",
+  "style": "B9 · Whiteboard Sketch (Code Engine)",
+  "primary_model": "gpt-6.2-astra",
+  "fast_model": "gpt-6.2-sol",
+  "current_milestone": "M0_INITIALIZED",
+  "milestones": {
+    "M1_engine_and_ep01_pilot": "pending",
+    "M2_ep01_transformer_full": "pending",
+    "M3_ep02_flash_attention": "pending",
+    "M4_ep03_rope_gqa_moe": "pending",
+    "M5_ep04_ppo_vs_dpo": "pending",
+    "M6_ep05_grpo_reasoning": "pending"
+  },
+  "episodes": {},
+  "last_updated": "2026-12-09T11:18:00+08:00",
+  "notes": "Scaffold created; awaiting M1 dispatch on server Codex."
+}
