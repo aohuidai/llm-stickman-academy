@@ -1,0 +1,253 @@
+{
+  "component": "captions",
+  "style": "B9",
+  "ratio": "16:9",
+  "output_sha256": "fa6cc2b6b76875dfc7aee6b69d3607fcb57569e933f90fabb578de8357a66729",
+  "items": [
+    {
+      "id": "caption-1",
+      "start": 0.1,
+      "end": 5.2875,
+      "text": "解一道数学题，模型写了两页草稿，谁来给中间每一步估分？",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-2",
+      "start": 5.2875,
+      "end": 10.9125,
+      "text": "上一集的策略模型负责写，价值模型负责预测后面能得几分。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-3",
+      "start": 10.9125,
+      "end": 16.3,
+      "text": "假设两个模型一样大，光这对搭档，估分员就占了一半参数。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-4",
+      "start": 16.3,
+      "end": 21.7,
+      "text": "草稿越长，要保存的中间状态越多，训练这位搭档也越贵。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-5",
+      "start": 21.7,
+      "end": 26.025,
+      "text": "有没有办法让解题的人自己提供一个比较的基准？",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-6",
+      "start": 26.025,
+      "end": 31.4125,
+      "text": "深度求索的数学模型换了个问法，同一道题多做几遍会怎样？",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-7",
+      "start": 31.4125,
+      "end": 37.225,
+      "text": "比如问，从一加到十是多少，让旧策略独立抽取四份答案。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-8",
+      "start": 37.225,
+      "end": 42.25,
+      "text": "有人逐项相加，有人首尾配对，也有人一不小心漏了一项。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-9",
+      "start": 42.25,
+      "end": 47.875,
+      "text": "四份回答来自同一道题，这样比较时，题目难度就相同了。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-10",
+      "start": 47.875,
+      "end": 52.25,
+      "text": "先定一条示范规则，结果等于五十五，得两分。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-11",
+      "start": 52.25,
+      "end": 57.6125,
+      "text": "再看最终答案有没有按要求装进答案框，格式正确加一分。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-12",
+      "start": 57.6125,
+      "end": 62.55,
+      "text": "第一份和第二份都算错，也没有按格式提交，各得零分。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-13",
+      "start": 62.55,
+      "end": 67.0875,
+      "text": "后两份都算对，只是都忘了答案框，所以各得两分。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-14",
+      "start": 67.0875,
+      "end": 71.9625,
+      "text": "裁判只核对能验证的结果，不需要人给每一步草稿写评语。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-15",
+      "start": 71.9625,
+      "end": 76.2125,
+      "text": "现在把四张分数卡摆在一起，这一组平均是一分。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-16",
+      "start": 76.2125,
+      "end": 82.3125,
+      "text": "按总体标准差计算，四个分数离均值都差一分，标准差也是一。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-17",
+      "start": 82.3125,
+      "end": 87.1125,
+      "text": "把这组卡片拖到相对标尺上，让均值落在零点。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-18",
+      "start": 87.1125,
+      "end": 92.625,
+      "text": "每个奖励先减组内均值，再除以标准差，就是这份回答的优势。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-19",
+      "start": 92.625,
+      "end": 98.175,
+      "text": "两张零分卡的优势都是负一，两张两分卡的优势都是正一。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-20",
+      "start": 98.175,
+      "end": 103.275,
+      "text": "如果四份回答同分，就没有相对高下，这组不给区分信号。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-21",
+      "start": 103.275,
+      "end": 108.0625,
+      "text": "组内比较接过了估分的工作，训练时就能撤掉价值网络。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-22",
+      "start": 108.0625,
+      "end": 113.4125,
+      "text": "对一份完整答案的结果打分时，它的各个生成词都用这份优势。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-23",
+      "start": 113.4125,
+      "end": 118.6875,
+      "text": "看同一个词在新旧策略下的概率之比，起初这个比值是一。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-24",
+      "start": 118.6875,
+      "end": 122.9375,
+      "text": "正优势鼓励提高概率，负优势鼓励降低概率。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-25",
+      "start": 122.9375,
+      "end": 128.4875,
+      "text": "裁剪目标把原始项和裁剪项取较小值，限制继续推远的收益。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-26",
+      "start": 128.4875,
+      "end": 134.1,
+      "text": "另有一条参照绳，用相对熵约束策略偏离参考模型的程度。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-27",
+      "start": 134.1,
+      "end": 139.5375,
+      "text": "在深度求索的零号推理实验里，研究者观察到一次有趣的转折。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-28",
+      "start": 139.5375,
+      "end": 144.7,
+      "text": "模型写到一半忽然停下来，等等，我换个办法检查一下。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-29",
+      "start": 144.7,
+      "end": 150.125,
+      "text": "从一加到十，首尾配成五对，每对十一，确实是五十五。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-30",
+      "start": 150.125,
+      "end": 155.7625,
+      "text": "没有人逐句教它这段验算，有效的检查也可能随奖励被保留下来。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-31",
+      "start": 155.7625,
+      "end": 161.275,
+      "text": "这是训练中观察到的行为，写出等等两个字并不保证答案正确。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-32",
+      "start": 161.275,
+      "end": 165.3875,
+      "text": "回到第一季的白板，注意力让词与词交换信息。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-33",
+      "start": 165.3875,
+      "end": 172.125,
+      "text": "分块计算少搬数据，旋转位置、共享缓存和稀疏专家各省一笔账。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-34",
+      "start": 172.125,
+      "end": 178.2375,
+      "text": "偏好训练教模型选择回答，组内比较又让可验证的结果变成老师。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-35",
+      "start": 178.2375,
+      "end": 184.075,
+      "text": "从读懂上下文到停笔验算，这就是我们一起走过的第一季。",
+      "purpose": "Spoken Mandarin semantic line"
+    }
+  ]
+}

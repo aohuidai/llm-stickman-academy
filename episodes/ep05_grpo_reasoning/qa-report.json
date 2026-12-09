@@ -1,0 +1,2339 @@
+{
+  "sha256": "fa6cc2b6b76875dfc7aee6b69d3607fcb57569e933f90fabb578de8357a66729",
+  "streams": [
+    {
+      "index": 0,
+      "codec_name": "h264",
+      "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+      "profile": "High",
+      "codec_type": "video",
+      "codec_tag_string": "avc1",
+      "codec_tag": "0x31637661",
+      "width": 1280,
+      "height": 720,
+      "coded_width": 1280,
+      "coded_height": 720,
+      "closed_captions": 0,
+      "film_grain": 0,
+      "has_b_frames": 2,
+      "pix_fmt": "yuv420p",
+      "level": 31,
+      "chroma_location": "left",
+      "field_order": "progressive",
+      "refs": 1,
+      "is_avc": "true",
+      "nal_length_size": "4",
+      "id": "0x1",
+      "r_frame_rate": "24/1",
+      "avg_frame_rate": "24/1",
+      "time_base": "1/12288",
+      "start_pts": 0,
+      "start_time": "0.000000",
+      "duration_ts": 2275328,
+      "duration": "185.166667",
+      "bit_rate": "57222",
+      "bits_per_raw_sample": "8",
+      "nb_frames": "4444",
+      "extradata_size": 46,
+      "disposition": {
+        "default": 1,
+        "dub": 0,
+        "original": 0,
+        "comment": 0,
+        "lyrics": 0,
+        "karaoke": 0,
+        "forced": 0,
+        "hearing_impaired": 0,
+        "visual_impaired": 0,
+        "clean_effects": 0,
+        "attached_pic": 0,
+        "timed_thumbnails": 0,
+        "non_diegetic": 0,
+        "captions": 0,
+        "descriptions": 0,
+        "metadata": 0,
+        "dependent": 0,
+        "still_image": 0
+      },
+      "tags": {
+        "language": "und",
+        "handler_name": "VideoHandler",
+        "vendor_id": "[0][0][0][0]",
+        "encoder": "Lavc60.31.102 libx264"
+      }
+    },
+    {
+      "index": 1,
+      "codec_name": "aac",
+      "codec_long_name": "AAC (Advanced Audio Coding)",
+      "profile": "LC",
+      "codec_type": "audio",
+      "codec_tag_string": "mp4a",
+      "codec_tag": "0x6134706d",
+      "sample_fmt": "fltp",
+      "sample_rate": "48000",
+      "channels": 2,
+      "channel_layout": "stereo",
+      "bits_per_sample": 0,
+      "initial_padding": 0,
+      "id": "0x2",
+      "r_frame_rate": "0/0",
+      "avg_frame_rate": "0/0",
+      "time_base": "1/48000",
+      "start_pts": 0,
+      "start_time": "0.000000",
+      "duration_ts": 8887968,
+      "duration": "185.166000",
+      "bit_rate": "164663",
+      "nb_frames": "8681",
+      "extradata_size": 5,
+      "disposition": {
+        "default": 1,
+        "dub": 0,
+        "original": 0,
+        "comment": 0,
+        "lyrics": 0,
+        "karaoke": 0,
+        "forced": 0,
+        "hearing_impaired": 0,
+        "visual_impaired": 0,
+        "clean_effects": 0,
+        "attached_pic": 0,
+        "timed_thumbnails": 0,
+        "non_diegetic": 0,
+        "captions": 0,
+        "descriptions": 0,
+        "metadata": 0,
+        "dependent": 0,
+        "still_image": 0
+      },
+      "tags": {
+        "language": "und",
+        "handler_name": "SoundHandler",
+        "vendor_id": "[0][0][0][0]"
+      }
+    }
+  ],
+  "duration_seconds": 185.16666666666666,
+  "frames_decoded": 4444,
+  "audio": {
+    "integrated_lufs": -16.4,
+    "true_peak_dbtp": -1.6
+  },
+  "caption_checks": [
+    {
+      "text": "解一道数学题，模型写了两页草稿，谁来给中间每一步估分？",
+      "start": 0.1,
+      "end": 5.2875,
+      "bbox": [
+        208,
+        658,
+        1072,
+        689
+      ],
+      "worst_mask_iou": 0.9445,
+      "frames_seen": 124
+    },
+    {
+      "text": "上一集的策略模型负责写，价值模型负责预测后面能得几分。",
+      "start": 5.2875,
+      "end": 10.9125,
+      "bbox": [
+        208,
+        658,
+        1072,
+        689
+      ],
+      "worst_mask_iou": 0.9439,
+      "frames_seen": 135
+    },
+    {
+      "text": "假设两个模型一样大，光这对搭档，估分员就占了一半参数。",
+      "start": 10.9125,
+      "end": 16.3,
+      "bbox": [
+        208,
+        657,
+        1072,
+        689
+      ],
+      "worst_mask_iou": 0.9453,
+      "frames_seen": 130
+    },
+    {
+      "text": "草稿越长，要保存的中间状态越多，训练这位搭档也越贵。",
+      "start": 16.3,
+      "end": 21.7,
+      "bbox": [
+        224,
+        658,
+        1056,
+        689
+      ],
+      "worst_mask_iou": 0.9413,
+      "frames_seen": 129
+    },
+    {
+      "text": "有没有办法让解题的人自己提供一个比较的基准？",
+      "start": 21.7,
+      "end": 26.025,
+      "bbox": [
+        288,
+        657,
+        992,
+        689
+      ],
+      "worst_mask_iou": 0.9469,
+      "frames_seen": 104
+    },
+    {
+      "text": "深度求索的数学模型换了个问法，同一道题多做几遍会怎样？",
+      "start": 26.025,
+      "end": 31.4125,
+      "bbox": [
+        208,
+        657,
+        1072,
+        689
+      ],
+      "worst_mask_iou": 0.9483,
+      "frames_seen": 129
+    },
+    {
+      "text": "比如问，从一加到十是多少，让旧策略独立抽取四份答案。",
+      "start": 31.4125,
+      "end": 37.225,
+      "bbox": [
+        224,
+        658,
+        1056,
+        689
+      ],
+      "worst_mask_iou": 0.9434,
+      "frames_seen": 140
+    },
+    {
+      "text": "有人逐项相加，有人首尾配对，也有人一不小心漏了一项。",
+      "start": 37.225,
+      "end": 42.25,
+      "bbox": [
+        224,
+        658,
+        1056,
+        689
+      ],
+      "worst_mask_iou": 0.9426,
+      "frames_seen": 120
+    },
+    {
+      "text": "四份回答来自同一道题，这样比较时，题目难度就相同了。",
+      "start": 42.25,
+      "end": 47.875,
+      "bbox": [
+        224,
+        658,
+        1056,
+        689
+      ],
+      "worst_mask_iou": 0.9483,
+      "frames_seen": 135
+    },
+    {
+      "text": "先定一条示范规则，结果等于五十五，得两分。",
+      "start": 47.875,
+      "end": 52.25,
+      "bbox": [
+        304,
+        658,
+        976,
+        690
+      ],
+      "worst_mask_iou": 0.9391,
+      "frames_seen": 105
+    },
+    {
+      "text": "再看最终答案有没有按要求装进答案框，格式正确加一分。",
+      "start": 52.25,
+      "end": 57.6125,
+      "bbox": [
+        224,
+        658,
+        1056,
+        689
+      ],
+      "worst_mask_iou": 0.9394,
+      "frames_seen": 129
+    },
+    {
+      "text": "第一份和第二份都算错，也没有按格式提交，各得零分。",
+      "start": 57.6125,
+      "end": 62.55,
+      "bbox": [
+        240,
+        658,
+        1040,
+        690
+      ],
+      "worst_mask_iou": 0.9414,
+      "frames_seen": 119
+    },
+    {
+      "text": "后两份都算对，只是都忘了答案框，所以各得两分。",
+      "start": 62.55,
+      "end": 67.0875,
+      "bbox": [
+        272,
+        658,
+        1008,
+        690
+      ],
+      "worst_mask_iou": 0.9472,
+      "frames_seen": 109
+    },
+    {
+      "text": "裁判只核对能验证的结果，不需要人给每一步草稿写评语。",
+      "start": 67.0875,
+      "end": 71.9625,
+      "bbox": [
+        224,
+        658,
+        1056,
+        690
+      ],
+      "worst_mask_iou": 0.9457,
+      "frames_seen": 117
+    },
+    {
+      "text": "现在把四张分数卡摆在一起，这一组平均是一分。",
+      "start": 71.9625,
+      "end": 76.2125,
+      "bbox": [
+        288,
+        658,
+        992,
+        690
+      ],
+      "worst_mask_iou": 0.9389,
+      "frames_seen": 102
+    },
+    {
+      "text": "按总体标准差计算，四个分数离均值都差一分，标准差也是一。",
+      "start": 76.2125,
+      "end": 82.3125,
+      "bbox": [
+        192,
+        657,
+        1088,
+        690
+      ],
+      "worst_mask_iou": 0.9436,
+      "frames_seen": 146
+    },
+    {
+      "text": "把这组卡片拖到相对标尺上，让均值落在零点。",
+      "start": 82.3125,
+      "end": 87.1125,
+      "bbox": [
+        304,
+        658,
+        976,
+        689
+      ],
+      "worst_mask_iou": 0.9381,
+      "frames_seen": 115
+    },
+    {
+      "text": "每个奖励先减组内均值，再除以标准差，就是这份回答的优势。",
+      "start": 87.1125,
+      "end": 92.625,
+      "bbox": [
+        192,
+        657,
+        1088,
+        689
+      ],
+      "worst_mask_iou": 0.9423,
+      "frames_seen": 132
+    },
+    {
+      "text": "两张零分卡的优势都是负一，两张两分卡的优势都是正一。",
+      "start": 92.625,
+      "end": 98.175,
+      "bbox": [
+        224,
+        658,
+        1056,
+        690
+      ],
+      "worst_mask_iou": 0.9423,
+      "frames_seen": 134
+    },
+    {
+      "text": "如果四份回答同分，就没有相对高下，这组不给区分信号。",
+      "start": 98.175,
+      "end": 103.275,
+      "bbox": [
+        224,
+        658,
+        1056,
+        689
+      ],
+      "worst_mask_iou": 0.9443,
+      "frames_seen": 122
+    },
+    {
+      "text": "组内比较接过了估分的工作，训练时就能撤掉价值网络。",
+      "start": 103.275,
+      "end": 108.0625,
+      "bbox": [
+        240,
+        658,
+        1040,
+        689
+      ],
+      "worst_mask_iou": 0.9504,
+      "frames_seen": 115
+    },
+    {
+      "text": "对一份完整答案的结果打分时，它的各个生成词都用这份优势。",
+      "start": 108.0625,
+      "end": 113.4125,
+      "bbox": [
+        192,
+        657,
+        1088,
+        690
+      ],
+      "worst_mask_iou": 0.9445,
+      "frames_seen": 128
+    },
+    {
+      "text": "看同一个词在新旧策略下的概率之比，起初这个比值是一。",
+      "start": 113.4125,
+      "end": 118.6875,
+      "bbox": [
+        224,
+        657,
+        1056,
+        690
+      ],
+      "worst_mask_iou": 0.9522,
+      "frames_seen": 127
+    },
+    {
+      "text": "正优势鼓励提高概率，负优势鼓励降低概率。",
+      "start": 118.6875,
+      "end": 122.9375,
+      "bbox": [
+        320,
+        658,
+        960,
+        690
+      ],
+      "worst_mask_iou": 0.9426,
+      "frames_seen": 102
+    },
+    {
+      "text": "裁剪目标把原始项和裁剪项取较小值，限制继续推远的收益。",
+      "start": 122.9375,
+      "end": 128.4875,
+      "bbox": [
+        208,
+        658,
+        1072,
+        689
+      ],
+      "worst_mask_iou": 0.9433,
+      "frames_seen": 133
+    },
+    {
+      "text": "另有一条参照绳，用相对熵约束策略偏离参考模型的程度。",
+      "start": 128.4875,
+      "end": 134.1,
+      "bbox": [
+        224,
+        657,
+        1056,
+        689
+      ],
+      "worst_mask_iou": 0.9437,
+      "frames_seen": 135
+    },
+    {
+      "text": "在深度求索的零号推理实验里，研究者观察到一次有趣的转折。",
+      "start": 134.1,
+      "end": 139.5375,
+      "bbox": [
+        192,
+        658,
+        1088,
+        689
+      ],
+      "worst_mask_iou": 0.942,
+      "frames_seen": 130
+    },
+    {
+      "text": "模型写到一半忽然停下来，等等，我换个办法检查一下。",
+      "start": 139.5375,
+      "end": 144.7,
+      "bbox": [
+        240,
+        657,
+        1040,
+        689
+      ],
+      "worst_mask_iou": 0.9467,
+      "frames_seen": 124
+    },
+    {
+      "text": "从一加到十，首尾配成五对，每对十一，确实是五十五。",
+      "start": 144.7,
+      "end": 150.125,
+      "bbox": [
+        240,
+        658,
+        1040,
+        689
+      ],
+      "worst_mask_iou": 0.9249,
+      "frames_seen": 130
+    },
+    {
+      "text": "没有人逐句教它这段验算，有效的检查也可能随奖励被保留下来。",
+      "start": 150.125,
+      "end": 155.7625,
+      "bbox": [
+        176,
+        658,
+        1104,
+        689
+      ],
+      "worst_mask_iou": 0.9398,
+      "frames_seen": 136
+    },
+    {
+      "text": "这是训练中观察到的行为，写出等等两个字并不保证答案正确。",
+      "start": 155.7625,
+      "end": 161.275,
+      "bbox": [
+        192,
+        657,
+        1088,
+        689
+      ],
+      "worst_mask_iou": 0.9447,
+      "frames_seen": 132
+    },
+    {
+      "text": "回到第一季的白板，注意力让词与词交换信息。",
+      "start": 161.275,
+      "end": 165.3875,
+      "bbox": [
+        304,
+        658,
+        976,
+        689
+      ],
+      "worst_mask_iou": 0.9414,
+      "frames_seen": 99
+    },
+    {
+      "text": "分块计算少搬数据，旋转位置、共享缓存和稀疏专家各省一笔账。",
+      "start": 165.3875,
+      "end": 172.125,
+      "bbox": [
+        176,
+        658,
+        1104,
+        689
+      ],
+      "worst_mask_iou": 0.9435,
+      "frames_seen": 161
+    },
+    {
+      "text": "偏好训练教模型选择回答，组内比较又让可验证的结果变成老师。",
+      "start": 172.125,
+      "end": 178.2375,
+      "bbox": [
+        176,
+        658,
+        1104,
+        689
+      ],
+      "worst_mask_iou": 0.9375,
+      "frames_seen": 147
+    },
+    {
+      "text": "从读懂上下文到停笔验算，这就是我们一起走过的第一季。",
+      "start": 178.2375,
+      "end": 184.075,
+      "bbox": [
+        224,
+        658,
+        1056,
+        689
+      ],
+      "worst_mask_iou": 0.9435,
+      "frames_seen": 140
+    }
+  ],
+  "diagram_bounds_px": [
+    83,
+    52,
+    1181,
+    583
+  ],
+  "min_paper_fraction": 0.96762,
+  "editor_drag_evidence": [
+    {
+      "owner_id": "scores",
+      "scene": "ruler",
+      "semantic_reason": "四张卡片成对落在负一与正一刻度上方",
+      "select_interval_seconds": [
+        82.4085,
+        83.0325
+      ],
+      "motion_interval_seconds": [
+        83.0325,
+        86.1525
+      ],
+      "land_interval_seconds": [
+        86.1525,
+        86.7285
+      ],
+      "release_interval_seconds": [
+        86.7285,
+        87.0165
+      ],
+      "source_bounds_px": [
+        211,
+        158,
+        1073,
+        244
+      ],
+      "intermediate_bounds_px": [
+        211,
+        228,
+        1073,
+        314
+      ],
+      "destination_bounds_px": [
+        211,
+        297,
+        1073,
+        383
+      ],
+      "sample_times": [
+        82.4085,
+        84.5925,
+        86.1525
+      ],
+      "encoded_frame_bounds": [
+        {
+          "frame": 1975,
+          "time_seconds": 82.29167,
+          "bounds_px": [
+            212,
+            159,
+            1072,
+            242
+          ]
+        },
+        {
+          "frame": 1976,
+          "time_seconds": 82.33333,
+          "bounds_px": [
+            212,
+            159,
+            1072,
+            242
+          ]
+        },
+        {
+          "frame": 1977,
+          "time_seconds": 82.375,
+          "bounds_px": [
+            212,
+            159,
+            1072,
+            242
+          ]
+        },
+        {
+          "frame": 1978,
+          "time_seconds": 82.41667,
+          "bounds_px": [
+            212,
+            159,
+            1072,
+            242
+          ]
+        },
+        {
+          "frame": 1979,
+          "time_seconds": 82.45833,
+          "bounds_px": [
+            212,
+            159,
+            1072,
+            242
+          ]
+        },
+        {
+          "frame": 1980,
+          "time_seconds": 82.5,
+          "bounds_px": [
+            212,
+            159,
+            1072,
+            242
+          ]
+        },
+        {
+          "frame": 1981,
+          "time_seconds": 82.54167,
+          "bounds_px": [
+            212,
+            159,
+            1072,
+            242
+          ]
+        },
+        {
+          "frame": 1982,
+          "time_seconds": 82.58333,
+          "bounds_px": [
+            212,
+            159,
+            1072,
+            242
+          ]
+        },
+        {
+          "frame": 1983,
+          "time_seconds": 82.625,
+          "bounds_px": [
+            212,
+            159,
+            1072,
+            242
+          ]
+        },
+        {
+          "frame": 1984,
+          "time_seconds": 82.66667,
+          "bounds_px": [
+            212,
+            159,
+            1072,
+            242
+          ]
+        },
+        {
+          "frame": 1985,
+          "time_seconds": 82.70833,
+          "bounds_px": [
+            212,
+            159,
+            1072,
+            242
+          ]
+        },
+        {
+          "frame": 1986,
+          "time_seconds": 82.75,
+          "bounds_px": [
+            212,
+            159,
+            1072,
+            242
+          ]
+        },
+        {
+          "frame": 1987,
+          "time_seconds": 82.79167,
+          "bounds_px": [
+            212,
+            159,
+            1072,
+            242
+          ]
+        },
+        {
+          "frame": 1988,
+          "time_seconds": 82.83333,
+          "bounds_px": [
+            212,
+            159,
+            1072,
+            242
+          ]
+        },
+        {
+          "frame": 1989,
+          "time_seconds": 82.875,
+          "bounds_px": [
+            212,
+            159,
+            1072,
+            242
+          ]
+        },
+        {
+          "frame": 1990,
+          "time_seconds": 82.91667,
+          "bounds_px": [
+            212,
+            159,
+            1072,
+            242
+          ]
+        },
+        {
+          "frame": 1991,
+          "time_seconds": 82.95833,
+          "bounds_px": [
+            212,
+            159,
+            1072,
+            242
+          ]
+        },
+        {
+          "frame": 1992,
+          "time_seconds": 83.0,
+          "bounds_px": [
+            212,
+            159,
+            1072,
+            242
+          ]
+        },
+        {
+          "frame": 1993,
+          "time_seconds": 83.04167,
+          "bounds_px": [
+            212,
+            159,
+            1072,
+            242
+          ]
+        },
+        {
+          "frame": 1994,
+          "time_seconds": 83.08333,
+          "bounds_px": [
+            212,
+            159,
+            1072,
+            242
+          ]
+        },
+        {
+          "frame": 1995,
+          "time_seconds": 83.125,
+          "bounds_px": [
+            212,
+            159,
+            1072,
+            242
+          ]
+        },
+        {
+          "frame": 1996,
+          "time_seconds": 83.16667,
+          "bounds_px": [
+            212,
+            160,
+            1072,
+            243
+          ]
+        },
+        {
+          "frame": 1997,
+          "time_seconds": 83.20833,
+          "bounds_px": [
+            212,
+            160,
+            1072,
+            243
+          ]
+        },
+        {
+          "frame": 1998,
+          "time_seconds": 83.25,
+          "bounds_px": [
+            212,
+            161,
+            1072,
+            244
+          ]
+        },
+        {
+          "frame": 1999,
+          "time_seconds": 83.29167,
+          "bounds_px": [
+            212,
+            162,
+            1072,
+            245
+          ]
+        },
+        {
+          "frame": 2000,
+          "time_seconds": 83.33333,
+          "bounds_px": [
+            212,
+            163,
+            1072,
+            246
+          ]
+        },
+        {
+          "frame": 2001,
+          "time_seconds": 83.375,
+          "bounds_px": [
+            212,
+            164,
+            1072,
+            247
+          ]
+        },
+        {
+          "frame": 2002,
+          "time_seconds": 83.41667,
+          "bounds_px": [
+            212,
+            165,
+            1072,
+            248
+          ]
+        },
+        {
+          "frame": 2003,
+          "time_seconds": 83.45833,
+          "bounds_px": [
+            212,
+            166,
+            1072,
+            249
+          ]
+        },
+        {
+          "frame": 2004,
+          "time_seconds": 83.5,
+          "bounds_px": [
+            212,
+            167,
+            1072,
+            250
+          ]
+        },
+        {
+          "frame": 2005,
+          "time_seconds": 83.54167,
+          "bounds_px": [
+            212,
+            169,
+            1072,
+            252
+          ]
+        },
+        {
+          "frame": 2006,
+          "time_seconds": 83.58333,
+          "bounds_px": [
+            212,
+            170,
+            1072,
+            253
+          ]
+        },
+        {
+          "frame": 2007,
+          "time_seconds": 83.625,
+          "bounds_px": [
+            212,
+            172,
+            1072,
+            255
+          ]
+        },
+        {
+          "frame": 2008,
+          "time_seconds": 83.66667,
+          "bounds_px": [
+            212,
+            174,
+            1072,
+            257
+          ]
+        },
+        {
+          "frame": 2009,
+          "time_seconds": 83.70833,
+          "bounds_px": [
+            212,
+            176,
+            1072,
+            259
+          ]
+        },
+        {
+          "frame": 2010,
+          "time_seconds": 83.75,
+          "bounds_px": [
+            212,
+            178,
+            1072,
+            261
+          ]
+        },
+        {
+          "frame": 2011,
+          "time_seconds": 83.79167,
+          "bounds_px": [
+            212,
+            180,
+            1072,
+            263
+          ]
+        },
+        {
+          "frame": 2012,
+          "time_seconds": 83.83333,
+          "bounds_px": [
+            212,
+            182,
+            1072,
+            265
+          ]
+        },
+        {
+          "frame": 2013,
+          "time_seconds": 83.875,
+          "bounds_px": [
+            212,
+            184,
+            1072,
+            267
+          ]
+        },
+        {
+          "frame": 2014,
+          "time_seconds": 83.91667,
+          "bounds_px": [
+            212,
+            186,
+            1072,
+            269
+          ]
+        },
+        {
+          "frame": 2015,
+          "time_seconds": 83.95833,
+          "bounds_px": [
+            212,
+            188,
+            1072,
+            271
+          ]
+        },
+        {
+          "frame": 2016,
+          "time_seconds": 84.0,
+          "bounds_px": [
+            212,
+            191,
+            1072,
+            274
+          ]
+        },
+        {
+          "frame": 2017,
+          "time_seconds": 84.04167,
+          "bounds_px": [
+            212,
+            193,
+            1072,
+            276
+          ]
+        },
+        {
+          "frame": 2018,
+          "time_seconds": 84.08333,
+          "bounds_px": [
+            212,
+            196,
+            1072,
+            279
+          ]
+        },
+        {
+          "frame": 2019,
+          "time_seconds": 84.125,
+          "bounds_px": [
+            212,
+            198,
+            1072,
+            281
+          ]
+        },
+        {
+          "frame": 2020,
+          "time_seconds": 84.16667,
+          "bounds_px": [
+            212,
+            201,
+            1072,
+            284
+          ]
+        },
+        {
+          "frame": 2021,
+          "time_seconds": 84.20833,
+          "bounds_px": [
+            212,
+            203,
+            1072,
+            286
+          ]
+        },
+        {
+          "frame": 2022,
+          "time_seconds": 84.25,
+          "bounds_px": [
+            212,
+            206,
+            1072,
+            289
+          ]
+        },
+        {
+          "frame": 2023,
+          "time_seconds": 84.29167,
+          "bounds_px": [
+            212,
+            209,
+            1072,
+            292
+          ]
+        },
+        {
+          "frame": 2024,
+          "time_seconds": 84.33333,
+          "bounds_px": [
+            212,
+            211,
+            1072,
+            294
+          ]
+        },
+        {
+          "frame": 2025,
+          "time_seconds": 84.375,
+          "bounds_px": [
+            212,
+            214,
+            1072,
+            297
+          ]
+        },
+        {
+          "frame": 2026,
+          "time_seconds": 84.41667,
+          "bounds_px": [
+            212,
+            217,
+            1072,
+            300
+          ]
+        },
+        {
+          "frame": 2027,
+          "time_seconds": 84.45833,
+          "bounds_px": [
+            212,
+            220,
+            1072,
+            303
+          ]
+        },
+        {
+          "frame": 2028,
+          "time_seconds": 84.5,
+          "bounds_px": [
+            212,
+            222,
+            1072,
+            305
+          ]
+        },
+        {
+          "frame": 2029,
+          "time_seconds": 84.54167,
+          "bounds_px": [
+            212,
+            225,
+            1072,
+            308
+          ]
+        },
+        {
+          "frame": 2030,
+          "time_seconds": 84.58333,
+          "bounds_px": [
+            212,
+            228,
+            1072,
+            311
+          ]
+        },
+        {
+          "frame": 2031,
+          "time_seconds": 84.625,
+          "bounds_px": [
+            212,
+            231,
+            1072,
+            314
+          ]
+        },
+        {
+          "frame": 2032,
+          "time_seconds": 84.66667,
+          "bounds_px": [
+            212,
+            233,
+            1072,
+            316
+          ]
+        },
+        {
+          "frame": 2033,
+          "time_seconds": 84.70833,
+          "bounds_px": [
+            212,
+            236,
+            1072,
+            319
+          ]
+        },
+        {
+          "frame": 2034,
+          "time_seconds": 84.75,
+          "bounds_px": [
+            212,
+            239,
+            1072,
+            322
+          ]
+        },
+        {
+          "frame": 2035,
+          "time_seconds": 84.79167,
+          "bounds_px": [
+            212,
+            242,
+            1072,
+            325
+          ]
+        },
+        {
+          "frame": 2036,
+          "time_seconds": 84.83333,
+          "bounds_px": [
+            212,
+            244,
+            1072,
+            327
+          ]
+        },
+        {
+          "frame": 2037,
+          "time_seconds": 84.875,
+          "bounds_px": [
+            212,
+            247,
+            1072,
+            330
+          ]
+        },
+        {
+          "frame": 2038,
+          "time_seconds": 84.91667,
+          "bounds_px": [
+            212,
+            250,
+            1072,
+            333
+          ]
+        },
+        {
+          "frame": 2039,
+          "time_seconds": 84.95833,
+          "bounds_px": [
+            212,
+            252,
+            1072,
+            335
+          ]
+        },
+        {
+          "frame": 2040,
+          "time_seconds": 85.0,
+          "bounds_px": [
+            212,
+            255,
+            1072,
+            338
+          ]
+        },
+        {
+          "frame": 2041,
+          "time_seconds": 85.04167,
+          "bounds_px": [
+            212,
+            258,
+            1072,
+            341
+          ]
+        },
+        {
+          "frame": 2042,
+          "time_seconds": 85.08333,
+          "bounds_px": [
+            212,
+            260,
+            1072,
+            343
+          ]
+        },
+        {
+          "frame": 2043,
+          "time_seconds": 85.125,
+          "bounds_px": [
+            212,
+            263,
+            1072,
+            346
+          ]
+        },
+        {
+          "frame": 2044,
+          "time_seconds": 85.16667,
+          "bounds_px": [
+            212,
+            265,
+            1072,
+            348
+          ]
+        },
+        {
+          "frame": 2045,
+          "time_seconds": 85.20833,
+          "bounds_px": [
+            212,
+            268,
+            1072,
+            351
+          ]
+        },
+        {
+          "frame": 2046,
+          "time_seconds": 85.25,
+          "bounds_px": [
+            212,
+            270,
+            1072,
+            353
+          ]
+        },
+        {
+          "frame": 2047,
+          "time_seconds": 85.29167,
+          "bounds_px": [
+            212,
+            272,
+            1072,
+            355
+          ]
+        },
+        {
+          "frame": 2048,
+          "time_seconds": 85.33333,
+          "bounds_px": [
+            212,
+            274,
+            1072,
+            357
+          ]
+        },
+        {
+          "frame": 2049,
+          "time_seconds": 85.375,
+          "bounds_px": [
+            212,
+            276,
+            1072,
+            359
+          ]
+        },
+        {
+          "frame": 2050,
+          "time_seconds": 85.41667,
+          "bounds_px": [
+            212,
+            278,
+            1072,
+            361
+          ]
+        },
+        {
+          "frame": 2051,
+          "time_seconds": 85.45833,
+          "bounds_px": [
+            212,
+            280,
+            1072,
+            363
+          ]
+        },
+        {
+          "frame": 2052,
+          "time_seconds": 85.5,
+          "bounds_px": [
+            212,
+            282,
+            1072,
+            365
+          ]
+        },
+        {
+          "frame": 2053,
+          "time_seconds": 85.54167,
+          "bounds_px": [
+            212,
+            284,
+            1072,
+            367
+          ]
+        },
+        {
+          "frame": 2054,
+          "time_seconds": 85.58333,
+          "bounds_px": [
+            212,
+            286,
+            1072,
+            369
+          ]
+        },
+        {
+          "frame": 2055,
+          "time_seconds": 85.625,
+          "bounds_px": [
+            212,
+            287,
+            1072,
+            370
+          ]
+        },
+        {
+          "frame": 2056,
+          "time_seconds": 85.66667,
+          "bounds_px": [
+            212,
+            289,
+            1072,
+            372
+          ]
+        },
+        {
+          "frame": 2057,
+          "time_seconds": 85.70833,
+          "bounds_px": [
+            212,
+            290,
+            1072,
+            373
+          ]
+        },
+        {
+          "frame": 2058,
+          "time_seconds": 85.75,
+          "bounds_px": [
+            212,
+            292,
+            1072,
+            375
+          ]
+        },
+        {
+          "frame": 2059,
+          "time_seconds": 85.79167,
+          "bounds_px": [
+            212,
+            293,
+            1072,
+            376
+          ]
+        },
+        {
+          "frame": 2060,
+          "time_seconds": 85.83333,
+          "bounds_px": [
+            212,
+            294,
+            1072,
+            377
+          ]
+        },
+        {
+          "frame": 2061,
+          "time_seconds": 85.875,
+          "bounds_px": [
+            212,
+            295,
+            1072,
+            378
+          ]
+        },
+        {
+          "frame": 2062,
+          "time_seconds": 85.91667,
+          "bounds_px": [
+            212,
+            296,
+            1072,
+            379
+          ]
+        },
+        {
+          "frame": 2063,
+          "time_seconds": 85.95833,
+          "bounds_px": [
+            212,
+            296,
+            1072,
+            379
+          ]
+        },
+        {
+          "frame": 2064,
+          "time_seconds": 86.0,
+          "bounds_px": [
+            212,
+            297,
+            1072,
+            380
+          ]
+        },
+        {
+          "frame": 2065,
+          "time_seconds": 86.04167,
+          "bounds_px": [
+            212,
+            297,
+            1072,
+            380
+          ]
+        },
+        {
+          "frame": 2066,
+          "time_seconds": 86.08333,
+          "bounds_px": [
+            212,
+            298,
+            1072,
+            381
+          ]
+        },
+        {
+          "frame": 2067,
+          "time_seconds": 86.125,
+          "bounds_px": [
+            212,
+            298,
+            1072,
+            381
+          ]
+        },
+        {
+          "frame": 2068,
+          "time_seconds": 86.16667,
+          "bounds_px": [
+            212,
+            298,
+            1072,
+            381
+          ]
+        },
+        {
+          "frame": 2069,
+          "time_seconds": 86.20833,
+          "bounds_px": [
+            212,
+            298,
+            1072,
+            381
+          ]
+        },
+        {
+          "frame": 2070,
+          "time_seconds": 86.25,
+          "bounds_px": [
+            212,
+            298,
+            1072,
+            381
+          ]
+        },
+        {
+          "frame": 2071,
+          "time_seconds": 86.29167,
+          "bounds_px": [
+            212,
+            298,
+            1072,
+            381
+          ]
+        },
+        {
+          "frame": 2072,
+          "time_seconds": 86.33333,
+          "bounds_px": [
+            212,
+            298,
+            1072,
+            381
+          ]
+        },
+        {
+          "frame": 2073,
+          "time_seconds": 86.375,
+          "bounds_px": [
+            212,
+            298,
+            1072,
+            381
+          ]
+        },
+        {
+          "frame": 2074,
+          "time_seconds": 86.41667,
+          "bounds_px": [
+            212,
+            298,
+            1072,
+            381
+          ]
+        },
+        {
+          "frame": 2075,
+          "time_seconds": 86.45833,
+          "bounds_px": [
+            212,
+            298,
+            1072,
+            381
+          ]
+        },
+        {
+          "frame": 2076,
+          "time_seconds": 86.5,
+          "bounds_px": [
+            212,
+            298,
+            1072,
+            381
+          ]
+        },
+        {
+          "frame": 2077,
+          "time_seconds": 86.54167,
+          "bounds_px": [
+            212,
+            298,
+            1072,
+            381
+          ]
+        },
+        {
+          "frame": 2078,
+          "time_seconds": 86.58333,
+          "bounds_px": [
+            212,
+            298,
+            1072,
+            381
+          ]
+        },
+        {
+          "frame": 2079,
+          "time_seconds": 86.625,
+          "bounds_px": [
+            212,
+            298,
+            1072,
+            381
+          ]
+        },
+        {
+          "frame": 2080,
+          "time_seconds": 86.66667,
+          "bounds_px": [
+            212,
+            298,
+            1072,
+            381
+          ]
+        },
+        {
+          "frame": 2081,
+          "time_seconds": 86.70833,
+          "bounds_px": [
+            212,
+            298,
+            1072,
+            381
+          ]
+        },
+        {
+          "frame": 2082,
+          "time_seconds": 86.75,
+          "bounds_px": [
+            212,
+            298,
+            1072,
+            381
+          ]
+        },
+        {
+          "frame": 2083,
+          "time_seconds": 86.79167,
+          "bounds_px": [
+            212,
+            298,
+            1072,
+            381
+          ]
+        },
+        {
+          "frame": 2084,
+          "time_seconds": 86.83333,
+          "bounds_px": [
+            212,
+            298,
+            1072,
+            381
+          ]
+        },
+        {
+          "frame": 2085,
+          "time_seconds": 86.875,
+          "bounds_px": [
+            212,
+            298,
+            1072,
+            381
+          ]
+        },
+        {
+          "frame": 2086,
+          "time_seconds": 86.91667,
+          "bounds_px": [
+            212,
+            298,
+            1072,
+            381
+          ]
+        },
+        {
+          "frame": 2087,
+          "time_seconds": 86.95833,
+          "bounds_px": [
+            212,
+            298,
+            1072,
+            381
+          ]
+        },
+        {
+          "frame": 2088,
+          "time_seconds": 87.0,
+          "bounds_px": [
+            212,
+            298,
+            1072,
+            381
+          ]
+        },
+        {
+          "frame": 2089,
+          "time_seconds": 87.04167,
+          "bounds_px": [
+            212,
+            298,
+            1072,
+            381
+          ]
+        },
+        {
+          "frame": 2090,
+          "time_seconds": 87.08333,
+          "bounds_px": [
+            212,
+            298,
+            1072,
+            381
+          ]
+        },
+        {
+          "frame": 2091,
+          "time_seconds": 87.125,
+          "bounds_px": [
+            212,
+            298,
+            1072,
+            381
+          ]
+        },
+        {
+          "frame": 2092,
+          "time_seconds": 87.16667,
+          "bounds_px": [
+            212,
+            298,
+            1072,
+            381
+          ]
+        },
+        {
+          "frame": 2093,
+          "time_seconds": 87.20833,
+          "bounds_px": [
+            212,
+            298,
+            1072,
+            381
+          ]
+        },
+        {
+          "frame": 2094,
+          "time_seconds": 87.25,
+          "bounds_px": [
+            212,
+            298,
+            1072,
+            381
+          ]
+        },
+        {
+          "frame": 2095,
+          "time_seconds": 87.29167,
+          "bounds_px": [
+            212,
+            298,
+            1072,
+            381
+          ]
+        }
+      ],
+      "distinct_positions": 69,
+      "writing_paused": true,
+      "resumed_writing": true
+    }
+  ],
+  "sheet_frame_indices": [
+    519,
+    1148,
+    1726,
+    1974,
+    1992,
+    2031,
+    2069,
+    2089,
+    2477,
+    3217,
+    3869,
+    4416
+  ],
+  "gif_bytes": 197060,
+  "stroke_schedule": {
+    "status": "pass",
+    "stroke_count": 506,
+    "scene_count": 7,
+    "peak_simultaneous_writing": 1,
+    "overlap_seconds_per_scene_summed": 0,
+    "overlap_intervals": [],
+    "scope": "Declared real-path writing intervals only; no rendered-video, drag or perceptual-rhythm approval.",
+    "input": "/opt/stickman-llm-studio/project/episodes/ep05_grpo_reasoning/stroke-ledger.json"
+  },
+  "alignment": {
+    "voice": "zh-CN-YunxiNeural",
+    "rate": "+0%",
+    "duration": 184.128,
+    "audio_sha256": "d890d473662ed2834ab89076b9214bfd1d201810f8a2aef7cf33198d027f5ea9",
+    "raw_boundaries": [
+      {
+        "type": "SentenceBoundary",
+        "offset": 1000000,
+        "duration": 52375000,
+        "text": "解一道数学题，模型写了两页草稿，谁来给中间每一步估分？"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 52875000,
+        "duration": 56250000,
+        "text": "上一集的策略模型负责写，价值模型负责预测后面能得几分。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 109125000,
+        "duration": 53875000,
+        "text": "假设两个模型一样大，光这对搭档，估分员就占了一半参数。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 163000000,
+        "duration": 54000000,
+        "text": "草稿越长，要保存的中间状态越多，训练这位搭档也越贵。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 217000000,
+        "duration": 43250000,
+        "text": "有没有办法让解题的人自己提供一个比较的基准？"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 260250000,
+        "duration": 53875000,
+        "text": "深度求索的数学模型换了个问法，同一道题多做几遍会怎样？"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 314125000,
+        "duration": 58125000,
+        "text": "比如问，从一加到十是多少，让旧策略独立抽取四份答案。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 372250000,
+        "duration": 50250000,
+        "text": "有人逐项相加，有人首尾配对，也有人一不小心漏了一项。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 422500000,
+        "duration": 56250000,
+        "text": "四份回答来自同一道题，这样比较时，题目难度就相同了。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 478750000,
+        "duration": 43750000,
+        "text": "先定一条示范规则，结果等于五十五，得两分。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 522500000,
+        "duration": 53625000,
+        "text": "再看最终答案有没有按要求装进答案框，格式正确加一分。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 576125000,
+        "duration": 49375000,
+        "text": "第一份和第二份都算错，也没有按格式提交，各得零分。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 625500000,
+        "duration": 45375000,
+        "text": "后两份都算对，只是都忘了答案框，所以各得两分。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 670875000,
+        "duration": 48750000,
+        "text": "裁判只核对能验证的结果，不需要人给每一步草稿写评语。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 719625000,
+        "duration": 42500000,
+        "text": "现在把四张分数卡摆在一起，这一组平均是一分。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 762125000,
+        "duration": 61000000,
+        "text": "按总体标准差计算，四个分数离均值都差一分，标准差也是一。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 823125000,
+        "duration": 48000000,
+        "text": "把这组卡片拖到相对标尺上，让均值落在零点。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 871125000,
+        "duration": 55125000,
+        "text": "每个奖励先减组内均值，再除以标准差，就是这份回答的优势。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 926250000,
+        "duration": 55500000,
+        "text": "两张零分卡的优势都是负一，两张两分卡的优势都是正一。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 981750000,
+        "duration": 51000000,
+        "text": "如果四份回答同分，就没有相对高下，这组不给区分信号。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1032750000,
+        "duration": 47875000,
+        "text": "组内比较接过了估分的工作，训练时就能撤掉价值网络。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1080625000,
+        "duration": 53500000,
+        "text": "对一份完整答案的结果打分时，它的各个生成词都用这份优势。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1134125000,
+        "duration": 52750000,
+        "text": "看同一个词在新旧策略下的概率之比，起初这个比值是一。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1186875000,
+        "duration": 42500000,
+        "text": "正优势鼓励提高概率，负优势鼓励降低概率。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1229375000,
+        "duration": 55500000,
+        "text": "裁剪目标把原始项和裁剪项取较小值，限制继续推远的收益。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1284875000,
+        "duration": 56125000,
+        "text": "另有一条参照绳，用相对熵约束策略偏离参考模型的程度。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1341000000,
+        "duration": 54375000,
+        "text": "在深度求索的零号推理实验里，研究者观察到一次有趣的转折。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1395375000,
+        "duration": 51625000,
+        "text": "模型写到一半忽然停下来，等等，我换个办法检查一下。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1447000000,
+        "duration": 54250000,
+        "text": "从一加到十，首尾配成五对，每对十一，确实是五十五。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1501250000,
+        "duration": 56375000,
+        "text": "没有人逐句教它这段验算，有效的检查也可能随奖励被保留下来。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1557625000,
+        "duration": 55125000,
+        "text": "这是训练中观察到的行为，写出等等两个字并不保证答案正确。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1612750000,
+        "duration": 41125000,
+        "text": "回到第一季的白板，注意力让词与词交换信息。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1653875000,
+        "duration": 67375000,
+        "text": "分块计算少搬数据，旋转位置、共享缓存和稀疏专家各省一笔账。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1721250000,
+        "duration": 61125000,
+        "text": "偏好训练教模型选择回答，组内比较又让可验证的结果变成老师。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1782375000,
+        "duration": 58375000,
+        "text": "从读懂上下文到停笔验算，这就是我们一起走过的第一季。"
+      }
+    ],
+    "cues": [
+      {
+        "text": "解一道数学题，模型写了两页草稿，谁来给中间每一步估分？",
+        "start": 0.1,
+        "end": 5.2875
+      },
+      {
+        "text": "上一集的策略模型负责写，价值模型负责预测后面能得几分。",
+        "start": 5.2875,
+        "end": 10.9125
+      },
+      {
+        "text": "假设两个模型一样大，光这对搭档，估分员就占了一半参数。",
+        "start": 10.9125,
+        "end": 16.3
+      },
+      {
+        "text": "草稿越长，要保存的中间状态越多，训练这位搭档也越贵。",
+        "start": 16.3,
+        "end": 21.7
+      },
+      {
+        "text": "有没有办法让解题的人自己提供一个比较的基准？",
+        "start": 21.7,
+        "end": 26.025
+      },
+      {
+        "text": "深度求索的数学模型换了个问法，同一道题多做几遍会怎样？",
+        "start": 26.025,
+        "end": 31.4125
+      },
+      {
+        "text": "比如问，从一加到十是多少，让旧策略独立抽取四份答案。",
+        "start": 31.4125,
+        "end": 37.225
+      },
+      {
+        "text": "有人逐项相加，有人首尾配对，也有人一不小心漏了一项。",
+        "start": 37.225,
+        "end": 42.25
+      },
+      {
+        "text": "四份回答来自同一道题，这样比较时，题目难度就相同了。",
+        "start": 42.25,
+        "end": 47.875
+      },
+      {
+        "text": "先定一条示范规则，结果等于五十五，得两分。",
+        "start": 47.875,
+        "end": 52.25
+      },
+      {
+        "text": "再看最终答案有没有按要求装进答案框，格式正确加一分。",
+        "start": 52.25,
+        "end": 57.6125
+      },
+      {
+        "text": "第一份和第二份都算错，也没有按格式提交，各得零分。",
+        "start": 57.6125,
+        "end": 62.55
+      },
+      {
+        "text": "后两份都算对，只是都忘了答案框，所以各得两分。",
+        "start": 62.55,
+        "end": 67.0875
+      },
+      {
+        "text": "裁判只核对能验证的结果，不需要人给每一步草稿写评语。",
+        "start": 67.0875,
+        "end": 71.9625
+      },
+      {
+        "text": "现在把四张分数卡摆在一起，这一组平均是一分。",
+        "start": 71.9625,
+        "end": 76.2125
+      },
+      {
+        "text": "按总体标准差计算，四个分数离均值都差一分，标准差也是一。",
+        "start": 76.2125,
+        "end": 82.3125
+      },
+      {
+        "text": "把这组卡片拖到相对标尺上，让均值落在零点。",
+        "start": 82.3125,
+        "end": 87.1125
+      },
+      {
+        "text": "每个奖励先减组内均值，再除以标准差，就是这份回答的优势。",
+        "start": 87.1125,
+        "end": 92.625
+      },
+      {
+        "text": "两张零分卡的优势都是负一，两张两分卡的优势都是正一。",
+        "start": 92.625,
+        "end": 98.175
+      },
+      {
+        "text": "如果四份回答同分，就没有相对高下，这组不给区分信号。",
+        "start": 98.175,
+        "end": 103.275
+      },
+      {
+        "text": "组内比较接过了估分的工作，训练时就能撤掉价值网络。",
+        "start": 103.275,
+        "end": 108.0625
+      },
+      {
+        "text": "对一份完整答案的结果打分时，它的各个生成词都用这份优势。",
+        "start": 108.0625,
+        "end": 113.4125
+      },
+      {
+        "text": "看同一个词在新旧策略下的概率之比，起初这个比值是一。",
+        "start": 113.4125,
+        "end": 118.6875
+      },
+      {
+        "text": "正优势鼓励提高概率，负优势鼓励降低概率。",
+        "start": 118.6875,
+        "end": 122.9375
+      },
+      {
+        "text": "裁剪目标把原始项和裁剪项取较小值，限制继续推远的收益。",
+        "start": 122.9375,
+        "end": 128.4875
+      },
+      {
+        "text": "另有一条参照绳，用相对熵约束策略偏离参考模型的程度。",
+        "start": 128.4875,
+        "end": 134.1
+      },
+      {
+        "text": "在深度求索的零号推理实验里，研究者观察到一次有趣的转折。",
+        "start": 134.1,
+        "end": 139.5375
+      },
+      {
+        "text": "模型写到一半忽然停下来，等等，我换个办法检查一下。",
+        "start": 139.5375,
+        "end": 144.7
+      },
+      {
+        "text": "从一加到十，首尾配成五对，每对十一，确实是五十五。",
+        "start": 144.7,
+        "end": 150.125
+      },
+      {
+        "text": "没有人逐句教它这段验算，有效的检查也可能随奖励被保留下来。",
+        "start": 150.125,
+        "end": 155.7625
+      },
+      {
+        "text": "这是训练中观察到的行为，写出等等两个字并不保证答案正确。",
+        "start": 155.7625,
+        "end": 161.275
+      },
+      {
+        "text": "回到第一季的白板，注意力让词与词交换信息。",
+        "start": 161.275,
+        "end": 165.3875
+      },
+      {
+        "text": "分块计算少搬数据，旋转位置、共享缓存和稀疏专家各省一笔账。",
+        "start": 165.3875,
+        "end": 172.125
+      },
+      {
+        "text": "偏好训练教模型选择回答，组内比较又让可验证的结果变成老师。",
+        "start": 172.125,
+        "end": 178.2375
+      },
+      {
+        "text": "从读懂上下文到停笔验算，这就是我们一起走过的第一季。",
+        "start": 178.2375,
+        "end": 184.075
+      }
+    ]
+  },
+  "mix": {
+    "music_id": "bgm-carefree",
+    "music_sha256": "8433b770a630d9b1594fd484442c677907ece899a4d149954cd2e74fd733e311",
+    "narration_lufs": -16.4,
+    "ducked_music_lufs": -42.4,
+    "effects": [
+      {
+        "id": "kenney-interface-back-001",
+        "time": 82.4085,
+        "reason": "选中四张分数卡",
+        "peak_target_dbfs": -19.0
+      },
+      {
+        "id": "kenney-rpg-book-place1",
+        "time": 86.1525,
+        "reason": "组内标尺落位",
+        "peak_target_dbfs": -19.0
+      }
+    ],
+    "master": {
+      "integrated_lufs": -16.4,
+      "true_peak_dbtp": -1.9
+    }
+  },
+  "encoded_mix_evidence": {
+    "sample_rate": 48000,
+    "stereo_frames_compared": 8888000,
+    "correlations": {
+      "master": 0.99972,
+      "music": 0.92242,
+      "sfx_1": 0.98209,
+      "sfx_2": 0.97321
+    },
+    "method": "Full-duration AAC versus PCM master. Subtracted leveled voice to check the ducked music outside effect windows. Subtracted both voice and bed to check each planned effect in its licensed recording duration."
+  },
+  "chapters": [
+    [
+      0,
+      "长推理的账单"
+    ],
+    [
+      625,
+      "同题多解"
+    ],
+    [
+      1149,
+      "规则评分"
+    ],
+    [
+      1727,
+      "组内标尺"
+    ],
+    [
+      2479,
+      "裁剪与参照"
+    ],
+    [
+      3218,
+      "等等，再验一次"
+    ],
+    [
+      3871,
+      "第一季回顾"
+    ]
+  ],
+  "automated_media_checks": "pass",
+  "normal_speed_audiovisual_review": "pending",
+  "perceptual_completeness_gate": {
+    "exit_code": 1,
+    "detail": "Real picture playback and encoded-audio listening must be recorded"
+  }
+}

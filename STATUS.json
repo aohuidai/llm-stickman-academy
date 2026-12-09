@@ -3,14 +3,14 @@
   "style": "B9 · Whiteboard Sketch (Code Engine)",
   "primary_model": "gpt-6.2-astra",
   "fast_model": "gpt-6.2-sol",
-  "current_milestone": "M5_ep04_ppo_vs_dpo",
+  "current_milestone": "M6_ep05_grpo_reasoning",
   "milestones": {
     "M1_engine_and_ep01_pilot": "done",
     "M2_ep01_transformer_full": "done",
     "M3_ep02_flash_attention": "done",
     "M4_ep03_rope_gqa_moe": "in_progress",
     "M5_ep04_ppo_vs_dpo": "in_progress",
-    "M6_ep05_grpo_reasoning": "pending"
+    "M6_ep05_grpo_reasoning": "in_progress"
   },
   "episodes": {
     "ep01_transformer": {
@@ -202,8 +202,24 @@
         "exit_code": 1,
         "detail": "Real picture playback and encoded-audio listening must be recorded"
       }
+    },
+    "ep05_grpo_reasoning": {
+      "duration_seconds": 185.16666666666666,
+      "frames_decoded": 4444,
+      "sha256": "fa6cc2b6b76875dfc7aee6b69d3607fcb57569e933f90fabb578de8357a66729",
+      "automated_media_checks": "pass",
+      "normal_speed_audiovisual_review": "pending",
+      "video": "episodes/ep05_grpo_reasoning/output/ep05-grpo-reasoning.mp4",
+      "qa_report": "episodes/ep05_grpo_reasoning/qa-report.json",
+      "preview_directory": "previews/ep05_grpo_reasoning",
+      "unit_tests_passed": 5,
+      "captions": 35,
+      "peak_simultaneous_writing": 1,
+      "drag_distinct_positions": 69,
+      "director_visual_review": "Inspected the encoded contact sheet and thumbnail. The four score cards are separated, the ruler labels remain visible across landing, and the cover title and example fit.",
+      "delivery_completeness": 1
     }
   },
-  "last_updated": "2026-12-09T06:38:42.933203+00:00",
-  "notes": "M5 EP04 rendered and bundled. Encoded-media checks and five unit tests passed. Contact sheet and thumbnail inspected. Final B9 delivery awaits normal-speed picture playback and encoded-audio listening."
+  "last_updated": "2026-12-09T06:57:39.805688+00:00",
+  "notes": "EP05 rendered and bundled. Encoded-media checks and five unit tests passed. Final B9 acceptance awaits normal-speed audiovisual review."
 }

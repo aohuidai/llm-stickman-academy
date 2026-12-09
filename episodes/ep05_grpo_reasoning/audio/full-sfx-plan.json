@@ -1,0 +1,40 @@
+{
+  "component": "sfx",
+  "style": "B9",
+  "ratio": "16:9",
+  "output_sha256": "fa6cc2b6b76875dfc7aee6b69d3607fcb57569e933f90fabb578de8357a66729",
+  "items": [
+    {
+      "id": "effect-1",
+      "start": 82.4085,
+      "end": 82.472378,
+      "purpose": "选中四张分数卡",
+      "source": {
+        "file": "/opt/stickman-llm-studio/project/episodes/ep05_grpo_reasoning/audio/audio/kenney-interface/back_001.ogg",
+        "sha256": "07db973f79f6ae0f2edc34561e7592e24d0577455919fb602cb8ecc0da991dcf"
+      },
+      "license_evidence": {
+        "file": "/opt/stickman-llm-studio/project/episodes/ep05_grpo_reasoning/audio/licenses/CC0-1.0-legalcode.html.txt",
+        "sha256": "b43732f4c1463b087cf10d4daf8d8766514b2bf8f21bc5ef50905f95be227726"
+      },
+      "rights_status": "cleared_for_declared_use",
+      "declared_use": "Synchronization, public distribution on Bilibili and YouTube with music attribution."
+    },
+    {
+      "id": "effect-2",
+      "start": 86.1525,
+      "end": 86.429208,
+      "purpose": "组内标尺落位",
+      "source": {
+        "file": "/opt/stickman-llm-studio/project/episodes/ep05_grpo_reasoning/audio/audio/kenney-rpg/bookPlace1.ogg",
+        "sha256": "26f3ce60fbde85b678b0ad7f6624d80535fe540d88232ad1e38e47a96662d977"
+      },
+      "license_evidence": {
+        "file": "/opt/stickman-llm-studio/project/episodes/ep05_grpo_reasoning/audio/licenses/CC0-1.0-legalcode.html.txt",
+        "sha256": "b43732f4c1463b087cf10d4daf8d8766514b2bf8f21bc5ef50905f95be227726"
+      },
+      "rights_status": "cleared_for_declared_use",
+      "declared_use": "Synchronization, public distribution on Bilibili and YouTube with music attribution."
+    }
+  ]
+}
