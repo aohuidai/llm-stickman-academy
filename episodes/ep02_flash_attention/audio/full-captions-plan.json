@@ -1,0 +1,260 @@
+{
+  "component": "captions",
+  "style": "B9",
+  "ratio": "16:9",
+  "output_sha256": "4031893a61a6962247b2246a153c80729d73b31fcc81ccdfb262aac7196247d3",
+  "items": [
+    {
+      "id": "caption-1",
+      "start": 0.1,
+      "end": 3.25,
+      "text": "十秒钟，大厨只切了一秒的菜。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-2",
+      "start": 3.25,
+      "end": 7.2125,
+      "text": "剩下九秒，他举着刀，望着空空的灶台。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-3",
+      "start": 7.2125,
+      "end": 11.5,
+      "text": "学徒得跑到一百米外的冷库，取菜，再跑回来。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-4",
+      "start": 11.5,
+      "end": 15.875,
+      "text": "在这个比喻里，大厨就是显卡上的张量计算核心。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-5",
+      "start": 15.875,
+      "end": 20.875,
+      "text": "冷库是容量很大的显存，灶台是又小又快的片上存储。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-6",
+      "start": 20.875,
+      "end": 24.45,
+      "text": "换一把更快的刀，能让学徒少跑一趟吗？",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-7",
+      "start": 24.45,
+      "end": 28.5625,
+      "text": "看看普通注意力怎样给一排词分配权重。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-8",
+      "start": 28.5625,
+      "end": 33.8,
+      "text": "每个查询都要和每个键比一遍，点积再除以维度的平方根。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-9",
+      "start": 33.8,
+      "end": 38.3875,
+      "text": "四个词有十六个分数，一千个词就有一百万个分数。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-10",
+      "start": 38.3875,
+      "end": 42.475,
+      "text": "灶台装不下整张表，先把分数送回冷库。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-11",
+      "start": 42.475,
+      "end": 47.2125,
+      "text": "接着取回每一行，算出归一化的权重，又送回去。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-12",
+      "start": 47.2125,
+      "end": 51.825,
+      "text": "最后再读出权重，乘上对应的值，才得到输出。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-13",
+      "start": 51.825,
+      "end": 56.3375,
+      "text": "序列长十倍，这些中间表的格子就多到一百倍。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-14",
+      "start": 56.3375,
+      "end": 61.5625,
+      "text": "明明只想端出一盘菜，却把每一步的半成品都入了库。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-15",
+      "start": 61.5625,
+      "end": 64.8,
+      "text": "二零二二年，达奥和同事换了个问题。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-16",
+      "start": 64.8,
+      "end": 68.8625,
+      "text": "能不能让每一趟搬来的数据，在灶台上多做几步？",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-17",
+      "start": 68.8625,
+      "end": 73.675,
+      "text": "把查询、键和值切成小块，大小刚好放进片上存储。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-18",
+      "start": 73.675,
+      "end": 78.8125,
+      "text": "看蓝色这一盘，选中它，从冷库拖到右边的灶台。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-19",
+      "start": 78.8125,
+      "end": 84.075,
+      "text": "对齐，松手，这一小块的打分和加权都在这里完成。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-20",
+      "start": 84.075,
+      "end": 89.4125,
+      "text": "可是，后面还有没见过的分数，怎么知道权重该是多少？",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-21",
+      "start": 89.4125,
+      "end": 93.0875,
+      "text": "先看一个查询，第一块里最大的分数是二。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-22",
+      "start": 93.0875,
+      "end": 98.45,
+      "text": "每个分数先减去二，再取指数，加起来就是暂存的分母。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-23",
+      "start": 98.45,
+      "end": 103.9375,
+      "text": "同样的指数乘上各自的值，再相加，就是暂存的分子。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-24",
+      "start": 103.9375,
+      "end": 107.375,
+      "text": "下一块来了一个五，比旧的最大值二还大。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-25",
+      "start": 107.375,
+      "end": 112.15,
+      "text": "现在基准变成了五，旧的每一项都得缩小同样的倍数。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-26",
+      "start": 112.15,
+      "end": 115.6,
+      "text": "这个倍数就是自然常数的负三次方。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-27",
+      "start": 115.6,
+      "end": 120.075,
+      "text": "旧分母和旧分子同时乘它，就都换到了同一把尺上。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-28",
+      "start": 120.075,
+      "end": 125.7625,
+      "text": "加入新块的贡献，记住最大值、分母和加权和，继续下一块。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-29",
+      "start": 125.7625,
+      "end": 130.6,
+      "text": "所有块走完，用分子除以分母，就是这一行的注意力输出。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-30",
+      "start": 130.6,
+      "end": 135.975,
+      "text": "整张分数表从来不用写回显存，每一对词却都算到了。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-31",
+      "start": 135.975,
+      "end": 141.3625,
+      "text": "这就是精确注意力，浮点舍入可能不同，数学结果相同。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-32",
+      "start": 141.3625,
+      "end": 146.4875,
+      "text": "固定每个头的维度，显存占用从平方级降到了线性级。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-33",
+      "start": 146.4875,
+      "end": 151.4625,
+      "text": "计算量还是平方级，省下来的时间来自更少的显存读写。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-34",
+      "start": 151.4625,
+      "end": 157.1,
+      "text": "在一些测试配置里，实际耗时能缩短到原来的二分之一到四分之一。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-35",
+      "start": 157.1,
+      "end": 162.075,
+      "text": "具体快多少取决于硬件、序列长度，还有拿谁作比较。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-36",
+      "start": 162.075,
+      "end": 168.075,
+      "text": "回到厨房，刀没换，少跑几趟冷库，就能接下更长的订单。",
+      "purpose": "Spoken Mandarin semantic line"
+    }
+  ]
+}

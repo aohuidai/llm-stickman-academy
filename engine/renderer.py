@@ -22,6 +22,9 @@ def frame(board, cues, t):
             continue
         pts = s.visible(t)
         dx,dy = edits[s.gid].offset(t) if s.gid in edits else (0,0)
+        if hasattr(board, "motion_offset"):
+            mx,my = board.motion_offset(scene,s.gid,t)
+            dx,dy = dx+mx,dy+my
         xy = [(round((x+dx)*SCALE),round((y+dy)*SCALE)) for x,y in pts]
         width = round(s.width*SCALE)
         d.line(xy, fill=s.color, width=width,joint="curve")

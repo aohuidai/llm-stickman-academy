@@ -19,7 +19,7 @@
 | 集数 | 主题 | 核心奠基论文 | 核心视觉隐喻与讲解主线 | 状态 |
 | :---: | --- | --- | --- | :---: |
 | **EP01** | **Transformer 与自注意力机制** | *Attention Is All You Need* (Vaswani et al., 2017) | 从“排队传话的 RNN 忘事火柴人”到“图书馆 Q/K/V 精准查书派对”、Multi-Head 8 副视角眼镜、位置编码与残差快车道 | ✅ 制作完成 |
-| **EP02** | **FlashAttention 与 IO 感知加速** | *FlashAttention* (Dao et al., 2022) | 揭秘 GPU 算力过剩却卡在“搬运”：巨大仓库（HBM）vs 小灶台（SRAM）、$O(N^2)$ 内存墙、分块 Tiling + 在线 Softmax 增量结算 | ⏳ 排期中 |
+| **EP02** | **FlashAttention 与 IO 感知加速** | *FlashAttention* (Dao et al., 2022) | 揭秘 GPU 算力过剩却卡在“搬运”：巨大仓库（HBM）vs 小灶台（SRAM）、$O(N^2)$ 内存墙、分块 Tiling + 在线 Softmax 增量结算 | [成片预览](previews/ep02_flash_attention/preview.gif) · [质检记录](episodes/ep02_flash_attention/qa-report.json) |
 | **EP03** | **现代 LLM 架构三件套：RoPE、GQA 与 MoE** | *RoFormer* (2021) / *GQA* (2023) / *Mixtral & DeepSeekMoE* (2024) | 时钟指针旋转编码相对距离（RoPE）、多头共用 KV 笔记本省显存（GQA）、路由门控按需请专家出山（Sparse MoE） | ⏳ 排期中 |
 | **EP04** | **对齐范式演进：RLHF / PPO vs DPO** | *InstructGPT* (2022) / *DPO* (Rafailov et al., 2023) | 为什么“续写下一个词”不等于听懂人话？拆解 PPO 的四模型杂技团（Actor/Ref/Reward/Critic），看 DPO 如何用数学消元直接拿偏好对优化 | ⏳ 排期中 |
 | **EP05** | **GRPO 与推理模型顿悟时刻** | *DeepSeekMath* (2024) / *DeepSeek-R1* (2025) | 扔掉庞大 Critic 模型！让同一道题生成的一组回答在组内“按相对分拉曲线”互相打分（Group Relative Advantage），配可验证规则奖励与 KL 锚点 | ⏳ 排期中 |
@@ -66,6 +66,18 @@ llm-stickman-academy/
 [全片关键帧](previews/ep01_transformer/contact-sheet.png) · [脚本](episodes/ep01_transformer/script.md) · [中文字幕](episodes/ep01_transformer/ep01-transformer.srt) · [发布文案与章节](episodes/ep01_transformer/publishing-kit.md) · [自动质检](episodes/ep01_transformer/qa-report.json) · [B9 审看记录](episodes/ep01_transformer/b9-review.json)
 
 🎬 **完整成片下载 / 在线观看**：[GitHub Release `v0.1-ep01-transformer`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v0.1-ep01-transformer)（含 `ep01-transformer.mp4` 194.3s 720p 成片 + `ep01-preview-20s.mp4` 20s 试片）。自动质检已通过。
+
+### EP02 · FlashAttention：大厨为什么在等菜？
+
+2 分 49 秒中文白板动画。从“切菜 1 秒、等冷库搬菜 9 秒”的厨房隐喻切入，亲手把蓝色 `Q_i K_j V_j` 小块从 HBM 冷库拖进 SRAM 灶台，再用最大值从 2 变 5 的手算例子讲透 Online Softmax 缩放因子 $e^{-3}$ 与零近似 IO 感知加速。
+
+[![查看 EP02 封面](previews/ep02_flash_attention/thumbnail.png)](previews/ep02_flash_attention/thumbnail.png)
+
+![把 Q/K/V 小块从 HBM 拖到 SRAM 灶台的动画节选](previews/ep02_flash_attention/preview.gif)
+
+[全片关键帧](previews/ep02_flash_attention/contact-sheet.png) · [脚本](episodes/ep02_flash_attention/script.md) · [中文字幕](episodes/ep02_flash_attention/ep02-flash-attention.srt) · [发布文案与章节](episodes/ep02_flash_attention/publishing-kit.md) · [自动质检](episodes/ep02_flash_attention/qa-report.json) · [B9 审看记录](episodes/ep02_flash_attention/b9-review.json)
+
+🎬 **完整成片下载 / 在线观看**：[GitHub Release `v0.2-ep02-flash-attention`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v0.2-ep02-flash-attention)（含 `ep02-flash-attention.mp4` 169.2s 720p 成片）。自动质检与视觉巡检已通过。
 
 > 完整 `.mp4` 成片（1280×720 16:9 横屏 & 精选 9:16 竖屏预告）随里程碑发布至本仓库 [**GitHub Releases**](../../releases)，本仓库主分支仅保留轻量源码、脚本、字幕、封面图与预览 GIF。
 

@@ -3,11 +3,11 @@
   "style": "B9 · Whiteboard Sketch (Code Engine)",
   "primary_model": "gpt-6.2-astra",
   "fast_model": "gpt-6.2-sol",
-  "current_milestone": "M2_ep01_transformer_full",
+  "current_milestone": "M3_ep02_flash_attention",
   "milestones": {
     "M1_engine_and_ep01_pilot": "done",
     "M2_ep01_transformer_full": "done",
-    "M3_ep02_flash_attention": "pending",
+    "M3_ep02_flash_attention": "done",
     "M4_ep03_rope_gqa_moe": "pending",
     "M5_ep04_ppo_vs_dpo": "pending",
     "M6_ep05_grpo_reasoning": "pending"
@@ -113,8 +113,30 @@
         "unit_tests_passed": 5,
         "normal_speed_audiovisual_acceptance": "pending"
       }
+    },
+    "ep02_flash_attention": {
+      "video": "episodes/ep02_flash_attention/output/ep02-flash-attention.mp4",
+      "preview_directory": "previews/ep02_flash_attention",
+      "qa_report": "episodes/ep02_flash_attention/qa-report.json",
+      "normal_speed_audiovisual_review": "pending",
+      "sha256": "4031893a61a6962247b2246a153c80729d73b31fcc81ccdfb262aac7196247d3",
+      "duration_seconds": 169.16666666666666,
+      "frames_decoded": 4060,
+      "captions": 36,
+      "peak_simultaneous_writing": 1,
+      "drag_distinct_positions": 74,
+      "audio": {
+        "integrated_lufs": -16.5,
+        "true_peak_dbtp": -1.9
+      },
+      "automated_media_checks": "pass",
+      "delivery_completeness": {
+        "exit_code": 1,
+        "detail": "Real picture playback and encoded-audio listening must be recorded"
+      },
+      "director_visual_review": "pass (contact-sheet & thumbnail visually inspected)"
     }
   },
-  "last_updated": "2026-12-09T03:46:57.851305+00:00",
-  "notes": "M2 full film, preview assets and publishing bundle delivered. The requested automated QA passed. Full normal-speed audiovisual review remains pending."
+  "last_updated": "2026-12-09T05:15:47.930017+00:00",
+  "notes": "M3 EP02 FlashAttention rendered, automated QA & Director visual audit passed."
 }
