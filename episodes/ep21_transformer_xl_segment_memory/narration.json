@@ -1,0 +1,322 @@
+[
+  {
+    "scene_id": "scene_01_broken_context",
+    "beat_id": "1.01",
+    "narration_zh": "报道先写凯肖在下一场比赛中恢复了状态。",
+    "subtitle_zh": "报道先写凯肖在下一场比赛中恢复了状态。",
+    "visual_action": "左段两枚词格沿基线出现，凯肖的格框加粗。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_01_broken_context",
+    "beat_id": "1.02",
+    "narration_zh": "接着一句开头的他，指的还是刚才那名投手。",
+    "subtitle_zh": "接着一句开头的他，指的还是刚才那名投手。",
+    "visual_action": "右段“他”“认为”接入，从他向凯肖画蓝色回指弧。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_01_broken_context",
+    "beat_id": "1.03",
+    "narration_zh": "如果把两句分开送入模型，这条线还能接上吗？",
+    "subtitle_zh": "如果把两句分开送入模型，这条线还能接上吗？",
+    "visual_action": "段缝竖起红色细线，弧线在缝上断开。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_01_broken_context",
+    "beat_id": "1.04",
+    "narration_zh": "把词格排成矩阵，每行是一个发出查询的位置。",
+    "subtitle_zh": "把词格排成矩阵，每行是一个发出查询的位置。",
+    "visual_action": "四词格 Transform 为列标，复制为行标，点出四乘四网格。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_01_broken_context",
+    "beat_id": "1.05",
+    "narration_zh": "同段里已经出现的词，都可以成为注意的对象。",
+    "subtitle_zh": "同段里已经出现的词，都可以成为注意的对象。",
+    "visual_action": "各段对角二乘二方块内，只填下三角与对角线。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_01_broken_context",
+    "beat_id": "1.06",
+    "narration_zh": "可是在他这一行，凯肖所在的列整块空着。",
+    "subtitle_zh": "可是在他这一行，凯肖所在的列整块空着。",
+    "visual_action": "蓝框扫到第三行，金框下移圈住第一列，交点画叉。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_01_broken_context",
+    "beat_id": "1.07",
+    "narration_zh": "即使前段刚刚算完，这个位置也读不到人名。",
+    "subtitle_zh": "即使前段刚刚算完，这个位置也读不到人名。",
+    "visual_action": "保留第三行轮廓，将左下二乘二区域描为虚框。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_01_broken_context",
+    "beat_id": "1.08",
+    "narration_zh": "要接通这条线，先看段末究竟能留下什么。",
+    "subtitle_zh": "要接通这条线，先看段末究竟能留下什么。",
+    "visual_action": "左上方块 Transform 成两行状态条，把人名行保持在第一行。",
+    "pause_after_sec": 0.5
+  },
+  {
+    "scene_id": "scene_02_segment_cache",
+    "beat_id": "2.01",
+    "narration_zh": "前段算完以后，每一层都留下一组隐藏状态。",
+    "subtitle_zh": "前段算完以后，每一层都留下一组隐藏状态。",
+    "visual_action": "两行条复制到错开的层面，用层指标固定行序。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_02_segment_cache",
+    "beat_id": "2.02",
+    "narration_zh": "算后段这一层时，取出前段低一层的状态。",
+    "subtitle_zh": "算后段这一层时，取出前段低一层的状态。",
+    "visual_action": "层面收拢到低一层，两条状态边沿琥珀色框高亮。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_02_segment_cache",
+    "beat_id": "2.03",
+    "narration_zh": "后段也取低一层，把自己的两行接在后面。",
+    "subtitle_zh": "后段也取低一层，把自己的两行接在后面。",
+    "visual_action": "后段两条蓝边状态沿长度方向落在缓存下方。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_02_segment_cache",
+    "beat_id": "2.04",
+    "narration_zh": "拼完一共四行，每一行的特征宽度都没变。",
+    "subtitle_zh": "拼完一共四行，每一行的特征宽度都没变。",
+    "visual_action": "固定特征宽 d，两块 2×d 沿行叠成 4×d；整幕仅推导带显示当前形状。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_02_segment_cache",
+    "beat_id": "2.05",
+    "narration_zh": "这四行分别投影成键，每个位置各占一行。",
+    "subtitle_zh": "这四行分别投影成键，每个位置各占一行。",
+    "visual_action": "拼接块复制到键区，经投影箭头收缩为四格金列。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_02_segment_cache",
+    "beat_id": "2.06",
+    "narration_zh": "同样的四行还投影成值，留给后面加权读取。",
+    "subtitle_zh": "同样的四行还投影成值，留给后面加权读取。",
+    "visual_action": "同一拼接块复制到值区，四格绿列与键列逐行对齐。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_02_segment_cache",
+    "beat_id": "2.07",
+    "narration_zh": "只有后段这两行，需要发出这一轮的查询。",
+    "subtitle_zh": "只有后段这两行，需要发出这一轮的查询。",
+    "visual_action": "后两行单独拉出蓝支路，末端落为两格查询列。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_02_segment_cache",
+    "beat_id": "2.08",
+    "narration_zh": "现在他能看见凯肖，还得分清两个词各自的位置。",
+    "subtitle_zh": "现在他能看见凯肖，还得分清两个词各自的位置。",
+    "visual_action": "蓝色首格连到首键和第三键，两个端点上浮到刻度带。",
+    "pause_after_sec": 0.5
+  },
+  {
+    "scene_id": "scene_03_relative_distance",
+    "beat_id": "3.01",
+    "narration_zh": "先给两段分别编号，每段都从零开始计数。",
+    "subtitle_zh": "先给两段分别编号，每段都从零开始计数。",
+    "visual_action": "四词格重排到共用基线上，左右各立零与一两根刻线。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_03_relative_distance",
+    "beat_id": "3.02",
+    "narration_zh": "凯肖排在前段开头，他也排在后段开头。",
+    "subtitle_zh": "凯肖排在前段开头，他也排在后段开头。",
+    "visual_action": "两个零号位置同时描框，以蓝点钉住他的查询。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_03_relative_distance",
+    "beat_id": "3.03",
+    "narration_zh": "只看这两个零，位置项没法区分两处开头。",
+    "subtitle_zh": "只看这两个零，位置项没法区分两处开头。",
+    "visual_action": "两根零刻线 Transform 到同一高度，两个相同位置向量并排。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_03_relative_distance",
+    "beat_id": "3.04",
+    "narration_zh": "把尺子的原点放在他这里，再沿词序往回数。",
+    "subtitle_zh": "把尺子的原点放在他这里，再沿词序往回数。",
+    "visual_action": "局部刻度退出，四格共用一根轴，将查询的垂线定为原点。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_03_relative_distance",
+    "beat_id": "3.05",
+    "narration_zh": "从他回到凯肖，需要向左跨过两个词元。",
+    "subtitle_zh": "从他回到凯肖，需要向左跨过两个词元。",
+    "visual_action": "原点向左画两段等长弧，终点扣住首格。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_03_relative_distance",
+    "beat_id": "3.06",
+    "narration_zh": "而他读自己时，查询和键之间的距离就是零。",
+    "subtitle_zh": "而他读自己时，查询和键之间的距离就是零。",
+    "visual_action": "查询下方落空心点，零长度弧收为点，与长弧并置。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_03_relative_distance",
+    "beat_id": "3.07",
+    "narration_zh": "每个距离都有正弦和余弦分量，可以投影。",
+    "subtitle_zh": "每个距离都有正弦和余弦分量，可以投影。",
+    "visual_action": "前一拍的两段弧缩成角标。单位圆按弧度标 2、0，向余弦轴落垂线，读数依次为 -0.42、1.00。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_03_relative_distance",
+    "beat_id": "3.08",
+    "narration_zh": "即使词序整体平移，两端的距离也保持不变。",
+    "subtitle_zh": "即使词序整体平移，两端的距离也保持不变。",
+    "visual_action": "整排词格与原点平移 0.45 个画面单位；推导带把 (2,0) 换成 (3,1)，差仍为 2。",
+    "pause_after_sec": 0.5
+  },
+  {
+    "scene_id": "scene_04_masked_scores",
+    "beat_id": "4.01",
+    "narration_zh": "把后段两个查询展开，每行都对着四个键。",
+    "subtitle_zh": "把后段两个查询展开，每行都对着四个键。",
+    "visual_action": "四词作列标，他与认为作行标；画两乘四矩阵。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_04_masked_scores",
+    "beat_id": "4.02",
+    "narration_zh": "先算内容分，把查询与内容偏置分别乘上键。",
+    "subtitle_zh": "先算内容分，把查询与内容偏置分别乘上键。",
+    "visual_action": "推导带给 q=0.75、u=0.25，列顶依次给 k=3,0,0,0；首格点亮 (q+u)k=3，其余格只显示和。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_04_masked_scores",
+    "beat_id": "4.03",
+    "narration_zh": "再算位置分，让查询和位置偏置都读取距离。",
+    "subtitle_zh": "再算位置分，让查询和位置偏置都读取距离。",
+    "visual_action": "原位换成距离矩阵，再变成位置分。推导带换成 (q+v)cos(i-j)，v=0.25；保留首格紫色负向条。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_04_masked_scores",
+    "beat_id": "4.04",
+    "narration_zh": "对他而言，人名隔了两格，位置项略微扣分。",
+    "subtitle_zh": "对他而言，人名隔了两格，位置项略微扣分。",
+    "visual_action": "第三个全局位置的查询行亮起，首格金色内容条叠加负向紫条。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_04_masked_scores",
+    "beat_id": "4.05",
+    "narration_zh": "加上内容分，这一格仍然得到二点五八分。",
+    "subtitle_zh": "加上内容分，这一格仍然得到二点五八分。",
+    "visual_action": "首格两条 Transform 为总分，其余格沿同列同步相加。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_04_masked_scores",
+    "beat_id": "4.06",
+    "narration_zh": "他右边的词尚未出现，归一化前要先遮住。",
+    "subtitle_zh": "他右边的词尚未出现，归一化前要先遮住。",
+    "visual_action": "第一行末格覆盖斜纹并换成负无穷，第二行四格保留。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_04_masked_scores",
+    "beat_id": "4.07",
+    "narration_zh": "每个分数取指数，再除以同行所有指数的和。",
+    "subtitle_zh": "每个分数取指数，再除以同行所有指数的和。",
+    "visual_action": "逐行将总分换为概率条，共用零到一的刻度。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_04_masked_scores",
+    "beat_id": "4.08",
+    "narration_zh": "凯肖分到约四分之三，他由此读入前段的值。",
+    "subtitle_zh": "凯肖分到约四分之三，他由此读入前段的值。",
+    "visual_action": "推导带显示 V=(1,0,0,0)；仅从首行三个可见值连到读出点，线宽按概率，首线标 0.75，读出点标 0.75。",
+    "pause_after_sec": 0.5
+  },
+  {
+    "scene_id": "scene_05_gradient_boundary",
+    "beat_id": "5.01",
+    "narration_zh": "现在把窗口往前推一段，看看哪条线还能走。",
+    "subtitle_zh": "现在把窗口往前推一段，看看哪条线还能走。",
+    "visual_action": "两段框向左滑动；旧段淡出，后段移入缓存，新段“滑球”“奏效”就位。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_05_gradient_boundary",
+    "beat_id": "5.02",
+    "narration_zh": "他的隐藏状态里，已经混入前段投手的信息。",
+    "subtitle_zh": "他的隐藏状态里，已经混入前段投手的信息。",
+    "visual_action": "缓存首格保留上一幕的绿色读出点，内嵌一枚凯肖色环。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_05_gradient_boundary",
+    "beat_id": "5.03",
+    "narration_zh": "下一段的查询，又能从低一层读到这份状态。",
+    "subtitle_zh": "下一段的查询，又能从低一层读到这份状态。",
+    "visual_action": "从中段状态沿层间对角线连向新段高一层的节点。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_05_gradient_boundary",
+    "beat_id": "5.04",
+    "narration_zh": "顺着这两条边，前段信息就能再往后走一段。",
+    "subtitle_zh": "顺着这两条边，前段信息就能再往后走一段。",
+    "visual_action": "历史边以淡线回放，绿色脉冲依次通过两条对角线。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_05_gradient_boundary",
+    "beat_id": "5.05",
+    "narration_zh": "训练时从新段的损失出发，沿计算图往回走。",
+    "subtitle_zh": "训练时从新段的损失出发，沿计算图往回走。",
+    "visual_action": "新段顶端点出损失，红色虚线逆着当前段计算边逐级描回。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_05_gradient_boundary",
+    "beat_id": "5.06",
+    "narration_zh": "梯度能更新本段投影，却在缓存入口停住。",
+    "subtitle_zh": "梯度能更新本段投影，却在缓存入口停住。",
+    "visual_action": "投影参数旁点亮红圈；逆向虚线在缓存边沿碰到双竖线。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_05_gradient_boundary",
+    "beat_id": "5.07",
+    "narration_zh": "缓存把数值传给下一段，也截断了跨段梯度。",
+    "subtitle_zh": "缓存把数值传给下一段，也截断了跨段梯度。",
+    "visual_action": "两条路径同时保留，绿箭穿过边界，红线止于停止梯度符号。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_05_gradient_boundary",
+    "beat_id": "5.08",
+    "narration_zh": "沿着凯肖这条线，下一集再问：远处的信息还剩多少？",
+    "subtitle_zh": "沿着凯肖这条线，下一集再问：远处的信息还剩多少？",
+    "visual_action": "淡出损失与公式，三段路径对齐 Figure 2(b) 的段轴和层轴；逐级展开浅色可达区，突出凯肖到新段的两条边，末端脉冲停在问号处。",
+    "pause_after_sec": 0.5
+  }
+]

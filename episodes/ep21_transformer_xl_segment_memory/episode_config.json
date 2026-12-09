@@ -1,0 +1,47 @@
+{
+  "ep_code": "EP 21",
+  "slug": "ep21-transformer-xl-segment-memory",
+  "title_zh": "Transformer-XL 如何跨段记住前文",
+  "subtitle_zh": "追踪一个代词的注意力连线，看缓存与相对位置怎样配合",
+  "paper_tag": "EP 21  ·  TRANSFORMER-XL (DAI ET AL., 2019)",
+  "series_tag": "LLM Visual Academy · 暖白学术数形结合系列",
+  "arxiv_id": "1901.02860",
+  "scenes": [
+    {
+      "scene_id": "scene_01_broken_context",
+      "file": "scene_01_broken_context.py",
+      "class_name": "Scene01BrokenContext"
+    },
+    {
+      "scene_id": "scene_02_segment_cache",
+      "file": "scene_02_segment_cache.py",
+      "class_name": "Scene02SegmentCache"
+    },
+    {
+      "scene_id": "scene_03_relative_distance",
+      "file": "scene_03_relative_distance.py",
+      "class_name": "Scene03RelativeDistance"
+    },
+    {
+      "scene_id": "scene_04_masked_scores",
+      "file": "scene_04_masked_scores.py",
+      "class_name": "Scene04MaskedScores"
+    },
+    {
+      "scene_id": "scene_05_gradient_boundary",
+      "file": "scene_05_gradient_boundary.py",
+      "class_name": "Scene05GradientBoundary"
+    }
+  ],
+  "thumbnail_time_sec": 12,
+  "gif_clips": [
+    {
+      "start": 8,
+      "duration": 3.5
+    },
+    {
+      "start": 98,
+      "duration": 4.2
+    }
+  ]
+}

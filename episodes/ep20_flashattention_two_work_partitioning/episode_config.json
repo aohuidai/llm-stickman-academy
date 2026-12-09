@@ -1,0 +1,47 @@
+{
+  "ep_code": "EP 20",
+  "slug": "ep20-flashattention-two-work-partitioning",
+  "title_zh": "FlashAttention-2 怎样分摊一张注意力矩阵",
+  "subtitle_zh": "跟随一个查询行块，看线程块和线程束如何协作",
+  "paper_tag": "EP 20  ·  FlashAttention-2 (Tri Dao, 2023)",
+  "series_tag": "LLM Visual Academy · 暖白学术数形结合系列",
+  "arxiv_id": "2307.08691",
+  "scenes": [
+    {
+      "scene_id": "scene_01_dense_reference",
+      "file": "scene_01_dense_reference.py",
+      "class_name": "Scene01DenseReference"
+    },
+    {
+      "scene_id": "scene_02_online_softmax",
+      "file": "scene_02_online_softmax.py",
+      "class_name": "Scene02OnlineSoftmax"
+    },
+    {
+      "scene_id": "scene_03_query_blocks",
+      "file": "scene_03_query_blocks.py",
+      "class_name": "Scene03QueryBlocks"
+    },
+    {
+      "scene_id": "scene_04_warp_partition",
+      "file": "scene_04_warp_partition.py",
+      "class_name": "Scene04WarpPartition"
+    },
+    {
+      "scene_id": "scene_05_output_check",
+      "file": "scene_05_output_check.py",
+      "class_name": "Scene05OutputCheck"
+    }
+  ],
+  "thumbnail_time_sec": 132.1,
+  "gif_clips": [
+    {
+      "start": 8.0,
+      "duration": 3.5
+    },
+    {
+      "start": 98.0,
+      "duration": 4.2
+    }
+  ]
+}

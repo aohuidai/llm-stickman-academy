@@ -1,0 +1,322 @@
+[
+  {
+    "scene_id": "scene_01_text_to_text",
+    "beat_id": "1.01",
+    "narration_zh": "先看三行输入，开头几个词指定了任务。",
+    "subtitle_zh": "先看三行输入，开头几个词指定了任务。",
+    "visual_action": "依次放入 translate English to German:、summarize:、sst2 sentence: 三张前缀卡。长前缀在卡内分两行，每条引线穿过同一块 T5 矩形。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_01_text_to_text",
+    "beat_id": "1.02",
+    "narration_zh": "第一行要求翻成德语，右端就写出德语。",
+    "subtitle_zh": "第一行要求翻成德语，右端就写出德语。",
+    "visual_action": "上行展开 That is good.；沿墨线在出口依次落下 Das ist gut. 三张词卡。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_01_text_to_text",
+    "beat_id": "1.03",
+    "narration_zh": "第二行换成摘要，整段报道只留一句话。",
+    "subtitle_zh": "第二行换成摘要，整段报道只留一句话。",
+    "visual_action": "在正文窗横移 state authorities dispatched emergency crews tuesday …；出口窗接力横移 six people hospitalized after a storm in attala county.，停在 six people hospitalized …。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_01_text_to_text",
+    "beat_id": "1.04",
+    "narration_zh": "第三行是一句影评，作者谈的是导演芬奇。",
+    "subtitle_zh": "第三行是一句影评，作者谈的是导演芬奇。",
+    "visual_action": "第三行正文窗滑过 it confirms fincher … psychological insight .；第一、二行降至三成墨色。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_01_text_to_text",
+    "beat_id": "1.05",
+    "narration_zh": "影评赞赏他把技术用在了刻画人物心理上。",
+    "subtitle_zh": "影评赞赏他把技术用在了刻画人物心理上。",
+    "visual_action": "将第三行正文窗临时扩至整行，定格 technical know-how … psychological insight 并划线，随后收回。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_01_text_to_text",
+    "beat_id": "1.06",
+    "narration_zh": "数据集把这条正面评价记作数字一。",
+    "subtitle_zh": "数据集把这条正面评价记作数字一。",
+    "visual_action": "出口下方用 MathTex 写 1，向上接一根细箭头，端点与德语、摘要的输出列对齐。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_01_text_to_text",
+    "beat_id": "1.07",
+    "narration_zh": "交给模型的答案，则是表示正面的那个词。",
+    "subtitle_zh": "交给模型的答案，则是表示正面的那个词。",
+    "visual_action": "Transform 数字轮廓为 positive 词卡；卡片左侧保留与上两行相同的生成箭头。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_01_text_to_text",
+    "beat_id": "1.08",
+    "narration_zh": "先收起这个标签，看看模型怎样从原文学习。",
+    "subtitle_zh": "先收起这个标签，看看模型怎样从原文学习。",
+    "visual_action": "收起前两行、前缀和目标列；第三行展开为全宽词带，移至 y=1.45，保留句点。",
+    "pause_after_sec": 0.65
+  },
+  {
+    "scene_id": "scene_02_span_input",
+    "beat_id": "2.01",
+    "narration_zh": "先把这句影评按空格拆开，演示怎样构造答案。",
+    "subtitle_zh": "先把这句影评按空格拆开，演示怎样构造答案。",
+    "visual_action": "接住上轨影评，逐个描出二十一格边界，句点独占一格；角标「空格分词示例」。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_02_span_input",
+    "beat_id": "2.02",
+    "narration_zh": "论文选定的配置遮掉约百分之十五的词元。",
+    "subtitle_zh": "论文选定的配置遮掉约百分之十五的词元。",
+    "visual_action": "词带上方单独画论文比例尺，涂满前十五个百分位；右端 MathTex 标 15\\%。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_02_span_input",
+    "beat_id": "2.03",
+    "narration_zh": "被遮住的词元连成片段，平均每段三个。",
+    "subtitle_zh": "被遮住的词元连成片段，平均每段三个。",
+    "visual_action": "比例尺收为一条总长代表 500 的带，着色部分标 75；放大着色段，动画拆成 25 段不等长短条，标 75/25=3。收起算例。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_02_span_input",
+    "beat_id": "2.04",
+    "narration_zh": "影评示例只挑两段，第一段取相邻的两个词。",
+    "subtitle_zh": "影评示例只挑两段，第一段取相邻的两个词。",
+    "visual_action": "镜头滑向 who 后面；蓝色括线框住 artfully bends，复制两格到下轨，原位留下双格轮廓。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_02_span_input",
+    "beat_id": "2.05",
+    "narration_zh": "句末也取出两个词，中间的文字仍然可见。",
+    "subtitle_zh": "句末也取出两个词，中间的文字仍然可见。",
+    "visual_action": "琥珀括线框 psychological insight，拉至下轨右端；technical 到 of 的连续词带与句点保持实线。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_02_span_input",
+    "beat_id": "2.06",
+    "narration_zh": "第一处空缺用一个专属的哨兵标记替换。",
+    "subtitle_zh": "第一处空缺用一个专属的哨兵标记替换。",
+    "visual_action": "Transform 第一对空框为一枚蓝边 <X>，后续词卡平移补齐一格。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_02_span_input",
+    "beat_id": "2.07",
+    "narration_zh": "第二处换一个哨兵，就能区分两个缺口。",
+    "subtitle_zh": "第二处换一个哨兵，就能区分两个缺口。",
+    "visual_action": "Transform 第二对空框为金边 <Y>，句点左移；下方两段各保留一根对应色竖线。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_02_span_input",
+    "beat_id": "2.08",
+    "narration_zh": "编码器读到的是剩下的文字和这两个标记。",
+    "subtitle_zh": "编码器读到的是剩下的文字和这两个标记。",
+    "visual_action": "上轨套入 encoder 细框，末端附 </s>；压扁成二十格窄带。下轨四格保持原序供下一幕取用。",
+    "pause_after_sec": 0.65
+  },
+  {
+    "scene_id": "scene_03_sentinel_target",
+    "beat_id": "3.01",
+    "narration_zh": "要写出训练目标，先按原文顺序排好两段。",
+    "subtitle_zh": "要写出训练目标，先按原文顺序排好两段。",
+    "visual_action": "上轨冻结；下轨两组词依其横坐标平移到中轨，从左至右保留蓝、金两组。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_03_sentinel_target",
+    "beat_id": "3.02",
+    "narration_zh": "从输入复制第一个哨兵，放在第一段之前。",
+    "subtitle_zh": "从输入复制第一个哨兵，放在第一段之前。",
+    "visual_action": "TransformFromCopy 蓝边 <X> 沿虚线落在 artfully 左侧，原处保留蓝框。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_03_sentinel_target",
+    "beat_id": "3.03",
+    "narration_zh": "顺着这个标记往右读，就得到第一段原文。",
+    "subtitle_zh": "顺着这个标记往右读，就得到第一段原文。",
+    "visual_action": "从 <X> 沿底边依次描亮 artfully、bends；到 bends 的右边界停笔。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_03_sentinel_target",
+    "beat_id": "3.04",
+    "narration_zh": "第二个哨兵接过来，后面跟着第二段原文。",
+    "subtitle_zh": "第二个哨兵接过来，后面跟着第二段原文。",
+    "visual_action": "复制 <Y> 接在 bends 后方，金色两格吸附到它右侧，psychological 在 insight 前。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_03_sentinel_target",
+    "beat_id": "3.05",
+    "narration_zh": "最后再添一个新哨兵，标出末段的右边界。",
+    "subtitle_zh": "最后再添一个新哨兵，标出末段的右边界。",
+    "visual_action": "在末段右侧的目标槽独立淡入紫边 <Z>。X、Y 保留与输入的配对线，Z 只在目标出现。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_03_sentinel_target",
+    "beat_id": "3.06",
+    "narration_zh": "留在输入里的词，不必再写进填空答案。",
+    "subtitle_zh": "留在输入里的词，不必再写进填空答案。",
+    "visual_action": "上轨保留词转淡；在中轨标齐 X artfully bends Y psychological insight Z，保留词向下的引线全部收回。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_03_sentinel_target",
+    "beat_id": "3.07",
+    "narration_zh": "把每段送回同色缺口，原句就逐词复原了。",
+    "subtitle_zh": "把每段送回同色缺口，原句就逐词复原了。",
+    "visual_action": "复制上轨到下轨，Transform 两个哨兵为各自两格；逐格与原句校齐，句点在 insight 右侧。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_03_sentinel_target",
+    "beat_id": "3.08",
+    "narration_zh": "训练还要预测序列结束符，它紧跟末尾哨兵。",
+    "subtitle_zh": "训练还要预测序列结束符，它紧跟末尾哨兵。",
+    "visual_action": "下轨淡出，中轨 <Z> 后补灰框 </s>。定格上方输入窄带和中间八格目标带，供下一幕接入。",
+    "pause_after_sec": 0.65
+  },
+  {
+    "scene_id": "scene_04_teacher_forcing",
+    "beat_id": "4.01",
+    "narration_zh": "编码器里，每个位置都能读到两侧的上下文。",
+    "subtitle_zh": "编码器里，每个位置都能读到两侧的上下文。",
+    "visual_action": "上轨二十格 Transform 为左侧二十乘二十方阵的列边；全阵浅蓝，逐行横扫表示可见性。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_04_teacher_forcing",
+    "beat_id": "4.02",
+    "narration_zh": "解码器还能通过交叉注意力读取编码结果。",
+    "subtitle_zh": "解码器还能通过交叉注意力读取编码结果。",
+    "visual_action": "中央展开八行二十列网格；高亮一个解码查询对应的整行，依次扫过二十列编码位置。八格目标带暂收为索引条。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_04_teacher_forcing",
+    "beat_id": "4.03",
+    "narration_zh": "把正确答案右移一格，空出的首位放起始符。",
+    "subtitle_zh": "把正确答案右移一格，空出的首位放起始符。",
+    "visual_action": "暂淡出两块矩阵；索引条在全宽舞台展开为目标行。复制到下行，右移一格，裁掉末项，首格置 <pad>；上下同行位竖直对齐。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_04_teacher_forcing",
+    "beat_id": "4.04",
+    "narration_zh": "每一步只看已经给出的词，右边的格子遮住。",
+    "subtitle_zh": "每一步只看已经给出的词，右边的格子遮住。",
+    "visual_action": "将下行缩成右侧八列索引并恢复矩阵；依次点亮含对角线的下三角。行标预测步，列标右移输入步，上三角留白加斜纹。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_04_teacher_forcing",
+    "beat_id": "4.05",
+    "narration_zh": "在第一个位置，读出蓝色哨兵对应的概率。",
+    "subtitle_zh": "在第一个位置，读出蓝色哨兵对应的概率。",
+    "visual_action": "底部八格概率槽展开；首行框对准目标 <X>，对应格画满八成并标 0.80，挂「示例」。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_04_teacher_forcing",
+    "beat_id": "4.06",
+    "narration_zh": "到第二步，给定正确哨兵，再预测后面的词。",
+    "subtitle_zh": "到第二步，给定正确哨兵，再预测后面的词。",
+    "visual_action": "行框下移，圈住已给的 <X>；artfully 槽半满，后六槽依目标序列显 0.40、0.80、0.50、0.40、0.90、0.90。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_04_teacher_forcing",
+    "beat_id": "4.07",
+    "narration_zh": "正确词的概率越小，这一步的损失就越大。",
+    "subtitle_zh": "正确词的概率越小，这一步的损失就越大。",
+    "visual_action": "底轨切至 p 与负对数曲线；将 0.80 和 0.40 两点沿曲线投向纵轴，标 0.22、0.92；槽位以缩略条保留。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_04_teacher_forcing",
+    "beat_id": "4.08",
+    "narration_zh": "把八步的负对数相加，就得到整句的损失。",
+    "subtitle_zh": "把八步的负对数相加，就得到整句的损失。",
+    "visual_action": "撤下矩阵与曲线；八条槽变成长度为负对数的线段，按序拼接，终点标 3.88。下方用 MathTex 标 L=-\\sum_{t=1}^{8}\\ln p_t，旁注 p_t 为给定输入与正确前缀时目标词的概率。",
+    "pause_after_sec": 0.65
+  },
+  {
+    "scene_id": "scene_05_label_generation",
+    "beat_id": "5.01",
+    "narration_zh": "现在把原句和任务前缀一起交给编码器。",
+    "subtitle_zh": "现在把原句和任务前缀一起交给编码器。",
+    "visual_action": "叠合的损失线拉直为第一幕下行基线；恢复 sst2 sentence: 与完整影评，双栈从左右贴回两端。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_05_label_generation",
+    "beat_id": "5.02",
+    "narration_zh": "微调时恢复正面标签，用它更新模型参数。",
+    "subtitle_zh": "微调时恢复正面标签，用它更新模型参数。",
+    "visual_action": "positive 与 </s> 作上下文右移对齐；红色梯度箭头自两个目标位穿过 decoder 回到 encoder，两栈同时描边。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_05_label_generation",
+    "beat_id": "5.03",
+    "narration_zh": "读同一条影评，可以给两个候选答案打分。",
+    "subtitle_zh": "读同一条影评，可以给两个候选答案打分。",
+    "visual_action": "撤下梯度，固定模型；从同一 <pad> 圆点分叉至 positive、negative，两端各预留一个结束位置。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_05_label_generation",
+    "beat_id": "5.04",
+    "narration_zh": "在示例里，正面这个词的概率是六成。",
+    "subtitle_zh": "在示例里，正面这个词的概率是六成。",
+    "visual_action": "挂「单词元标签示例」。正、负、其余三支分别标 0.60、0.30、0.10；灰色其余支在下一拍收回。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_05_label_generation",
+    "beat_id": "5.05",
+    "narration_zh": "接着还要看，生成这个词以后能否就此结束。",
+    "subtitle_zh": "接着还要看，生成这个词以后能否就此结束。",
+    "visual_action": "两条标签支各接 </s>，上支标 0.80、下支标 0.90；上下两行的第二步分别从各自标签起算。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_05_label_generation",
+    "beat_id": "5.06",
+    "narration_zh": "沿正面这条路径相乘，答案的概率是四成八。",
+    "subtitle_zh": "沿正面这条路径相乘，答案的概率是四成八。",
+    "visual_action": "上支两段收成一根绿条，MathTex 展示 0.60\\times0.80=0.48，标尺固定在零到一。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_05_label_generation",
+    "beat_id": "5.07",
+    "narration_zh": "负面路径算得百分之二十七，得分要低一些。",
+    "subtitle_zh": "负面路径算得百分之二十七，得分要低一些。",
+    "visual_action": "下支同法 Transform 成短条并显 0.30\\times0.90=0.27；两条同起点，沿较长条回勾 positive。",
+    "pause_after_sec": 0.32
+  },
+  {
+    "scene_id": "scene_05_label_generation",
+    "beat_id": "5.08",
+    "narration_zh": "翻译也能逐词生成。下一集，词元怎样分给专家？",
+    "subtitle_zh": "翻译也能逐词生成。下一集，词元怎样分给专家？",
+    "visual_action": "将得分条收回 positive 卡，缩入第一幕 T5 输出列；一并点亮德语和摘要短窗。淡出 T5 框，仅留一个德语词元，切入标有「下集 · GShard」的独立预览，词元向两个专家槽分叉。",
+    "pause_after_sec": 0.65
+  }
+]

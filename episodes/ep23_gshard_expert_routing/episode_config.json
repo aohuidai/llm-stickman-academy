@@ -1,0 +1,47 @@
+{
+  "ep_code": "EP 23",
+  "slug": "ep23-gshard-expert-routing",
+  "title_zh": "GShard 怎样把一批词元分给不同专家",
+  "subtitle_zh": "沿着门控分数、专家容量与跨设备通信，追踪一个词元的往返路径",
+  "paper_tag": "EP 23  ·  GShard (Lepikhin et al., 2020)",
+  "series_tag": "LLM Visual Academy · 暖白学术数形结合系列",
+  "arxiv_id": "2006.16668",
+  "scenes": [
+    {
+      "scene_id": "scene_01_gate_rows",
+      "file": "scene_01_gate_rows.py",
+      "class_name": "Scene01GateRows"
+    },
+    {
+      "scene_id": "scene_02_expert_slots",
+      "file": "scene_02_expert_slots.py",
+      "class_name": "Scene02ExpertSlots"
+    },
+    {
+      "scene_id": "scene_03_dispatch_exchange",
+      "file": "scene_03_dispatch_exchange.py",
+      "class_name": "Scene03DispatchExchange"
+    },
+    {
+      "scene_id": "scene_04_return_combine",
+      "file": "scene_04_return_combine.py",
+      "class_name": "Scene04ReturnCombine"
+    },
+    {
+      "scene_id": "scene_05_balance_loss",
+      "file": "scene_05_balance_loss.py",
+      "class_name": "Scene05BalanceLoss"
+    }
+  ],
+  "thumbnail_time_sec": 28.0,
+  "gif_clips": [
+    {
+      "start": 8.0,
+      "duration": 3.5
+    },
+    {
+      "start": 98.0,
+      "duration": 4.2
+    }
+  ]
+}

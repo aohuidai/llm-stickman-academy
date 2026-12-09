@@ -1,0 +1,322 @@
+[
+  {
+    "scene_id": "scene_01_dense_reference",
+    "beat_id": "1.01",
+    "narration_zh": "同一个注意力头，怎样交给更多线程一起算？",
+    "subtitle_zh": "同一个注意力头，怎样交给更多线程一起算？",
+    "visual_action": "左区展平蓝色 Q 四行，中区横排 K 转置，交叉点生成空的四乘四网格，顶栏短显 S=QK^T；右上角常驻「示例」。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_dense_reference",
+    "beat_id": "1.02",
+    "narration_zh": "先固定四个位置，每个位置用两个分量表示。",
+    "subtitle_zh": "先固定四个位置，每个位置用两个分量表示。",
+    "visual_action": "Q、K、V 三张四行两列表暂各占一栏，共用行号与基线；右上标「示例」。入下一拍时仅保留活动查询和键表，V 待加权时复现。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_dense_reference",
+    "beat_id": "1.03",
+    "narration_zh": "沿着一行查询，依次与四个键做点积。",
+    "subtitle_zh": "沿着一行查询，依次与四个键做点积。",
+    "visual_action": "复制第一行 (1,0)，蓝框沿四个键跳动；中区第一行依序落下 0,1,2,0。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_dense_reference",
+    "beat_id": "1.04",
+    "narration_zh": "每一格的分数，都由这一对查询和键决定。",
+    "subtitle_zh": "每一格的分数，都由这一对查询和键决定。",
+    "visual_action": "Transform 蓝框至余下三行，展开 S 的全部十六格；格内数字按点积填入，亮度随分数递增。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_dense_reference",
+    "beat_id": "1.05",
+    "narration_zh": "逐行取指数，再除以这一行的指数和。",
+    "subtitle_zh": "逐行取指数，再除以这一行的指数和。",
+    "visual_action": "Transform 中区 S 为 P，先减各行最大值，再显示指数柱和归一化柱；同排四柱高度和为一。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_dense_reference",
+    "beat_id": "1.06",
+    "narration_zh": "四个权重分别乘上值向量，加出一行输出。",
+    "subtitle_zh": "四个权重分别乘上值向量，加出一行输出。",
+    "visual_action": "左区以 V 替换 K，中区四柱依次点亮对应的 V 行，逐段画加权向量折线；右区只落端点坐标 (1.39,1.00)。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_dense_reference",
+    "beat_id": "1.07",
+    "narration_zh": "其余三行照算，留下四行结果供最后核对。",
+    "subtitle_zh": "其余三行照算，留下四行结果供最后核对。",
+    "visual_action": "右区依序补齐 (1.12,1.34)、(1.53,1.14)、(1.00,1.43)，Transform 整表为细紫框参考表。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_dense_reference",
+    "beat_id": "1.08",
+    "narration_zh": "现在沿行列各切一刀，格里的分数仍然相同。",
+    "subtitle_zh": "现在沿行列各切一刀，格里的分数仍然相同。",
+    "visual_action": "中区回放 S，第二行下与第二列右画粗分界，生成四块二乘二子阵；参考表退至右上。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_online_softmax",
+    "beat_id": "2.01",
+    "narration_zh": "跟住上方两行查询，每次只读两行键和值。",
+    "subtitle_zh": "跟住上方两行查询，每次只读两行键和值。",
+    "visual_action": "中区仅留上半网格，左区 Q 第一块固定；K、V 的前两行并入片上框，后两行以虚线候场。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_online_softmax",
+    "beat_id": "2.02",
+    "narration_zh": "先给每行留出三个位置，记录最大值、和与分子。",
+    "subtitle_zh": "先给每行留出三个位置，记录最大值、和与分子。",
+    "visual_action": "右区上下两行共用列头 m、ell、A，A 单元格按二维向量预留宽度；初值依次为负无穷、零、零向量。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_online_softmax",
+    "beat_id": "2.03",
+    "narration_zh": "第一行先见到零和一，以一为基准取指数。",
+    "subtitle_zh": "第一行先见到零和一，以一为基准取指数。",
+    "visual_action": "蓝框锁第一行；Transform 分数 (0,1) 为两根等宽指数柱 (0.37,1.00)，下方小字保留精确式。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_online_softmax",
+    "beat_id": "2.04",
+    "narration_zh": "把两根柱子的高度相加，得到第一块的指数和。",
+    "subtitle_zh": "把两根柱子的高度相加，得到第一块的指数和。",
+    "visual_action": "两柱平移堆叠到 ell=1.37；对应 V 行同步按柱高缩放，合成分子 (0.37,1.00)。第二行按简报并行更新。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_online_softmax",
+    "beat_id": "2.05",
+    "narration_zh": "下一块出现了二，先把旧贡献换到新的基准。",
+    "subtitle_zh": "下一块出现了二，先把旧贡献换到新的基准。",
+    "visual_action": "Transform 键值窗至后两行；最大值标尺从 1 移至 2，旧柱整体缩短为原来的 exp(-1)，轮廓保留。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_online_softmax",
+    "beat_id": "2.06",
+    "narration_zh": "旧的和与分子，都要乘上同一个缩放因子。",
+    "subtitle_zh": "旧的和与分子，都要乘上同一个缩放因子。",
+    "visual_action": "同一根琥珀括线从 exp(-1) 分叉指向 ell 和 A；第一行旧和缩至 0.50，旧分子缩至 (0.14,0.37)。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_online_softmax",
+    "beat_id": "2.07",
+    "narration_zh": "再添上新块的贡献，分子仍保留加权总量。",
+    "subtitle_zh": "再添上新块的贡献，分子仍保留加权总量。",
+    "visual_action": "新柱 (1.00,0.14) 接旧柱；第一行 ell 变 1.64，A 变 (2.27,1.64)。用未舍入值驱动动画。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_online_softmax",
+    "beat_id": "2.08",
+    "narration_zh": "键值全部扫完，每行只在最后做一次归一化。",
+    "subtitle_zh": "键值全部扫完，每行只在最后做一次归一化。",
+    "visual_action": "Transform 两条 A 为 A/ell，前两行滑入紫框对应位置；在状态栏另留 L=m+log(ell)。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_query_blocks",
+    "beat_id": "3.01",
+    "narration_zh": "上面两行算完，并不决定下面两行的结果。",
+    "subtitle_zh": "上面两行算完，并不决定下面两行的结果。",
+    "visual_action": "复制上幕行块至左上，展开余下两行至左下；中区旧状态线仅接上排，下排另起空状态。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_query_blocks",
+    "beat_id": "3.02",
+    "narration_zh": "只按样本和头来分工，这里只有一个线程块。",
+    "subtitle_zh": "只按样本和头来分工，这里只有一个线程块。",
+    "visual_action": "中区单框包住四块子阵，标 B=H=1；先固定左列键值块扫上下行块，再扫右列。右区留一条任务轨。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_query_blocks",
+    "beat_id": "3.03",
+    "narration_zh": "现在把两组查询分别交给两个独立线程块。",
+    "subtitle_zh": "现在把两组查询分别交给两个独立线程块。",
+    "visual_action": "Transform 整框为上下两个框，各含一条时间轨；蓝行编号 (1,2) 与 (3,4) 分别贴齐入口。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_query_blocks",
+    "beat_id": "3.04",
+    "narration_zh": "两个线程块都先读入相同的第一组键和值。",
+    "subtitle_zh": "两个线程块都先读入相同的第一组键和值。",
+    "visual_action": "左区共享键值带分叉入中区上下两框；两束箭头同时点亮，各得到一个二乘二分数块。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_query_blocks",
+    "beat_id": "3.05",
+    "narration_zh": "它们读的是同一组列，更新的却是各自的行。",
+    "subtitle_zh": "它们读的是同一组列，更新的却是各自的行。",
+    "visual_action": "两框各自生成 m、ell、A 小格；上排高亮第一行最大值 1，下排高亮第三行最大值 1。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_query_blocks",
+    "beat_id": "3.06",
+    "narration_zh": "第二组键值到达，两条轨道各自继续向前。",
+    "subtitle_zh": "第二组键值到达，两条轨道各自继续向前。",
+    "visual_action": "Transform 两个列窗各右移个键值块，分别更新两套状态；上下游标错开半拍，互不等待。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_query_blocks",
+    "beat_id": "3.07",
+    "narration_zh": "这一次可调度的块从一个增加到了两个。",
+    "subtitle_zh": "这一次可调度的块从一个增加到了两个。",
+    "visual_action": "右区并排放单框旧轨与双框新轨，MathTex 标 1 与 2，分别从各自起点拉出箭头。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_query_blocks",
+    "beat_id": "3.08",
+    "narration_zh": "头数和批量都小时，按行分块能增加并行机会。",
+    "subtitle_zh": "头数和批量都小时，按行分块能增加并行机会。",
+    "visual_action": "右区显示可调度数 BH 到 BH⌈N/Br⌉；左区仍保留同一示例，框数表可分派任务，不画成实测占用率。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_warp_partition",
+    "beat_id": "4.01",
+    "narration_zh": "放大上面那个线程块，看里面怎样分配乘法。",
+    "subtitle_zh": "放大上面那个线程块，看里面怎样分配乘法。",
+    "visual_action": "Transform 上框充满中区，定格第一组键值，两个逻辑 warp 分列；角标「示例」，下框缩回左区。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_warp_partition",
+    "beat_id": "4.02",
+    "narration_zh": "先沿键的方向切开，两个线程束各取一列。",
+    "subtitle_zh": "先沿键的方向切开，两个线程束各取一列。",
+    "visual_action": "中区二乘二分数格竖切，左、右半各接对应 K 行和 V 行；Q 的两行都向两侧供给。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_warp_partition",
+    "beat_id": "4.03",
+    "narration_zh": "同一行用同一个最大值，两束各算一部分。",
+    "subtitle_zh": "同一行用同一个最大值，两束各算一部分。",
+    "visual_action": "第一行两格连到同一红色最大值 1，再从标尺返回两列。各列指数权重乘对应 V 行，得 (0.37,0.00)、(0.00,1.00)。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_warp_partition",
+    "beat_id": "4.04",
+    "narration_zh": "部分结果写入共享内存，等两边就绪再相加。",
+    "subtitle_zh": "部分结果写入共享内存，等两边就绪再相加。",
+    "visual_action": "右区共享内存画两个槽，两箭头写入后同步横线亮起；两槽汇成 (0.37,1.00)，第二行同构。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_warp_partition",
+    "beat_id": "4.05",
+    "narration_zh": "换一个方向，沿查询行分给这两个线程束。",
+    "subtitle_zh": "换一个方向，沿查询行分给这两个线程束。",
+    "visual_action": "Transform 中区竖切框为横切框；一号持第一行、二号持第二行。右区共享内存归并箭头退去。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_warp_partition",
+    "beat_id": "4.06",
+    "narration_zh": "两个线程束都能读取这一块完整的键和值。",
+    "subtitle_zh": "两个线程束都能读取这一块完整的键和值。",
+    "visual_action": "K 与 V 的两行各扇出到上下框；每框生成一排两格权重并接绿色值向量。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_warp_partition",
+    "beat_id": "4.07",
+    "narration_zh": "每一行的分子都在负责它的线程束内累加。",
+    "subtitle_zh": "每一行的分子都在负责它的线程束内累加。",
+    "visual_action": "各框内部两箭头合并；列窗滑向第二块，复现同一行内的缩放和累加，各除以自己的 ell。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_warp_partition",
+    "beat_id": "4.08",
+    "narration_zh": "每束写回自己的行，省去了输出的跨束求和。",
+    "subtitle_zh": "每束写回自己的行，省去了输出的跨束求和。",
+    "visual_action": "上下横条沿平行箭头直达右区对应 O 行；淡显竖切方案中的两条汇合路径以供对照。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_output_check",
+    "beat_id": "5.01",
+    "narration_zh": "把两个线程块的输出按行号放回原位。",
+    "subtitle_zh": "把两个线程块的输出按行号放回原位。",
+    "visual_action": "中区将第二块的两行接到第一块下方，左区重展首幕封存参考表；两表均列四行。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_output_check",
+    "beat_id": "5.02",
+    "narration_zh": "从第一行到第四行，逐项对齐到小数点后两位。",
+    "subtitle_zh": "从第一行到第四行，逐项对齐到小数点后两位。",
+    "visual_action": "一根蓝色扫描线依次越过两表同行，小数点对齐；右区按行点亮四个成对圆点。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_output_check",
+    "beat_id": "5.03",
+    "narration_zh": "单精度分块结果与双精度基准相差多少？",
+    "subtitle_zh": "单精度分块结果与双精度基准相差多少？",
+    "visual_action": "两表表头分别标稠密 FP64、分块 FP32。用未舍入结果逐行取最大绝对差；右区四根横棒共用零起点与十的负七次方倍率，按简报误差落点。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_output_check",
+    "beat_id": "5.04",
+    "narration_zh": "换到论文实测，先固定头的维度和掩码条件。",
+    "subtitle_zh": "换到论文实测，先固定头的维度和掩码条件。",
+    "visual_action": "清场，两栏合成性能图区；先显图 5(a) 的前向吞吐轴与 A100 80GB SXM4，条件带标无因果掩码、d=64、H=32、B=4；左侧仅留行块轮廓。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_output_check",
+    "beat_id": "5.05",
+    "narration_zh": "长度四千零九十六，前向吞吐约为原来的一点八五倍。",
+    "subtitle_zh": "长度四千零九十六，前向吞吐约为原来的一点八五倍。",
+    "visual_action": "从零生长两柱，FlashAttention 为 104，FlashAttention-2 为 192；单位 TFLOPs/s，横标 N=4096，顶端标实测值。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_output_check",
+    "beat_id": "5.06",
+    "narration_zh": "按行增加线程块，小批量时有更多工作可分。",
+    "subtitle_zh": "按行增加线程块，小批量时有更多工作可分。",
+    "visual_action": "双柱保留在右区；左区 Transform 四行轮廓为上下两个线程块，两个起点同时点亮。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_output_check",
+    "beat_id": "5.07",
+    "narration_zh": "按行分工省去归并，扫完键值再除也省下运算。",
+    "subtitle_zh": "按行分工省去归并，扫完键值再除也省下运算。",
+    "visual_action": "冻结双柱。左中区依次回放两束各写一行、两个列窗的除号收至末端一个归一化节点；每次只亮一种改动。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_output_check",
+    "beat_id": "5.08",
+    "narration_zh": "前向按行写回，反向又该把哪些梯度交给同一块？",
+    "subtitle_zh": "前向按行写回，反向又该把哪些梯度交给同一块？",
+    "visual_action": "淡出双柱，复用同一四格分块图；仿图 2 由前向横框转到反向竖框，列端显 dK、dV，行端 dQ 留待累加，定格。",
+    "pause_after_sec": 0.35
+  }
+]

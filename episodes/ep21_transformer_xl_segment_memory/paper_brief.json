@@ -1,0 +1,278 @@
+{
+  "title": "Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context",
+  "authors": "Zihang Dai et al.",
+  "year": 2019,
+  "arxiv_id": "1901.02860",
+  "source": "https://arxiv.org/abs/1901.02860",
+  "formula_note": "method.tex 的五个 align* 环境均无印刷公式编号；(a)–(d) 是项标，宏定义见 math_commands.tex。",
+  "formulas": [
+    {
+      "name": "段间递归",
+      "number": null,
+      "source_tex": "\\begin{align*}\\label{eqn:reuse}\n\t&\\widetilde{\\rvh}_{\\tau+1}^{n-1} = \\left[ \\text{SG}(\\rvh_{\\tau}^{n-1}) \\circ \\rvh_{\\tau+1}^{n-1} \\right],\n\t\t\\\\\n\t&\\rvq_{\\tau+1}^{n}, \\rvk_{\\tau+1}^{n}, \\rvv_{\\tau+1}^{n} = \\rvh_{\\tau+1}^{n-1} \\rmW_q^\\top, \\widetilde{\\rvh}_{\\tau+1}^{n-1} \\rmW_k^\\top, \\widetilde{\\rvh}_{\\tau+1}^{n-1} \\rmW_v^\\top,\n\t\t\\\\\n\t&\\rvh_{\\tau+1}^{n} = \\text{Transformer-Layer}\\left(\\rvq_{\\tau+1}^{n}, \\rvk_{\\tau+1}^{n}, \\rvv_{\\tau+1}^{n}\\right).\n\\end{align*}"
+    },
+    {
+      "name": "绝对位置重用",
+      "number": null,
+      "source_tex": "\\begin{align*}\n\t\\rvh_{\\tau+1} &= f(\\rvh_{\\tau}, \\rmE_{\\rvs_{\\tau+1}} + \\rmU_{1:L}) \\\\\n\t\\rvh_{\\tau} &= f(\\rvh_{\\tau-1}, \\rmE_{\\rvs_{\\tau}} + \\rmU_{1:L}),\n\\end{align*}"
+    },
+    {
+      "name": "绝对位置展开",
+      "number": null,
+      "source_tex": "\\begin{align*}\n\t\\rmA_{i,j}^\\text{abs}\n\t&= \\underbrace{ \\rmE_{x_i}^\\top \\rmW_q^\\top \\rmW_k \\rmE_{x_j} }_{(a)}\n\t+ \\underbrace{\\rmE_{x_i}^\\top \\rmW_q^\\top \\rmW_k \\rmU_{j}}_{(b)} \\\\\n\t&+ \\underbrace{\\rmU_{i}^\\top \\rmW_q^\\top \\rmW_k \\rmE_{x_j}}_{(c)}\n\t+ \\underbrace{\\rmU_{i}^\\top \\rmW_q^\\top \\rmW_k \\rmU_{j}}_{(d)}. \\vspace{-0.5em}\n\\end{align*}"
+    },
+    {
+      "name": "相对位置四项",
+      "number": null,
+      "source_tex": "\\begin{align*}\n\t\\rmA_{i,j}^\\text{rel}\n\t&= \\underbrace{ \\rmE_{x_i}^\\top \\rmW_q^\\top \\rmW_{k,E} \\rmE_{x_j} }_{(a)}\n\t+ \\underbrace{\\rmE_{x_i}^\\top \\rmW_q^\\top \\rmW_{k,R} \\cyan{\\rmR_{i-j}} }_{(b)} \\\\\n\t&+ \\underbrace{\\red{u^\\top} \\rmW_{k,E} \\rmE_{x_j}}_{(c)}\n\t+ \\underbrace{\\red{v^\\top} \\rmW_{k,R} \\cyan{\\rmR_{i-j}}}_{(d)}.\n\\end{align*}"
+    },
+    {
+      "name": "完整层更新",
+      "number": null,
+      "source_tex": "\\begin{align*}\n\\widetilde{\\rvh}_{\\tau}^{n-1}\n\t=&\\, \\left[ \\text{SG}(\\rvm_{\\tau}^{n-1}) \\circ \\rvh_{\\tau}^{n-1} \\right] \\\\\n\\rvq_{\\tau}^{n}, \\rvk_{\\tau}^{n}, \\rvv_{\\tau}^{n}\n\t=&\\, \\rvh_{\\tau}^{n-1} {\\rmW_q^{n}}^\\top, \\widetilde{\\rvh}_{\\tau}^{n-1} {\\rmW_{k,E}^{n}}^\\top, \\widetilde{\\rvh}_{\\tau}^{n-1} {\\rmW_v^{n}}^\\top \\\\\n\\rmA_{\\tau,i,j}^{n}\n\t=&\\, {\\rvq_{\\tau,i}^{n}}^\\top \\rvk_{\\tau,j}^{n} + {\\rvq_{\\tau,i}^{n}}^\\top \\rmW_{k,R}^{n} \\rmR_{i-j} \\\\&\\,+ u^\\top \\rvk_{\\tau,j} + v^\\top \\rmW_{k,R}^{n} \\rmR_{i-j} \\\\\n\\rva_{\\tau}^{n} =&\\, \\text{Masked-Softmax}(\\rmA_{\\tau}^{n}) \\rvv_{\\tau}^{n} \\\\\n\\rvo_{\\tau}^{n} =&\\, \\text{LayerNorm}(\\text{Linear}(\\rva_{\\tau}^{n}) + \\rvh_{\\tau}^{n-1}) \\\\\n\\rvh_{\\tau}^{n} =&\\, \\text{Positionwise-Feed-Forward}(\\rvo_{\\tau}^{n})\n\\end{align*}"
+    }
+  ],
+  "figures": {
+    "Figure 1": "独立分段，段长 4；(a) 训练，(b) 评估。",
+    "Figure 2": "段级递归，段长 4；(a) 训练，(b) 评估。 本集按 L=M=2 重绘；评估图的阴影表示可达范围。",
+    "Figure 5": "附录注意力可视化，160 个头，每 10 个头对应一层。"
+  },
+  "dimensions": {
+    "state": "L × d",
+    "cache": "M × d",
+    "extended": "(M+L) × d",
+    "scores_per_head": "L × (M+L)"
+  },
+  "measurements": {
+    "Table 1": {
+      "source": "exp.tex, table:103",
+      "dataset": "WikiText-103",
+      "model": "Transformer-XL Large",
+      "parameters": "257M",
+      "test_PPL": 18.3
+    },
+    "Table 6": {
+      "dataset": "WikiText-103",
+      "parameters": "128M",
+      "encoding": "Ours",
+      "loss": "Full",
+      "columns": [
+        "recurrence",
+        "PPL init",
+        "PPL best",
+        "Attn Len"
+      ],
+      "rows": [
+        [
+          true,
+          27.02,
+          26.77,
+          500
+        ],
+        [
+          false,
+          29.59,
+          29.02,
+          260
+        ]
+      ],
+      "Attn Len": "评估达到相应最佳困惑度所需最短注意长度，单位为词元。"
+    }
+  },
+  "algorithm": [
+    "按词序切段，每层保留最近 M 行隐藏状态。",
+    "前一层缓存停止梯度，与当前段前一层状态沿长度拼接。",
+    "当前行投影为 Q；拼接行投影为内容 K 与 V。",
+    "相对距离编码投影为位置键；内容、位置及两种全局偏置逐格求和。",
+    "掩住未来列，逐行 softmax 后加权读取 V，再经输出投影、残差、归一化与前馈。",
+    "滚动缓存只保留末 M 行；可达信息逐段逐层传播，本段梯度在缓存输入停止。"
+  ],
+  "example": {
+    "label": "示例",
+    "source": "Table 11 初始上下文，src/example/context_1.tex 第二段",
+    "quote": "Kershaw rebounded his next start by pitching an 8 inning two-hitter and out-dueling the then undefeated Ubaldo Jim\\'{e}nez. He credited his control of the slider being the major turning point for him.",
+    "segments": [
+      [
+        "凯肖",
+        "回稳"
+      ],
+      [
+        "他",
+        "认为"
+      ],
+      [
+        "滑球",
+        "奏效"
+      ]
+    ],
+    "adaptation": "压缩译述，以手工分词隔离 He → Kershaw 的回指；全部数值均为教学构造。",
+    "L": 2,
+    "M": 2,
+    "d_head": 1,
+    "Q": [
+      0.75,
+      0.75
+    ],
+    "K": [
+      3.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "V": [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "u": 0.25,
+    "v": 0.25,
+    "relative_projection": "R_delta=(sin(delta),cos(delta)), W_kR=(0,1); radians; one frequency pair, model width d=2 projected to a scalar head",
+    "distance": [
+      [
+        2,
+        1,
+        0,
+        -1
+      ],
+      [
+        3,
+        2,
+        1,
+        0
+      ]
+    ],
+    "a": [
+      [
+        2.25,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        2.25,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "b": [
+      [
+        -0.31,
+        0.41,
+        0.75,
+        0.41
+      ],
+      [
+        -0.74,
+        -0.31,
+        0.41,
+        0.75
+      ]
+    ],
+    "c": [
+      [
+        0.75,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.75,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "d": [
+      [
+        -0.1,
+        0.14,
+        0.25,
+        0.14
+      ],
+      [
+        -0.25,
+        -0.1,
+        0.14,
+        0.25
+      ]
+    ],
+    "content": [
+      [
+        3.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        3.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "position": [
+      [
+        -0.42,
+        0.54,
+        1.0,
+        0.54
+      ],
+      [
+        -0.99,
+        -0.42,
+        0.54,
+        1.0
+      ]
+    ],
+    "score": [
+      [
+        2.58,
+        0.54,
+        1.0,
+        0.54
+      ],
+      [
+        2.01,
+        -0.42,
+        0.54,
+        1.0
+      ]
+    ],
+    "visible": [
+      [
+        true,
+        true,
+        true,
+        false
+      ],
+      [
+        true,
+        true,
+        true,
+        true
+      ]
+    ],
+    "probability": [
+      [
+        0.75,
+        0.1,
+        0.15,
+        0.0
+      ],
+      [
+        0.59,
+        0.05,
+        0.14,
+        0.22
+      ]
+    ],
+    "readout": [
+      0.75,
+      0.59
+    ],
+    "rounding": "先按双精度求和与归一化，最后四舍五入至两位；未来列被遮前的余弦为对称延拓，仅作示意。",
+    "python_check": "delta=np.arange(2,4)[:,None]-np.arange(4); S=(.75+.25)*np.array([3,0,0,0])+(.75+.25)*np.cos(delta); E=np.exp(np.where(delta>=0,S,-np.inf)); P=E/E.sum(axis=1,keepdims=True); assert np.isclose(P[0,0],0.74920353)"
+  }
+}

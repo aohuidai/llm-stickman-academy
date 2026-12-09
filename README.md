@@ -27,6 +27,58 @@
 | **EP17** | [Longformer 如何让远处的词交换信息](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep17-longformer) | Beltagy et al., 2020 ([arXiv:2004.05150](https://arxiv.org/abs/2004.05150)) | `3:13 · 10.94 MiB` | ✅ 已发布 |
 | **EP18** | [Switch Transformer 怎样为每个词元挑选专家](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep18-switch) | Fedus et al., JMLR 2022 ([arXiv:2101.03961](https://arxiv.org/abs/2101.03961)) | `3:08 · 6.98 MiB` | ✅ 已发布 |
 | **EP19** | [GQA 怎样让查询头共享键和值](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep19-gqa) | Ainslie et al., EMNLP 2023 ([arXiv:2305.13245](https://arxiv.org/abs/2305.13245)) | `3:06 · 9.46 MiB` | ✅ 已发布 |
+| **EP20** | [FlashAttention-2 怎样分摊一张注意力矩阵](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep20-flashattention-2) | Dao, ICLR 2024 ([arXiv:2307.08691](https://arxiv.org/abs/2307.08691)) | `3:06 · 9.45 MiB` | ✅ 已发布 |
+| **EP21** | [Transformer-XL 如何跨段记住前文](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep21-transformer-xl) | Dai et al., ACL 2019 ([arXiv:1901.02860](https://arxiv.org/abs/1901.02860)) | `3:04 · 8.56 MiB` | ✅ 已发布 |
+| **EP22** | [T5 怎样把缺失的片段写回来](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep22-t5) | Raffel et al., JMLR 2020 ([arXiv:1910.10683](https://arxiv.org/abs/1910.10683)) | `2:58 · 10.58 MiB` | ✅ 已发布 |
+| **EP23** | [GShard 怎样把一批词元分给不同专家](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep23-gshard) | Lepikhin et al., ICLR 2021 ([arXiv:2006.16668](https://arxiv.org/abs/2006.16668)) | `3:14 · 9.50 MiB` | ✅ 已发布 |
+
+---
+
+### [EP23 · GShard 怎样把一批词元分给不同专家](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep23-gshard)
+
+![EP23 Cover](episodes/ep23_gshard_expert_routing/thumbnail.png)
+
+- **成片下载**：[`ep23-gshard-expert-routing-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep23-gshard)（`1920×1080 · 60fps · 3 分 14 秒 · -16 LUFS`）
+- **原论文溯源**：Dmitry Lepikhin et al., *GShard: Scaling Giant Models with Conditional Computation and Automatic Sharding* (ICLR 2021 · [arXiv:2006.16668](https://arxiv.org/abs/2006.16668))
+- **全片脉络**：围绕组内 4 词元 × 4 专家示例（$G=D=2, S=E=4, C=2S/E=2$），逐拍复现 Algorithm 1 与 Algorithm 2 全流程：逐行 softmax 门控与 Top-2 局部重归一化（`0.48/0.80=0.60, 0.32/0.80=0.40`）；两遍分配中的专家容量截断（$c_A=2\ge C$）与次选随机路由（$u < 2g_2$，`6/8` 槽位占用）；两次跨设备 `AllToAll`（$GSM\to GSEC\to EGCM\to GECM\to GSM$）及带权返回（$y_{1,1}=0.60\cdot 1+0.40\cdot 2=1.40$，$y_{2,2}=\tfrac{5}{8}\cdot 2=1.25$）；最后用偏斜路由对照均衡路由推导负载均衡辅助损失 $\ell_{\text{aux}}=E^{-1}\sum_e (c_e/S)m_e$（`49/640 → 0.15`，$\partial \ell_{\text{aux}}/\partial m_A = 1/4$）。
+
+![EP23 Highlight Preview](episodes/ep23_gshard_expert_routing/preview.gif)
+
+---
+
+### [EP22 · T5 怎样把缺失的片段写回来](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep22-t5)
+
+![EP22 Cover](episodes/ep22_t5_span_corruption/thumbnail.png)
+
+- **成片下载**：[`ep22-t5-span-corruption-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep22-t5)（`1920×1080 · 60fps · 2 分 58 秒 · -16 LUFS`）
+- **原论文溯源**：Colin Raffel et al., *Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer* (JMLR 2020 · [arXiv:1910.10683](https://arxiv.org/abs/1910.10683))
+- **全片脉络**：从 Fig. 1 英德翻译、摘要与附录 SST-2 影评三任务共用前缀接口切入，在同一句影评上完整演示 Fig. 2 片段损坏目标：15% 掩蔽与平均段长 3（`75/25=3`）的连续词元替换、按序排布哨兵 `<X>, <Y>, <Z>` 与结束符 `</s>`；展示 Fig. 3 编码器 20×20 全可见自注意力、8×20 交叉注意力与解码器 8×8 因果下三角掩码下的 Teacher Forcing 与整句负对数似然 $L=-\sum_{t=1}^8 \ln p_t = 3.88$；并在微调推理阶段比较完整标签序列路径概率（`positive </s>: 0.60×0.80=0.48` vs `negative </s>: 0.30×0.90=0.27`）。
+
+![EP22 Highlight Preview](episodes/ep22_t5_span_corruption/preview.gif)
+
+---
+
+### [EP21 · Transformer-XL 如何跨段记住前文](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep21-transformer-xl)
+
+![EP21 Cover](episodes/ep21_transformer_xl_segment_memory/thumbnail.png)
+
+- **成片下载**：[`ep21-transformer-xl-segment-memory-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep21-transformer-xl)（`1920×1080 · 60fps · 3 分 04 秒 · -16 LUFS`）
+- **原论文溯源**：Zihang Dai et al., *Transformer-XL: Attentive Language Models Beyond a Fixed-Length Context* (ACL 2019 · [arXiv:1901.02860](https://arxiv.org/abs/1901.02860))
+- **全片脉络**：沿「凯肖 | 回稳 || 他 | 认为」跨段指代真例，揭示固定分段上下文碎片化根因；用段级递归缓存 $\tilde{h}_{\tau}^{n-1}=[\mathrm{SG}(h_{\tau-1}^{n-1})\circ h_\tau^{n-1}]$ 接通跨段键与值并对比绝对位置编码冲突；逐项拆解相对距离矩阵 $\Delta$ 与四项分解打分（内容偏置 $u$、相对位置偏置 $v$ 及 $\cos\Delta$），在因果掩码下算出代词「他」精确权重 `[0.75, 0.10, 0.15, 0.00]` 与加权读出 `0.75`；最后明晰 $\mathrm{SG}(\cdot)$ 梯度止步段边界如何让有效上下文按层线性延伸（$O(N\times L)$）。
+
+![EP21 Highlight Preview](episodes/ep21_transformer_xl_segment_memory/preview.gif)
+
+---
+
+### [EP20 · FlashAttention-2 怎样分摊一张注意力矩阵](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep20-flashattention-2)
+
+![EP20 Cover](episodes/ep20_flashattention_two_work_partitioning/thumbnail.png)
+
+- **成片下载**：[`ep20-flashattention-two-work-partitioning-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep20-flashattention-2)（`1920×1080 · 60fps · 3 分 06 秒 · -16 LUFS`）
+- **原论文溯源**：Tri Dao, *FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning* (ICLR 2024 · [arXiv:2307.08691](https://arxiv.org/abs/2307.08691))
+- **全片脉络**：从单行查询块在线 Softmax 递推切入，展示 Algorithm 1 延迟至循环末尾统一乘 $\mathrm{diag}(\ell_i)^{-1}$ 如何削减非矩阵乘缩放开销；对比外层循环换轴（$Q$ 块在外、$K,V$ 在内）后沿序列维将行块分给独立线程块并行计算且零跨块归约；详解 Fig. 3 线程块内部 `split-K`（共享显存归约）到 `split-Q`（各 Warp 独立持有查询行块零通信）的转变，并复验分块与稠密参考矩阵最大误差 $< 1.2\times 10^{-7}$ 及 A100 Fig. 5(a) 吞吐跃升（`104 → 192 TFLOPs/s`）。
+
+![EP20 Highlight Preview](episodes/ep20_flashattention_two_work_partitioning/preview.gif)
 
 ---
 
@@ -34,47 +86,25 @@
 
 ![EP19 Cover](episodes/ep19_gqa_shared_kv_heads/thumbnail.png)
 
-- **成片下载**：[`ep19-gqa-shared-kv-heads-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep19-gqa)（`1920×1080 · 60fps · 3 分 06 秒 · -16 LUFS`）
-- **原论文溯源**：Joshua Ainslie et al., *GQA: Training Generalized Multi-Query Transformer Models from Multi-Head Checkpoints* (EMNLP 2023 · [arXiv:2305.13245](https://arxiv.org/abs/2305.13245))
-- **全片脉络**：沿 `The / cat / sat` 8 头解码 KV 缓存示例，对比同一组共享 $K,V$ 下不同查询（$q_1=1$ 与 $q_2=-1$）各自独立 softmax 产生完全不同的输出（$2.85$ vs $5.15$）；按 $2GTd$ 逐格计数 MHA / GQA-2 / MQA 容量比 `48:12:6 = 8:2:1`；拆解从 MHA 检查点按组均值池化权重与 `5%`（$\alpha=0.05$）续训转换流程，并回扣 Table 1 T5-XXL 实测：`GQA-8` 耗时较 MHA 提速 `5.39×`（`1.51s → 0.28s`）而七任务均分仅差 `0.1`（`47.2 → 47.1`）。
-
-![EP19 Highlight Preview](episodes/ep19_gqa_shared_kv_heads/preview.gif)
-
----
+- **成片下载**：[`ep19-gqa-shared-kv-heads-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep19-gqa)（`1920×1080 · 60fps · 3 分 06 秒 · 9.46 MiB`） · [arXiv:2305.13245](https://arxiv.org/abs/2305.13245)
 
 ### [EP18 · Switch Transformer 怎样为每个词元挑选专家](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep18-switch)
 
 ![EP18 Cover](episodes/ep18_switch_top_one_routing/thumbnail.png)
 
-- **成片下载**：[`ep18-switch-top-one-routing-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep18-switch)（`1920×1080 · 60fps · 3 分 08 秒 · -16 LUFS`）
-- **原论文溯源**：William Fedus, Barret Zoph & Noam Shazeer, *Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity* ([arXiv:2101.03961](https://arxiv.org/abs/2101.03961))
-- **全片脉络**：沿 Fig. 2 的 `More / Parameters` 词例拆解 Top-1 单项路由概率 $p_i(x)$ 与门控缩放输出 $y=0.80\,(2,1)=(1.60,0.80)$；演示 Fig. 3 专家容量上限 $C=(T/N)\cdot c$ 引发的溢出直通残差（`+0`）及扩至 $c=1.50$ 的空槽权衡；用矩形面积直观推导可微负载均衡辅助损失 $L=\alpha N\sum_i f_i P_i=0.011$（梯度仅经 $P_i$ 回传）与多设备 All-to-All 通信剖面。
-
-![EP18 Highlight Preview](episodes/ep18_switch_top_one_routing/preview.gif)
-
----
+- **成片下载**：[`ep18-switch-top-one-routing-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep18-switch)（`1920×1080 · 60fps · 3 分 08 秒 · 6.98 MiB`） · [arXiv:2101.03961](https://arxiv.org/abs/2101.03961)
 
 ### [EP17 · Longformer 如何让远处的词交换信息](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep17-longformer)
 
 ![EP17 Cover](episodes/ep17_longformer_sliding_window/thumbnail.png)
 
-- **成片下载**：[`ep17-longformer-sliding-window-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep17-longformer)（`1920×1080 · 60fps · 3 分 13 秒 · -16 LUFS`）
-- **原论文溯源**：Iz Beltagy, Matthew E. Peters & Arman Cohan, *Longformer: The Long-Document Transformer* ([arXiv:2004.05150](https://arxiv.org/abs/2004.05150))
-- **全片脉络**：围绕论文真实标题与署名 `Iz Beltagy ...` 问答记录，从稠密矩阵 $n^2$（`64 → 256`）四倍膨胀切入，精确推导滑动窗口 $w=2$ 的线性格数 $C=3n-2$（`22 → 46 → 49`）；沿层展开感受野树（$2\ell+1$ 点，从位置 10 需 6 层才抵达末尾 16），再引入 Fig. 2(d) 全局中继位置实现两层跨全文通信（$10^{(0)}\to 1^{(1)}\to 16^{(2)}$），并推导双问题词全局组合格数 $7n-12$ 与四联注意力图谱。
-
-![EP17 Highlight Preview](episodes/ep17_longformer_sliding_window/preview.gif)
-
----
+- **成片下载**：[`ep17-longformer-sliding-window-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep17-longformer)（`1920×1080 · 60fps · 3 分 13 秒 · 10.94 MiB`） · [arXiv:2004.05150](https://arxiv.org/abs/2004.05150)
 
 ### [EP16 · BERT 如何用左右文补全一个词](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep16-bert)
 
 ![EP16 Cover](episodes/ep16_bert_masked_pretraining/thumbnail.png)
 
-- **成片下载**：[`ep16-bert-masked-pretraining-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep16-bert)（`1920×1080 · 60fps · 3 分 11 秒 · -16 LUFS`）
-- **原论文溯源**：Jacob Devlin, Ming-Wei Chang, Kenton Lee & Kristina Toutanova, *BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding* (NAACL 2019 · [arXiv:1810.04805](https://arxiv.org/abs/1810.04805))
-- **全片脉络**：从「他在 `[MASK]` 存入现金」的右侧宾语线索切入，对比单向因果三角掩码与深层双向可见矩阵；拆解 MLM `15%` 抽样与 `80% / 10% / 10%` 条件替换、Fig. 2 词元/句段/位置三嵌入相加与联合交叉熵 $-\ln(0.60\times 0.80)\approx 0.73$，并完整呈现共享编码器接入 SQuAD 起终点双读出头的上三角跨度解码（`存入现金 · 6.00`）。
-
-![EP16 Highlight Preview](episodes/ep16_bert_masked_pretraining/preview.gif)
+- **成片下载**：[`ep16-bert-masked-pretraining-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep16-bert)（`1920×1080 · 60fps · 3 分 11 秒 · 9.99 MiB`） · [arXiv:1810.04805](https://arxiv.org/abs/1810.04805)
 
 ---
 
@@ -204,9 +234,13 @@ episodes/
   ├── ep16_bert_masked_pretraining/    # EP16 BERT 双向掩码预训练与跨度微调
   ├── ep17_longformer_sliding_window/  # EP17 Longformer 滑动窗口感受野与全局中继
   ├── ep18_switch_top_one_routing/     # EP18 Switch Transformer Top-1 路由、容量与均衡损失
-  └── ep19_gqa_shared_kv_heads/        # EP19 GQA 分组共享 KV 缓存、权重均值化与实测权衡
+  ├── ep19_gqa_shared_kv_heads/                 # EP19 GQA 分组共享 KV 缓存、权重均值化与实测权衡
+  ├── ep20_flashattention_two_work_partitioning/ # EP20 FlashAttention-2 延迟缩放、序列并行与 Warp Split-Q
+  ├── ep21_transformer_xl_segment_memory/       # EP21 Transformer-XL 段级缓存、相对距离与停止梯度边界
+  ├── ep22_t5_span_corruption/                  # EP22 T5 文本到文本、哨兵片段损坏与完整标签路径概率
+  └── ep23_gshard_expert_routing/               # EP23 GShard Top-2 路由、专家容量、AllToAll 与均衡损失
 tests/
   └── test_academy_ui.py         # 组件库与质检规则单元测试
 ```
 
-完整排期见 [CURRICULUM.md](CURRICULUM.md)（已连续发布 **19 集**，接下来持续推进 **EP20 FlashAttention-2** 及自动扩列专题）。
+完整排期见 [CURRICULUM.md](CURRICULUM.md)（已连续发布 **23 集**，接下来持续推进 **EP24 GPTQ**、**EP25 InstructGPT** 及自动扩列专题）。

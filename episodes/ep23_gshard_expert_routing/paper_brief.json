@@ -1,0 +1,232 @@
+{
+  "paper": {
+    "title": "GShard: Scaling Giant Models with Conditional Computation and Automatic Sharding",
+    "citation": "Dmitry Lepikhin et al. (2020), arXiv:2006.16668",
+    "sources": [
+      "src/model.tex §2.1–2.2",
+      "src/impl.tex · Algorithm 2",
+      "src/experiments.tex · Table 1",
+      "paper_text.txt · Figure 1, Figure 3, Algorithms 1–2"
+    ]
+  },
+  "evidence": [
+    "Figure 3：编码器和解码器每隔一个前馈层替换为 MoE。",
+    "Table 1：MoE(2048E, 36L)，每个专家层有 2048 个专家，编解码器共 36 层，2048 个 TPU v3 核，600B 参数。",
+    "Figure 1 图注：600B 模型用 2048 个 TPU v3 核训练 4 天；论文报告总成本 22 TPU v3 core-years。"
+  ],
+  "equations": {
+    "(1)": "\\mathcal{G}_{s,E}=\\mathrm{GATE}(x_s)",
+    "(2)": "\\mathrm{FFN}_e(x_s)=wo_e\\cdot\\mathrm{ReLU}(wi_e\\cdot x_s)",
+    "(3)": "y_s=\\sum_{e=1}^{E}\\mathcal{G}_{s,e}\\cdot\\mathrm{FFN}_e(x_s)"
+  },
+  "algorithm_1": [
+    "S=N/G；每组每专家容量 C=2N/(GE)。组间独立并行。",
+    "逐行 softmax，存列均值 m；取前二并除以前二之和。",
+    "先遍历首选。c<C 时写权重；每次决策均递增对应计数。",
+    "第13行：l_aux=(1/E) sum_e (c_e/S) m_e；总损失 l_nll+k*l_aux。",
+    "再遍历次选。仅在 c<C 且 2*g2>rnd 时写权重；按印刷伪代码每次尝试均递增 c。未写项为零，不再归一。两路皆空时残差保留输入。"
+  ],
+  "algorithm_2": [
+    "GSM,ME->GSE；沿 E 轴 softmax 得原始概率 g",
+    "Top2Gating -> combine_weights, dispatch_mask [G,S,E,C]",
+    "GSEC,GSM->EGCM；从组分片到专家分片",
+    "EGCM,EMH->EGCH；ReLU",
+    "EGCH,EHM->GECM；返回组分片",
+    "GSEC,GECM->GSM"
+  ],
+  "example": {
+    "label": "示例",
+    "problem": "多语翻译模型中同一层的两组激活如何往返。论文未公开逐词路由轨迹，本例只复现算法。",
+    "dimensions": "G=D=2, S=E=M=H=4, N=8, C=2。设备0持A,C；设备1持B,D。两组各在一台设备，输入均为四阶单位矩阵，组号区分词元。",
+    "parameters": "wg逐元取门控概率的自然对数，故单位矩阵经 wg 与行 softmax 得表中概率。wi_e=I, wo_e=(e+1)I，e从0起。固定两组同一组均匀抽样示例值 [0.20,0.30,0.80,0.40]。",
+    "baseline": {
+      "gates": [
+        [
+          48,
+          32,
+          12,
+          8
+        ],
+        [
+          30,
+          50,
+          12,
+          8
+        ],
+        [
+          12,
+          8,
+          60,
+          20
+        ],
+        [
+          48,
+          8,
+          32,
+          12
+        ]
+      ],
+      "unit": "每格为百分数",
+      "slots": [
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          null,
+          null
+        ]
+      ],
+      "combine": [
+        [
+          "3/5",
+          "2/5",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "5/8",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "3/4",
+          "0"
+        ],
+        [
+          "3/5",
+          "0",
+          "2/5",
+          "0"
+        ]
+      ],
+      "first_fraction": [
+        "1/2",
+        "1/4",
+        "1/4",
+        "0"
+      ],
+      "mean_gate": [
+        "69/200",
+        "49/200",
+        "29/100",
+        "3/25"
+      ],
+      "loss_exact": "49/640",
+      "loss_display": "0.08",
+      "occupied": 6,
+      "output_diagonal": [
+        "7/5",
+        "5/4",
+        "9/4",
+        "9/5"
+      ]
+    },
+    "biased": {
+      "gates": [
+        [
+          60,
+          20,
+          12,
+          8
+        ],
+        [
+          60,
+          20,
+          12,
+          8
+        ],
+        [
+          60,
+          20,
+          12,
+          8
+        ],
+        [
+          60,
+          20,
+          12,
+          8
+        ]
+      ],
+      "unit": "每格为百分数",
+      "slots": [
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          null,
+          null
+        ],
+        [
+          null,
+          null
+        ]
+      ],
+      "combine": [
+        [
+          "3/4",
+          "1/4",
+          "0",
+          "0"
+        ],
+        [
+          "3/4",
+          "1/4",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "0",
+          "0"
+        ]
+      ],
+      "first_fraction": [
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      "mean_gate": [
+        "3/5",
+        "1/5",
+        "3/25",
+        "2/25"
+      ],
+      "loss_exact": "3/20",
+      "loss_display": "0.15",
+      "occupied": 4,
+      "output_diagonal": [
+        "5/4",
+        "5/4",
+        "0",
+        "0"
+      ]
+    },
+    "verification": "两遍按首选、次选顺序以 Python Fraction 精确算术执行。slots 内为组内词元序号，null 是零填充；output_diagonal 为四个输出向量各自非零坐标上的系数（零表示整行零）。 此处只计算式 (3) 的专家分支，残差另计。"
+  }
+}

@@ -1,0 +1,211 @@
+{
+  "paper": {
+    "title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+    "citation": "Colin Raffel et al., arXiv:1910.10683 (2019); 本地排版为 JMLR 版",
+    "sources": [
+      "src/20-074.tex",
+      "paper_text.txt"
+    ]
+  },
+  "evidence": [
+    {
+      "ref": "Figure 1",
+      "finding": "text-to-text；开场前两行取图中英德翻译及风暴报道摘要。第三行采用附录 SST2 样例。"
+    },
+    {
+      "ref": "Figure 2",
+      "finding": "原例 Thank you for inviting me to your party last week.；for inviting → <X>，last → <Y>，目标 <X> for inviting <Y> last <Z>。图示截止到新哨兵。"
+    },
+    {
+      "ref": "Figures 3, 4",
+      "finding": "Fig. 3 对比可见性掩码，Fig. 4 对比架构；本集只画 encoder-decoder 一支。"
+    },
+    {
+      "ref": "Table 7",
+      "scope": "原序列腐蚀率均为 15%；以下为表中两行，不代表所有任务都提高。",
+      "columns": [
+        "GLUE",
+        "CNNDM",
+        "SQuAD",
+        "SGLUE",
+        "EnDe",
+        "EnFr",
+        "EnRo"
+      ],
+      "baseline_iid": [
+        83.28,
+        19.24,
+        80.88,
+        71.36,
+        26.98,
+        39.82,
+        27.65
+      ],
+      "mean_span_3": [
+        83.49,
+        19.62,
+        81.84,
+        72.53,
+        26.86,
+        39.65,
+        27.62
+      ]
+    }
+  ],
+  "baseline_architecture": {
+    "encoder_blocks": 12,
+    "decoder_blocks": 12,
+    "d_model": 768,
+    "d_ff": 3072,
+    "d_kv": 64,
+    "heads": 12,
+    "parameters_approx": 220000000,
+    "source": "Baseline · Model；20-074.tex 374–379"
+  },
+  "objective": {
+    "source": "20-074.tex 290、387、431–445、864–869、1358；相关段落以文字定义最大似然及片段目标，无对应的编号公式。",
+    "numbered_equations": [],
+    "teaching_notation": [
+      "p_t=P_\\theta(y_t\\mid x,y_{<t})",
+      "L=-\\sum_{t=1}^{T}\\ln p_t",
+      "P_\\theta(y\\mid x)=\\prod_{t=1}^{T}p_t"
+    ],
+    "steps": [
+      "基线独立选词元再合并相邻位置；最终配置直接采连续片段，遮 15%，平均跨度 3。论文算例 500 个词元中遮 75 个，分 25 段。",
+      "按原顺序对每段分配样本内唯一哨兵，连续一段压成一格。",
+      "依次拼接各哨兵与其原片段，最后追加新哨兵。",
+      "teacher forcing 右移目标，编码器看全输入，解码器因果自注意力并交叉读取编码结果；对正确词元累加负对数概率。",
+      "微调使用有标签输入输出对，更新共享的预训练模型；示例按链式法则比较含结束符的完整候选。"
+    ]
+  },
+  "running_example": {
+    "source": "附录 SST2 · Original input / Processed input / Processed target",
+    "input": "it confirms fincher 's status as a film maker who artfully bends technical know-how to the service of psychological insight .",
+    "prefix": "sst2 sentence:",
+    "original_target": 1,
+    "processed_target": "positive",
+    "scope": "示例：在真实影评上移植 Fig. 2 规则，不声称它属于 C4。为可读性以空格划词，非 SentencePiece 实测；固定遮四格，非采样率复现。 本例遮盖 4/21，平均段长 2。",
+    "spans_one_based": [
+      [
+        11,
+        12
+      ],
+      [
+        19,
+        20
+      ]
+    ],
+    "source_cells": [
+      "it",
+      "confirms",
+      "fincher",
+      "'s",
+      "status",
+      "as",
+      "a",
+      "film",
+      "maker",
+      "who",
+      "artfully",
+      "bends",
+      "technical",
+      "know-how",
+      "to",
+      "the",
+      "service",
+      "of",
+      "psychological",
+      "insight",
+      "."
+    ],
+    "encoder": [
+      "it",
+      "confirms",
+      "fincher",
+      "'s",
+      "status",
+      "as",
+      "a",
+      "film",
+      "maker",
+      "who",
+      "<X>",
+      "technical",
+      "know-how",
+      "to",
+      "the",
+      "service",
+      "of",
+      "<Y>",
+      ".",
+      "</s>"
+    ],
+    "target": [
+      "<X>",
+      "artfully",
+      "bends",
+      "<Y>",
+      "psychological",
+      "insight",
+      "<Z>",
+      "</s>"
+    ],
+    "decoder_input": [
+      "<pad>",
+      "<X>",
+      "artfully",
+      "bends",
+      "<Y>",
+      "psychological",
+      "insight",
+      "<Z>"
+    ],
+    "special_tokens": "沿用图中哨兵别名；教学序列另显 T5 起始输入 <pad> 和结束符 </s>。"
+  },
+  "teaching_values": {
+    "label": "示例",
+    "visible_masks": [
+      "20x20 全可见",
+      "8x20 全可见",
+      "8x8 含对角线下三角"
+    ],
+    "target_probabilities": [
+      0.8,
+      0.5,
+      0.4,
+      0.8,
+      0.5,
+      0.4,
+      0.9,
+      0.9
+    ],
+    "token_nll": [
+      0.22,
+      0.69,
+      0.92,
+      0.22,
+      0.69,
+      0.92,
+      0.11,
+      0.11
+    ],
+    "sequence_nll": 3.88,
+    "rounding": "Python math.log 自然对数，先按全精度累加再四舍五入至两位。",
+    "classification": {
+      "first_token": {
+        "positive": 0.6,
+        "negative": 0.3,
+        "other": 0.1
+      },
+      "eos_given_label": {
+        "positive": 0.8,
+        "negative": 0.9
+      },
+      "whole_sequence": {
+        "positive": 0.48,
+        "negative": 0.27
+      },
+      "note": "两标签各简化为一个词元；两条完整路径的原始概率，无候选间重归一化。"
+    }
+  }
+}
