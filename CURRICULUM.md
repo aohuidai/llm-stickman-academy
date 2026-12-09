@@ -1,56 +1,16 @@
-# Season 1 Curriculum · 大模型核心架构与算法火柴人科普编排
+# Season 1 Curriculum · 大模型数形结合视觉科普（暖白学术纸面风）
 
-每集严格按照「**黄金 3 秒痛点钩子 → 直觉生活隐喻 → 拆解论文核心机制（白板逐笔推演 + 编辑器现场拖拽演示） → 关键公式一图看懂 → 工程直觉总结**」五段式结构编写，兼顾硬核准确性与零门槛可读性。
+> 面向 AI/CS 研究生、算法工程师与爱思考的年轻人：每集严格溯源 **arXiv 原始论文 PDF 与 `.tex` 源码/原图**，遵循「单一真例一竿到底 + 严格可复算数学 + 暖白学术纸面美学（`#F8F5EE`）+ 静音也能看懂」四大铁律。
 
----
-
-## EP01 · Transformer 与自注意力机制（Pilot 旗舰集）
-- **核心论文**：Vaswani et al., *Attention Is All You Need* (NeurIPS 2017)
-- **目标时长**：约 2.5 – 3.5 分钟（16:9 横屏 1280×720） + 20 秒先导试片（用于首个质量门禁验证）
-- **核心剧情与白板设计**：
-  1. **钩子（0–15s）**：一个火柴人读超长句子，前面刚记住“主角叫小明”，读到第 50 个字彻底失忆（RNN 串行传话桶瓶颈，信息一路衰减）。
-  2. **破局：Self-Attention（15–70s）**：扔掉排队传话！让句子里每个词同时坐进大厅互相提问。用 **Q（我在找什么）、K（我身上贴的标签）、V（我真正携带的信息）** 三个手绘名牌拆解，展示“苹果”在“吃苹果”和“苹果发布会”里的注意力连线粗细变化。
-  3. **编辑器现场拖拽演示（必选 B9 核心动效）**：在白板上选中 `Q` 向量卡片，连续拖拽到 `K1 / K2 / K3` 上完成点积打分、除以 $\sqrt{d_k}$ 防止梯度爆炸、经 Softmax 变成权重条，再加权汇总 `V`。
-  4. **Multi-Head 与完整积木（70–145s）**：火柴人同时戴上多副彩色滤镜眼镜（语法眼镜、指代眼镜、语义眼镜），并行看懂同一句话；补齐 Positional Encoding（给并行词语贴座位号）和 Residual + LayerNorm（梯度高速路）。
-  5. **收尾总结（145–180s）**：白板汇总成完整的 Transformer 核心流程图，一屏看懂为何它统一了整个大模型时代。
-
----
-
-## EP02 · FlashAttention 与 IO 感知加速
-- **核心论文**：Tri Dao et al., *FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness* (NeurIPS 2022)
-- **目标时长**：约 2.5 – 3.5 分钟（16:9 横屏）
-- **核心剧情与白板设计**：
-  1. **钩子**：大厨（GPU Tensor Core）切菜快如闪电，却 90% 的时间在等学徒从 100 米外的冷库（HBM 显存）来回搬食材！
-  2. **痛点：$O(N^2)$ 显存墙**：标准 Attention 必须把巨大的 $N \times N$ 注意力矩阵写回 HBM、再读出来算 Softmax、再写回 HBM——序列长 10 倍，搬运量暴涨 100 倍。
-  3. **核心巧思：Tiling + Online Softmax（配合白板拖拽动效）**：把大矩阵切成能塞进小灶台（片上高速 SRAM）的小方块，选中一块块 Q/K/V Tile 拖进 SRAM 灶台内直接算完，用“增量最大值重缩放（Online Softmax）”边算边修正历史归一化分母，全程不把 $N \times N$ 巨型矩阵写回 HBM！
-  4. **收尾**：完全零近似（Exact Attention），速度提升 2–4 倍、显存从 $O(N^2)$ 降到 $O(N)$，直接解放长上下文时代。
-
----
-
-## EP03 · 现代大模型架构进化：RoPE、GQA 与 MoE
-- **核心论文**：Su et al., *RoFormer* (2021); Ainslie et al., *GQA* (2023); Jiang et al., *Mixtral* / DeepSeekMoE (2024)
-- **目标时长**：约 2.5 – 3.5 分钟（16:9 横屏）
-- **核心剧情与白板设计**：
-  1. **RoPE（旋转位置编码）**：把每个词的向量想象成钟表指针，位置越靠后旋转角度越大；两个词做点积时，夹角只取决于相对距离 $m-n$，天然具备长度外推直觉。
-  2. **GQA（分组查询注意力）**：推理生成时 KV Cache 吃光显存——MHA 是每人带一本厚笔记，MQA 是全班抢一本笔记，GQA 是按小组共享笔记，在精度和显存之间找到黄金平衡（配合拖拽分组演示）。
-  3. **MoE（稀疏混合专家）**：把一个大胖子 FFN 拆成 8 个专业火柴人专家 + 1 个路由器门卫，每个 Token 只唤醒 Top-2 专家干活——总参数大、单次计算量小。
-
----
-
-## EP04 · 大模型如何学会听话：RLHF / PPO vs DPO
-- **核心论文**：Ouyang et al., *InstructGPT* (2022); Rafailov et al., *Direct Preference Optimization* (NeurIPS 2023)
-- **目标时长**：约 2.5 – 3.5 分钟（16:9 横屏）
-- **核心剧情与白板设计**：
-  1. **痛点**：预训练完的基座模型只是“文字接龙大师”，问它问题它可能反手给你续写十道题。
-  2. **RLHF + PPO 的四模型杂技团**：Policy（演员）、Reference（拴住不跑偏的防走火绳 KL 散度）、Reward Model（裁判）、Critic/Value Model（估分助教）——显存爆炸、超参难调。
-  3. **DPO 数学魔术（白板拖拽化简演示）**：把奖励函数用最优策略闭式反解出来，直接把 Reward Model 从公式里消掉！只需要人类偏好对 `(好回答 y_w, 差回答 y_l)` 就能像监督学习一样稳定训练。
-
----
-
-## EP05 · GRPO 与推理模型的顿悟时刻
-- **核心论文**：Shao et al., *DeepSeekMath* (2024); DeepSeek-AI, *DeepSeek-R1* (2025)
-- **目标时长**：约 2.5 – 3.5 分钟（16:9 横屏）
-- **核心剧情与白板设计**：
-  1. **痛点回顾**：PPO 里的 Critic（价值网络）往往和 Policy 一样大，做长思维链（CoT）推理训练时显存和算力扛不住。
-  2. **GRPO 核心机制（白板拖拽拉曲线演示）**：对同一道数学/代码题，一次采样一组 $G$ 个回答 $\{o_1, \dots, o_G\}$，用可验证规则（答案对不对、格式合规吗）打分 $r_i$，然后**组内标准化**算出相对优势 $A_i = \frac{r_i - \text{mean}(r)}{\text{std}(r)}$——高于组内平均的拉高概率，低于平均的压低概率，彻底砍掉 Critic 模型！
-  3. **Aha Moment**：不靠人工手写解题步骤，纯强化学习激励下模型自己学会了“等等，我再检查一下”的自我反思与验算。
+| 集数 | Slug | 原论文与 arXiv | 核心数形主线 | 状态 |
+| :--- | :--- | :--- | :--- | :--- |
+| **EP01** | `ep01-self-attention` | Vaswani et al., *Attention Is All You Need* ([1706.03762](https://arxiv.org/abs/1706.03762)) | Fig. 4 跨词指代、$Q/K/V$ 平面投影、Footnote 4 $\sqrt{d_k}$ 方差与梯度塌缩、多头并轨与架构总览 | ✅ 已发布 |
+| **EP02** | `ep02-flash-attention` | Dao et al., *FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness* ([2205.14135](https://arxiv.org/abs/2205.14135)) | GPU HBM/SRAM 带宽悬崖、$O(N^2)$ 显存读写瓶颈、片上分块 Tiling 与零误差 Online Softmax 增量重缩放（Algorithm 1） | 🔜 生产中 |
+| **EP03** | `ep03-rope` | Su et al., *RoFormer: Enhanced Transformer with Rotary Position Embedding* ([2104.09864](https://arxiv.org/abs/2104.09864)) | 绝对加性编码局限、二维复平面旋转矩阵 $R_{\Theta,m}^d$、相对位置内积不变性 $(R_m q)^\top (R_n k)=q^\top R_{n-m}k$、多频时钟与长程衰减 | ⏳ 排队 |
+| **EP04** | `ep04-deepseek-mla` | DeepSeek-AI, *DeepSeek-V2* ([2405.04434](https://arxiv.org/abs/2405.04434)) | MHA/GQA/MQA/MLA 的 KV Cache 对比（Fig. 3）、低秩联合压缩 $c_t^{KV}$、推理期矩阵吸收 $W^{UQ\top}W^{UK}$ 与 Decoupled RoPE 解耦 | ⏳ 排队 |
+| **EP05** | `ep05-grpo` | Shao et al., *DeepSeekMath* ([2402.03300](https://arxiv.org/abs/2402.03300)) | PPO vs GRPO 架构对比（Fig. 4）、去掉 Critic 价值网络、组采样 $\{o_1,\dots,o_G\}$ 与组内相对优势 $\hat{A}_i=(r_i-\mu)/\sigma$ | ⏳ 排队 |
+| **EP06** | `ep06-paged-attention` | Kwon et al., *PagedAttention / vLLM* ([2309.06180](https://arxiv.org/abs/2309.06180)) | 连续 KV 预分配的内外部碎片浪费、操作系统虚拟分页映射到 KV Block Table、前缀共享与 Copy-on-Write | ⏳ 排队 |
+| **EP07** | `ep07-speculative-decoding` | Leviathan et al., *Fast Inference from Transformers via Speculative Decoding* ([2211.17192](https://arxiv.org/abs/2211.17192)) | 自回归访存带宽墙、草稿模型提议 $\gamma$ 步 + 目标模型单次并行验证、无损拒绝采样 $\min(1, p/q)$ 与残差重采样严格分布等价证明 | ⏳ 排队 |
+| **EP08** | `ep08-dpo` | Rafailov et al., *Direct Preference Optimization* ([2305.18290](https://arxiv.org/abs/2305.18290)) | RLHF 四模型复杂度、KL 约束最优策略闭式解 $\pi^*\propto\pi_{\text{ref}}\exp(r/\beta)$、代数反解消去 Reward Model 与隐式奖励边际梯度 | ⏳ 排队 |
+| **EP09** | `ep09-mamba-ssm` | Gu & Dao, *Mamba: Linear-Time Sequence Modeling with Selective State Spaces* ([2312.00752](https://arxiv.org/abs/2312.00752)) | $O(N^2)$ 注意力与 LTI 状态空间局限、输入依赖的选择性门控 $\Delta(x), B(x), C(x)$、SRAM 硬件感知并行结合律扫描（Parallel Scan） | ⏳ 排队 |
+| **EP10** | `ep10-moe-routing` | Jiang et al., *Mixtral of Experts* ([2401.04088](https://arxiv.org/abs/2401.04088)) | 稠密 FFN 算力墙与稀疏 MoE（8 选 2 Top-K 门控）、47B 总参数 vs 13B 激活参数几何剖面、路由器负载均衡与实证专业分工 | ⏳ 排队 |

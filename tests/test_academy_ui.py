@@ -9,7 +9,12 @@ from pathlib import Path
 from manim import Text, VGroup, Line, RIGHT, LEFT, DOWN
 from academy_ui import *
 from academy_ui.audio_pipeline import build_narration, probe
-from academy_ui.qa_inspector import check_scene_static_rules, verify_video
+from academy_ui.qa_inspector import (
+    check_contact_sheet_visual,
+    check_scene_static_rules,
+    validate_narration_json,
+    verify_video,
+)
 
 
 class AcademyUIShowcase(AcademicScene):
@@ -92,8 +97,44 @@ class PipelineTests(unittest.TestCase):
         self.assertEqual(check_scene_static_rules(__file__), [])
         with TemporaryDirectory() as tmp:
             script = Path(tmp)/"scene.py"
-            script.write_text("obj.set_color_by_tex('Q', BLUE)\nText(text='"+"词"*32+"')", encoding="utf8")
-            self.assertEqual([f["line"] for f in check_scene_static_rules(script)], [1,2])
+            script.write_text(
+                "obj.set_color_by_tex('Q', BLUE)\n"
+                "Text(text='" + "词"*32 + "')\n"
+                "Text('√dₖ')\n",
+                encoding="utf8",
+            )
+            findings = check_scene_static_rules(script)
+            self.assertEqual([(f["line"], f["rule"]) for f in findings], [
+                (1, "set_color_by_tex"),
+                (2, "long_chinese_text"),
+                (3, "unicode_math_script"),
+            ])
+
+    def test_narration_validation_and_visual_sanity(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            ok_spec = [
+                {"scene_id": f"s{i}", "narration_zh": "短句讲解。", "subtitle_zh": "短句讲解。", "pause_after_sec": 0.3}
+                for i in range(1, 4)
+            ]
+            p = root / "narration.json"
+            p.write_text(json.dumps(ok_spec, ensure_ascii=False), encoding="utf8")
+            self.assertTrue(validate_narration_json(p)["passed"])
+
+            bad_spec = [{"scene_id": "s1", "narration_zh": "长句", "subtitle_zh": "这是一条明显超过二十六个中文视觉单位限制的超长单行字幕文本样例", "pause_after_sec": 0.3}]
+            p2 = root / "bad.json"
+            p2.write_text(json.dumps(bad_spec, ensure_ascii=False), encoding="utf8")
+            self.assertFalse(validate_narration_json(p2)["passed"])
+
+            from PIL import Image, ImageDraw
+            img = Image.new("RGB", (400, 300), "#F8F5EE")
+            draw = ImageDraw.Draw(img)
+            for r in range(2):
+                for c in range(2):
+                    draw.rectangle([c*200+20, r*150+20, c*200+120, r*150+90], fill="#1D4ED8")
+            sheet = root / "sheet.png"
+            img.save(sheet)
+            self.assertTrue(check_contact_sheet_visual(sheet, cols=2, rows=2, footer_px=10)["passed"])
 
     def test_qa_flags_silent_short_export(self):
         with TemporaryDirectory() as tmp:
