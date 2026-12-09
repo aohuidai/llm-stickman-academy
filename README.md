@@ -21,7 +21,7 @@
 | **EP01** | **Transformer 与自注意力机制** | *Attention Is All You Need* (Vaswani et al., 2017) | 从“排队传话的 RNN 忘事火柴人”到“图书馆 Q/K/V 精准查书派对”、Multi-Head 8 副视角眼镜、位置编码与残差快车道 | ✅ 制作完成 |
 | **EP02** | **FlashAttention 与 IO 感知加速** | *FlashAttention* (Dao et al., 2022) | 揭秘 GPU 算力过剩却卡在“搬运”：巨大仓库（HBM）vs 小灶台（SRAM）、$O(N^2)$ 内存墙、分块 Tiling + 在线 Softmax 增量结算 | [成片预览](previews/ep02_flash_attention/preview.gif) · [质检记录](episodes/ep02_flash_attention/qa-report.json) |
 | **EP03** | **现代 LLM 架构三件套：RoPE、GQA 与 MoE** | *RoFormer* (2021) / *GQA* (2023) / *Mixtral & DeepSeekMoE* (2024) | 时钟指针旋转编码相对距离（RoPE）、多头共用 KV 笔记本省显存（GQA）、路由门控按需请专家出山（Sparse MoE） | 已成片 · 待全片视听复核 |
-| **EP04** | **对齐范式演进：RLHF / PPO vs DPO** | *InstructGPT* (2022) / *DPO* (Rafailov et al., 2023) | 为什么“续写下一个词”不等于听懂人话？拆解 PPO 的四模型杂技团（Actor/Ref/Reward/Critic），看 DPO 如何用数学消元直接拿偏好对优化 | ⏳ 排期中 |
+| **EP04** | **对齐范式演进：RLHF / PPO vs DPO** | *InstructGPT* (2022) / *DPO* (Rafailov et al., 2023) | 为什么“续写下一个词”不等于听懂人话？拆解 PPO 的四模型杂技团（Actor/Ref/Reward/Critic），看 DPO 如何用数学消元直接拿偏好对优化 | 已成片 · 待全片视听复核 · [拖拽预览](previews/ep04_ppo_vs_dpo/preview.gif) |
 | **EP05** | **GRPO 与推理模型顿悟时刻** | *DeepSeekMath* (2024) / *DeepSeek-R1* (2025) | 扔掉庞大 Critic 模型！让同一道题生成的一组回答在组内“按相对分拉曲线”互相打分（Group Relative Advantage），配可验证规则奖励与 KL 锚点 | ⏳ 排期中 |
 
 ---
@@ -86,6 +86,12 @@ llm-stickman-academy/
 ![八个查询头分组](previews/ep03_rope_gqa_moe/preview.gif)
 
 [关键帧](previews/ep03_rope_gqa_moe/contact-sheet.png) · [封面](previews/ep03_rope_gqa_moe/thumbnail.png) · [中文字幕](episodes/ep03_rope_gqa_moe/ep03-rope-gqa-moe.srt) · [发布文案](episodes/ep03_rope_gqa_moe/publishing-kit.md) · [质检记录](episodes/ep03_rope_gqa_moe/qa-report.json)
+
+### EP04 · 为什么问模型一道题，它却接着出题？
+
+从“冰为什么浮在水上”出发，看同一道题的两份回答怎样成为偏好数据。PPO 让演员采样、裁判打分、参考模型约束偏移、教练估计回报。DPO 把奖励反解式拖入 Bradley–Terry 比较式，同题常数相消，直接用胜负回答相对参考策略的对数概率比训练。全片 2 分 58 秒，已核验 35 条字幕及拖拽轨迹，待正常速度视听复核。
+
+[拖拽预览](previews/ep04_ppo_vs_dpo/preview.gif) · [关键帧](previews/ep04_ppo_vs_dpo/contact-sheet.png) · [封面](previews/ep04_ppo_vs_dpo/thumbnail.png) · [中文字幕](episodes/ep04_ppo_vs_dpo/ep04-ppo-vs-dpo.srt) · [发布文案](episodes/ep04_ppo_vs_dpo/publishing-kit.md) · [质检记录](episodes/ep04_ppo_vs_dpo/qa-report.json)
 
 > 完整 `.mp4` 成片（1280×720 16:9 横屏 & 精选 9:16 竖屏预告）随里程碑发布至本仓库 [**GitHub Releases**](../../releases)，本仓库主分支仅保留轻量源码、脚本、字幕、封面图与预览 GIF。
 

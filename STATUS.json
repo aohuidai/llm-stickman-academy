@@ -3,13 +3,13 @@
   "style": "B9 · Whiteboard Sketch (Code Engine)",
   "primary_model": "gpt-6.2-astra",
   "fast_model": "gpt-6.2-sol",
-  "current_milestone": "M4_ep03_rope_gqa_moe",
+  "current_milestone": "M5_ep04_ppo_vs_dpo",
   "milestones": {
     "M1_engine_and_ep01_pilot": "done",
     "M2_ep01_transformer_full": "done",
     "M3_ep02_flash_attention": "done",
     "M4_ep03_rope_gqa_moe": "in_progress",
-    "M5_ep04_ppo_vs_dpo": "pending",
+    "M5_ep04_ppo_vs_dpo": "in_progress",
     "M6_ep05_grpo_reasoning": "pending"
   },
   "episodes": {
@@ -172,8 +172,38 @@
         "exit_code": 1,
         "detail": "Real picture playback and encoded-audio listening must be recorded"
       }
+    },
+    "ep04_ppo_vs_dpo": {
+      "video": "episodes/ep04_ppo_vs_dpo/output/ep04-ppo-vs-dpo.mp4",
+      "preview_directory": "previews/ep04_ppo_vs_dpo",
+      "qa_report": "episodes/ep04_ppo_vs_dpo/qa-report.json",
+      "sha256": "1c87c71b2ff8488f5dbba48d16582d4ee80662420dc73888f0939a01dafc3138",
+      "duration_seconds": 178.16666666666666,
+      "frames_decoded": 4276,
+      "captions": 35,
+      "audio": {
+        "integrated_lufs": -16.4,
+        "true_peak_dbtp": -1.8
+      },
+      "stroke_count": 543,
+      "peak_simultaneous_writing": 1,
+      "drag_distinct_positions": 80,
+      "unit_tests_passed": 5,
+      "automated_media_checks": "pass",
+      "director_visual_review": {
+        "artifacts": [
+          "contact-sheet.png",
+          "thumbnail.png"
+        ],
+        "finding": "Sampled frames show four separated PPO figures and role labels, a clear formula landing and two distinct comparison columns. Thumbnail Hanzi and character fit within the canvas."
+      },
+      "normal_speed_audiovisual_review": "pending",
+      "delivery_completeness": {
+        "exit_code": 1,
+        "detail": "Real picture playback and encoded-audio listening must be recorded"
+      }
     }
   },
-  "last_updated": "2026-12-09T06:04:56.556118+00:00",
-  "notes": "M4 EP03 encoded and bundled. Media checks passed. Final B9 delivery awaits normal-speed picture playback and encoded-audio listening."
+  "last_updated": "2026-12-09T06:38:42.933203+00:00",
+  "notes": "M5 EP04 rendered and bundled. Encoded-media checks and five unit tests passed. Contact sheet and thumbnail inspected. Final B9 delivery awaits normal-speed picture playback and encoded-audio listening."
 }

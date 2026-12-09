@@ -1,0 +1,249 @@
+{
+  "schema_version": 1,
+  "style": "B9",
+  "ratio": "16:9",
+  "delivery_classification": "final_delivery",
+  "output": {
+    "file": "/opt/stickman-llm-studio/project/episodes/ep04_ppo_vs_dpo/output/ep04-ppo-vs-dpo.mp4",
+    "sha256": "1c87c71b2ff8488f5dbba48d16582d4ee80662420dc73888f0939a01dafc3138",
+    "duration": 178.166667,
+    "width": 1280,
+    "height": 720
+  },
+  "reference": {
+    "file": "/home/ubuntu/.codex/skills/directing-stickman-videos/assets/b9/approved-landscape-v29.mp4",
+    "sha256": "fafa6a72c4ee2d8f45a86a536c027b339a0b7f97caf40fd83f75c282aef9e6c2",
+    "study_observations": "Serial contour, supported object and a static gray semantic caption."
+  },
+  "approved_script": {
+    "file": "/opt/stickman-llm-studio/project/episodes/ep04_ppo_vs_dpo/script.md",
+    "sha256": "3cdb4cd8c358789ac26fc7e21e8637bf382f50ee80c13bd78a3ef570fe3b8a5e"
+  },
+  "reviewer": {
+    "id": "Codex, automated encoded-media QA",
+    "inspected_at": "2026-12-09T06:17:33.178290+00:00",
+    "actual_picture_playback": false,
+    "actual_encoded_audio_listening": false
+  },
+  "full_scope_review": {
+    "verdict": "not_checked",
+    "ranges": []
+  },
+  "components": {
+    "captions": {
+      "verdict": "not_checked",
+      "plan": {
+        "file": "/opt/stickman-llm-studio/project/episodes/ep04_ppo_vs_dpo/audio/full-captions-plan.json",
+        "sha256": "f835ba63ccaa297fcdc06dbf18d5db569b062d8f06f374f8d67e88d055b6ff1e"
+      },
+      "items": [
+        {
+          "id": "caption-1",
+          "verdict": "not_checked"
+        },
+        {
+          "id": "caption-2",
+          "verdict": "not_checked"
+        },
+        {
+          "id": "caption-3",
+          "verdict": "not_checked"
+        },
+        {
+          "id": "caption-4",
+          "verdict": "not_checked"
+        },
+        {
+          "id": "caption-5",
+          "verdict": "not_checked"
+        },
+        {
+          "id": "caption-6",
+          "verdict": "not_checked"
+        },
+        {
+          "id": "caption-7",
+          "verdict": "not_checked"
+        },
+        {
+          "id": "caption-8",
+          "verdict": "not_checked"
+        },
+        {
+          "id": "caption-9",
+          "verdict": "not_checked"
+        },
+        {
+          "id": "caption-10",
+          "verdict": "not_checked"
+        },
+        {
+          "id": "caption-11",
+          "verdict": "not_checked"
+        },
+        {
+          "id": "caption-12",
+          "verdict": "not_checked"
+        },
+        {
+          "id": "caption-13",
+          "verdict": "not_checked"
+        },
+        {
+          "id": "caption-14",
+          "verdict": "not_checked"
+        },
+        {
+          "id": "caption-15",
+          "verdict": "not_checked"
+        },
+        {
+          "id": "caption-16",
+          "verdict": "not_checked"
+        },
+        {
+          "id": "caption-17",
+          "verdict": "not_checked"
+        },
+        {
+          "id": "caption-18",
+          "verdict": "not_checked"
+        },
+        {
+          "id": "caption-19",
+          "verdict": "not_checked"
+        },
+        {
+          "id": "caption-20",
+          "verdict": "not_checked"
+        },
+        {
+          "id": "caption-21",
+          "verdict": "not_checked"
+        },
+        {
+          "id": "caption-22",
+          "verdict": "not_checked"
+        },
+        {
+          "id": "caption-23",
+          "verdict": "not_checked"
+        },
+        {
+          "id": "caption-24",
+          "verdict": "not_checked"
+        },
+        {
+          "id": "caption-25",
+          "verdict": "not_checked"
+        },
+        {
+          "id": "caption-26",
+          "verdict": "not_checked"
+        },
+        {
+          "id": "caption-27",
+          "verdict": "not_checked"
+        },
+        {
+          "id": "caption-28",
+          "verdict": "not_checked"
+        },
+        {
+          "id": "caption-29",
+          "verdict": "not_checked"
+        },
+        {
+          "id": "caption-30",
+          "verdict": "not_checked"
+        },
+        {
+          "id": "caption-31",
+          "verdict": "not_checked"
+        },
+        {
+          "id": "caption-32",
+          "verdict": "not_checked"
+        },
+        {
+          "id": "caption-33",
+          "verdict": "not_checked"
+        },
+        {
+          "id": "caption-34",
+          "verdict": "not_checked"
+        },
+        {
+          "id": "caption-35",
+          "verdict": "not_checked"
+        }
+      ],
+      "all_planned_items_checked": false,
+      "rendered_in_candidate": true,
+      "encoded_review": {
+        "verdict": "not_checked",
+        "observation": ""
+      },
+      "user_override": null
+    },
+    "sfx": {
+      "verdict": "not_checked",
+      "plan": {
+        "file": "/opt/stickman-llm-studio/project/episodes/ep04_ppo_vs_dpo/audio/full-sfx-plan.json",
+        "sha256": "6c495fb7fa566d530dbf346ac3117ab2ba8ce256f4e23bb8db8f2883efcf6726"
+      },
+      "items": [
+        {
+          "id": "effect-1",
+          "verdict": "not_checked"
+        },
+        {
+          "id": "effect-2",
+          "verdict": "not_checked"
+        }
+      ],
+      "all_planned_items_checked": false,
+      "rendered_in_candidate": true,
+      "encoded_review": {
+        "verdict": "not_checked",
+        "observation": ""
+      },
+      "user_override": null
+    },
+    "music": {
+      "verdict": "not_checked",
+      "plan": {
+        "file": "/opt/stickman-llm-studio/project/episodes/ep04_ppo_vs_dpo/audio/full-music-plan.json",
+        "sha256": "8147297615a4920eebb9478ccd153a11bcd1cb6d386a82604bb94e534d172f4d"
+      },
+      "items": [
+        {
+          "id": "bed",
+          "verdict": "not_checked"
+        }
+      ],
+      "all_planned_items_checked": false,
+      "rendered_in_candidate": true,
+      "encoded_review": {
+        "verdict": "not_checked",
+        "observation": ""
+      },
+      "user_override": null,
+      "intentional_silence": []
+    }
+  },
+  "style_specific_acceptance": {
+    "verdict": "not_checked",
+    "style": "B9",
+    "ratio": "16:9",
+    "output_sha256": "1c87c71b2ff8488f5dbba48d16582d4ee80662420dc73888f0939a01dafc3138",
+    "evidence": {
+      "file": "/opt/stickman-llm-studio/project/episodes/ep04_ppo_vs_dpo/b9-review.json",
+      "sha256": "8c17ee34827b63dbb7ab14c95b06f636e07a4801022623b45380f571d629a60f"
+    }
+  },
+  "unresolved_issues": [
+    "Normal-speed whole-film viewing with encoded sound has not been observed in the session."
+  ],
+  "note": "All fields start unchecked. Populate only after actual playback/listening. This gate never substitutes for style-specific visual/motion/text/audio, rights or user-approval gates."
+}

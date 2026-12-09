@@ -1,0 +1,253 @@
+{
+  "component": "captions",
+  "style": "B9",
+  "ratio": "16:9",
+  "output_sha256": "1c87c71b2ff8488f5dbba48d16582d4ee80662420dc73888f0939a01dafc3138",
+  "items": [
+    {
+      "id": "caption-1",
+      "start": 0.1,
+      "end": 4.3625,
+      "text": "问模型冰为什么浮在水上，它竟然接着出题。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-2",
+      "start": 4.3625,
+      "end": 9.4875,
+      "text": "第二题，盐为什么溶于水？这份试卷越写越长。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-3",
+      "start": 9.4875,
+      "end": 14.8,
+      "text": "预训练时，每一步猜中原文的下一个词，就能减少损失。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-4",
+      "start": 14.8,
+      "end": 20.1125,
+      "text": "试卷后面常跟着下一题，接着出题也合乎训练经验。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-5",
+      "start": 20.1125,
+      "end": 25.3125,
+      "text": "想让它当助教，可以先用指令和示范回答做监督微调。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-6",
+      "start": 25.3125,
+      "end": 30.2125,
+      "text": "可同一道题有许多答法，人往往更容易比较哪份好。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-7",
+      "start": 30.2125,
+      "end": 35.1625,
+      "text": "比如甲解释冰的密度较小，乙却把问题又抄了一遍。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-8",
+      "start": 35.1625,
+      "end": 39.8375,
+      "text": "标注员选甲，这就留下同一问题下的一对偏好数据。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-9",
+      "start": 39.8375,
+      "end": 43.6,
+      "text": "怎样让这些选择改变模型下一次回答的概率？",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-10",
+      "start": 43.6,
+      "end": 48.2,
+      "text": "先看人类反馈强化学习里，四位搭档怎样排练。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-11",
+      "start": 48.2,
+      "end": 53.325,
+      "text": "策略模型是演员，读到题目，当场采样一份新回答。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-12",
+      "start": 53.325,
+      "end": 58.075,
+      "text": "奖励裁判先看人类选过的答案对，学会给回答打分。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-13",
+      "start": 58.075,
+      "end": 62.7,
+      "text": "分差越大，裁判预测高分答案被选中的概率就越高。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-14",
+      "start": 62.7,
+      "end": 68.275,
+      "text": "现在裁判给演员的新回答打分，可一味追分容易钻空子。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-15",
+      "start": 68.275,
+      "end": 72.55,
+      "text": "参考模型像安全绳，固定在监督微调后的起点。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-16",
+      "start": 72.55,
+      "end": 77.2875,
+      "text": "偏离参考策略越远，训练目标里的散度惩罚就越重。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-17",
+      "start": 77.2875,
+      "end": 82.2375,
+      "text": "价值教练看着写到一半的回答，估计后面还能得多少分。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-18",
+      "start": 82.2375,
+      "end": 86.6625,
+      "text": "实际回报比预期好，这次选择就有了正的优势。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-19",
+      "start": 86.6625,
+      "end": 92.4875,
+      "text": "近端策略优化用优势更新演员，并限制概率比带来的更新激励。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-20",
+      "start": 92.4875,
+      "end": 97.7375,
+      "text": "演员和教练要更新，参考和裁判虽冻结，打分也要算。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-21",
+      "start": 97.7375,
+      "end": 103.5,
+      "text": "采样占缓存，训练占显存，步长和惩罚强度还要配合。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-22",
+      "start": 103.5,
+      "end": 107.35,
+      "text": "二零二三年，拉法伊洛夫等人换了个问题。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-23",
+      "start": 107.35,
+      "end": 112.0125,
+      "text": "有了同题两份答案，能不能直接学谁该更受偏爱？",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-24",
+      "start": 112.0125,
+      "end": 116.4625,
+      "text": "看布拉德利和特里的比较公式，只需两份奖励的差。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-25",
+      "start": 116.4625,
+      "end": 121.15,
+      "text": "把分差送进逻辑函数，零分差就是各有一半机会。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-26",
+      "start": 121.15,
+      "end": 127.1,
+      "text": "再看带散度惩罚的最优策略，它把参考概率按奖励重新加权。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-27",
+      "start": 127.1,
+      "end": 133.4125,
+      "text": "反解奖励，就是系数乘策略相对参考的对数比，再加同题常数。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-28",
+      "start": 133.4125,
+      "end": 138.65,
+      "text": "抓住这条反解式，拖进比较公式，给两份回答各代一次。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-29",
+      "start": 138.65,
+      "end": 143.375,
+      "text": "同一个问题，两边加的是同一个常数，一减就抵消了。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-30",
+      "start": 143.375,
+      "end": 148.625,
+      "text": "把最优策略换成待训练的策略，现在只需要两份对数比。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-31",
+      "start": 148.625,
+      "end": 154.3375,
+      "text": "让胜者相对参考的提升超过败者，就能提高预测人选对的概率。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-32",
+      "start": 154.3375,
+      "end": 159.5375,
+      "text": "对这个概率取负对数再最小化，就是直接偏好优化的损失。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-33",
+      "start": 159.5375,
+      "end": 165.6375,
+      "text": "回看白板，近端策略优化不断采样，用裁判和教练指导更新。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-34",
+      "start": 165.6375,
+      "end": 171.225,
+      "text": "直接偏好优化读取现成的答案对，参考概率甚至可以预先计算。",
+      "purpose": "Spoken Mandarin semantic line"
+    },
+    {
+      "id": "caption-35",
+      "start": 171.225,
+      "end": 177.0875,
+      "text": "省掉独立裁判和教练以后，人选了哪些答案依然决定学习方向。",
+      "purpose": "Spoken Mandarin semantic line"
+    }
+  ]
+}
