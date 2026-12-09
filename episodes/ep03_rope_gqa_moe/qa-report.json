@@ -1,0 +1,4589 @@
+{
+  "sha256": "40d1bfa84665344244d11a073c90aa4766489e92cc48c4f8c9bd5c7f6073a505",
+  "streams": [
+    {
+      "index": 0,
+      "codec_name": "h264",
+      "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+      "profile": "High",
+      "codec_type": "video",
+      "codec_tag_string": "avc1",
+      "codec_tag": "0x31637661",
+      "width": 1280,
+      "height": 720,
+      "coded_width": 1280,
+      "coded_height": 720,
+      "closed_captions": 0,
+      "film_grain": 0,
+      "has_b_frames": 2,
+      "pix_fmt": "yuv420p",
+      "level": 31,
+      "chroma_location": "left",
+      "field_order": "progressive",
+      "refs": 1,
+      "is_avc": "true",
+      "nal_length_size": "4",
+      "id": "0x1",
+      "r_frame_rate": "24/1",
+      "avg_frame_rate": "24/1",
+      "time_base": "1/12288",
+      "start_pts": 0,
+      "start_time": "0.000000",
+      "duration_ts": 2260480,
+      "duration": "183.958333",
+      "bit_rate": "60331",
+      "bits_per_raw_sample": "8",
+      "nb_frames": "4415",
+      "extradata_size": 46,
+      "disposition": {
+        "default": 1,
+        "dub": 0,
+        "original": 0,
+        "comment": 0,
+        "lyrics": 0,
+        "karaoke": 0,
+        "forced": 0,
+        "hearing_impaired": 0,
+        "visual_impaired": 0,
+        "clean_effects": 0,
+        "attached_pic": 0,
+        "timed_thumbnails": 0,
+        "non_diegetic": 0,
+        "captions": 0,
+        "descriptions": 0,
+        "metadata": 0,
+        "dependent": 0,
+        "still_image": 0
+      },
+      "tags": {
+        "language": "und",
+        "handler_name": "VideoHandler",
+        "vendor_id": "[0][0][0][0]",
+        "encoder": "Lavc60.31.102 libx264"
+      }
+    },
+    {
+      "index": 1,
+      "codec_name": "aac",
+      "codec_long_name": "AAC (Advanced Audio Coding)",
+      "profile": "LC",
+      "codec_type": "audio",
+      "codec_tag_string": "mp4a",
+      "codec_tag": "0x6134706d",
+      "sample_fmt": "fltp",
+      "sample_rate": "48000",
+      "channels": 2,
+      "channel_layout": "stereo",
+      "bits_per_sample": 0,
+      "initial_padding": 0,
+      "id": "0x2",
+      "r_frame_rate": "0/0",
+      "avg_frame_rate": "0/0",
+      "time_base": "1/48000",
+      "start_pts": 0,
+      "start_time": "0.000000",
+      "duration_ts": 8829984,
+      "duration": "183.958000",
+      "bit_rate": "164662",
+      "nb_frames": "8625",
+      "extradata_size": 5,
+      "disposition": {
+        "default": 1,
+        "dub": 0,
+        "original": 0,
+        "comment": 0,
+        "lyrics": 0,
+        "karaoke": 0,
+        "forced": 0,
+        "hearing_impaired": 0,
+        "visual_impaired": 0,
+        "clean_effects": 0,
+        "attached_pic": 0,
+        "timed_thumbnails": 0,
+        "non_diegetic": 0,
+        "captions": 0,
+        "descriptions": 0,
+        "metadata": 0,
+        "dependent": 0,
+        "still_image": 0
+      },
+      "tags": {
+        "language": "und",
+        "handler_name": "SoundHandler",
+        "vendor_id": "[0][0][0][0]"
+      }
+    }
+  ],
+  "duration_seconds": 183.95833333333334,
+  "frames_decoded": 4415,
+  "audio": {
+    "integrated_lufs": -16.5,
+    "true_peak_dbtp": -1.7
+  },
+  "caption_checks": [
+    {
+      "text": "把一句话往后挪两个位置，谁跟谁相邻，会变吗？",
+      "start": 0.1,
+      "end": 4.625,
+      "bbox": [
+        288,
+        657,
+        992,
+        689
+      ],
+      "worst_mask_iou": 0.9464,
+      "frames_seen": 108
+    },
+    {
+      "text": "咱们跟着一个词进教室，看它认座位、借笔记、找老师。",
+      "start": 4.625,
+      "end": 9.675,
+      "bbox": [
+        240,
+        657,
+        1040,
+        689
+      ],
+      "worst_mask_iou": 0.9408,
+      "frames_seen": 122
+    },
+    {
+      "text": "第一站是注意力层，查询向量拿着问题，键向量提供线索。",
+      "start": 9.675,
+      "end": 14.75,
+      "bbox": [
+        224,
+        658,
+        1056,
+        689
+      ],
+      "worst_mask_iou": 0.9472,
+      "frames_seen": 121
+    },
+    {
+      "text": "光看内容，模型怎么知道一句话里谁先谁后？",
+      "start": 14.75,
+      "end": 19.6625,
+      "bbox": [
+        320,
+        658,
+        960,
+        689
+      ],
+      "worst_mask_iou": 0.9418,
+      "frames_seen": 118
+    },
+    {
+      "text": "旋转位置编码把向量的每两个分量，看成钟面上的一根针。",
+      "start": 19.6625,
+      "end": 24.75,
+      "bbox": [
+        224,
+        657,
+        1056,
+        690
+      ],
+      "worst_mask_iou": 0.9449,
+      "frames_seen": 122
+    },
+    {
+      "text": "针原来的方向和长度，记录着这个词的内容。",
+      "start": 24.75,
+      "end": 28.475,
+      "bbox": [
+        320,
+        657,
+        960,
+        689
+      ],
+      "worst_mask_iou": 0.9493,
+      "frames_seen": 90
+    },
+    {
+      "text": "每往后坐一格，就把指针按固定角度转一下。",
+      "start": 28.475,
+      "end": 32.3625,
+      "bbox": [
+        320,
+        657,
+        960,
+        689
+      ],
+      "worst_mask_iou": 0.9478,
+      "frames_seen": 93
+    },
+    {
+      "text": "不同分量对有不同的转速，好比一排快慢不同的钟。",
+      "start": 32.3625,
+      "end": 36.875,
+      "bbox": [
+        272,
+        658,
+        1008,
+        690
+      ],
+      "worst_mask_iou": 0.953,
+      "frames_seen": 108
+    },
+    {
+      "text": "假设这对钟每格转三十度，查询在第三格，键在第一格。",
+      "start": 36.875,
+      "end": 42.65,
+      "bbox": [
+        240,
+        658,
+        1040,
+        690
+      ],
+      "worst_mask_iou": 0.9376,
+      "frames_seen": 139
+    },
+    {
+      "text": "两根针因位置多出来的角度差，就是六十度。",
+      "start": 42.65,
+      "end": 46.7,
+      "bbox": [
+        320,
+        657,
+        960,
+        689
+      ],
+      "worst_mask_iou": 0.943,
+      "frames_seen": 97
+    },
+    {
+      "text": "现在两人一起往后坐两格，两根针各自又转了六十度。",
+      "start": 46.7,
+      "end": 51.8625,
+      "bbox": [
+        256,
+        658,
+        1024,
+        689
+      ],
+      "worst_mask_iou": 0.9339,
+      "frames_seen": 124
+    },
+    {
+      "text": "它们之间的夹角没变，所以这一对分量的点积也没变。",
+      "start": 51.8625,
+      "end": 56.625,
+      "bbox": [
+        256,
+        657,
+        1024,
+        689
+      ],
+      "worst_mask_iou": 0.9397,
+      "frames_seen": 114
+    },
+    {
+      "text": "内容仍然参与打分，位置的影响只取决于两人相差几格。",
+      "start": 56.625,
+      "end": 62.5125,
+      "bbox": [
+        240,
+        658,
+        1040,
+        689
+      ],
+      "worst_mask_iou": 0.9481,
+      "frames_seen": 142
+    },
+    {
+      "text": "第二站，模型每生成一个词，都要翻看前面的键和值。",
+      "start": 62.5125,
+      "end": 67.375,
+      "bbox": [
+        256,
+        657,
+        1024,
+        690
+      ],
+      "worst_mask_iou": 0.9435,
+      "frames_seen": 116
+    },
+    {
+      "text": "把算过的键和值存成笔记，下次就可以直接读取。",
+      "start": 67.375,
+      "end": 71.85,
+      "bbox": [
+        288,
+        658,
+        992,
+        689
+      ],
+      "worst_mask_iou": 0.9461,
+      "frames_seen": 108
+    },
+    {
+      "text": "多头注意力里，八个查询头各配一套笔记，越写越占显存。",
+      "start": 71.85,
+      "end": 77.4625,
+      "bbox": [
+        224,
+        657,
+        1056,
+        689
+      ],
+      "worst_mask_iou": 0.9431,
+      "frames_seen": 135
+    },
+    {
+      "text": "能不能保留八种提问方式，让同组的同学共用笔记？",
+      "start": 77.4625,
+      "end": 81.975,
+      "bbox": [
+        272,
+        658,
+        1008,
+        689
+      ],
+      "worst_mask_iou": 0.9388,
+      "frames_seen": 108
+    },
+    {
+      "text": "看白板，把前四个查询头拖到左边，排成第一组。",
+      "start": 81.975,
+      "end": 87.2,
+      "bbox": [
+        288,
+        657,
+        992,
+        689
+      ],
+      "worst_mask_iou": 0.9475,
+      "frames_seen": 125
+    },
+    {
+      "text": "再把后四个拖到右边，第二组也有自己的键和值。",
+      "start": 87.2,
+      "end": 91.675,
+      "bbox": [
+        288,
+        657,
+        992,
+        689
+      ],
+      "worst_mask_iou": 0.946,
+      "frames_seen": 108
+    },
+    {
+      "text": "同组读的是同一本笔记，每个人提的问题却可以不同。",
+      "start": 91.675,
+      "end": 96.425,
+      "bbox": [
+        256,
+        657,
+        1024,
+        689
+      ],
+      "worst_mask_iou": 0.9441,
+      "frames_seen": 114
+    },
+    {
+      "text": "因此它们算出的注意力权重，以及最后的回答，都可以不同。",
+      "start": 96.425,
+      "end": 101.9625,
+      "bbox": [
+        208,
+        658,
+        1072,
+        690
+      ],
+      "worst_mask_iou": 0.9441,
+      "frames_seen": 133
+    },
+    {
+      "text": "在头宽和序列长度相同时，两套缓存只占原来的四分之一。",
+      "start": 101.9625,
+      "end": 107.9375,
+      "bbox": [
+        224,
+        658,
+        1056,
+        689
+      ],
+      "worst_mask_iou": 0.9436,
+      "frames_seen": 143
+    },
+    {
+      "text": "如果全班只留一套，就成了多查询注意力，缓存还能再省。",
+      "start": 107.9375,
+      "end": 113.1375,
+      "bbox": [
+        224,
+        658,
+        1056,
+        689
+      ],
+      "worst_mask_iou": 0.9427,
+      "frames_seen": 125
+    },
+    {
+      "text": "共享越多，键和值就越难因头而异，效果要用任务来检验。",
+      "start": 113.1375,
+      "end": 118.8,
+      "bbox": [
+        224,
+        658,
+        1056,
+        689
+      ],
+      "worst_mask_iou": 0.9494,
+      "frames_seen": 136
+    },
+    {
+      "text": "最后一站是前馈层，你可以把它想成一间有八位老师的办公室。",
+      "start": 118.8,
+      "end": 124.0625,
+      "bbox": [
+        192,
+        658,
+        1088,
+        689
+      ],
+      "worst_mask_iou": 0.9402,
+      "frames_seen": 126
+    },
+    {
+      "text": "每来一个词，门口的路由器先根据这个词的表示给专家打分。",
+      "start": 124.0625,
+      "end": 129.2125,
+      "bbox": [
+        208,
+        657,
+        1072,
+        689
+      ],
+      "worst_mask_iou": 0.9451,
+      "frames_seen": 124
+    },
+    {
+      "text": "以混合专家模型米斯特拉尔的八选二结构为例。",
+      "start": 129.2125,
+      "end": 133.475,
+      "bbox": [
+        304,
+        658,
+        976,
+        689
+      ],
+      "worst_mask_iou": 0.9447,
+      "frames_seen": 102
+    },
+    {
+      "text": "这一轮第二位和第六位得分最高，门卫只叫醒这两位。",
+      "start": 133.475,
+      "end": 138.5875,
+      "bbox": [
+        256,
+        658,
+        1024,
+        690
+      ],
+      "worst_mask_iou": 0.9461,
+      "frames_seen": 123
+    },
+    {
+      "text": "两人各自加工同一个输入，再按路由权重把两份结果加起来。",
+      "start": 138.5875,
+      "end": 143.9125,
+      "bbox": [
+        208,
+        657,
+        1072,
+        689
+      ],
+      "worst_mask_iou": 0.9426,
+      "frames_seen": 127
+    },
+    {
+      "text": "下一个词进来，得分会变，被叫到的专家也可能换人。",
+      "start": 143.9125,
+      "end": 148.725,
+      "bbox": [
+        256,
+        657,
+        1024,
+        690
+      ],
+      "worst_mask_iou": 0.9461,
+      "frames_seen": 116
+    },
+    {
+      "text": "八位老师的参数都要存，可每个词只用支付两位专家的计算。",
+      "start": 148.725,
+      "end": 154.225,
+      "bbox": [
+        208,
+        657,
+        1072,
+        690
+      ],
+      "worst_mask_iou": 0.944,
+      "frames_seen": 132
+    },
+    {
+      "text": "注意力等公共部分仍然要算，跨设备派单也有通信开销。",
+      "start": 154.225,
+      "end": 159.5625,
+      "bbox": [
+        240,
+        658,
+        1040,
+        689
+      ],
+      "worst_mask_iou": 0.9444,
+      "frames_seen": 128
+    },
+    {
+      "text": "回到整层架构，先看查询和键怎样用旋转带入相对位置。",
+      "start": 159.5625,
+      "end": 165.3625,
+      "bbox": [
+        240,
+        658,
+        1040,
+        689
+      ],
+      "worst_mask_iou": 0.9457,
+      "frames_seen": 139
+    },
+    {
+      "text": "再看八个查询头怎样分组，少存几份历史键值。",
+      "start": 165.3625,
+      "end": 169.9125,
+      "bbox": [
+        304,
+        657,
+        976,
+        689
+      ],
+      "worst_mask_iou": 0.9473,
+      "frames_seen": 109
+    },
+    {
+      "text": "最后看前馈层怎样按词挑选专家，让大容量只激活一小部分。",
+      "start": 169.9125,
+      "end": 175.5625,
+      "bbox": [
+        208,
+        658,
+        1072,
+        689
+      ],
+      "worst_mask_iou": 0.9419,
+      "frames_seen": 136
+    },
+    {
+      "text": "下次读模型配置，先问三个问题：位置怎么算，缓存有几份，专家醒几位？",
+      "start": 175.5625,
+      "end": 182.875,
+      "bbox": [
+        112,
+        657,
+        1168,
+        689
+      ],
+      "worst_mask_iou": 0.9492,
+      "frames_seen": 175
+    }
+  ],
+  "diagram_bounds_px": [
+    101,
+    69,
+    1196,
+    579
+  ],
+  "min_paper_fraction": 0.96198,
+  "editor_drag_evidence": [
+    {
+      "owner_id": "Q1",
+      "scene": "study",
+      "semantic_reason": "将查询头移入第1组，共用同一份键值缓存",
+      "select_interval_seconds": [
+        81.9880625,
+        82.10562499999999
+      ],
+      "motion_interval_seconds": [
+        82.10562499999999,
+        83.07225
+      ],
+      "land_interval_seconds": [
+        83.07225,
+        83.17675
+      ],
+      "release_interval_seconds": [
+        83.17675,
+        83.2681875
+      ],
+      "source_bounds_px": [
+        118,
+        272,
+        167,
+        310
+      ],
+      "intermediate_bounds_px": [
+        118,
+        334,
+        167,
+        372
+      ],
+      "destination_bounds_px": [
+        118,
+        397,
+        167,
+        435
+      ],
+      "sample_times": [
+        81.9880625,
+        82.58893749999999,
+        83.07225
+      ],
+      "encoded_frame_bounds": [
+        {
+          "frame": 1965,
+          "time_seconds": 81.875,
+          "bounds_px": [
+            119,
+            273,
+            166,
+            309
+          ]
+        },
+        {
+          "frame": 1966,
+          "time_seconds": 81.91667,
+          "bounds_px": [
+            119,
+            273,
+            166,
+            309
+          ]
+        },
+        {
+          "frame": 1967,
+          "time_seconds": 81.95833,
+          "bounds_px": [
+            119,
+            273,
+            166,
+            309
+          ]
+        },
+        {
+          "frame": 1968,
+          "time_seconds": 82.0,
+          "bounds_px": [
+            119,
+            273,
+            166,
+            309
+          ]
+        },
+        {
+          "frame": 1969,
+          "time_seconds": 82.04167,
+          "bounds_px": [
+            119,
+            273,
+            166,
+            309
+          ]
+        },
+        {
+          "frame": 1970,
+          "time_seconds": 82.08333,
+          "bounds_px": [
+            119,
+            273,
+            166,
+            309
+          ]
+        },
+        {
+          "frame": 1971,
+          "time_seconds": 82.125,
+          "bounds_px": [
+            119,
+            273,
+            166,
+            309
+          ]
+        },
+        {
+          "frame": 1972,
+          "time_seconds": 82.16667,
+          "bounds_px": [
+            119,
+            274,
+            166,
+            309
+          ]
+        },
+        {
+          "frame": 1973,
+          "time_seconds": 82.20833,
+          "bounds_px": [
+            119,
+            277,
+            166,
+            313
+          ]
+        },
+        {
+          "frame": 1974,
+          "time_seconds": 82.25,
+          "bounds_px": [
+            119,
+            281,
+            166,
+            317
+          ]
+        },
+        {
+          "frame": 1975,
+          "time_seconds": 82.29167,
+          "bounds_px": [
+            119,
+            285,
+            166,
+            321
+          ]
+        },
+        {
+          "frame": 1976,
+          "time_seconds": 82.33333,
+          "bounds_px": [
+            119,
+            291,
+            166,
+            327
+          ]
+        },
+        {
+          "frame": 1977,
+          "time_seconds": 82.375,
+          "bounds_px": [
+            119,
+            297,
+            166,
+            333
+          ]
+        },
+        {
+          "frame": 1978,
+          "time_seconds": 82.41667,
+          "bounds_px": [
+            119,
+            303,
+            166,
+            339
+          ]
+        },
+        {
+          "frame": 1979,
+          "time_seconds": 82.45833,
+          "bounds_px": [
+            119,
+            311,
+            166,
+            347
+          ]
+        },
+        {
+          "frame": 1980,
+          "time_seconds": 82.5,
+          "bounds_px": [
+            119,
+            318,
+            166,
+            353
+          ]
+        },
+        {
+          "frame": 1981,
+          "time_seconds": 82.54167,
+          "bounds_px": [
+            119,
+            326,
+            166,
+            361
+          ]
+        },
+        {
+          "frame": 1982,
+          "time_seconds": 82.58333,
+          "bounds_px": [
+            119,
+            334,
+            166,
+            369
+          ]
+        },
+        {
+          "frame": 1983,
+          "time_seconds": 82.625,
+          "bounds_px": [
+            119,
+            342,
+            166,
+            377
+          ]
+        },
+        {
+          "frame": 1984,
+          "time_seconds": 82.66667,
+          "bounds_px": [
+            119,
+            350,
+            166,
+            385
+          ]
+        },
+        {
+          "frame": 1985,
+          "time_seconds": 82.70833,
+          "bounds_px": [
+            119,
+            358,
+            166,
+            393
+          ]
+        },
+        {
+          "frame": 1986,
+          "time_seconds": 82.75,
+          "bounds_px": [
+            119,
+            366,
+            166,
+            401
+          ]
+        },
+        {
+          "frame": 1987,
+          "time_seconds": 82.79167,
+          "bounds_px": [
+            119,
+            373,
+            166,
+            409
+          ]
+        },
+        {
+          "frame": 1988,
+          "time_seconds": 82.83333,
+          "bounds_px": [
+            119,
+            379,
+            166,
+            415
+          ]
+        },
+        {
+          "frame": 1989,
+          "time_seconds": 82.875,
+          "bounds_px": [
+            119,
+            385,
+            166,
+            421
+          ]
+        },
+        {
+          "frame": 1990,
+          "time_seconds": 82.91667,
+          "bounds_px": [
+            119,
+            389,
+            166,
+            425
+          ]
+        },
+        {
+          "frame": 1991,
+          "time_seconds": 82.95833,
+          "bounds_px": [
+            119,
+            393,
+            166,
+            429
+          ]
+        },
+        {
+          "frame": 1992,
+          "time_seconds": 83.0,
+          "bounds_px": [
+            119,
+            396,
+            166,
+            431
+          ]
+        },
+        {
+          "frame": 1993,
+          "time_seconds": 83.04167,
+          "bounds_px": [
+            119,
+            398,
+            166,
+            433
+          ]
+        },
+        {
+          "frame": 1994,
+          "time_seconds": 83.08333,
+          "bounds_px": [
+            119,
+            398,
+            166,
+            433
+          ]
+        },
+        {
+          "frame": 1995,
+          "time_seconds": 83.125,
+          "bounds_px": [
+            119,
+            398,
+            166,
+            433
+          ]
+        },
+        {
+          "frame": 1996,
+          "time_seconds": 83.16667,
+          "bounds_px": [
+            119,
+            398,
+            166,
+            433
+          ]
+        },
+        {
+          "frame": 1997,
+          "time_seconds": 83.20833,
+          "bounds_px": [
+            119,
+            398,
+            166,
+            433
+          ]
+        },
+        {
+          "frame": 1998,
+          "time_seconds": 83.25,
+          "bounds_px": [
+            119,
+            398,
+            166,
+            433
+          ]
+        },
+        {
+          "frame": 1999,
+          "time_seconds": 83.29167,
+          "bounds_px": [
+            119,
+            398,
+            166,
+            433
+          ]
+        },
+        {
+          "frame": 2000,
+          "time_seconds": 83.33333,
+          "bounds_px": [
+            119,
+            398,
+            166,
+            433
+          ]
+        },
+        {
+          "frame": 2001,
+          "time_seconds": 83.375,
+          "bounds_px": [
+            119,
+            398,
+            166,
+            433
+          ]
+        },
+        {
+          "frame": 2002,
+          "time_seconds": 83.41667,
+          "bounds_px": [
+            119,
+            398,
+            166,
+            433
+          ]
+        },
+        {
+          "frame": 2003,
+          "time_seconds": 83.45833,
+          "bounds_px": [
+            119,
+            398,
+            166,
+            433
+          ]
+        },
+        {
+          "frame": 2004,
+          "time_seconds": 83.5,
+          "bounds_px": [
+            119,
+            398,
+            166,
+            433
+          ]
+        },
+        {
+          "frame": 2005,
+          "time_seconds": 83.54167,
+          "bounds_px": [
+            119,
+            398,
+            166,
+            433
+          ]
+        }
+      ],
+      "distinct_positions": 23,
+      "writing_paused": true,
+      "resumed_writing": true
+    },
+    {
+      "owner_id": "Q2",
+      "scene": "study",
+      "semantic_reason": "将查询头移入第1组，共用同一份键值缓存",
+      "select_interval_seconds": [
+        83.2943125,
+        83.411875
+      ],
+      "motion_interval_seconds": [
+        83.411875,
+        84.3785
+      ],
+      "land_interval_seconds": [
+        84.3785,
+        84.483
+      ],
+      "release_interval_seconds": [
+        84.483,
+        84.5744375
+      ],
+      "source_bounds_px": [
+        243,
+        272,
+        301,
+        310
+      ],
+      "intermediate_bounds_px": [
+        243,
+        334,
+        301,
+        372
+      ],
+      "destination_bounds_px": [
+        243,
+        397,
+        301,
+        435
+      ],
+      "sample_times": [
+        83.2943125,
+        83.89518749999999,
+        84.3785
+      ],
+      "encoded_frame_bounds": [
+        {
+          "frame": 1997,
+          "time_seconds": 83.20833,
+          "bounds_px": [
+            244,
+            273,
+            299,
+            309
+          ]
+        },
+        {
+          "frame": 1998,
+          "time_seconds": 83.25,
+          "bounds_px": [
+            244,
+            273,
+            299,
+            309
+          ]
+        },
+        {
+          "frame": 1999,
+          "time_seconds": 83.29167,
+          "bounds_px": [
+            244,
+            273,
+            299,
+            309
+          ]
+        },
+        {
+          "frame": 2000,
+          "time_seconds": 83.33333,
+          "bounds_px": [
+            244,
+            273,
+            299,
+            309
+          ]
+        },
+        {
+          "frame": 2001,
+          "time_seconds": 83.375,
+          "bounds_px": [
+            244,
+            273,
+            299,
+            309
+          ]
+        },
+        {
+          "frame": 2002,
+          "time_seconds": 83.41667,
+          "bounds_px": [
+            244,
+            273,
+            299,
+            309
+          ]
+        },
+        {
+          "frame": 2003,
+          "time_seconds": 83.45833,
+          "bounds_px": [
+            244,
+            274,
+            299,
+            309
+          ]
+        },
+        {
+          "frame": 2004,
+          "time_seconds": 83.5,
+          "bounds_px": [
+            244,
+            276,
+            299,
+            311
+          ]
+        },
+        {
+          "frame": 2005,
+          "time_seconds": 83.54167,
+          "bounds_px": [
+            244,
+            279,
+            299,
+            315
+          ]
+        },
+        {
+          "frame": 2006,
+          "time_seconds": 83.58333,
+          "bounds_px": [
+            244,
+            283,
+            299,
+            319
+          ]
+        },
+        {
+          "frame": 2007,
+          "time_seconds": 83.625,
+          "bounds_px": [
+            244,
+            289,
+            299,
+            325
+          ]
+        },
+        {
+          "frame": 2008,
+          "time_seconds": 83.66667,
+          "bounds_px": [
+            244,
+            294,
+            299,
+            329
+          ]
+        },
+        {
+          "frame": 2009,
+          "time_seconds": 83.70833,
+          "bounds_px": [
+            244,
+            301,
+            299,
+            337
+          ]
+        },
+        {
+          "frame": 2010,
+          "time_seconds": 83.75,
+          "bounds_px": [
+            244,
+            308,
+            299,
+            343
+          ]
+        },
+        {
+          "frame": 2011,
+          "time_seconds": 83.79167,
+          "bounds_px": [
+            244,
+            316,
+            299,
+            351
+          ]
+        },
+        {
+          "frame": 2012,
+          "time_seconds": 83.83333,
+          "bounds_px": [
+            244,
+            324,
+            299,
+            359
+          ]
+        },
+        {
+          "frame": 2013,
+          "time_seconds": 83.875,
+          "bounds_px": [
+            244,
+            332,
+            299,
+            367
+          ]
+        },
+        {
+          "frame": 2014,
+          "time_seconds": 83.91667,
+          "bounds_px": [
+            244,
+            340,
+            299,
+            375
+          ]
+        },
+        {
+          "frame": 2015,
+          "time_seconds": 83.95833,
+          "bounds_px": [
+            244,
+            348,
+            299,
+            383
+          ]
+        },
+        {
+          "frame": 2016,
+          "time_seconds": 84.0,
+          "bounds_px": [
+            244,
+            356,
+            299,
+            391
+          ]
+        },
+        {
+          "frame": 2017,
+          "time_seconds": 84.04167,
+          "bounds_px": [
+            244,
+            363,
+            299,
+            399
+          ]
+        },
+        {
+          "frame": 2018,
+          "time_seconds": 84.08333,
+          "bounds_px": [
+            244,
+            370,
+            299,
+            406
+          ]
+        },
+        {
+          "frame": 2019,
+          "time_seconds": 84.125,
+          "bounds_px": [
+            244,
+            377,
+            299,
+            413
+          ]
+        },
+        {
+          "frame": 2020,
+          "time_seconds": 84.16667,
+          "bounds_px": [
+            244,
+            383,
+            299,
+            419
+          ]
+        },
+        {
+          "frame": 2021,
+          "time_seconds": 84.20833,
+          "bounds_px": [
+            244,
+            388,
+            299,
+            423
+          ]
+        },
+        {
+          "frame": 2022,
+          "time_seconds": 84.25,
+          "bounds_px": [
+            244,
+            392,
+            299,
+            428
+          ]
+        },
+        {
+          "frame": 2023,
+          "time_seconds": 84.29167,
+          "bounds_px": [
+            244,
+            395,
+            299,
+            431
+          ]
+        },
+        {
+          "frame": 2024,
+          "time_seconds": 84.33333,
+          "bounds_px": [
+            244,
+            397,
+            299,
+            433
+          ]
+        },
+        {
+          "frame": 2025,
+          "time_seconds": 84.375,
+          "bounds_px": [
+            244,
+            398,
+            299,
+            434
+          ]
+        },
+        {
+          "frame": 2026,
+          "time_seconds": 84.41667,
+          "bounds_px": [
+            244,
+            398,
+            299,
+            434
+          ]
+        },
+        {
+          "frame": 2027,
+          "time_seconds": 84.45833,
+          "bounds_px": [
+            244,
+            398,
+            299,
+            434
+          ]
+        },
+        {
+          "frame": 2028,
+          "time_seconds": 84.5,
+          "bounds_px": [
+            244,
+            398,
+            299,
+            433
+          ]
+        },
+        {
+          "frame": 2029,
+          "time_seconds": 84.54167,
+          "bounds_px": [
+            244,
+            398,
+            299,
+            433
+          ]
+        },
+        {
+          "frame": 2030,
+          "time_seconds": 84.58333,
+          "bounds_px": [
+            244,
+            398,
+            299,
+            433
+          ]
+        },
+        {
+          "frame": 2031,
+          "time_seconds": 84.625,
+          "bounds_px": [
+            244,
+            398,
+            299,
+            433
+          ]
+        },
+        {
+          "frame": 2032,
+          "time_seconds": 84.66667,
+          "bounds_px": [
+            244,
+            398,
+            299,
+            433
+          ]
+        },
+        {
+          "frame": 2033,
+          "time_seconds": 84.70833,
+          "bounds_px": [
+            244,
+            398,
+            299,
+            433
+          ]
+        },
+        {
+          "frame": 2034,
+          "time_seconds": 84.75,
+          "bounds_px": [
+            244,
+            398,
+            299,
+            433
+          ]
+        },
+        {
+          "frame": 2035,
+          "time_seconds": 84.79167,
+          "bounds_px": [
+            244,
+            398,
+            299,
+            433
+          ]
+        },
+        {
+          "frame": 2036,
+          "time_seconds": 84.83333,
+          "bounds_px": [
+            244,
+            398,
+            299,
+            433
+          ]
+        }
+      ],
+      "distinct_positions": 24,
+      "writing_paused": true,
+      "resumed_writing": true
+    },
+    {
+      "owner_id": "Q3",
+      "scene": "study",
+      "semantic_reason": "将查询头移入第1组，共用同一份键值缓存",
+      "select_interval_seconds": [
+        84.60056250000001,
+        84.718125
+      ],
+      "motion_interval_seconds": [
+        84.718125,
+        85.68475000000001
+      ],
+      "land_interval_seconds": [
+        85.68475000000001,
+        85.78925000000001
+      ],
+      "release_interval_seconds": [
+        85.78925000000001,
+        85.88068750000001
+      ],
+      "source_bounds_px": [
+        368,
+        272,
+        426,
+        310
+      ],
+      "intermediate_bounds_px": [
+        368,
+        334,
+        426,
+        372
+      ],
+      "destination_bounds_px": [
+        368,
+        397,
+        426,
+        435
+      ],
+      "sample_times": [
+        84.60056250000001,
+        85.2014375,
+        85.68475000000001
+      ],
+      "encoded_frame_bounds": [
+        {
+          "frame": 2028,
+          "time_seconds": 84.5,
+          "bounds_px": [
+            369,
+            273,
+            425,
+            309
+          ]
+        },
+        {
+          "frame": 2029,
+          "time_seconds": 84.54167,
+          "bounds_px": [
+            369,
+            273,
+            425,
+            309
+          ]
+        },
+        {
+          "frame": 2030,
+          "time_seconds": 84.58333,
+          "bounds_px": [
+            369,
+            273,
+            425,
+            309
+          ]
+        },
+        {
+          "frame": 2031,
+          "time_seconds": 84.625,
+          "bounds_px": [
+            369,
+            273,
+            425,
+            309
+          ]
+        },
+        {
+          "frame": 2032,
+          "time_seconds": 84.66667,
+          "bounds_px": [
+            369,
+            273,
+            425,
+            309
+          ]
+        },
+        {
+          "frame": 2033,
+          "time_seconds": 84.70833,
+          "bounds_px": [
+            369,
+            273,
+            425,
+            309
+          ]
+        },
+        {
+          "frame": 2034,
+          "time_seconds": 84.75,
+          "bounds_px": [
+            369,
+            273,
+            425,
+            309
+          ]
+        },
+        {
+          "frame": 2035,
+          "time_seconds": 84.79167,
+          "bounds_px": [
+            369,
+            275,
+            425,
+            311
+          ]
+        },
+        {
+          "frame": 2036,
+          "time_seconds": 84.83333,
+          "bounds_px": [
+            369,
+            278,
+            425,
+            313
+          ]
+        },
+        {
+          "frame": 2037,
+          "time_seconds": 84.875,
+          "bounds_px": [
+            369,
+            282,
+            425,
+            317
+          ]
+        },
+        {
+          "frame": 2038,
+          "time_seconds": 84.91667,
+          "bounds_px": [
+            369,
+            287,
+            425,
+            323
+          ]
+        },
+        {
+          "frame": 2039,
+          "time_seconds": 84.95833,
+          "bounds_px": [
+            369,
+            292,
+            425,
+            327
+          ]
+        },
+        {
+          "frame": 2040,
+          "time_seconds": 85.0,
+          "bounds_px": [
+            369,
+            299,
+            425,
+            335
+          ]
+        },
+        {
+          "frame": 2041,
+          "time_seconds": 85.04167,
+          "bounds_px": [
+            369,
+            306,
+            425,
+            341
+          ]
+        },
+        {
+          "frame": 2042,
+          "time_seconds": 85.08333,
+          "bounds_px": [
+            369,
+            313,
+            425,
+            349
+          ]
+        },
+        {
+          "frame": 2043,
+          "time_seconds": 85.125,
+          "bounds_px": [
+            369,
+            321,
+            425,
+            357
+          ]
+        },
+        {
+          "frame": 2044,
+          "time_seconds": 85.16667,
+          "bounds_px": [
+            369,
+            329,
+            425,
+            365
+          ]
+        },
+        {
+          "frame": 2045,
+          "time_seconds": 85.20833,
+          "bounds_px": [
+            369,
+            337,
+            425,
+            373
+          ]
+        },
+        {
+          "frame": 2046,
+          "time_seconds": 85.25,
+          "bounds_px": [
+            369,
+            345,
+            425,
+            381
+          ]
+        },
+        {
+          "frame": 2047,
+          "time_seconds": 85.29167,
+          "bounds_px": [
+            369,
+            353,
+            425,
+            389
+          ]
+        },
+        {
+          "frame": 2048,
+          "time_seconds": 85.33333,
+          "bounds_px": [
+            369,
+            360,
+            425,
+            395
+          ]
+        },
+        {
+          "frame": 2049,
+          "time_seconds": 85.375,
+          "bounds_px": [
+            369,
+            368,
+            425,
+            403
+          ]
+        },
+        {
+          "frame": 2050,
+          "time_seconds": 85.41667,
+          "bounds_px": [
+            369,
+            374,
+            425,
+            409
+          ]
+        },
+        {
+          "frame": 2051,
+          "time_seconds": 85.45833,
+          "bounds_px": [
+            369,
+            381,
+            425,
+            417
+          ]
+        },
+        {
+          "frame": 2052,
+          "time_seconds": 85.5,
+          "bounds_px": [
+            369,
+            386,
+            425,
+            421
+          ]
+        },
+        {
+          "frame": 2053,
+          "time_seconds": 85.54167,
+          "bounds_px": [
+            369,
+            391,
+            425,
+            427
+          ]
+        },
+        {
+          "frame": 2054,
+          "time_seconds": 85.58333,
+          "bounds_px": [
+            369,
+            394,
+            425,
+            429
+          ]
+        },
+        {
+          "frame": 2055,
+          "time_seconds": 85.625,
+          "bounds_px": [
+            369,
+            397,
+            425,
+            433
+          ]
+        },
+        {
+          "frame": 2056,
+          "time_seconds": 85.66667,
+          "bounds_px": [
+            369,
+            398,
+            425,
+            433
+          ]
+        },
+        {
+          "frame": 2057,
+          "time_seconds": 85.70833,
+          "bounds_px": [
+            369,
+            398,
+            425,
+            433
+          ]
+        },
+        {
+          "frame": 2058,
+          "time_seconds": 85.75,
+          "bounds_px": [
+            369,
+            398,
+            425,
+            433
+          ]
+        },
+        {
+          "frame": 2059,
+          "time_seconds": 85.79167,
+          "bounds_px": [
+            369,
+            398,
+            425,
+            433
+          ]
+        },
+        {
+          "frame": 2060,
+          "time_seconds": 85.83333,
+          "bounds_px": [
+            369,
+            398,
+            425,
+            433
+          ]
+        },
+        {
+          "frame": 2061,
+          "time_seconds": 85.875,
+          "bounds_px": [
+            369,
+            398,
+            425,
+            433
+          ]
+        },
+        {
+          "frame": 2062,
+          "time_seconds": 85.91667,
+          "bounds_px": [
+            369,
+            398,
+            425,
+            433
+          ]
+        },
+        {
+          "frame": 2063,
+          "time_seconds": 85.95833,
+          "bounds_px": [
+            369,
+            398,
+            425,
+            433
+          ]
+        },
+        {
+          "frame": 2064,
+          "time_seconds": 86.0,
+          "bounds_px": [
+            369,
+            398,
+            425,
+            433
+          ]
+        },
+        {
+          "frame": 2065,
+          "time_seconds": 86.04167,
+          "bounds_px": [
+            369,
+            398,
+            425,
+            433
+          ]
+        },
+        {
+          "frame": 2066,
+          "time_seconds": 86.08333,
+          "bounds_px": [
+            369,
+            398,
+            425,
+            433
+          ]
+        },
+        {
+          "frame": 2067,
+          "time_seconds": 86.125,
+          "bounds_px": [
+            369,
+            398,
+            425,
+            433
+          ]
+        },
+        {
+          "frame": 2068,
+          "time_seconds": 86.16667,
+          "bounds_px": [
+            369,
+            398,
+            425,
+            433
+          ]
+        }
+      ],
+      "distinct_positions": 23,
+      "writing_paused": true,
+      "resumed_writing": true
+    },
+    {
+      "owner_id": "Q4",
+      "scene": "study",
+      "semantic_reason": "将查询头移入第1组，共用同一份键值缓存",
+      "select_interval_seconds": [
+        85.9068125,
+        86.02437499999999
+      ],
+      "motion_interval_seconds": [
+        86.02437499999999,
+        86.991
+      ],
+      "land_interval_seconds": [
+        86.991,
+        87.0955
+      ],
+      "release_interval_seconds": [
+        87.0955,
+        87.1869375
+      ],
+      "source_bounds_px": [
+        493,
+        272,
+        551,
+        310
+      ],
+      "intermediate_bounds_px": [
+        493,
+        335,
+        551,
+        373
+      ],
+      "destination_bounds_px": [
+        493,
+        397,
+        551,
+        435
+      ],
+      "sample_times": [
+        85.9068125,
+        86.5076875,
+        86.991
+      ],
+      "encoded_frame_bounds": [
+        {
+          "frame": 2059,
+          "time_seconds": 85.79167,
+          "bounds_px": [
+            494,
+            273,
+            549,
+            309
+          ]
+        },
+        {
+          "frame": 2060,
+          "time_seconds": 85.83333,
+          "bounds_px": [
+            494,
+            273,
+            549,
+            309
+          ]
+        },
+        {
+          "frame": 2061,
+          "time_seconds": 85.875,
+          "bounds_px": [
+            494,
+            273,
+            549,
+            309
+          ]
+        },
+        {
+          "frame": 2062,
+          "time_seconds": 85.91667,
+          "bounds_px": [
+            494,
+            273,
+            549,
+            309
+          ]
+        },
+        {
+          "frame": 2063,
+          "time_seconds": 85.95833,
+          "bounds_px": [
+            494,
+            273,
+            549,
+            309
+          ]
+        },
+        {
+          "frame": 2064,
+          "time_seconds": 86.0,
+          "bounds_px": [
+            494,
+            273,
+            549,
+            309
+          ]
+        },
+        {
+          "frame": 2065,
+          "time_seconds": 86.04167,
+          "bounds_px": [
+            494,
+            273,
+            549,
+            309
+          ]
+        },
+        {
+          "frame": 2066,
+          "time_seconds": 86.08333,
+          "bounds_px": [
+            494,
+            274,
+            549,
+            309
+          ]
+        },
+        {
+          "frame": 2067,
+          "time_seconds": 86.125,
+          "bounds_px": [
+            494,
+            277,
+            549,
+            313
+          ]
+        },
+        {
+          "frame": 2068,
+          "time_seconds": 86.16667,
+          "bounds_px": [
+            494,
+            280,
+            549,
+            315
+          ]
+        },
+        {
+          "frame": 2069,
+          "time_seconds": 86.20833,
+          "bounds_px": [
+            494,
+            285,
+            549,
+            321
+          ]
+        },
+        {
+          "frame": 2070,
+          "time_seconds": 86.25,
+          "bounds_px": [
+            494,
+            290,
+            549,
+            325
+          ]
+        },
+        {
+          "frame": 2071,
+          "time_seconds": 86.29167,
+          "bounds_px": [
+            494,
+            296,
+            549,
+            331
+          ]
+        },
+        {
+          "frame": 2072,
+          "time_seconds": 86.33333,
+          "bounds_px": [
+            494,
+            303,
+            549,
+            339
+          ]
+        },
+        {
+          "frame": 2073,
+          "time_seconds": 86.375,
+          "bounds_px": [
+            494,
+            310,
+            549,
+            345
+          ]
+        },
+        {
+          "frame": 2074,
+          "time_seconds": 86.41667,
+          "bounds_px": [
+            494,
+            318,
+            549,
+            353
+          ]
+        },
+        {
+          "frame": 2075,
+          "time_seconds": 86.45833,
+          "bounds_px": [
+            494,
+            326,
+            549,
+            361
+          ]
+        },
+        {
+          "frame": 2076,
+          "time_seconds": 86.5,
+          "bounds_px": [
+            494,
+            334,
+            549,
+            369
+          ]
+        },
+        {
+          "frame": 2077,
+          "time_seconds": 86.54167,
+          "bounds_px": [
+            494,
+            342,
+            549,
+            377
+          ]
+        },
+        {
+          "frame": 2078,
+          "time_seconds": 86.58333,
+          "bounds_px": [
+            494,
+            350,
+            549,
+            385
+          ]
+        },
+        {
+          "frame": 2079,
+          "time_seconds": 86.625,
+          "bounds_px": [
+            494,
+            358,
+            549,
+            393
+          ]
+        },
+        {
+          "frame": 2080,
+          "time_seconds": 86.66667,
+          "bounds_px": [
+            494,
+            365,
+            549,
+            401
+          ]
+        },
+        {
+          "frame": 2081,
+          "time_seconds": 86.70833,
+          "bounds_px": [
+            494,
+            372,
+            549,
+            407
+          ]
+        },
+        {
+          "frame": 2082,
+          "time_seconds": 86.75,
+          "bounds_px": [
+            494,
+            379,
+            549,
+            415
+          ]
+        },
+        {
+          "frame": 2083,
+          "time_seconds": 86.79167,
+          "bounds_px": [
+            494,
+            384,
+            549,
+            419
+          ]
+        },
+        {
+          "frame": 2084,
+          "time_seconds": 86.83333,
+          "bounds_px": [
+            494,
+            389,
+            549,
+            425
+          ]
+        },
+        {
+          "frame": 2085,
+          "time_seconds": 86.875,
+          "bounds_px": [
+            494,
+            393,
+            549,
+            429
+          ]
+        },
+        {
+          "frame": 2086,
+          "time_seconds": 86.91667,
+          "bounds_px": [
+            494,
+            396,
+            549,
+            431
+          ]
+        },
+        {
+          "frame": 2087,
+          "time_seconds": 86.95833,
+          "bounds_px": [
+            494,
+            398,
+            549,
+            433
+          ]
+        },
+        {
+          "frame": 2088,
+          "time_seconds": 87.0,
+          "bounds_px": [
+            494,
+            398,
+            549,
+            433
+          ]
+        },
+        {
+          "frame": 2089,
+          "time_seconds": 87.04167,
+          "bounds_px": [
+            494,
+            398,
+            549,
+            433
+          ]
+        },
+        {
+          "frame": 2090,
+          "time_seconds": 87.08333,
+          "bounds_px": [
+            494,
+            398,
+            549,
+            433
+          ]
+        },
+        {
+          "frame": 2091,
+          "time_seconds": 87.125,
+          "bounds_px": [
+            494,
+            398,
+            549,
+            433
+          ]
+        },
+        {
+          "frame": 2092,
+          "time_seconds": 87.16667,
+          "bounds_px": [
+            494,
+            398,
+            549,
+            433
+          ]
+        },
+        {
+          "frame": 2093,
+          "time_seconds": 87.20833,
+          "bounds_px": [
+            494,
+            398,
+            549,
+            433
+          ]
+        },
+        {
+          "frame": 2094,
+          "time_seconds": 87.25,
+          "bounds_px": [
+            494,
+            398,
+            549,
+            433
+          ]
+        },
+        {
+          "frame": 2095,
+          "time_seconds": 87.29167,
+          "bounds_px": [
+            494,
+            398,
+            549,
+            433
+          ]
+        },
+        {
+          "frame": 2096,
+          "time_seconds": 87.33333,
+          "bounds_px": [
+            494,
+            398,
+            549,
+            433
+          ]
+        },
+        {
+          "frame": 2097,
+          "time_seconds": 87.375,
+          "bounds_px": [
+            494,
+            398,
+            549,
+            433
+          ]
+        },
+        {
+          "frame": 2098,
+          "time_seconds": 87.41667,
+          "bounds_px": [
+            494,
+            398,
+            549,
+            433
+          ]
+        },
+        {
+          "frame": 2099,
+          "time_seconds": 87.45833,
+          "bounds_px": [
+            494,
+            398,
+            549,
+            433
+          ]
+        }
+      ],
+      "distinct_positions": 23,
+      "writing_paused": true,
+      "resumed_writing": true
+    },
+    {
+      "owner_id": "Q5",
+      "scene": "study",
+      "semantic_reason": "将查询头移入第2组，共用同一份键值缓存",
+      "select_interval_seconds": [
+        87.21118750000001,
+        87.311875
+      ],
+      "motion_interval_seconds": [
+        87.311875,
+        88.13975
+      ],
+      "land_interval_seconds": [
+        88.13975,
+        88.22925000000001
+      ],
+      "release_interval_seconds": [
+        88.22925000000001,
+        88.3075625
+      ],
+      "source_bounds_px": [
+        733,
+        272,
+        791,
+        310
+      ],
+      "intermediate_bounds_px": [
+        733,
+        334,
+        791,
+        372
+      ],
+      "destination_bounds_px": [
+        733,
+        397,
+        791,
+        435
+      ],
+      "sample_times": [
+        87.21118750000001,
+        87.7258125,
+        88.13975
+      ],
+      "encoded_frame_bounds": [
+        {
+          "frame": 2091,
+          "time_seconds": 87.125,
+          "bounds_px": [
+            734,
+            273,
+            789,
+            309
+          ]
+        },
+        {
+          "frame": 2092,
+          "time_seconds": 87.16667,
+          "bounds_px": [
+            734,
+            273,
+            789,
+            309
+          ]
+        },
+        {
+          "frame": 2093,
+          "time_seconds": 87.20833,
+          "bounds_px": [
+            734,
+            273,
+            789,
+            309
+          ]
+        },
+        {
+          "frame": 2094,
+          "time_seconds": 87.25,
+          "bounds_px": [
+            734,
+            273,
+            789,
+            309
+          ]
+        },
+        {
+          "frame": 2095,
+          "time_seconds": 87.29167,
+          "bounds_px": [
+            734,
+            273,
+            789,
+            309
+          ]
+        },
+        {
+          "frame": 2096,
+          "time_seconds": 87.33333,
+          "bounds_px": [
+            734,
+            273,
+            789,
+            309
+          ]
+        },
+        {
+          "frame": 2097,
+          "time_seconds": 87.375,
+          "bounds_px": [
+            734,
+            275,
+            789,
+            311
+          ]
+        },
+        {
+          "frame": 2098,
+          "time_seconds": 87.41667,
+          "bounds_px": [
+            734,
+            279,
+            789,
+            315
+          ]
+        },
+        {
+          "frame": 2099,
+          "time_seconds": 87.45833,
+          "bounds_px": [
+            734,
+            283,
+            789,
+            319
+          ]
+        },
+        {
+          "frame": 2100,
+          "time_seconds": 87.5,
+          "bounds_px": [
+            734,
+            289,
+            789,
+            325
+          ]
+        },
+        {
+          "frame": 2101,
+          "time_seconds": 87.54167,
+          "bounds_px": [
+            734,
+            297,
+            789,
+            333
+          ]
+        },
+        {
+          "frame": 2102,
+          "time_seconds": 87.58333,
+          "bounds_px": [
+            734,
+            305,
+            789,
+            341
+          ]
+        },
+        {
+          "frame": 2103,
+          "time_seconds": 87.625,
+          "bounds_px": [
+            734,
+            313,
+            789,
+            349
+          ]
+        },
+        {
+          "frame": 2104,
+          "time_seconds": 87.66667,
+          "bounds_px": [
+            734,
+            322,
+            790,
+            357
+          ]
+        },
+        {
+          "frame": 2105,
+          "time_seconds": 87.70833,
+          "bounds_px": [
+            734,
+            332,
+            790,
+            367
+          ]
+        },
+        {
+          "frame": 2106,
+          "time_seconds": 87.75,
+          "bounds_px": [
+            734,
+            341,
+            789,
+            377
+          ]
+        },
+        {
+          "frame": 2107,
+          "time_seconds": 87.79167,
+          "bounds_px": [
+            734,
+            350,
+            790,
+            385
+          ]
+        },
+        {
+          "frame": 2108,
+          "time_seconds": 87.83333,
+          "bounds_px": [
+            734,
+            359,
+            789,
+            395
+          ]
+        },
+        {
+          "frame": 2109,
+          "time_seconds": 87.875,
+          "bounds_px": [
+            734,
+            368,
+            790,
+            403
+          ]
+        },
+        {
+          "frame": 2110,
+          "time_seconds": 87.91667,
+          "bounds_px": [
+            734,
+            376,
+            789,
+            411
+          ]
+        },
+        {
+          "frame": 2111,
+          "time_seconds": 87.95833,
+          "bounds_px": [
+            734,
+            383,
+            789,
+            419
+          ]
+        },
+        {
+          "frame": 2112,
+          "time_seconds": 88.0,
+          "bounds_px": [
+            734,
+            389,
+            789,
+            425
+          ]
+        },
+        {
+          "frame": 2113,
+          "time_seconds": 88.04167,
+          "bounds_px": [
+            734,
+            393,
+            789,
+            429
+          ]
+        },
+        {
+          "frame": 2114,
+          "time_seconds": 88.08333,
+          "bounds_px": [
+            734,
+            396,
+            790,
+            431
+          ]
+        },
+        {
+          "frame": 2115,
+          "time_seconds": 88.125,
+          "bounds_px": [
+            734,
+            398,
+            790,
+            433
+          ]
+        },
+        {
+          "frame": 2116,
+          "time_seconds": 88.16667,
+          "bounds_px": [
+            734,
+            398,
+            790,
+            433
+          ]
+        },
+        {
+          "frame": 2117,
+          "time_seconds": 88.20833,
+          "bounds_px": [
+            734,
+            398,
+            790,
+            433
+          ]
+        },
+        {
+          "frame": 2118,
+          "time_seconds": 88.25,
+          "bounds_px": [
+            734,
+            398,
+            790,
+            433
+          ]
+        },
+        {
+          "frame": 2119,
+          "time_seconds": 88.29167,
+          "bounds_px": [
+            734,
+            398,
+            790,
+            433
+          ]
+        },
+        {
+          "frame": 2120,
+          "time_seconds": 88.33333,
+          "bounds_px": [
+            734,
+            398,
+            790,
+            433
+          ]
+        },
+        {
+          "frame": 2121,
+          "time_seconds": 88.375,
+          "bounds_px": [
+            734,
+            398,
+            790,
+            433
+          ]
+        },
+        {
+          "frame": 2122,
+          "time_seconds": 88.41667,
+          "bounds_px": [
+            734,
+            398,
+            790,
+            433
+          ]
+        },
+        {
+          "frame": 2123,
+          "time_seconds": 88.45833,
+          "bounds_px": [
+            734,
+            398,
+            790,
+            433
+          ]
+        },
+        {
+          "frame": 2124,
+          "time_seconds": 88.5,
+          "bounds_px": [
+            734,
+            398,
+            790,
+            433
+          ]
+        },
+        {
+          "frame": 2125,
+          "time_seconds": 88.54167,
+          "bounds_px": [
+            734,
+            398,
+            790,
+            433
+          ]
+        },
+        {
+          "frame": 2126,
+          "time_seconds": 88.58333,
+          "bounds_px": [
+            734,
+            398,
+            790,
+            433
+          ]
+        }
+      ],
+      "distinct_positions": 20,
+      "writing_paused": true,
+      "resumed_writing": true
+    },
+    {
+      "owner_id": "Q6",
+      "scene": "study",
+      "semantic_reason": "将查询头移入第2组，共用同一份键值缓存",
+      "select_interval_seconds": [
+        88.3299375,
+        88.43062499999999
+      ],
+      "motion_interval_seconds": [
+        88.43062499999999,
+        89.2585
+      ],
+      "land_interval_seconds": [
+        89.2585,
+        89.348
+      ],
+      "release_interval_seconds": [
+        89.348,
+        89.4263125
+      ],
+      "source_bounds_px": [
+        858,
+        272,
+        916,
+        310
+      ],
+      "intermediate_bounds_px": [
+        858,
+        334,
+        916,
+        372
+      ],
+      "destination_bounds_px": [
+        858,
+        397,
+        916,
+        435
+      ],
+      "sample_times": [
+        88.3299375,
+        88.8445625,
+        89.2585
+      ],
+      "encoded_frame_bounds": [
+        {
+          "frame": 2118,
+          "time_seconds": 88.25,
+          "bounds_px": [
+            859,
+            273,
+            914,
+            309
+          ]
+        },
+        {
+          "frame": 2119,
+          "time_seconds": 88.29167,
+          "bounds_px": [
+            859,
+            273,
+            914,
+            309
+          ]
+        },
+        {
+          "frame": 2120,
+          "time_seconds": 88.33333,
+          "bounds_px": [
+            859,
+            273,
+            914,
+            309
+          ]
+        },
+        {
+          "frame": 2121,
+          "time_seconds": 88.375,
+          "bounds_px": [
+            859,
+            273,
+            914,
+            309
+          ]
+        },
+        {
+          "frame": 2122,
+          "time_seconds": 88.41667,
+          "bounds_px": [
+            859,
+            273,
+            914,
+            309
+          ]
+        },
+        {
+          "frame": 2123,
+          "time_seconds": 88.45833,
+          "bounds_px": [
+            859,
+            273,
+            914,
+            309
+          ]
+        },
+        {
+          "frame": 2124,
+          "time_seconds": 88.5,
+          "bounds_px": [
+            859,
+            275,
+            914,
+            311
+          ]
+        },
+        {
+          "frame": 2125,
+          "time_seconds": 88.54167,
+          "bounds_px": [
+            859,
+            279,
+            914,
+            315
+          ]
+        },
+        {
+          "frame": 2126,
+          "time_seconds": 88.58333,
+          "bounds_px": [
+            859,
+            284,
+            914,
+            319
+          ]
+        },
+        {
+          "frame": 2127,
+          "time_seconds": 88.625,
+          "bounds_px": [
+            859,
+            290,
+            914,
+            325
+          ]
+        },
+        {
+          "frame": 2128,
+          "time_seconds": 88.66667,
+          "bounds_px": [
+            859,
+            298,
+            914,
+            333
+          ]
+        },
+        {
+          "frame": 2129,
+          "time_seconds": 88.70833,
+          "bounds_px": [
+            859,
+            306,
+            914,
+            341
+          ]
+        },
+        {
+          "frame": 2130,
+          "time_seconds": 88.75,
+          "bounds_px": [
+            859,
+            314,
+            914,
+            349
+          ]
+        },
+        {
+          "frame": 2131,
+          "time_seconds": 88.79167,
+          "bounds_px": [
+            859,
+            324,
+            914,
+            359
+          ]
+        },
+        {
+          "frame": 2132,
+          "time_seconds": 88.83333,
+          "bounds_px": [
+            859,
+            333,
+            914,
+            369
+          ]
+        },
+        {
+          "frame": 2133,
+          "time_seconds": 88.875,
+          "bounds_px": [
+            859,
+            342,
+            914,
+            377
+          ]
+        },
+        {
+          "frame": 2134,
+          "time_seconds": 88.91667,
+          "bounds_px": [
+            859,
+            352,
+            914,
+            387
+          ]
+        },
+        {
+          "frame": 2135,
+          "time_seconds": 88.95833,
+          "bounds_px": [
+            859,
+            361,
+            914,
+            397
+          ]
+        },
+        {
+          "frame": 2136,
+          "time_seconds": 89.0,
+          "bounds_px": [
+            859,
+            369,
+            914,
+            405
+          ]
+        },
+        {
+          "frame": 2137,
+          "time_seconds": 89.04167,
+          "bounds_px": [
+            859,
+            377,
+            914,
+            413
+          ]
+        },
+        {
+          "frame": 2138,
+          "time_seconds": 89.08333,
+          "bounds_px": [
+            859,
+            384,
+            914,
+            419
+          ]
+        },
+        {
+          "frame": 2139,
+          "time_seconds": 89.125,
+          "bounds_px": [
+            859,
+            389,
+            914,
+            425
+          ]
+        },
+        {
+          "frame": 2140,
+          "time_seconds": 89.16667,
+          "bounds_px": [
+            859,
+            394,
+            914,
+            429
+          ]
+        },
+        {
+          "frame": 2141,
+          "time_seconds": 89.20833,
+          "bounds_px": [
+            859,
+            397,
+            914,
+            433
+          ]
+        },
+        {
+          "frame": 2142,
+          "time_seconds": 89.25,
+          "bounds_px": [
+            859,
+            398,
+            914,
+            433
+          ]
+        },
+        {
+          "frame": 2143,
+          "time_seconds": 89.29167,
+          "bounds_px": [
+            859,
+            398,
+            914,
+            433
+          ]
+        },
+        {
+          "frame": 2144,
+          "time_seconds": 89.33333,
+          "bounds_px": [
+            859,
+            398,
+            914,
+            433
+          ]
+        },
+        {
+          "frame": 2145,
+          "time_seconds": 89.375,
+          "bounds_px": [
+            859,
+            398,
+            914,
+            433
+          ]
+        },
+        {
+          "frame": 2146,
+          "time_seconds": 89.41667,
+          "bounds_px": [
+            859,
+            398,
+            914,
+            433
+          ]
+        },
+        {
+          "frame": 2147,
+          "time_seconds": 89.45833,
+          "bounds_px": [
+            859,
+            398,
+            914,
+            433
+          ]
+        },
+        {
+          "frame": 2148,
+          "time_seconds": 89.5,
+          "bounds_px": [
+            859,
+            398,
+            914,
+            433
+          ]
+        },
+        {
+          "frame": 2149,
+          "time_seconds": 89.54167,
+          "bounds_px": [
+            859,
+            398,
+            914,
+            433
+          ]
+        },
+        {
+          "frame": 2150,
+          "time_seconds": 89.58333,
+          "bounds_px": [
+            859,
+            398,
+            914,
+            433
+          ]
+        },
+        {
+          "frame": 2151,
+          "time_seconds": 89.625,
+          "bounds_px": [
+            859,
+            398,
+            914,
+            433
+          ]
+        },
+        {
+          "frame": 2152,
+          "time_seconds": 89.66667,
+          "bounds_px": [
+            859,
+            398,
+            914,
+            433
+          ]
+        },
+        {
+          "frame": 2153,
+          "time_seconds": 89.70833,
+          "bounds_px": [
+            859,
+            398,
+            914,
+            433
+          ]
+        }
+      ],
+      "distinct_positions": 20,
+      "writing_paused": true,
+      "resumed_writing": true
+    },
+    {
+      "owner_id": "Q7",
+      "scene": "study",
+      "semantic_reason": "将查询头移入第2组，共用同一份键值缓存",
+      "select_interval_seconds": [
+        89.4486875,
+        89.549375
+      ],
+      "motion_interval_seconds": [
+        89.549375,
+        90.37725
+      ],
+      "land_interval_seconds": [
+        90.37725,
+        90.46675
+      ],
+      "release_interval_seconds": [
+        90.46675,
+        90.5450625
+      ],
+      "source_bounds_px": [
+        983,
+        272,
+        1044,
+        310
+      ],
+      "intermediate_bounds_px": [
+        983,
+        334,
+        1044,
+        372
+      ],
+      "destination_bounds_px": [
+        983,
+        397,
+        1044,
+        435
+      ],
+      "sample_times": [
+        89.4486875,
+        89.9633125,
+        90.37725
+      ],
+      "encoded_frame_bounds": [
+        {
+          "frame": 2144,
+          "time_seconds": 89.33333,
+          "bounds_px": [
+            984,
+            273,
+            1043,
+            309
+          ]
+        },
+        {
+          "frame": 2145,
+          "time_seconds": 89.375,
+          "bounds_px": [
+            984,
+            273,
+            1043,
+            309
+          ]
+        },
+        {
+          "frame": 2146,
+          "time_seconds": 89.41667,
+          "bounds_px": [
+            984,
+            273,
+            1043,
+            309
+          ]
+        },
+        {
+          "frame": 2147,
+          "time_seconds": 89.45833,
+          "bounds_px": [
+            984,
+            273,
+            1043,
+            309
+          ]
+        },
+        {
+          "frame": 2148,
+          "time_seconds": 89.5,
+          "bounds_px": [
+            984,
+            273,
+            1043,
+            309
+          ]
+        },
+        {
+          "frame": 2149,
+          "time_seconds": 89.54167,
+          "bounds_px": [
+            984,
+            273,
+            1043,
+            309
+          ]
+        },
+        {
+          "frame": 2150,
+          "time_seconds": 89.58333,
+          "bounds_px": [
+            984,
+            274,
+            1043,
+            309
+          ]
+        },
+        {
+          "frame": 2151,
+          "time_seconds": 89.625,
+          "bounds_px": [
+            984,
+            276,
+            1043,
+            311
+          ]
+        },
+        {
+          "frame": 2152,
+          "time_seconds": 89.66667,
+          "bounds_px": [
+            984,
+            280,
+            1043,
+            315
+          ]
+        },
+        {
+          "frame": 2153,
+          "time_seconds": 89.70833,
+          "bounds_px": [
+            984,
+            285,
+            1043,
+            321
+          ]
+        },
+        {
+          "frame": 2154,
+          "time_seconds": 89.75,
+          "bounds_px": [
+            984,
+            291,
+            1043,
+            327
+          ]
+        },
+        {
+          "frame": 2155,
+          "time_seconds": 89.79167,
+          "bounds_px": [
+            984,
+            299,
+            1043,
+            335
+          ]
+        },
+        {
+          "frame": 2156,
+          "time_seconds": 89.83333,
+          "bounds_px": [
+            984,
+            307,
+            1043,
+            343
+          ]
+        },
+        {
+          "frame": 2157,
+          "time_seconds": 89.875,
+          "bounds_px": [
+            984,
+            316,
+            1043,
+            351
+          ]
+        },
+        {
+          "frame": 2158,
+          "time_seconds": 89.91667,
+          "bounds_px": [
+            984,
+            325,
+            1043,
+            361
+          ]
+        },
+        {
+          "frame": 2159,
+          "time_seconds": 89.95833,
+          "bounds_px": [
+            984,
+            334,
+            1043,
+            369
+          ]
+        },
+        {
+          "frame": 2160,
+          "time_seconds": 90.0,
+          "bounds_px": [
+            984,
+            344,
+            1043,
+            379
+          ]
+        },
+        {
+          "frame": 2161,
+          "time_seconds": 90.04167,
+          "bounds_px": [
+            984,
+            353,
+            1043,
+            389
+          ]
+        },
+        {
+          "frame": 2162,
+          "time_seconds": 90.08333,
+          "bounds_px": [
+            984,
+            362,
+            1043,
+            397
+          ]
+        },
+        {
+          "frame": 2163,
+          "time_seconds": 90.125,
+          "bounds_px": [
+            984,
+            370,
+            1043,
+            405
+          ]
+        },
+        {
+          "frame": 2164,
+          "time_seconds": 90.16667,
+          "bounds_px": [
+            984,
+            378,
+            1043,
+            413
+          ]
+        },
+        {
+          "frame": 2165,
+          "time_seconds": 90.20833,
+          "bounds_px": [
+            984,
+            385,
+            1043,
+            421
+          ]
+        },
+        {
+          "frame": 2166,
+          "time_seconds": 90.25,
+          "bounds_px": [
+            984,
+            390,
+            1043,
+            425
+          ]
+        },
+        {
+          "frame": 2167,
+          "time_seconds": 90.29167,
+          "bounds_px": [
+            984,
+            394,
+            1043,
+            429
+          ]
+        },
+        {
+          "frame": 2168,
+          "time_seconds": 90.33333,
+          "bounds_px": [
+            984,
+            397,
+            1043,
+            433
+          ]
+        },
+        {
+          "frame": 2169,
+          "time_seconds": 90.375,
+          "bounds_px": [
+            984,
+            398,
+            1043,
+            433
+          ]
+        },
+        {
+          "frame": 2170,
+          "time_seconds": 90.41667,
+          "bounds_px": [
+            984,
+            398,
+            1043,
+            433
+          ]
+        },
+        {
+          "frame": 2171,
+          "time_seconds": 90.45833,
+          "bounds_px": [
+            984,
+            398,
+            1043,
+            433
+          ]
+        },
+        {
+          "frame": 2172,
+          "time_seconds": 90.5,
+          "bounds_px": [
+            984,
+            398,
+            1043,
+            433
+          ]
+        },
+        {
+          "frame": 2173,
+          "time_seconds": 90.54167,
+          "bounds_px": [
+            984,
+            398,
+            1043,
+            433
+          ]
+        },
+        {
+          "frame": 2174,
+          "time_seconds": 90.58333,
+          "bounds_px": [
+            984,
+            398,
+            1043,
+            433
+          ]
+        },
+        {
+          "frame": 2175,
+          "time_seconds": 90.625,
+          "bounds_px": [
+            984,
+            398,
+            1043,
+            433
+          ]
+        },
+        {
+          "frame": 2176,
+          "time_seconds": 90.66667,
+          "bounds_px": [
+            984,
+            398,
+            1043,
+            433
+          ]
+        },
+        {
+          "frame": 2177,
+          "time_seconds": 90.70833,
+          "bounds_px": [
+            984,
+            398,
+            1043,
+            433
+          ]
+        },
+        {
+          "frame": 2178,
+          "time_seconds": 90.75,
+          "bounds_px": [
+            984,
+            398,
+            1043,
+            433
+          ]
+        },
+        {
+          "frame": 2179,
+          "time_seconds": 90.79167,
+          "bounds_px": [
+            984,
+            398,
+            1043,
+            433
+          ]
+        },
+        {
+          "frame": 2180,
+          "time_seconds": 90.83333,
+          "bounds_px": [
+            984,
+            398,
+            1043,
+            433
+          ]
+        }
+      ],
+      "distinct_positions": 21,
+      "writing_paused": true,
+      "resumed_writing": true
+    },
+    {
+      "owner_id": "Q8",
+      "scene": "study",
+      "semantic_reason": "将查询头移入第2组，共用同一份键值缓存",
+      "select_interval_seconds": [
+        90.56743750000001,
+        90.668125
+      ],
+      "motion_interval_seconds": [
+        90.668125,
+        91.49600000000001
+      ],
+      "land_interval_seconds": [
+        91.49600000000001,
+        91.58550000000001
+      ],
+      "release_interval_seconds": [
+        91.58550000000001,
+        91.6638125
+      ],
+      "source_bounds_px": [
+        1108,
+        272,
+        1166,
+        310
+      ],
+      "intermediate_bounds_px": [
+        1108,
+        334,
+        1166,
+        372
+      ],
+      "destination_bounds_px": [
+        1108,
+        397,
+        1166,
+        435
+      ],
+      "sample_times": [
+        90.56743750000001,
+        91.0820625,
+        91.49600000000001
+      ],
+      "encoded_frame_bounds": [
+        {
+          "frame": 2171,
+          "time_seconds": 90.45833,
+          "bounds_px": [
+            1109,
+            273,
+            1165,
+            309
+          ]
+        },
+        {
+          "frame": 2172,
+          "time_seconds": 90.5,
+          "bounds_px": [
+            1109,
+            273,
+            1165,
+            309
+          ]
+        },
+        {
+          "frame": 2173,
+          "time_seconds": 90.54167,
+          "bounds_px": [
+            1109,
+            273,
+            1165,
+            309
+          ]
+        },
+        {
+          "frame": 2174,
+          "time_seconds": 90.58333,
+          "bounds_px": [
+            1109,
+            273,
+            1165,
+            309
+          ]
+        },
+        {
+          "frame": 2175,
+          "time_seconds": 90.625,
+          "bounds_px": [
+            1109,
+            273,
+            1165,
+            309
+          ]
+        },
+        {
+          "frame": 2176,
+          "time_seconds": 90.66667,
+          "bounds_px": [
+            1109,
+            273,
+            1165,
+            309
+          ]
+        },
+        {
+          "frame": 2177,
+          "time_seconds": 90.70833,
+          "bounds_px": [
+            1109,
+            274,
+            1165,
+            309
+          ]
+        },
+        {
+          "frame": 2178,
+          "time_seconds": 90.75,
+          "bounds_px": [
+            1109,
+            276,
+            1165,
+            311
+          ]
+        },
+        {
+          "frame": 2179,
+          "time_seconds": 90.79167,
+          "bounds_px": [
+            1109,
+            281,
+            1165,
+            317
+          ]
+        },
+        {
+          "frame": 2180,
+          "time_seconds": 90.83333,
+          "bounds_px": [
+            1109,
+            286,
+            1165,
+            321
+          ]
+        },
+        {
+          "frame": 2181,
+          "time_seconds": 90.875,
+          "bounds_px": [
+            1109,
+            293,
+            1165,
+            329
+          ]
+        },
+        {
+          "frame": 2182,
+          "time_seconds": 90.91667,
+          "bounds_px": [
+            1109,
+            300,
+            1165,
+            335
+          ]
+        },
+        {
+          "frame": 2183,
+          "time_seconds": 90.95833,
+          "bounds_px": [
+            1109,
+            308,
+            1165,
+            343
+          ]
+        },
+        {
+          "frame": 2184,
+          "time_seconds": 91.0,
+          "bounds_px": [
+            1109,
+            317,
+            1165,
+            353
+          ]
+        },
+        {
+          "frame": 2185,
+          "time_seconds": 91.04167,
+          "bounds_px": [
+            1109,
+            326,
+            1165,
+            361
+          ]
+        },
+        {
+          "frame": 2186,
+          "time_seconds": 91.08333,
+          "bounds_px": [
+            1109,
+            336,
+            1165,
+            371
+          ]
+        },
+        {
+          "frame": 2187,
+          "time_seconds": 91.125,
+          "bounds_px": [
+            1109,
+            345,
+            1165,
+            381
+          ]
+        },
+        {
+          "frame": 2188,
+          "time_seconds": 91.16667,
+          "bounds_px": [
+            1109,
+            354,
+            1165,
+            389
+          ]
+        },
+        {
+          "frame": 2189,
+          "time_seconds": 91.20833,
+          "bounds_px": [
+            1109,
+            363,
+            1165,
+            399
+          ]
+        },
+        {
+          "frame": 2190,
+          "time_seconds": 91.25,
+          "bounds_px": [
+            1109,
+            371,
+            1165,
+            407
+          ]
+        },
+        {
+          "frame": 2191,
+          "time_seconds": 91.29167,
+          "bounds_px": [
+            1109,
+            379,
+            1165,
+            415
+          ]
+        },
+        {
+          "frame": 2192,
+          "time_seconds": 91.33333,
+          "bounds_px": [
+            1109,
+            385,
+            1165,
+            421
+          ]
+        },
+        {
+          "frame": 2193,
+          "time_seconds": 91.375,
+          "bounds_px": [
+            1109,
+            391,
+            1165,
+            427
+          ]
+        },
+        {
+          "frame": 2194,
+          "time_seconds": 91.41667,
+          "bounds_px": [
+            1109,
+            395,
+            1165,
+            431
+          ]
+        },
+        {
+          "frame": 2195,
+          "time_seconds": 91.45833,
+          "bounds_px": [
+            1109,
+            397,
+            1165,
+            433
+          ]
+        },
+        {
+          "frame": 2196,
+          "time_seconds": 91.5,
+          "bounds_px": [
+            1109,
+            398,
+            1165,
+            433
+          ]
+        },
+        {
+          "frame": 2197,
+          "time_seconds": 91.54167,
+          "bounds_px": [
+            1109,
+            398,
+            1165,
+            433
+          ]
+        },
+        {
+          "frame": 2198,
+          "time_seconds": 91.58333,
+          "bounds_px": [
+            1109,
+            398,
+            1165,
+            433
+          ]
+        },
+        {
+          "frame": 2199,
+          "time_seconds": 91.625,
+          "bounds_px": [
+            1109,
+            398,
+            1165,
+            433
+          ]
+        },
+        {
+          "frame": 2200,
+          "time_seconds": 91.66667,
+          "bounds_px": [
+            1109,
+            398,
+            1165,
+            433
+          ]
+        },
+        {
+          "frame": 2201,
+          "time_seconds": 91.70833,
+          "bounds_px": [
+            1109,
+            398,
+            1165,
+            433
+          ]
+        },
+        {
+          "frame": 2202,
+          "time_seconds": 91.75,
+          "bounds_px": [
+            1109,
+            398,
+            1165,
+            433
+          ]
+        },
+        {
+          "frame": 2203,
+          "time_seconds": 91.79167,
+          "bounds_px": [
+            1109,
+            398,
+            1165,
+            433
+          ]
+        },
+        {
+          "frame": 2204,
+          "time_seconds": 91.83333,
+          "bounds_px": [
+            1109,
+            398,
+            1165,
+            433
+          ]
+        },
+        {
+          "frame": 2205,
+          "time_seconds": 91.875,
+          "bounds_px": [
+            1109,
+            398,
+            1165,
+            433
+          ]
+        },
+        {
+          "frame": 2206,
+          "time_seconds": 91.91667,
+          "bounds_px": [
+            1109,
+            398,
+            1165,
+            433
+          ]
+        },
+        {
+          "frame": 2207,
+          "time_seconds": 91.95833,
+          "bounds_px": [
+            1109,
+            398,
+            1165,
+            433
+          ]
+        }
+      ],
+      "distinct_positions": 21,
+      "writing_paused": true,
+      "resumed_writing": true
+    }
+  ],
+  "sheet_frame_indices": [
+    353,
+    1119,
+    1499,
+    1966,
+    1970,
+    1983,
+    1995,
+    1999,
+    2199,
+    2714,
+    3452,
+    4388
+  ],
+  "gif_bytes": 156961,
+  "stroke_schedule": {
+    "status": "pass",
+    "stroke_count": 506,
+    "scene_count": 6,
+    "peak_simultaneous_writing": 1,
+    "overlap_seconds_per_scene_summed": 0,
+    "overlap_intervals": [],
+    "scope": "Declared real-path writing intervals only; no rendered-video, drag or perceptual-rhythm approval.",
+    "input": "/opt/stickman-llm-studio/project/episodes/ep03_rope_gqa_moe/stroke-ledger.json"
+  },
+  "alignment": {
+    "voice": "zh-CN-YunxiNeural",
+    "rate": "+0%",
+    "duration": 182.928,
+    "audio_sha256": "3b7b87567b9549f97e79be661ac3756109133a398dc4e53dd4f6c77d98f19fc6",
+    "raw_boundaries": [
+      {
+        "type": "SentenceBoundary",
+        "offset": 1000000,
+        "duration": 45750000,
+        "text": "把一句话往后挪两个位置，谁跟谁相邻，会变吗？"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 46250000,
+        "duration": 50500000,
+        "text": "咱们跟着一个词进教室，看它认座位、借笔记、找老师。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 96750000,
+        "duration": 50750000,
+        "text": "第一站是注意力层，查询向量拿着问题，键向量提供线索。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 147500000,
+        "duration": 49125000,
+        "text": "光看内容，模型怎么知道一句话里谁先谁后？"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 196625000,
+        "duration": 50875000,
+        "text": "旋转位置编码把向量的每两个分量，看成钟面上的一根针。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 247500000,
+        "duration": 37250000,
+        "text": "针原来的方向和长度，记录着这个词的内容。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 284750000,
+        "duration": 38875000,
+        "text": "每往后坐一格，就把指针按固定角度转一下。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 323625000,
+        "duration": 45125000,
+        "text": "不同分量对有不同的转速，好比一排快慢不同的钟。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 368750000,
+        "duration": 57750000,
+        "text": "假设这对钟每格转三十度，查询在第三格，键在第一格。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 426500000,
+        "duration": 40500000,
+        "text": "两根针因位置多出来的角度差，就是六十度。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 467000000,
+        "duration": 51625000,
+        "text": "现在两人一起往后坐两格，两根针各自又转了六十度。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 518625000,
+        "duration": 47625000,
+        "text": "它们之间的夹角没变，所以这一对分量的点积也没变。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 566250000,
+        "duration": 58875000,
+        "text": "内容仍然参与打分，位置的影响只取决于两人相差几格。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 625125000,
+        "duration": 48625000,
+        "text": "第二站，模型每生成一个词，都要翻看前面的键和值。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 673750000,
+        "duration": 44750000,
+        "text": "把算过的键和值存成笔记，下次就可以直接读取。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 718500000,
+        "duration": 56125000,
+        "text": "多头注意力里，八个查询头各配一套笔记，越写越占显存。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 774625000,
+        "duration": 45125000,
+        "text": "能不能保留八种提问方式，让同组的同学共用笔记？"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 819750000,
+        "duration": 52250000,
+        "text": "看白板，把前四个查询头拖到左边，排成第一组。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 872000000,
+        "duration": 44750000,
+        "text": "再把后四个拖到右边，第二组也有自己的键和值。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 916750000,
+        "duration": 47500000,
+        "text": "同组读的是同一本笔记，每个人提的问题却可以不同。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 964250000,
+        "duration": 55375000,
+        "text": "因此它们算出的注意力权重，以及最后的回答，都可以不同。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1019625000,
+        "duration": 59750000,
+        "text": "在头宽和序列长度相同时，两套缓存只占原来的四分之一。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1079375000,
+        "duration": 52000000,
+        "text": "如果全班只留一套，就成了多查询注意力，缓存还能再省。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1131375000,
+        "duration": 56625000,
+        "text": "共享越多，键和值就越难因头而异，效果要用任务来检验。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1188000000,
+        "duration": 52625000,
+        "text": "最后一站是前馈层，你可以把它想成一间有八位老师的办公室。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1240625000,
+        "duration": 51500000,
+        "text": "每来一个词，门口的路由器先根据这个词的表示给专家打分。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1292125000,
+        "duration": 42625000,
+        "text": "以混合专家模型米斯特拉尔的八选二结构为例。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1334750000,
+        "duration": 51125000,
+        "text": "这一轮第二位和第六位得分最高，门卫只叫醒这两位。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1385875000,
+        "duration": 53250000,
+        "text": "两人各自加工同一个输入，再按路由权重把两份结果加起来。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1439125000,
+        "duration": 48125000,
+        "text": "下一个词进来，得分会变，被叫到的专家也可能换人。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1487250000,
+        "duration": 55000000,
+        "text": "八位老师的参数都要存，可每个词只用支付两位专家的计算。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1542250000,
+        "duration": 53375000,
+        "text": "注意力等公共部分仍然要算，跨设备派单也有通信开销。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1595625000,
+        "duration": 58000000,
+        "text": "回到整层架构，先看查询和键怎样用旋转带入相对位置。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1653625000,
+        "duration": 45500000,
+        "text": "再看八个查询头怎样分组，少存几份历史键值。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1699125000,
+        "duration": 56500000,
+        "text": "最后看前馈层怎样按词挑选专家，让大容量只激活一小部分。"
+      },
+      {
+        "type": "SentenceBoundary",
+        "offset": 1755625000,
+        "duration": 73125000,
+        "text": "下次读模型配置，先问三个问题：位置怎么算，缓存有几份，专家醒几位？"
+      }
+    ],
+    "cues": [
+      {
+        "text": "把一句话往后挪两个位置，谁跟谁相邻，会变吗？",
+        "start": 0.1,
+        "end": 4.625
+      },
+      {
+        "text": "咱们跟着一个词进教室，看它认座位、借笔记、找老师。",
+        "start": 4.625,
+        "end": 9.675
+      },
+      {
+        "text": "第一站是注意力层，查询向量拿着问题，键向量提供线索。",
+        "start": 9.675,
+        "end": 14.75
+      },
+      {
+        "text": "光看内容，模型怎么知道一句话里谁先谁后？",
+        "start": 14.75,
+        "end": 19.6625
+      },
+      {
+        "text": "旋转位置编码把向量的每两个分量，看成钟面上的一根针。",
+        "start": 19.6625,
+        "end": 24.75
+      },
+      {
+        "text": "针原来的方向和长度，记录着这个词的内容。",
+        "start": 24.75,
+        "end": 28.475
+      },
+      {
+        "text": "每往后坐一格，就把指针按固定角度转一下。",
+        "start": 28.475,
+        "end": 32.3625
+      },
+      {
+        "text": "不同分量对有不同的转速，好比一排快慢不同的钟。",
+        "start": 32.3625,
+        "end": 36.875
+      },
+      {
+        "text": "假设这对钟每格转三十度，查询在第三格，键在第一格。",
+        "start": 36.875,
+        "end": 42.65
+      },
+      {
+        "text": "两根针因位置多出来的角度差，就是六十度。",
+        "start": 42.65,
+        "end": 46.7
+      },
+      {
+        "text": "现在两人一起往后坐两格，两根针各自又转了六十度。",
+        "start": 46.7,
+        "end": 51.8625
+      },
+      {
+        "text": "它们之间的夹角没变，所以这一对分量的点积也没变。",
+        "start": 51.8625,
+        "end": 56.625
+      },
+      {
+        "text": "内容仍然参与打分，位置的影响只取决于两人相差几格。",
+        "start": 56.625,
+        "end": 62.5125
+      },
+      {
+        "text": "第二站，模型每生成一个词，都要翻看前面的键和值。",
+        "start": 62.5125,
+        "end": 67.375
+      },
+      {
+        "text": "把算过的键和值存成笔记，下次就可以直接读取。",
+        "start": 67.375,
+        "end": 71.85
+      },
+      {
+        "text": "多头注意力里，八个查询头各配一套笔记，越写越占显存。",
+        "start": 71.85,
+        "end": 77.4625
+      },
+      {
+        "text": "能不能保留八种提问方式，让同组的同学共用笔记？",
+        "start": 77.4625,
+        "end": 81.975
+      },
+      {
+        "text": "看白板，把前四个查询头拖到左边，排成第一组。",
+        "start": 81.975,
+        "end": 87.2
+      },
+      {
+        "text": "再把后四个拖到右边，第二组也有自己的键和值。",
+        "start": 87.2,
+        "end": 91.675
+      },
+      {
+        "text": "同组读的是同一本笔记，每个人提的问题却可以不同。",
+        "start": 91.675,
+        "end": 96.425
+      },
+      {
+        "text": "因此它们算出的注意力权重，以及最后的回答，都可以不同。",
+        "start": 96.425,
+        "end": 101.9625
+      },
+      {
+        "text": "在头宽和序列长度相同时，两套缓存只占原来的四分之一。",
+        "start": 101.9625,
+        "end": 107.9375
+      },
+      {
+        "text": "如果全班只留一套，就成了多查询注意力，缓存还能再省。",
+        "start": 107.9375,
+        "end": 113.1375
+      },
+      {
+        "text": "共享越多，键和值就越难因头而异，效果要用任务来检验。",
+        "start": 113.1375,
+        "end": 118.8
+      },
+      {
+        "text": "最后一站是前馈层，你可以把它想成一间有八位老师的办公室。",
+        "start": 118.8,
+        "end": 124.0625
+      },
+      {
+        "text": "每来一个词，门口的路由器先根据这个词的表示给专家打分。",
+        "start": 124.0625,
+        "end": 129.2125
+      },
+      {
+        "text": "以混合专家模型米斯特拉尔的八选二结构为例。",
+        "start": 129.2125,
+        "end": 133.475
+      },
+      {
+        "text": "这一轮第二位和第六位得分最高，门卫只叫醒这两位。",
+        "start": 133.475,
+        "end": 138.5875
+      },
+      {
+        "text": "两人各自加工同一个输入，再按路由权重把两份结果加起来。",
+        "start": 138.5875,
+        "end": 143.9125
+      },
+      {
+        "text": "下一个词进来，得分会变，被叫到的专家也可能换人。",
+        "start": 143.9125,
+        "end": 148.725
+      },
+      {
+        "text": "八位老师的参数都要存，可每个词只用支付两位专家的计算。",
+        "start": 148.725,
+        "end": 154.225
+      },
+      {
+        "text": "注意力等公共部分仍然要算，跨设备派单也有通信开销。",
+        "start": 154.225,
+        "end": 159.5625
+      },
+      {
+        "text": "回到整层架构，先看查询和键怎样用旋转带入相对位置。",
+        "start": 159.5625,
+        "end": 165.3625
+      },
+      {
+        "text": "再看八个查询头怎样分组，少存几份历史键值。",
+        "start": 165.3625,
+        "end": 169.9125
+      },
+      {
+        "text": "最后看前馈层怎样按词挑选专家，让大容量只激活一小部分。",
+        "start": 169.9125,
+        "end": 175.5625
+      },
+      {
+        "text": "下次读模型配置，先问三个问题：位置怎么算，缓存有几份，专家醒几位？",
+        "start": 175.5625,
+        "end": 182.875
+      }
+    ]
+  },
+  "mix": {
+    "music_id": "bgm-carefree",
+    "music_sha256": "8433b770a630d9b1594fd484442c677907ece899a4d149954cd2e74fd733e311",
+    "narration_lufs": -16.5,
+    "ducked_music_lufs": -42.5,
+    "effects": [
+      {
+        "id": "kenney-interface-back-001",
+        "time": 81.9880625,
+        "reason": "选中第一位同学",
+        "peak_target_dbfs": -19.0
+      },
+      {
+        "id": "kenney-rpg-book-place1",
+        "time": 91.49600000000001,
+        "reason": "第二组就位",
+        "peak_target_dbfs": -19.0
+      }
+    ],
+    "master": {
+      "integrated_lufs": -16.5,
+      "true_peak_dbtp": -1.9
+    }
+  },
+  "encoded_mix_evidence": {
+    "sample_rate": 48000,
+    "stereo_frames_compared": 8830000,
+    "correlations": {
+      "master": 0.99971,
+      "music": 0.92046,
+      "sfx_1": 0.98752,
+      "sfx_2": 0.99766
+    },
+    "method": "Full-duration AAC versus PCM master. Subtracted leveled voice to check the ducked music outside effect windows. Subtracted both voice and bed to check each planned effect in its licensed recording duration."
+  },
+  "chapters": [
+    [
+      0,
+      "一个词进教室"
+    ],
+    [
+      472,
+      "钟面上的相对位置"
+    ],
+    [
+      1500,
+      "把查询头拖到小组"
+    ],
+    [
+      2447,
+      "三种缓存配置"
+    ],
+    [
+      2851,
+      "八位专家选两位"
+    ],
+    [
+      3830,
+      "整层架构对照"
+    ]
+  ],
+  "automated_media_checks": "pass",
+  "normal_speed_audiovisual_review": "pending",
+  "perceptual_completeness_gate": {
+    "exit_code": 1,
+    "detail": "Real picture playback and encoded-audio listening must be recorded"
+  },
+  "director_visual_review": {
+    "artifacts": [
+      "contact-sheet.png",
+      "thumbnail.png"
+    ],
+    "finding": "Sampled boards show separated head columns, two expert rows and a clear final comparison. Thumbnail title and three Chinese labels fit the canvas."
+  }
+}

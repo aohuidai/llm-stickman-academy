@@ -1,0 +1,24 @@
+{
+  "component": "music",
+  "style": "B9",
+  "ratio": "16:9",
+  "output_sha256": "40d1bfa84665344244d11a073c90aa4766489e92cc48c4f8c9bd5c7f6073a505",
+  "items": [
+    {
+      "id": "bed",
+      "start": 0,
+      "end": 183.95833333333334,
+      "purpose": "Light ducked music under narration",
+      "source": {
+        "file": "/opt/stickman-llm-studio/project/episodes/ep03_rope_gqa_moe/audio/audio/music/bgm-carefree.mp3",
+        "sha256": "8433b770a630d9b1594fd484442c677907ece899a4d149954cd2e74fd733e311"
+      },
+      "license_evidence": {
+        "file": "/opt/stickman-llm-studio/project/episodes/ep03_rope_gqa_moe/audio/licenses/CC-BY-4.0.txt",
+        "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+      },
+      "rights_status": "cleared_for_declared_use",
+      "declared_use": "Synchronization, public distribution on Bilibili and YouTube with music attribution."
+    }
+  ]
+}

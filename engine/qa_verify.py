@@ -118,7 +118,8 @@ def verify(video, board, cues, edit, duration, sheet_path, gif_path, panels, own
                     row["frames_seen"] += 1
                 for op,audit in zip(edits,audits):
                     if op.select-.12 <= t < op.end+.30:
-                        actual = bounds(owner_mask(rgb[:605]))
+                        mask_for_op = owner_mask[op.gid] if isinstance(owner_mask, dict) else owner_mask
+                        actual = bounds(mask_for_op(rgb[:605]))
                         expected = op.box(t)
                         require(actual and max(abs(x-y) for x,y in zip(actual,expected))<=4,
                                 f"Owner pixel bounds at {t}: {actual} vs {expected}")
