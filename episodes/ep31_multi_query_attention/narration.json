@@ -1,0 +1,322 @@
+[
+  {
+    "scene_id": "scene_01_token_step",
+    "beat_id": "1.01",
+    "narration_zh": "给模型读入论文标题，试着续写下一个词元。",
+    "subtitle_zh": "给模型读入论文标题，试着续写下一个词元。",
+    "visual_action": "在上带依次放置 Fast、Transformer 两枚词块，Decoding 从右侧滑向虚线第三格，末端留空心预测格。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_token_step",
+    "beat_id": "1.02",
+    "narration_zh": "读到第三个词时，我们先看解码器的一层。",
+    "subtitle_zh": "读到第三个词时，我们先看解码器的一层。",
+    "visual_action": "第三词块实心化，向下投影成左区的输入向量 x；前两词各用细线系到中区已有的两行。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_token_step",
+    "beat_id": "1.03",
+    "narration_zh": "这一层把当前位置的向量分别投影成键和值。",
+    "subtitle_zh": "这一层把当前位置的向量分别投影成键和值。",
+    "visual_action": "TransformFromCopy 将 x 沿两条支路变成琥珀、绿色的双格行，分别停靠在两张表下方。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_token_step",
+    "beat_id": "1.04",
+    "narration_zh": "新键接到键表末尾，新值也占据同一行号。",
+    "subtitle_zh": "新键接到键表末尾，新值也占据同一行号。",
+    "visual_action": "两行同步上移入槽；矩形外框从两行伸到三行，第三行左右对齐，行号只印一次。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_token_step",
+    "beat_id": "1.05",
+    "narration_zh": "前两个位置的投影已经算过，可以直接沿用。",
+    "subtitle_zh": "前两个位置的投影已经算过，可以直接沿用。",
+    "visual_action": "沿前两行描边一次，投影支路只保留第三行的实线；旧行格点全程固定。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_token_step",
+    "beat_id": "1.06",
+    "narration_zh": "当前位置还会投出查询，逐行与键做点积。",
+    "subtitle_zh": "当前位置还会投出查询，逐行与键做点积。",
+    "visual_action": "从 x 复制蓝箭头，箭尖沿三行键滑动，右区依次长出三根分数柱。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_token_step",
+    "beat_id": "1.07",
+    "narration_zh": "分数换成权重，每一行值就有了各自的占比。",
+    "subtitle_zh": "分数换成权重，每一行值就有了各自的占比。",
+    "visual_action": "三根分数柱经 softmax 变成三段权重条，总高为一；各段连到同行值。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_token_step",
+    "beat_id": "1.08",
+    "narration_zh": "这些值按权重相加，结果沿网络送去预测。",
+    "subtitle_zh": "这些值按权重相加，结果沿网络送去预测。",
+    "visual_action": "三根绿色弦汇成一个双格输出，经省略点连回预测格；保留词块与行号作为切镜锚点。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_multi_head",
+    "beat_id": "2.01",
+    "narration_zh": "刚才只跟了一路查询，现在把两个头都展开。",
+    "subtitle_zh": "刚才只跟了一路查询，现在把两个头都展开。",
+    "visual_action": "将上一幕的单路缩到上轨，下轨从同一个 x 展开第二路，两个查询均用蓝箭头，紫色实框与虚框辨头。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_multi_head",
+    "beat_id": "2.02",
+    "narration_zh": "同一个输入经过不同投影，得到两支查询。",
+    "subtitle_zh": "同一个输入经过不同投影，得到两支查询。",
+    "visual_action": "左区固定 x，沿上下两条投影边分别写 q_1=(1,0)、q_2=(0,1)，轴向箭头旋成直角。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_multi_head",
+    "beat_id": "2.03",
+    "narration_zh": "在标准多头注意力里，键和值也按头投影。",
+    "subtitle_zh": "在标准多头注意力里，键和值也按头投影。",
+    "visual_action": "每轨中央并排立 K_i、V_i 两块三行双列表；各自独立的投影箭头落到本轨边框。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_multi_head",
+    "beat_id": "2.04",
+    "narration_zh": "第一个头沿自己的键表，把三个位置都打分。",
+    "subtitle_zh": "第一个头沿自己的键表，把三个位置都打分。",
+    "visual_action": "上轨蓝箭头逐行触碰 K_1，右端同步出现三个实心点，键行每触碰一次就描边。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_multi_head",
+    "beat_id": "2.05",
+    "narration_zh": "接着用这三个权重，读出自己值表里的三行。",
+    "subtitle_zh": "接着用这三个权重，读出自己值表里的三行。",
+    "visual_action": "将三个点变成权重结点，三条绿色边分别连 V_1 三行，再收束到上轨输出。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_multi_head",
+    "beat_id": "2.06",
+    "narration_zh": "第二个头走另一对表，也要读三行键和三行值。",
+    "subtitle_zh": "第二个头走另一对表，也要读三行键和三行值。",
+    "visual_action": "下轨复现扫描路径，上轨降饱和；六道短划逐一落在下轨两表外侧。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_multi_head",
+    "beat_id": "2.07",
+    "narration_zh": "算上当前位置，两对表一共存了十二个向量。",
+    "subtitle_zh": "算上当前位置，两对表一共存了十二个向量。",
+    "visual_action": "Transform 将上下各六道读痕摊成两排六格，括号标 2×2×3=12；每格代表整行。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_multi_head",
+    "beat_id": "2.08",
+    "narration_zh": "每个头都能看见整个前缀，各自保留一对表。",
+    "subtitle_zh": "每个头都能看见整个前缀，各自保留一对表。",
+    "visual_action": "读痕退回各自矩阵，在每轨三行旁标同一组词块索引，两轨之间留一道紫色间隔。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_shared_history",
+    "beat_id": "3.01",
+    "narration_zh": "现在改用多查询注意力，两支查询都留下。",
+    "subtitle_zh": "现在改用多查询注意力，两支查询都留下。",
+    "visual_action": "固定左区两箭头及其坐标，擦去两轨的键值投影边，中央轮廓暂时留白。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_shared_history",
+    "beat_id": "3.02",
+    "narration_zh": "键投影和值投影各留一套，每步只追加一对。",
+    "subtitle_zh": "键投影和值投影各留一套，每步只追加一对。",
+    "visual_action": "淡出旧表，两轨空框收拢成共享框；用共享投影重建前两行，再从 x 追加第三行键和值。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_shared_history",
+    "beat_id": "3.03",
+    "narration_zh": "两个头现在面对同样的三个键和三个值。",
+    "subtitle_zh": "两个头现在面对同样的三个键和三个值。",
+    "visual_action": "在三行键内填 (1,0)、(0,1)、(0,0)，值内填 (1,0)、(0,1)、(1,1)，上下查询接到同一列行锚点。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_shared_history",
+    "beat_id": "3.04",
+    "narration_zh": "第一支查询朝向横轴，与第一个键最对齐。",
+    "subtitle_zh": "第一支查询朝向横轴，与第一个键最对齐。",
+    "visual_action": "将键的三个端点复制到左区单位坐标格，蓝箭头贴横轴，右区上轨显点积 (1,0,0)。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_shared_history",
+    "beat_id": "3.05",
+    "narration_zh": "第二支查询朝向纵轴，最高分移到第二行。",
+    "subtitle_zh": "第二支查询朝向纵轴，最高分移到第二行。",
+    "visual_action": "保留横轴箭头，点亮已沿纵轴的第二支箭头；第二个键端点加圈，下轨同步显 (0,1,0)。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_shared_history",
+    "beat_id": "3.06",
+    "narration_zh": "每排分数各算一组权重，峰值落在不同位置。",
+    "subtitle_zh": "每排分数各算一组权重，峰值落在不同位置。",
+    "visual_action": "坐标格淡出，底带显 A=softmax(QK^T)，逐行作用。右区上下轨各画三柱，标 0.58、0.21、0.21，第二排交换前两柱。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_shared_history",
+    "beat_id": "3.07",
+    "narration_zh": "沿各自的权重取值，两个头得到不同的向量。",
+    "subtitle_zh": "沿各自的权重取值，两个头得到不同的向量。",
+    "visual_action": "逐轨点亮三行值，柱图原位替换为输出 (0.79,0.42) 与 (0.42,0.79)；底式变为 O=AV。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_shared_history",
+    "beat_id": "3.08",
+    "narration_zh": "所以共用一份历史，仍然可以区分关注的位置。",
+    "subtitle_zh": "所以共用一份历史，仍然可以区分关注的位置。",
+    "visual_action": "两个输出旁各留三枚行索引，分别圈出峰值行；两轨连线回描至同一共享键框。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_cache_grid",
+    "beat_id": "4.01",
+    "narration_zh": "回到同一句标题，把缓存里的元素逐格清点。",
+    "subtitle_zh": "回到同一句标题，把缓存里的元素逐格清点。",
+    "visual_action": "词块投影到三条水平行线；左区重建标准两轨，右区平铺共享表，去掉分布柱。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_cache_grid",
+    "beat_id": "4.02",
+    "narration_zh": "先固定三个位置，每个键和值都只有两个分量。",
+    "subtitle_zh": "先固定三个位置，每个键和值都只有两个分量。",
+    "visual_action": "每张表的纵尺扣住三行，横尺扣住两列；以细线分割矩形，令每个分量占一格。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_cache_grid",
+    "beat_id": "4.03",
+    "narration_zh": "标准结构有两对表，合起来占二十四个元素。",
+    "subtitle_zh": "标准结构有两对表，合起来占二十四个元素。",
+    "visual_action": "左区依键值交替刷过四块六格板，底式 2×2×3×2=24 随最后一格出现。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_cache_grid",
+    "beat_id": "4.04",
+    "narration_zh": "共享以后只存一对表，十二个元素就够了。",
+    "subtitle_zh": "共享以后只存一对表，十二个元素就够了。",
+    "visual_action": "右区沿同一顺序刷过两板，TransformFromCopy 将左式的头数因子移出右式，落成 2×3×2=12。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_cache_grid",
+    "beat_id": "4.05",
+    "narration_zh": "行数是当前可见的位置数，列数是每头的维度。",
+    "subtitle_zh": "行数是当前可见的位置数，列数是每头的维度。",
+    "visual_action": "行尺 3 变 t，列尺 2 变 d，断轴折线压缩中间行列；两侧保持相同单位格面积。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_cache_grid",
+    "beat_id": "4.06",
+    "narration_zh": "标准缓存还要乘头数，共享缓存省去这个因子。",
+    "subtitle_zh": "标准缓存还要乘头数，共享缓存省去这个因子。",
+    "visual_action": "左区重复板用括弧标 h，底带同步排 2htd 与 2td；两枚蓝查询转为 q_1,…,q_h。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_cache_grid",
+    "beat_id": "4.07",
+    "narration_zh": "这算的是单层单序列，同时保留的键值元素。",
+    "subtitle_zh": "这算的是单层单序列，同时保留的键值元素。",
+    "visual_action": "浅框只圈缓存板；框外以一层轮廓、一枚序列括号限定计数范围，查询箭头保持在框外。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_cache_grid",
+    "beat_id": "4.08",
+    "narration_zh": "每个元素占用相同字节时，容量也按头数缩小。",
+    "subtitle_zh": "每个元素占用相同字节时，容量也按头数缩小。",
+    "visual_action": "两边各格变成等宽字节条；Transform 两排为同起点的长度条，右端标容量比 1/h。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_decoding_cost",
+    "beat_id": "5.01",
+    "narration_zh": "缓存变小以后，逐词解码究竟快在哪里？",
+    "subtitle_zh": "缓存变小以后，逐词解码究竟快在哪里？",
+    "visual_action": "将标题第三格的扫描线拉成时间轴，两轨左端对齐，键值读块用琥珀绿条纹，计算用蓝框。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_decoding_cost",
+    "beat_id": "5.02",
+    "narration_zh": "两种结构都要为每个查询打分并加权求和。",
+    "subtitle_zh": "两种结构都要为每个查询打分并加权求和。",
+    "visual_action": "在两轨按点积、归一化、求和顺序保留三个蓝框，与上幕的两支查询逐个连线。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_decoding_cost",
+    "beat_id": "5.03",
+    "narration_zh": "共享让同一批键值可以复用，减少从内存取数。",
+    "subtitle_zh": "共享让同一批键值可以复用，减少从内存取数。",
+    "visual_action": "标准轨给每对缓存一条读带；共享轨把一条读带扇出至两头；时间轴示意不设刻度，读算可重叠。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_decoding_cost",
+    "beat_id": "5.04",
+    "narration_zh": "论文在翻译任务中，每批同时解码一千零二十四句。",
+    "subtitle_zh": "论文在翻译任务中，每批同时解码一千零二十四句。",
+    "visual_action": "示例退场，读带收为两枚模型色标 MHA / MQA，贯穿计时与质量图。上带标 WMT14 EN-DE、8 核 TPUv2；底带标 greedy、b=1024、源长=目标长=128。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_decoding_cost",
+    "beat_id": "5.05",
+    "narration_zh": "整批前进一步，从四十七毫秒降到三点九毫秒。",
+    "subtitle_zh": "整批前进一步，从四十七毫秒降到三点九毫秒。",
+    "visual_action": "从零起画两条 decoder 时间条，分别标 47、3.9；轴单位 ms/step，上带来源换为 §4.3。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_decoding_cost",
+    "beat_id": "5.06",
+    "narration_zh": "按每批的词元数均摊，耗时约为原来的十二分之一。",
+    "subtitle_zh": "按每批的词元数均摊，耗时约为原来的十二分之一。",
+    "visual_action": "保留模型色标，上带来源换为 Table 2，轴换成微秒/输出词元；重绘 46 与 3.8，底带写 46/3.8≈12.11。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_decoding_cost",
+    "beat_id": "5.07",
+    "narration_zh": "在贪心解码下，测试集翻译得分下降零点二。",
+    "subtitle_zh": "在贪心解码下，测试集翻译得分下降零点二。",
+    "visual_action": "清空计时轴及条件行。上带标 Table 1、WMT14 test BLEU；两轨共用点轴，greedy 显 27.7→27.5，beam 4 显 28.4→28.5；端点上下错标。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_decoding_cost",
+    "beat_id": "5.08",
+    "narration_zh": "下一集，距离怎样改变同一排注意力分数？",
+    "subtitle_zh": "下一集，距离怎样改变同一排注意力分数？",
+    "visual_action": "质量图淡出，复现三词与双查询共享表，点亮第一支查询的分数 (1,0,0)。在等分的后两格下标距离 1、0；上带切至「下集 · ALiBi」，距离标记连向偏置斜线。",
+    "pause_after_sec": 0.35
+  }
+]

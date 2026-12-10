@@ -1,0 +1,47 @@
+{
+  "ep_code": "EP 29",
+  "slug": "ep29-llm-int8-outliers",
+  "title_zh": "少数离群通道怎样改变八位矩阵乘法",
+  "subtitle_zh": "沿隐藏维度拆开内积，观察两路乘积怎样还原同一张输出矩阵",
+  "paper_tag": "EP 29  ·  LLM.int8()  ·  Dettmers et al. (2022)",
+  "series_tag": "LLM Visual Academy · 暖白学术数形结合系列",
+  "arxiv_id": "2208.07339",
+  "scenes": [
+    {
+      "scene_id": "scene_01_column_trace",
+      "file": "scene_01_column_trace.py",
+      "class_name": "Scene01ColumnTrace"
+    },
+    {
+      "scene_id": "scene_02_integer_grid",
+      "file": "scene_02_integer_grid.py",
+      "class_name": "Scene02IntegerGrid"
+    },
+    {
+      "scene_id": "scene_03_matched_indices",
+      "file": "scene_03_matched_indices.py",
+      "class_name": "Scene03MatchedIndices"
+    },
+    {
+      "scene_id": "scene_04_two_products",
+      "file": "scene_04_two_products.py",
+      "class_name": "Scene04TwoProducts"
+    },
+    {
+      "scene_id": "scene_05_error_maps",
+      "file": "scene_05_error_maps.py",
+      "class_name": "Scene05ErrorMaps"
+    }
+  ],
+  "thumbnail_time_sec": 88.5,
+  "gif_clips": [
+    {
+      "start": 8.0,
+      "duration": 3.5
+    },
+    {
+      "start": 98.0,
+      "duration": 4.2
+    }
+  ]
+}

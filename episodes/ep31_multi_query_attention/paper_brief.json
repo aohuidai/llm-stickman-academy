@@ -1,0 +1,185 @@
+{
+  "paper": {
+    "title": "Fast Transformer Decoding: One Write-Head is All You Need",
+    "author": "Noam Shazeer",
+    "year": 2019,
+    "arxiv": "1911.02150",
+    "sources": [
+      "../papers/1911.02150/src/main.tex",
+      "../papers/1911.02150/paper_text.txt"
+    ]
+  },
+  "numbering": "正文没有编号公式或编号图。算法以无编号 Python 代码块给出；实验表依次为 Table 1–3。",
+  "symbols": {
+    "b": "批量",
+    "h": "查询头数",
+    "t": "本步写入后的可见位置数，对应代码 m+1",
+    "d": "本集容量公式的每头维度，取 k=v；论文复杂度公式中的 d 则指模型宽度",
+    "n": "论文分析中生成序列总长度"
+  },
+  "algorithm": {
+    "source": "§2 增量多头自注意力及 §3 MultiquerySelfAttentionIncremental，按声明形状转写；原代码 M/O 和 concat 轴与声明有出入。",
+    "steps": [
+      "输入 x[b,D]；各头 q_i=xP_q[i]，P_q[h,D,k]。",
+      "MHA 每头投影 k_i,v_i，各自追加一行；MQA 仅计算 xP_k、xP_v，P_k[D,k]、P_v[D,v]。",
+      "沿位置轴追加；MHA 的 K,V 为 [b,h,t,k/v]，MQA 为 [b,t,k/v]。",
+      "每头 s_ij=q_i·K_j，a_i=softmax_j(s_i)，o_i=sum_j a_ij V_j（标准结构读取本头表）。沿用论文代码的点积约定。",
+      "y=sum_i o_i P_o[i]^T，再由后续网络预测；返回 y、新 K、新 V。"
+    ]
+  },
+  "analysis": {
+    "source": "§2.3.1、§2.4.1、§3.1；m=n、k=v=d/h、n≤d，d 为模型宽度。n≈d 是讨论带宽瓶颈时的特例。",
+    "memory_access_per_arithmetic": {
+      "MHA": "\\Theta(\\frac{n}{d}+\\frac{1}{b})",
+      "MQA": "\\Theta(\\frac{1}{d}+\\frac{n}{dh}+\\frac{1}{b})"
+    },
+    "capacity": "单层单序列、每头键值同宽 d：2htd → 2td；描述缓存元素及理想复用时读取的不同元素数，实际访存依实现。"
+  },
+  "running_example": {
+    "label": "示例",
+    "source": "原论文标题前三词 Fast / Transformer / Decoding，用于续写任务；按词分格，非实测分词或训练权重。",
+    "h": 2,
+    "t": 3,
+    "d": 2,
+    "Q": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "K_shared": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "V_shared": [
+      [
+        1,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "scores": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ]
+    ],
+    "softmax_2dp": [
+      [
+        0.58,
+        0.21,
+        0.21
+      ],
+      [
+        0.21,
+        0.58,
+        0.21
+      ]
+    ],
+    "weighted_values_2dp": [
+      [
+        0.79,
+        0.42
+      ],
+      [
+        0.42,
+        0.79
+      ]
+    ],
+    "verification": "Python math.exp 逐行求 softmax，用未舍入权重乘 V，最终四舍五入至两位。",
+    "vectors": [
+      12,
+      6
+    ],
+    "elements": [
+      24,
+      12
+    ]
+  },
+  "experiment": {
+    "task": "WMT14 EN-DE，6 层，D=1024，h=8，k=v=128；两版均 211M 参数，前馈宽度 4096 / 5440。以下均按 MHA / MQA 排列。MQA 替换编码器自注意力、解码器自注意力与交叉注意力。",
+    "Table 1": {
+      "dev ln(PPL)": [
+        1.424,
+        1.439
+      ],
+      "dev BLEU": [
+        26.7,
+        26.5
+      ],
+      "test BLEU greedy": [
+        27.7,
+        27.5
+      ],
+      "test BLEU beam 4 alpha=0.6": [
+        28.4,
+        28.5
+      ]
+    },
+    "Table 2": {
+      "conditions": "一台 8 核 TPUv2；greedy 批量 1024，源和目标各 128 tokens，缓存补齐至定长并遮罩。",
+      "greedy batch decoder ms per step": [
+        47,
+        3.9
+      ],
+      "amortized TPUv2 microseconds per output token": {
+        "greedy encoder": [
+          1.7,
+          1.5
+        ],
+        "greedy decoder": [
+          46,
+          3.8
+        ],
+        "beam4 encoder": [
+          2.0,
+          1.6
+        ],
+        "beam4 decoder": [
+          203,
+          32
+        ]
+      },
+      "derived_decoder_speedup": 12.11,
+      "scope": "整批毫秒数见 §4.3 正文；表内为摊销值，倍率据表内舍入值计算。测的是解码器整体，未分项测量带宽与算术耗时。"
+    },
+    "Table 3": {
+      "task": "Billion-Word LM，6 层，D=1024，h=8，k=v=128，192M 参数",
+      "d_ff": [
+        8192,
+        9088
+      ],
+      "dev PPL": [
+        29.9,
+        30.2
+      ]
+    }
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "passed": true,
+  "checks": {
+    "resolution": true,
+    "fps": true,
+    "duration": true,
+    "audio": true,
+    "silence": true
+  },
+  "width": 1920,
+  "height": 1080,
+  "fps": 60.0,
+  "duration": 188.5,
+  "audio_codec": "aac",
+  "silences": [],
+  "size_bytes": 7996748,
+  "size_mib": 7.63,
+  "build_wall_sec": 163.9,
+  "static_rules_violations": {
+    "scene_01_block_scale.py": [],
+    "scene_02_nf4_grid.py": [],
+    "scene_03_double_quantization.py": [],
+    "scene_04_adapter_gradient.py": [],
+    "scene_05_paged_optimizer.py": []
+  },
+  "scenes": [
+    {
+      "idx": 1,
+      "scene_id": "scene_01_block_scale",
+      "file": "scene_01_block_scale.py",
+      "class_name": "Scene01BlockScale",
+      "raw_duration": 35.9,
+      "expected_duration": 35.914,
+      "drift_sec": -0.014,
+      "wall_sec": 35.7
+    },
+    {
+      "idx": 2,
+      "scene_id": "scene_02_nf4_grid",
+      "file": "scene_02_nf4_grid.py",
+      "class_name": "Scene02Nf4Grid",
+      "raw_duration": 37.267,
+      "expected_duration": 37.282,
+      "drift_sec": -0.015,
+      "wall_sec": 33.3
+    },
+    {
+      "idx": 3,
+      "scene_id": "scene_03_double_quantization",
+      "file": "scene_03_double_quantization.py",
+      "class_name": "Scene03DoubleQuantization",
+      "raw_duration": 36.933,
+      "expected_duration": 36.946,
+      "drift_sec": -0.013,
+      "wall_sec": 35.2
+    },
+    {
+      "idx": 4,
+      "scene_id": "scene_04_adapter_gradient",
+      "file": "scene_04_adapter_gradient.py",
+      "class_name": "Scene04AdapterGradient",
+      "raw_duration": 38.45,
+      "expected_duration": 38.458,
+      "drift_sec": -0.008,
+      "wall_sec": 38.7
+    },
+    {
+      "idx": 5,
+      "scene_id": "scene_05_paged_optimizer",
+      "file": "scene_05_paged_optimizer.py",
+      "class_name": "Scene05PagedOptimizer",
+      "raw_duration": 39.883,
+      "expected_duration": 39.898,
+      "drift_sec": -0.015,
+      "wall_sec": 32.1
+    }
+  ],
+  "visual_sanity": {
+    "passed": true,
+    "checks": {
+      "warm_paper": true,
+      "not_dark_mode": true,
+      "non_blank_mean": true,
+      "non_blank_tiles": true
+    },
+    "min_paper_ratio": 0.812,
+    "mean_ink_ratio": 0.08,
+    "max_dark_ratio": 0.002,
+    "active_tile_fraction": 1.0
+  }
+}

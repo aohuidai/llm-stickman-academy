@@ -1,0 +1,330 @@
+[
+  {
+    "scene_id": "scene_01_content_scores",
+    "beat_id": "1.01",
+    "narration_zh": "读到猫这个词，要用哪些前词来预测下一个词？",
+    "subtitle_zh": "读到猫这个词，要用哪些前词来预测下一个词？",
+    "visual_action": "上沿依图10原序排 The big gray cat sat on the mat；cat 套蓝框，sat 空心框闪一次。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_content_scores",
+    "beat_id": "1.02",
+    "narration_zh": "先把查询钉在第四格，只看它能读取的四个键。",
+    "subtitle_zh": "先把查询钉在第四格，只看它能读取的四个键。",
+    "visual_action": "cat 下引蓝垂线至查询圆点；后四格降至纸色，前四格各落一枚琥珀键。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_content_scores",
+    "beat_id": "1.03",
+    "narration_zh": "用一维键做个例子，四个数就足够了。",
+    "subtitle_zh": "用一维键做个例子，四个数就足够了。",
+    "visual_action": "Transform 四枚键为同序刻度 2,1,2,0；右上角出现「示例」。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_content_scores",
+    "beat_id": "1.04",
+    "narration_zh": "这里查询取一，点积就等于键本身的数值。",
+    "subtitle_zh": "这里查询取一，点积就等于键本身的数值。",
+    "visual_action": "查询圆点展开为 q_4=[1]；复制四个键，经乘号依次落到公共零线。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_content_scores",
+    "beat_id": "1.05",
+    "narration_zh": "沿同一条基线，把四个内容分数立成柱子。",
+    "subtitle_zh": "沿同一条基线，把四个内容分数立成柱子。",
+    "visual_action": "Transform 数字副本为高 2,1,2,0 的柱；零高用基点，柱顶标数。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_content_scores",
+    "beat_id": "1.06",
+    "narration_zh": "第一根和第三根柱子，恰好停在同一高度。",
+    "subtitle_zh": "第一根和第三根柱子，恰好停在同一高度。",
+    "visual_action": "The 与 gray 柱顶拉一条水平虚线，另两柱降饱和度。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_content_scores",
+    "beat_id": "1.07",
+    "narration_zh": "可是从查询往回数，一个隔三步，一个隔一步。",
+    "subtitle_zh": "可是从查询往回数，一个隔三步，一个隔一步。",
+    "visual_action": "cat 下方向左画两条括线，端点贴回原词；括线中点分别显 3、1。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_content_scores",
+    "beat_id": "1.08",
+    "narration_zh": "怎样让相同的内容分数体现这两段距离？",
+    "subtitle_zh": "怎样让相同的内容分数体现这两段距离？",
+    "visual_action": "复制两条括线至左图区，Transform 为从同一起点量出的距离段。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_distance_bias",
+    "beat_id": "2.01",
+    "narration_zh": "把距离放到横轴上，让两个端点落回刻度。",
+    "subtitle_zh": "把距离放到横轴上，让两个端点落回刻度。",
+    "visual_action": "左图建立横轴 r，从 0 到 3；近端空心圈落 1，远端实心圈落 3。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_distance_bias",
+    "beat_id": "2.02",
+    "narration_zh": "查询看自己时距离为零，偏置也从零起步。",
+    "subtitle_zh": "查询看自己时距离为零，偏置也从零起步。",
+    "visual_action": "零点竖立偏置轴 b，原点显 b(0)=0；右侧留出四乘四方阵。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_distance_bias",
+    "beat_id": "2.03",
+    "narration_zh": "每往前追溯一步，偏置就减少零点五。",
+    "subtitle_zh": "每往前追溯一步，偏置就减少零点五。",
+    "visual_action": "从原点逐段 Create 直线 b=-r/2；各整数刻度垂下投影线。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_distance_bias",
+    "beat_id": "2.04",
+    "narration_zh": "近处那格扣掉零点五，远处那格扣一点五。",
+    "subtitle_zh": "近处那格扣掉零点五，远处那格扣一点五。",
+    "visual_action": "在两圈下显 -0.50、-1.50；复制落差作红色向下箭头。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_distance_bias",
+    "beat_id": "2.05",
+    "narration_zh": "把这些落差加回原柱，两个柱顶就分开了。",
+    "subtitle_zh": "把这些落差加回原柱，两个柱顶就分开了。",
+    "visual_action": "左图折叠至上沿；下方恢复四柱，Transform 柱高至 0.5,0,1.5,0。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_distance_bias",
+    "beat_id": "2.06",
+    "narration_zh": "换一个查询位置，同样的距离仍扣同样多。",
+    "subtitle_zh": "换一个查询位置，同样的距离仍扣同样多。",
+    "visual_action": "将直线四个点复制到右阵末行，从右到左依次填 0,-0.5,-1,-1.5。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_distance_bias",
+    "beat_id": "2.07",
+    "narration_zh": "沿着矩阵的每条斜对角线，偏置都相等。",
+    "subtitle_zh": "沿着矩阵的每条斜对角线，偏置都相等。",
+    "visual_action": "末行数字向左上平移复制，逐条填满下三角；对角同色同深。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_distance_bias",
+    "beat_id": "2.08",
+    "narration_zh": "未来的键仍被遮住，只有左下三角参与计算。",
+    "subtitle_zh": "未来的键仍被遮住，只有左下三角参与计算。",
+    "visual_action": "上三角逐格铺斜纹与负无穷，末行加蓝框；连回 cat 对应的四柱。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_content_threshold",
+    "beat_id": "3.01",
+    "narration_zh": "把内容分加上末行偏置，再算注意力权重。",
+    "subtitle_zh": "把内容分加上末行偏置，再算注意力权重。",
+    "visual_action": "复制蓝框偏置行，与上幕四个内容分逐项相加；四个和变成左栏校正柱，右栏展开带同名词标的四个空槽。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_content_threshold",
+    "beat_id": "3.02",
+    "narration_zh": "每项先取指数，再除以四个指数的总和。",
+    "subtitle_zh": "每项先取指数，再除以四个指数的总和。",
+    "visual_action": "上沿写 a_j=e^{z_j}/sum_k e^{z_k}（排版用分式与求和号）；右槽按精确权重填绿。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_content_threshold",
+    "beat_id": "3.03",
+    "narration_zh": "近处拿到一半多，远处只分到大约五分之一。",
+    "subtitle_zh": "近处拿到一半多，远处只分到大约五分之一。",
+    "visual_action": "放大 gray 与 The 两槽末端，贴 0.55、0.20；另两槽保留共同零线。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_content_threshold",
+    "beat_id": "3.04",
+    "narration_zh": "现在只抬高远处的内容分，距离保持原样。",
+    "subtitle_zh": "现在只抬高远处的内容分，距离保持原样。",
+    "visual_action": "左侧叠加内容柱轮廓；只移动 The 顶端，红色惩罚段跟随且等长。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_content_threshold",
+    "beat_id": "3.05",
+    "narration_zh": "远处要多补多少，才能抵消额外的距离惩罚？",
+    "subtitle_zh": "远处要多补多少，才能抵消额外的距离惩罚？",
+    "visual_action": "用括线截取两个惩罚段之差，标 1.00；右槽随分数逐帧重新归一化。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_content_threshold",
+    "beat_id": "3.06",
+    "narration_zh": "把它从二提到三，两个校正分数刚好相等。",
+    "subtitle_zh": "把它从二提到三，两个校正分数刚好相等。",
+    "visual_action": "停在内容 3，The 与 gray 校正柱同高 1.50；两槽同标 0.41。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_content_threshold",
+    "beat_id": "3.07",
+    "narration_zh": "再提半分，远处的词就拿到了最大的权重。",
+    "subtitle_zh": "再提半分，远处的词就拿到了最大的权重。",
+    "visual_action": "The 顶端到 3.50，校正柱至 2.00；右侧两槽更新至 0.53、0.32。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_content_threshold",
+    "beat_id": "3.08",
+    "narration_zh": "靠近查询带来的优势，可以由更强的匹配抵消。",
+    "subtitle_zh": "靠近查询带来的优势，可以由更强的匹配抵消。",
+    "visual_action": "以括线对照内容差 1.50 与惩罚差 1.00，留下校正差 0.50。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_head_slopes",
+    "beat_id": "4.01",
+    "narration_zh": "回到最初的四根柱，看看别的头怎样读它们。",
+    "subtitle_zh": "回到最初的四根柱，看看别的头怎样读它们。",
+    "visual_action": "Transform The 内容柱回 2；四柱作为一组复制到左右两栏。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_head_slopes",
+    "beat_id": "4.02",
+    "narration_zh": "为单独比较斜率，两边都用相同的内容分数。",
+    "subtitle_zh": "为单独比较斜率，两边都用相同的内容分数。",
+    "visual_action": "两栏同轴同尺度，连接两对等高柱顶；下方各留四个权重槽。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_head_slopes",
+    "beat_id": "4.03",
+    "narration_zh": "论文的八个头，在训练之前就定好了斜率。",
+    "subtitle_zh": "论文的八个头，在训练之前就定好了斜率。",
+    "visual_action": "上沿铺八枚紫色短线，自左向右变平；标 m_h=2^{-h}。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_head_slopes",
+    "beat_id": "4.04",
+    "narration_zh": "从二分之一开始，往后每个头的斜率都减半。",
+    "subtitle_zh": "从二分之一开始，往后每个头的斜率都减半。",
+    "visual_action": "依次点亮八条线，首尾标签 1/2、1/256 放大，余线淡出。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_head_slopes",
+    "beat_id": "4.05",
+    "narration_zh": "左边沿用那条陡线，远近两格的权重相差明显。",
+    "subtitle_zh": "左边沿用那条陡线，远近两格的权重相差明显。",
+    "visual_action": "首线 Transform 至左栏，钉住两候选；槽填至 0.20 与 0.55。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_head_slopes",
+    "beat_id": "4.06",
+    "narration_zh": "右边换成最平的线，两根柱顶几乎还在一处。",
+    "subtitle_zh": "右边换成最平的线，两根柱顶几乎还在一处。",
+    "visual_action": "末线移至右栏；用轮廓保留原柱顶，四柱按精确校正分移动。The、gray 分别标近似值 1.99、2.00。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_head_slopes",
+    "beat_id": "4.07",
+    "narration_zh": "此时两份权重都接近四成，近处只略占优势。",
+    "subtitle_zh": "此时两份权重都接近四成，近处只略占优势。",
+    "visual_action": "右侧两槽标约 0.40；在两栏上方空出的斜率排内依同一局部刻度放大端点，标 a_3>a_1。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_head_slopes",
+    "beat_id": "4.08",
+    "narration_zh": "同一段历史，在不同头里承受不同的距离惩罚。",
+    "subtitle_zh": "同一段历史，在不同头里承受不同的距离惩罚。",
+    "visual_action": "两栏惩罚段回收到共用距离轴；保留两条线，陡线加粗进入下幕。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_length_extrapolation",
+    "beat_id": "5.01",
+    "narration_zh": "把四词窗口延长一倍，仍沿用原来的斜率。",
+    "subtitle_zh": "把四词窗口延长一倍，仍沿用原来的斜率。",
+    "visual_action": "恢复完整八词原句；四格框拉至八格，查询从 cat 平移至 mat。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_length_extrapolation",
+    "beat_id": "5.02",
+    "narration_zh": "四词窗口最远隔三步，八词窗口能隔七步。",
+    "subtitle_zh": "四词窗口最远隔三步，八词窗口能隔七步。",
+    "visual_action": "距离尺从 0…3 延至 7；在 3 与 4 之间画竖虚线，左右各标 L=4、L=8。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_length_extrapolation",
+    "beat_id": "5.03",
+    "narration_zh": "跨过原来的边界，每多一步依然再扣半分。",
+    "subtitle_zh": "跨过原来的边界，每多一步依然再扣半分。",
+    "visual_action": "沿左段斜率延长到 (7,-3.50)，新段用虚线，端点落到 The 对应格。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_length_extrapolation",
+    "beat_id": "5.04",
+    "narration_zh": "偏置可以接着算，预测质量要看验证集。",
+    "subtitle_zh": "偏置可以接着算，预测质量要看验证集。",
+    "visual_action": "距离直线和示例角标一起退场；新图页眉标 WikiText-103 验证集，横轴为验证长度，纵轴为困惑度，越低越好。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_length_extrapolation",
+    "beat_id": "5.05",
+    "narration_zh": "论文把训练长度固定在五百一十二个词元。",
+    "subtitle_zh": "论文把训练长度固定在五百一十二个词元。",
+    "visual_action": "图1左图局部、表2数据；在 512 画训练长度竖线，落下两法首点，用线型和独立图例标方法原名。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_length_extrapolation",
+    "beat_id": "5.06",
+    "narration_zh": "沿着验证长度往右看，正弦基线的困惑度上升。",
+    "subtitle_zh": "沿着验证长度往右看，正弦基线的困惑度上升。",
+    "visual_action": "逐点绘制 Sinusoidal 折线到 1012，保留局部起伏，末端标 43.54。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_length_extrapolation",
+    "beat_id": "5.07",
+    "narration_zh": "线性偏置这条曲线，却从十九点七三降到十八点七三。",
+    "subtitle_zh": "线性偏置这条曲线，却从十九点七三降到十八点七三。",
+    "visual_action": "同坐标逐点连 ALiBi，首尾标 19.73、18.73；末端共用 x=1012 投影。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_length_extrapolation",
+    "beat_id": "5.08",
+    "narration_zh": "分块越长，缺少前文的词占比就越低。",
+    "subtitle_zh": "分块越长，缺少前文的词占比就越低。",
+    "visual_action": "淡出实测图；八词带移至中央，两个四格框并为一个八格框，用色深显示各词可见的前文长度，标出块首由两处减为一处。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_length_extrapolation",
+    "beat_id": "5.09",
+    "narration_zh": "下集再问，用滑窗评估，困惑度还会这样降吗？",
+    "subtitle_zh": "下集再问，用滑窗评估，困惑度还会这样降吗？",
+    "visual_action": "同一词带复原四格窗口，定格两块不重叠框的淡影，再让单个四格框逐词滑过五个起点；点亮每次新评估的位置，收在「滑窗评估」短签。",
+    "pause_after_sec": 0.35
+  }
+]

@@ -1,0 +1,47 @@
+{
+  "ep_code": "EP 30",
+  "slug": "ep30-qlora-quantized-finetuning",
+  "title_zh": "四位权重怎样参与大模型微调",
+  "subtitle_zh": "从 NF4 的十六个刻度出发，追踪一次只更新低秩适配器的训练步骤",
+  "paper_tag": "EP 30 · QLoRA · Dettmers et al. (2023)",
+  "series_tag": "LLM Visual Academy · 暖白学术数形结合系列",
+  "arxiv_id": "2305.14314",
+  "scenes": [
+    {
+      "scene_id": "scene_01_block_scale",
+      "file": "scene_01_block_scale.py",
+      "class_name": "Scene01BlockScale"
+    },
+    {
+      "scene_id": "scene_02_nf4_grid",
+      "file": "scene_02_nf4_grid.py",
+      "class_name": "Scene02Nf4Grid"
+    },
+    {
+      "scene_id": "scene_03_double_quantization",
+      "file": "scene_03_double_quantization.py",
+      "class_name": "Scene03DoubleQuantization"
+    },
+    {
+      "scene_id": "scene_04_adapter_gradient",
+      "file": "scene_04_adapter_gradient.py",
+      "class_name": "Scene04AdapterGradient"
+    },
+    {
+      "scene_id": "scene_05_paged_optimizer",
+      "file": "scene_05_paged_optimizer.py",
+      "class_name": "Scene05PagedOptimizer"
+    }
+  ],
+  "thumbnail_time_sec": 118.2,
+  "gif_clips": [
+    {
+      "start": 8,
+      "duration": 3.5
+    },
+    {
+      "start": 98,
+      "duration": 4.2
+    }
+  ]
+}

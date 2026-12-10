@@ -1,0 +1,322 @@
+[
+  {
+    "scene_id": "scene_01_column_trace",
+    "beat_id": "1.01",
+    "narration_zh": "六十七亿参数的模型里，哪些激活最难量化？",
+    "subtitle_zh": "六十七亿参数的模型里，哪些激活最难量化？",
+    "visual_action": "左侧以十二枚相邻方格示意序列片段，底部括号标 s=2048；右侧单独排 6.7B。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_column_trace",
+    "beat_id": "1.02",
+    "narration_zh": "把各层合起来，一条序列约有十五万次离群激活。",
+    "subtitle_zh": "把各层合起来，一条序列约有十五万次离群激活。",
+    "visual_action": "序列括号固定；右侧叠起层片，再收为跨层总数 N≈150,000。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_column_trace",
+    "beat_id": "1.03",
+    "narration_zh": "按隐藏维度归并，这些值只落在六个通道里。",
+    "subtitle_zh": "按隐藏维度归并，这些值只落在六个通道里。",
+    "visual_action": "左侧序列片段转为六条等高的索引标记，右侧总数切换为不同通道数 6。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_column_trace",
+    "beat_id": "1.04",
+    "narration_zh": "换成一个小矩阵，每行对应一个词元。",
+    "subtitle_zh": "换成一个小矩阵，每行对应一个词元。",
+    "visual_action": "六柱退场；左侧两行四列热图展开，边栏换成「示例」，右侧给出输入形状。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_column_trace",
+    "beat_id": "1.05",
+    "narration_zh": "沿着横轴移动一格，就换了一个隐藏维度。",
+    "subtitle_zh": "沿着横轴移动一格，就换了一个隐藏维度。",
+    "visual_action": "热图上缘从左到右对齐四个隐藏索引，左缘两枚行号固定。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_column_trace",
+    "beat_id": "1.06",
+    "narration_zh": "第一行绝对值最大的激活，出现在第三列。",
+    "subtitle_zh": "第一行绝对值最大的激活，出现在第三列。",
+    "visual_action": "蓝色细框圈住第一行第三格，其他格保留有符号数值，亮度编码绝对值。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_column_trace",
+    "beat_id": "1.07",
+    "narration_zh": "换到第二个词元，最深的一格还在同一列。",
+    "subtitle_zh": "换到第二个词元，最深的一格还在同一列。",
+    "visual_action": "保留第一行第三格的框，再圈住第二行第三格；右注 Transform 为这格的绝对值。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_column_trace",
+    "beat_id": "1.08",
+    "narration_zh": "取出第一行，看看大数怎样改变小数的刻度。",
+    "subtitle_zh": "取出第一行，看看大数怎样改变小数的刻度。",
+    "visual_action": "两枚单格框 Transform 为第一行蓝框，保留四个原数，右侧标出行切片。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_integer_grid",
+    "beat_id": "2.01",
+    "narration_zh": "这一行有四个数，最大绝对值是六十四。",
+    "subtitle_zh": "这一行有四个数，最大绝对值是六十四。",
+    "visual_action": "上部取首行四格，第三格描红框；下部从负六十四到六十四拉出水平轴。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_integer_grid",
+    "beat_id": "2.02",
+    "narration_zh": "对称量化把两端分别对齐到正负一百二十七。",
+    "subtitle_zh": "对称量化把两端分别对齐到正负一百二十七。",
+    "visual_action": "保持两端和零点的位置，轴下列出同号端点从原值到整数码的两组映射。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_integer_grid",
+    "beat_id": "2.03",
+    "narration_zh": "在原值轴上，相邻整数码相隔大约半个单位。",
+    "subtitle_zh": "在原值轴上，相邻整数码相隔大约半个单位。",
+    "visual_action": "全轴 Transform 成只跨零点左右各一个步长的细节窗，底边标出 64/127。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_integer_grid",
+    "beat_id": "2.04",
+    "narration_zh": "把零点附近放大，先看左起的两个小数。",
+    "subtitle_zh": "把零点附近放大，先看左起的两个小数。",
+    "visual_action": "局部窗只跨负一步到正一步；在原值 1/8 和 1/4 立针，旁标 Δ=64/127。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_integer_grid",
+    "beat_id": "2.05",
+    "narration_zh": "离零不到半个步长，舍入就得到零。",
+    "subtitle_zh": "离零不到半个步长，舍入就得到零。",
+    "visual_action": "边界落在 ±32/127，亮起两线之间的区间；用细引线区分 1/4 的针尖与右边界。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_integer_grid",
+    "beat_id": "2.06",
+    "narration_zh": "这两个点原本分得开，现在却得到同一个码。",
+    "subtitle_zh": "这两个点原本分得开，现在却得到同一个码。",
+    "visual_action": "两支指针的箭尖 Transform 到同一零点，上方整行换成整数码，前两格同时归零。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_integer_grid",
+    "beat_id": "2.07",
+    "narration_zh": "即使乘回原来的步长，也找不回这段差别。",
+    "subtitle_zh": "即使乘回原来的步长，也找不回这段差别。",
+    "visual_action": "两支指针的起点保留原值标记，箭尖仍重合；下方公式 Transform 成零乘步长。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_integer_grid",
+    "beat_id": "2.08",
+    "narration_zh": "要保住这些差别，可以先把第三列单独取出。",
+    "subtitle_zh": "要保住这些差别，可以先把第三列单独取出。",
+    "visual_action": "局部窗退回全轴，整数行 Transform 回原行；红框重新圈住六十四，底边留下第三列索引。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_matched_indices",
+    "beat_id": "3.01",
+    "narration_zh": "只要一列有一个绝对值超过六，就选中整列。",
+    "subtitle_zh": "只要一列有一个绝对值超过六，就选中整列。",
+    "visual_action": "左侧恢复完整激活热图，整列共用红框；下方给出按列最大绝对值判定式。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_matched_indices",
+    "beat_id": "3.02",
+    "narration_zh": "选中的索引是三，其余三个索引保持原序。",
+    "subtitle_zh": "选中的索引是三，其余三个索引保持原序。",
+    "visual_action": "红框停驻第三列；下方判定式 Transform 为两个互补索引集，普通索引保持原序。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_matched_indices",
+    "beat_id": "3.03",
+    "narration_zh": "权重矩阵里，相同的隐藏维度沿着行排列。",
+    "subtitle_zh": "权重矩阵里，相同的隐藏维度沿着行排列。",
+    "visual_action": "右侧展开四行两列权重；连接箭头从激活矩阵指向权重第三行，红行框呼应左侧红列框。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_matched_indices",
+    "beat_id": "3.04",
+    "narration_zh": "取出激活的第三列，就要配上权重的第三行。",
+    "subtitle_zh": "取出激活的第三列，就要配上权重的第三行。",
+    "visual_action": "左红列与右红行向中轴各移半格，保留二乘一与一乘二轮廓。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_matched_indices",
+    "beat_id": "3.05",
+    "narration_zh": "输出的左上格，来自激活第一行和权重第一列。",
+    "subtitle_zh": "输出的左上格，来自激活第一行和权重第一列。",
+    "visual_action": "红块归位，激活第一行与权重第一列分别加框，底部显出左上格的行列内积。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_matched_indices",
+    "beat_id": "3.06",
+    "narration_zh": "顺着这两条框逐项相乘，一共得到四项。",
+    "subtitle_zh": "顺着这两条框逐项相乘，一共得到四项。",
+    "visual_action": "两张图 Transform 为四项乘积，左侧排前两项，右侧接第三、四项；位置对应原来四个隐藏索引。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_matched_indices",
+    "beat_id": "3.07",
+    "narration_zh": "第三项贡献三十二，其余三项合起来又是多少？",
+    "subtitle_zh": "第三项贡献三十二，其余三项合起来又是多少？",
+    "visual_action": "将普通三项归入左栏，红色第三项单列右栏并算出三十二；底部空格保留普通支路的小计。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_matched_indices",
+    "beat_id": "3.08",
+    "narration_zh": "两段内积加回去，就得到同一个输出元素。",
+    "subtitle_zh": "两段内积加回去，就得到同一个输出元素。",
+    "visual_action": "左小计与右小计沿加号对齐，底部落下精确等式，锁定同一输出格。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_two_products",
+    "beat_id": "4.01",
+    "narration_zh": "先把第三列移开，重新测量普通部分的尺度。",
+    "subtitle_zh": "先把第三列移开，重新测量普通部分的尺度。",
+    "visual_action": "左侧画抽去第三列的普通激活，右侧画抽去第三行的普通权重，下方标明保留的三个索引。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_two_products",
+    "beat_id": "4.02",
+    "narration_zh": "激活逐行取绝对值最大值，这里两行都是一。",
+    "subtitle_zh": "激活逐行取绝对值最大值，这里两行都是一。",
+    "visual_action": "两行蓝框贴住普通激活，底部索引组 Transform 为两行最大值组成的列向量。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_two_products",
+    "beat_id": "4.03",
+    "narration_zh": "权重也要缩放，但最大值沿着输出列来取。",
+    "subtitle_zh": "权重也要缩放，但最大值沿着输出列来取。",
+    "visual_action": "左侧行框退去，右侧普通权重固定，底边换成按两列次序排列的最大值行向量。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_two_products",
+    "beat_id": "4.04",
+    "narration_zh": "按各自的尺度取整，两格分别得到十六和三十二。",
+    "subtitle_zh": "按各自的尺度取整，两格分别得到十六和三十二。",
+    "visual_action": "左右两矩阵在原位 Transform 为整数格，第一行的八分之一与四分之一分别变成 16 与 32。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_two_products",
+    "beat_id": "4.05",
+    "narration_zh": "八位整数相乘，用三十二位整数累加每项乘积。",
+    "subtitle_zh": "八位整数相乘，用三十二位整数累加每项乘积。",
+    "visual_action": "两张整数矩阵合向中央，出现二乘二累加器；左上格描粗，显示 22225。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_two_products",
+    "beat_id": "4.06",
+    "narration_zh": "每个输出格，再乘回对应的行尺度和列尺度。",
+    "subtitle_zh": "每个输出格，再乘回对应的行尺度和列尺度。",
+    "visual_action": "累加器 Transform 为左侧反量化结果；底部显行列最大值外积除以 127 平方的逐格式。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_two_products",
+    "beat_id": "4.07",
+    "narration_zh": "单独留下的那一列和一行，直接用半精度相乘。",
+    "subtitle_zh": "单独留下的那一列和一行，直接用半精度相乘。",
+    "visual_action": "左侧普通结果保留；右侧出现红色二乘二离群乘积，下方给出生成它的列乘行公式。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_two_products",
+    "beat_id": "4.08",
+    "narration_zh": "两张结果形状相同，对齐格子就能逐项相加。",
+    "subtitle_zh": "两张结果形状相同，对齐格子就能逐项相加。",
+    "visual_action": "保留两矩阵四个角标，同索引的格子向中心重合，在加号后变为一个输出格；底边标 FP16 加法。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_error_maps",
+    "beat_id": "5.01",
+    "narration_zh": "误差有多大，要对照同一组输入的全精度乘积。",
+    "subtitle_zh": "误差有多大，要对照同一组输入的全精度乘积。",
+    "visual_action": "居中框展开全精度参考矩阵，右下格与左上格同用精确值，保留行列次序。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_error_maps",
+    "beat_id": "5.02",
+    "narration_zh": "先把整行直接量化，权重仍然逐列取尺度。",
+    "subtitle_zh": "先把整行直接量化，权重仍然逐列取尺度。",
+    "visual_action": "参考矩阵移到右区，左区放入相同行列顺序的直接法输出，两张矩阵的左上格等高。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_error_maps",
+    "beat_id": "5.03",
+    "narration_zh": "两张矩阵逐格相减，取绝对值画成误差图。",
+    "subtitle_zh": "两张矩阵逐格相减，取绝对值画成误差图。",
+    "visual_action": "左矩阵 Transform 成绝对误差热图；零至四分之一的线性色阶固定在下边。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_error_maps",
+    "beat_id": "5.04",
+    "narration_zh": "右边也画出混合计算的误差，两图共用色尺。",
+    "subtitle_zh": "右边也画出混合计算的误差，两图共用色尺。",
+    "visual_action": "右区参考矩阵 Transform 为混合误差热图，两侧共用同一零点和上限。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_error_maps",
+    "beat_id": "5.05",
+    "narration_zh": "左上格的误差消失，右下格却还留着一点。",
+    "subtitle_zh": "左上格的误差消失，右下格却还留着一点。",
+    "visual_action": "先同时圈两图左上格，对照 0.125 与 0；撤框，再圈右图右下格，给出 1/64=0.015625。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_error_maps",
+    "beat_id": "5.06",
+    "narration_zh": "示例把四个通道分开，只有一个走半精度。",
+    "subtitle_zh": "示例把四个通道分开，只有一个走半精度。",
+    "visual_action": "保留两幅误差图的轮廓，下方出现四段等宽条，仅第三段染红。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_error_maps",
+    "beat_id": "5.07",
+    "narration_zh": "论文里高精度支路所占的维度，约为千分之一。",
+    "subtitle_zh": "论文里高精度支路所占的维度，约为千分之一。",
+    "visual_action": "四段条和误差图退出；以 Fig. 2 两支路重画线性层。普通路标 INT8，另一支标 FP16，两路汇入同一输出；下沿实长比例条标 离群维度占比≈0.1%，小红段用指线标出。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_error_maps",
+    "beat_id": "5.08",
+    "narration_zh": "下一集，四位权重冻结后，微调更新哪部分？",
+    "subtitle_zh": "下一集，四位权重冻结后，微调更新哪部分？",
+    "visual_action": "留住权重矩阵轮廓，清除比例条与汇合线；切换 EP 30 · QLoRA，基座标 4-bit 并加锁，侧边亮起低秩矩阵 A、B。",
+    "pause_after_sec": 0.35
+  }
+]

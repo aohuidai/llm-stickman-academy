@@ -1,0 +1,336 @@
+{
+  "paper": {
+    "title": "Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation",
+    "authors": [
+      "Ofir Press",
+      "Noah A. Smith",
+      "Mike Lewis"
+    ],
+    "arxiv": "2108.12409 (2021)",
+    "venue": "ICLR 2022"
+  },
+  "equations": [
+    {
+      "number": null,
+      "source": "03-ourmethod.tex §3, equation*",
+      "latex": "\\text{softmax}(\\mathbf{q}_i \\mathbf{K}^\\top)"
+    },
+    {
+      "number": null,
+      "source": "03-ourmethod.tex §3, equation*",
+      "latex": "\\text{softmax}(\\mathbf{q}_i \\mathbf{K}^\\top + m \\cdot [-(i-1), ..., -2, -1, 0])"
+    }
+  ],
+  "dimensions": {
+    "query": "1 × d",
+    "visible_keys": "i × d",
+    "mask": "H × L × L",
+    "WikiText_103": {
+      "layers": 16,
+      "width": 1024,
+      "heads": 8,
+      "feedforward": 4096,
+      "head_width_derived": 128,
+      "source": "02-act2.tex"
+    }
+  },
+  "algorithm": [
+    "输入端不加位置嵌入。每层每头计算内容点积；公式为简洁省略缩放，实际先缩放内容项。",
+    "训练前固定斜率。八头取 m_h=2^{-h}，h=1,...,8；十六头取 2^{-h/2}。",
+    "在因果遮罩的可见区加入 -m_h(i-j)，未来列维持负无穷；偏置不随内容项缩放。",
+    "对每行做 softmax，再加权汇总值向量。"
+  ],
+  "figures": {
+    "3": "§3 分数与线性偏置，figure_wrappers/fig1.tex",
+    "10": "附录 B.1，figure_wrappers/bigcat.tex，原句用于比较评估窗口。",
+    "1": "左图训练长度 512，figure_wrappers/wt103_extra.tex；本片截取表 2 中两种方法的局部曲线。"
+  },
+  "measurement": {
+    "source": "Table 2 · tables/appendix/wt103_extra.tex · tab:appendix:wt103_extra_512",
+    "dataset": "WikiText-103 validation, nonoverlapping evaluation",
+    "train_length": 512,
+    "columns": [
+      "validation_length",
+      "sinusoidal_ppl",
+      "alibi_ppl"
+    ],
+    "points": [
+      [
+        512,
+        20.05,
+        19.73
+      ],
+      [
+        513,
+        19.98,
+        19.62
+      ],
+      [
+        522,
+        19.93,
+        19.64
+      ],
+      [
+        532,
+        19.91,
+        19.61
+      ],
+      [
+        542,
+        19.91,
+        19.57
+      ],
+      [
+        552,
+        19.91,
+        19.54
+      ],
+      [
+        562,
+        19.91,
+        19.49
+      ],
+      [
+        572,
+        19.95,
+        19.46
+      ],
+      [
+        582,
+        20.13,
+        19.48
+      ],
+      [
+        592,
+        20.18,
+        19.43
+      ],
+      [
+        602,
+        20.4,
+        19.38
+      ],
+      [
+        612,
+        20.59,
+        19.38
+      ],
+      [
+        712,
+        24.86,
+        19.14
+      ],
+      [
+        812,
+        30.82,
+        18.99
+      ],
+      [
+        912,
+        37.42,
+        18.88
+      ],
+      [
+        1012,
+        43.54,
+        18.73
+      ]
+    ],
+    "interpretation": "较长的不重叠分块减少块首上下文不足的词元占比。附录 B 的滑窗对照提示，应区分困惑度改善与实际利用遥远历史。"
+  },
+  "running_example": {
+    "label": "示例",
+    "source": "Figure 10: The big gray cat sat on the mat",
+    "question": "cat 预测下一词时，等分的 The 和 gray 怎样分配权重？",
+    "unit": "按原图的词位置，前四词构成可见前缀，词元分数为教学构造。",
+    "q": [
+      1
+    ],
+    "keys": [
+      2,
+      1,
+      2,
+      0
+    ],
+    "d": 1,
+    "distances": [
+      3,
+      2,
+      1,
+      0
+    ],
+    "states": [
+      {
+        "content": [
+          2,
+          1,
+          2,
+          0
+        ],
+        "m": 0.5,
+        "bias": [
+          -1.5,
+          -1.0,
+          -0.5,
+          0
+        ],
+        "logits": [
+          0.5,
+          0.0,
+          1.5,
+          0.0
+        ],
+        "weights": [
+          0.20278450921206503,
+          0.12299502215189638,
+          0.5512254464841422,
+          0.12299502215189638
+        ],
+        "display": [
+          "0.20",
+          "0.12",
+          "0.55",
+          "0.12"
+        ]
+      },
+      {
+        "content": [
+          3,
+          1,
+          2,
+          0
+        ],
+        "m": 0.5,
+        "bias": [
+          -1.5,
+          -1.0,
+          -0.5,
+          0
+        ],
+        "logits": [
+          1.5,
+          0.0,
+          1.5,
+          0.0
+        ],
+        "weights": [
+          0.4087872380968218,
+          0.09121276190317816,
+          0.4087872380968218,
+          0.09121276190317816
+        ],
+        "display": [
+          "0.41",
+          "0.09",
+          "0.41",
+          "0.09"
+        ]
+      },
+      {
+        "content": [
+          3.5,
+          1,
+          2,
+          0
+        ],
+        "m": 0.5,
+        "bias": [
+          -1.5,
+          -1.0,
+          -0.5,
+          0
+        ],
+        "logits": [
+          2.0,
+          0.0,
+          1.5,
+          0.0
+        ],
+        "weights": [
+          0.5327079409764841,
+          0.07209418007444524,
+          0.3231036988746255,
+          0.07209418007444524
+        ],
+        "display": [
+          "0.53",
+          "0.07",
+          "0.32",
+          "0.07"
+        ]
+      },
+      {
+        "content": [
+          2,
+          1,
+          2,
+          0
+        ],
+        "m": 0.00390625,
+        "bias": [
+          -0.01171875,
+          -0.0078125,
+          -0.00390625,
+          0
+        ],
+        "logits": [
+          1.98828125,
+          0.9921875,
+          1.99609375,
+          0.0
+        ],
+        "weights": [
+          0.39775776778223987,
+          0.14689961264802823,
+          0.4008774206195757,
+          0.0544651989501562
+        ],
+        "display": [
+          "0.40",
+          "0.15",
+          "0.40",
+          "0.05"
+        ]
+      }
+    ],
+    "mask_half": [
+      [
+        0,
+        "-inf",
+        "-inf",
+        "-inf"
+      ],
+      [
+        -0.5,
+        0,
+        "-inf",
+        "-inf"
+      ],
+      [
+        -1.0,
+        -0.5,
+        0,
+        "-inf"
+      ],
+      [
+        -1.5,
+        -1.0,
+        -0.5,
+        0
+      ]
+    ],
+    "tie_increment": 1,
+    "extension": {
+      "sequence_lengths": [
+        4,
+        8
+      ],
+      "max_distances": [
+        3,
+        7
+      ],
+      "endpoint_bias": -3.5
+    },
+    "verification": "Python math.exp，先减行最大值，再按行归一化；display 独立四舍五入至两位。"
+  }
+}

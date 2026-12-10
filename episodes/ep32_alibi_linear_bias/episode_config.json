@@ -1,0 +1,47 @@
+{
+  "ep_code": "EP 32",
+  "slug": "ep32-alibi-linear-bias",
+  "title_zh": "在短文本上训练，注意力怎样延伸到长文本？",
+  "subtitle_zh": "把词元间距画成斜线，看 ALiBi 如何改变注意力分数",
+  "paper_tag": "EP 32  ·  TRAIN SHORT, TEST LONG  ·  PRESS ET AL. (2021)",
+  "series_tag": "LLM Visual Academy · 暖白学术数形结合系列",
+  "arxiv_id": "2108.12409",
+  "scenes": [
+    {
+      "scene_id": "scene_01_content_scores",
+      "file": "scene_01_content_scores.py",
+      "class_name": "Scene01ContentScores"
+    },
+    {
+      "scene_id": "scene_02_distance_bias",
+      "file": "scene_02_distance_bias.py",
+      "class_name": "Scene02DistanceBias"
+    },
+    {
+      "scene_id": "scene_03_content_threshold",
+      "file": "scene_03_content_threshold.py",
+      "class_name": "Scene03ContentThreshold"
+    },
+    {
+      "scene_id": "scene_04_head_slopes",
+      "file": "scene_04_head_slopes.py",
+      "class_name": "Scene04HeadSlopes"
+    },
+    {
+      "scene_id": "scene_05_length_extrapolation",
+      "file": "scene_05_length_extrapolation.py",
+      "class_name": "Scene05LengthExtrapolation"
+    }
+  ],
+  "thumbnail_time_sec": 154.5,
+  "gif_clips": [
+    {
+      "start": 8.0,
+      "duration": 3.5
+    },
+    {
+      "start": 98.0,
+      "duration": 4.2
+    }
+  ]
+}

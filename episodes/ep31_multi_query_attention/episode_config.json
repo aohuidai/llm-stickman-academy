@@ -1,0 +1,47 @@
+{
+  "ep_code": "EP 31",
+  "slug": "ep31-multi-query-attention",
+  "title_zh": "多个注意力头，能共用一份 KV 缓存吗？",
+  "subtitle_zh": "从逐词解码的内存读取量看懂多查询注意力",
+  "paper_tag": "EP 31  ·  FAST TRANSFORMER DECODING  ·  SHAZEER (2019)",
+  "series_tag": "LLM Visual Academy · 暖白学术数形结合系列",
+  "arxiv_id": "1911.02150",
+  "scenes": [
+    {
+      "scene_id": "scene_01_token_step",
+      "file": "scene_01_token_step.py",
+      "class_name": "Scene01TokenStep"
+    },
+    {
+      "scene_id": "scene_02_multi_head",
+      "file": "scene_02_multi_head.py",
+      "class_name": "Scene02MultiHead"
+    },
+    {
+      "scene_id": "scene_03_shared_history",
+      "file": "scene_03_shared_history.py",
+      "class_name": "Scene03SharedHistory"
+    },
+    {
+      "scene_id": "scene_04_cache_grid",
+      "file": "scene_04_cache_grid.py",
+      "class_name": "Scene04CacheGrid"
+    },
+    {
+      "scene_id": "scene_05_decoding_cost",
+      "file": "scene_05_decoding_cost.py",
+      "class_name": "Scene05DecodingCost"
+    }
+  ],
+  "thumbnail_time_sec": 38.8,
+  "gif_clips": [
+    {
+      "start": 8.0,
+      "duration": 3.5
+    },
+    {
+      "start": 98.0,
+      "duration": 4.2
+    }
+  ]
+}

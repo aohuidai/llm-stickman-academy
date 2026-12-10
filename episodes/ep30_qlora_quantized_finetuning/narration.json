@@ -1,0 +1,322 @@
+[
+  {
+    "scene_id": "scene_01_block_scale",
+    "beat_id": "1.01",
+    "narration_zh": "六百五十亿个参数，怎样在一张卡上微调？",
+    "subtitle_zh": "六百五十亿个参数，怎样在一张卡上微调？",
+    "visual_action": "主图只展开一层投影，右栏用 LLaMA 65B 与单卡 48 GB 标出论文规模；蓝框圈出连续首块。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_01_block_scale",
+    "beat_id": "1.02",
+    "narration_zh": "先沿存储顺序，把这一层的权重排成一列。",
+    "subtitle_zh": "先沿存储顺序，把这一层的权重排成一列。",
+    "visual_action": "Transform 列格为连续带，保留首格蓝色描边，箭头指向下一个地址。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_01_block_scale",
+    "beat_id": "1.03",
+    "narration_zh": "每六十四个相邻的权重，共用一个缩放值。",
+    "subtitle_zh": "每六十四个相邻的权重，共用一个缩放值。",
+    "visual_action": "在带上叠加分隔线和括弧，每段标 B=64，未选段降低透明度。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_01_block_scale",
+    "beat_id": "1.04",
+    "narration_zh": "我们跟住第一块，把里面的数摊开来看。",
+    "subtitle_zh": "我们跟住第一块，把里面的数摊开来看。",
+    "visual_action": "Transform 首段为八行八列的折行视图；角标「示例」贯穿后四幕。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_01_block_scale",
+    "beat_id": "1.05",
+    "narration_zh": "这一块的两端是正二和负二，绝对值最大都是二。",
+    "subtitle_zh": "这一块的两端是正二和负二，绝对值最大都是二。",
+    "visual_action": "在正负端点描琥珀框，副栏写出两端绝对值的最大值。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_01_block_scale",
+    "beat_id": "1.06",
+    "narration_zh": "把每个数都除以二，端点恰好落在正负一。",
+    "subtitle_zh": "把每个数都除以二，端点恰好落在正负一。",
+    "visual_action": "将方格摊到原值轴，再在同一坐标系把所有点向零收缩一半；保留首点原位的空心标记。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_01_block_scale",
+    "beat_id": "1.07",
+    "narration_zh": "原来等于零点五的那个权重，现在是四分之一。",
+    "subtitle_zh": "原来等于零点五的那个权重，现在是四分之一。",
+    "visual_action": "首点保持在 0.25，用空心原位和短箭头回看 0.50 到 0.25 的位移；随后仅保留归一化轴。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_01_block_scale",
+    "beat_id": "1.08",
+    "narration_zh": "把点按区间堆起来，就能看见这块权重的分布。",
+    "subtitle_zh": "把点按区间堆起来，就能看见这块权重的分布。",
+    "visual_action": "Transform 点堆为八根等宽计数柱，保留蓝点在轴上的投影。",
+    "pause_after_sec": 0.55
+  },
+  {
+    "scene_id": "scene_02_nf4_grid",
+    "beat_id": "2.01",
+    "narration_zh": "四位能区分十六种取值，刻度该放在哪里？",
+    "subtitle_zh": "四位能区分十六种取值，刻度该放在哪里？",
+    "visual_action": "沿用柱图，在下方轴线放入十六根等高短刻线，横坐标取附录码本。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_02_nf4_grid",
+    "beat_id": "2.02",
+    "narration_zh": "预训练权重常在零附近聚集，两端相对稀疏。",
+    "subtitle_zh": "预训练权重常在零附近聚集，两端相对稀疏。",
+    "visual_action": "柱图旁绘标准正态密度细线作参照，密度和样本计数各用独立纵轴。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_02_nf4_grid",
+    "beat_id": "2.03",
+    "narration_zh": "用正态分布的分位数选取刻度，中央就排得密。",
+    "subtitle_zh": "用正态分布的分位数选取刻度，中央就排得密。",
+    "visual_action": "正态参照淡出；上移码尺，在中央与端部各画一个相邻间距括号。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_02_nf4_grid",
+    "beat_id": "2.04",
+    "narration_zh": "零也占一个独立刻度，可以把零精确存下来。",
+    "subtitle_zh": "零也占一个独立刻度，可以把零精确存下来。",
+    "visual_action": "零刻线变绿；从直方图的零点落一根垂线到编号七，左右刻度保持原位。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_02_nf4_grid",
+    "beat_id": "2.05",
+    "narration_zh": "现在让每个点移动到离它最近的那根刻度。",
+    "subtitle_zh": "现在让每个点移动到离它最近的那根刻度。",
+    "visual_action": "按块内顺序 Transform 六十四个点到各自码字，同一终点上的点纵向堆叠。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_02_nf4_grid",
+    "beat_id": "2.06",
+    "narration_zh": "四分之一最靠近第十号刻度，两者之间还有微差。",
+    "subtitle_zh": "四分之一最靠近第十号刻度，两者之间还有微差。",
+    "visual_action": "放大蓝点与码字之间的线段，右栏保留四分之一与码字小数的差。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_02_nf4_grid",
+    "beat_id": "2.07",
+    "narration_zh": "这个编号写成四位，就是一零一零这四个数码。",
+    "subtitle_zh": "这个编号写成四位，就是一零一零这四个数码。",
+    "visual_action": "Transform 第十号刻度的编号为四个方格，依次填入 1、0、1、0。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_02_nf4_grid",
+    "beat_id": "2.08",
+    "narration_zh": "放大零的两侧，左右最近的刻度也略有不同。",
+    "subtitle_zh": "放大零的两侧，左右最近的刻度也略有不同。",
+    "visual_action": "中央三根刻线放大到副栏，按同一倍率比较零两侧不等的间隔。",
+    "pause_after_sec": 0.55
+  },
+  {
+    "scene_id": "scene_03_double_quantization",
+    "beat_id": "3.01",
+    "narration_zh": "有了这串索引，还得记住每块原来的尺度。",
+    "subtitle_zh": "有了这串索引，还得记住每块原来的尺度。",
+    "visual_action": "将上幕四位格 Transform 为索引带首格，下排对齐首块金色尺度格。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_03_double_quantization",
+    "beat_id": "3.02",
+    "narration_zh": "每块配一个三十二位常数，每个权重要摊半位。",
+    "subtitle_zh": "每块配一个三十二位常数，每个权重要摊半位。",
+    "visual_action": "索引带以括弧辖六十四项；下排金格拓宽，副栏做三十二除以六十四。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_03_double_quantization",
+    "beat_id": "3.03",
+    "narration_zh": "把各块的尺度排成第二列，先求出它们的均值。",
+    "subtitle_zh": "把各块的尺度排成第二列，先求出它们的均值。",
+    "visual_action": "首格向右复制成尺度列，二与四交替；均值线落在三上。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_03_double_quantization",
+    "beat_id": "3.04",
+    "narration_zh": "每个尺度减去均值，两边的偏差便有正有负。",
+    "subtitle_zh": "每个尺度减去均值，两边的偏差便有正有负。",
+    "visual_action": "Transform 金格为以均值线为原点的有向短棒；首棒落到负一。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_03_double_quantization",
+    "beat_id": "3.05",
+    "narration_zh": "每两百五十六个偏差，共用一个新的尺度。",
+    "subtitle_zh": "每两百五十六个偏差，共用一个新的尺度。",
+    "visual_action": "括起 256 个偏差，取绝对值最大值；本组为 1，以金色 FP32 格连到整组。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_03_double_quantization",
+    "beat_id": "3.06",
+    "narration_zh": "偏差除以组尺度，再用八位浮点数编码。",
+    "subtitle_zh": "偏差除以组尺度，再用八位浮点数编码。",
+    "visual_action": "保留金格 1，将归一化偏差逐一替换成 FP8 格；首格为负一，均值三独立保留。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_03_double_quantization",
+    "beat_id": "3.07",
+    "narration_zh": "把两层开销摊回每个权重，尺度只占约零点一三位。",
+    "subtitle_zh": "把两层开销摊回每个权重，尺度只占约零点一三位。",
+    "visual_action": "副栏展开两个分数；用同轴长度将原半位金条收缩为两项之和。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_03_double_quantization",
+    "beat_id": "3.08",
+    "narration_zh": "索引仍占四位，省下的空间全部来自尺度。",
+    "subtitle_zh": "索引仍占四位，省下的空间全部来自尺度。",
+    "visual_action": "固定蓝条宽度；并排画压缩前后两根堆叠条，金色差额用括号标记。",
+    "pause_after_sec": 0.55
+  },
+  {
+    "scene_id": "scene_04_adapter_gradient",
+    "beat_id": "4.01",
+    "narration_zh": "计算开始时，先还原首块的偏差，再加回均值。",
+    "subtitle_zh": "计算开始时，先还原首块的偏差，再加回均值。",
+    "visual_action": "逆着金色连接线取回首格偏差，副栏演算负一加三回到二。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_04_adapter_gradient",
+    "beat_id": "4.02",
+    "narration_zh": "查出十号刻度再乘以二，便能近似还原权重。",
+    "subtitle_zh": "查出十号刻度再乘以二，便能近似还原权重。",
+    "visual_action": "连接索引十与码尺，再把查得的小数送入乘法节点，金格二从上汇入。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_04_adapter_gradient",
+    "beat_id": "4.03",
+    "narration_zh": "把还原值舍入到脑浮点格式，再做矩阵乘法。",
+    "subtitle_zh": "把还原值舍入到脑浮点格式，再做矩阵乘法。",
+    "visual_action": "右栏分两行显示 0.4922246… 到 BF16 的 0.4921875；主图输入仅首坐标为一。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_04_adapter_gradient",
+    "beat_id": "4.04",
+    "narration_zh": "同一份输入还沿着旁路，依次通过两个窄矩阵。",
+    "subtitle_zh": "同一份输入还沿着旁路，依次通过两个窄矩阵。",
+    "visual_action": "输入分叉，紫路依次穿过列矩阵与行矩阵；其余输入坐标置灰。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_04_adapter_gradient",
+    "beat_id": "4.05",
+    "narration_zh": "在这个例子里，旁路给输出再加上四分之一。",
+    "subtitle_zh": "在这个例子里，旁路给输出再加上四分之一。",
+    "visual_action": "两路在加号处汇合，副栏列出两个加数和最终输出。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_04_adapter_gradient",
+    "beat_id": "4.06",
+    "narration_zh": "让输出端传回单位梯度，沿着两条路径往回走。",
+    "subtitle_zh": "让输出端传回单位梯度，沿着两条路径往回走。",
+    "visual_action": "加号分裂成两支逆向箭头；冻结权重向输入传递梯度，锁形维持闭合。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_04_adapter_gradient",
+    "beat_id": "4.07",
+    "narration_zh": "旁路的两个矩阵各自收到梯度，首项都不为零。",
+    "subtitle_zh": "旁路的两个矩阵各自收到梯度，首项都不为零。",
+    "visual_action": "紫路分别框出两个梯度首项，按链式法则在框下对齐其数值。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_04_adapter_gradient",
+    "beat_id": "4.08",
+    "narration_zh": "优化器只改这两个矩阵，基座的四位索引仍冻结。",
+    "subtitle_zh": "优化器只改这两个矩阵，基座的四位索引仍冻结。",
+    "visual_action": "用紫色更新箭头回指两矩阵；蓝路锁住四位首格，保留原比特图样。",
+    "pause_after_sec": 0.55
+  },
+  {
+    "scene_id": "scene_05_paged_optimizer",
+    "beat_id": "5.01",
+    "narration_zh": "沿着同一步训练，把显存占用按时间叠起来。",
+    "subtitle_zh": "沿着同一步训练，把显存占用按时间叠起来。",
+    "visual_action": "Transform 冻结索引带为时间轴底层蓝带；示例时间轴不标容量数值。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_05_paged_optimizer",
+    "beat_id": "5.02",
+    "narration_zh": "最底层放量化基座，它在整步训练中保持驻留。",
+    "subtitle_zh": "最底层放量化基座，它在整步训练中保持驻留。",
+    "visual_action": "沿横轴延伸等高蓝带，金色细边随带延伸，标示尺度也常驻。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_05_paged_optimizer",
+    "beat_id": "5.03",
+    "narration_zh": "上面叠着可训练的适配器，还有它的优化器状态。",
+    "subtitle_zh": "上面叠着可训练的适配器，还有它的优化器状态。",
+    "visual_action": "紫带贴在蓝带上，绿带代表驻留的优化器状态；以相邻色签作图例。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_05_paged_optimizer",
+    "beat_id": "5.04",
+    "narration_zh": "长序列带来更多激活，重算时的峰值可能逼近上限。",
+    "subtitle_zh": "长序列带来更多激活，重算时的峰值可能逼近上限。",
+    "visual_action": "琥珀色激活层沿训练阶段隆起；红色容量线与预期峰值相交。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_05_paged_optimizer",
+    "beat_id": "5.05",
+    "narration_zh": "显存紧张时，统一内存把部分状态页移到主存。",
+    "subtitle_zh": "显存紧张时，统一内存把部分状态页移到主存。",
+    "visual_action": "从绿带剥出一页，沿出向箭头进入 CPU 框；驻留带同时变薄。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_05_paged_optimizer",
+    "beat_id": "5.06",
+    "narration_zh": "更新要用这些状态页时，还要把它们传回显存。",
+    "subtitle_zh": "更新要用这些状态页时，还要把它们传回显存。",
+    "visual_action": "在更新刻度处反转页箭头；激活带回落，绿带重新增厚。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_05_paged_optimizer",
+    "beat_id": "5.07",
+    "narration_zh": "来回各传一次，传输时间随页大小和带宽而变。",
+    "subtitle_zh": "来回各传一次，传输时间随页大小和带宽而变。",
+    "visual_action": "两箭头各标单向字节数，右栏仅示理想单程时间 D/B；淡出坐标轴，保留首格 1010 和紫色更新标记。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_05_paged_optimizer",
+    "beat_id": "5.08",
+    "narration_zh": "单卡装下了模型，微调后的答题表现如何衡量？",
+    "subtitle_zh": "单卡装下了模型，微调后的答题表现如何衡量？",
+    "visual_action": "由首格与紫色标记缩回图 1 的 QLoRA 支路，绿页停在卡边。副栏先示 65B / 48 GB，再替换为表 4 的 MMLU 5-shot、65B / FLAN v2、NF4 + DQ 63.9%；末帧保留评测问题作下集引子。",
+    "pause_after_sec": 0.55
+  }
+]

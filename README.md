@@ -35,6 +35,71 @@
 | **EP25** | [InstructGPT 如何把人类偏好变成训练信号](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep25-instructgpt) | Ouyang et al., NeurIPS 2022 ([arXiv:2203.02155](https://arxiv.org/abs/2203.02155)) | `2:55 · 7.28 MiB` | ✅ 已发布 |
 | **EP26** | [归一化放在哪里，Transformer 才容易训练？](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep26-pre-ln-post-ln) | Xiong et al., ICML 2020 ([arXiv:2002.04745](https://arxiv.org/abs/2002.04745)) | `3:15 · 10.38 MiB` | ✅ 已发布 |
 | **EP27** | [检索到的段落如何变成答案概率](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep27-rag) | Lewis et al., NeurIPS 2020 ([arXiv:2005.11401](https://arxiv.org/abs/2005.11401)) | `3:07 · 7.81 MiB` | ✅ 已发布 |
+| **EP28** | [多条推理路径怎样汇成一个答案（Self-Consistency）](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep28-self-consistency) | Wang et al., ICLR 2023 ([arXiv:2203.11171](https://arxiv.org/abs/2203.11171)) | `3:03 · 6.81 MiB` | ✅ 已发布 |
+| **EP29** | [少数离群通道怎样改变八位矩阵乘法（LLM.int8()）](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep29-llm-int8) | Dettmers et al., NeurIPS 2022 ([arXiv:2208.07339](https://arxiv.org/abs/2208.07339)) | `3:04 · 8.79 MiB` | ✅ 已发布 |
+| **EP30** | [四位权重怎样参与大模型微调（QLoRA）](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep30-qlora) | Dettmers et al., NeurIPS 2023 ([arXiv:2305.14314](https://arxiv.org/abs/2305.14314)) | `3:08 · 7.63 MiB` | ✅ 已发布 |
+| **EP31** | [多个注意力头，能共用一份 KV 缓存吗？（MQA）](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep31-mqa) | Shazeer, 2019 ([arXiv:1911.02150](https://arxiv.org/abs/1911.02150)) | `3:07 · 9.78 MiB` | ✅ 已发布 |
+| **EP32** | [在短文本上训练，注意力怎样延伸到长文本？（ALiBi）](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep32-alibi) | Press et al., ICLR 2022 ([arXiv:2108.12409](https://arxiv.org/abs/2108.12409)) | `3:08 · 7.37 MiB` | ✅ 已发布 |
+
+---
+
+### [EP32 · 在短文本上训练，注意力怎样延伸到长文本？（ALiBi）](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep32-alibi)
+
+![EP32 Cover](episodes/ep32_alibi_linear_bias/thumbnail.png)
+
+- **成片下载**：[`ep32-alibi-linear-bias-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep32-alibi)（`1920×1080 · 60fps · 3 分 08 秒 · -16 LUFS`）
+- **原论文溯源**：Ofir Press, Noah A. Smith, Mike Lewis, *Train Short, Test Long: Attention with Linear Biases Enables Input Length Extrapolation* (ICLR 2022 · [arXiv:2108.12409](https://arxiv.org/abs/2108.12409))
+- **全片脉络**：沿原论文 Figure 10 真例 `The big gray cat sat on the mat`，展示 `cat` 查询下等分内容词元 `The` 与 `gray` 如何被静态线性距离偏置 $b(r)=-mr$ 写入因果下三角矩阵；连续抬高远词内容分从 `2.00 → 3.00（平局 0.41/0.41）→ 3.50（反超 0.53/0.32）` 直观刻画反超阈值；并排对比 8 头等比斜率 $m_h=2^{-h}$ 中最陡 $1/2$ 与最平 $1/256$ 的感受野分化，最后回扣 Table 2 WikiText-103 训练长度 512 外推至 1012 时的困惑度对照（Sinusoidal `43.54` vs ALiBi `18.73`）与附录 B.1 滑窗评估辨析。
+
+![EP32 Highlight Preview](episodes/ep32_alibi_linear_bias/preview.gif)
+
+---
+
+### [EP31 · 多个注意力头，能共用一份 KV 缓存吗？（MQA）](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep31-mqa)
+
+![EP31 Cover](episodes/ep31_multi_query_attention/thumbnail.png)
+
+- **成片下载**：[`ep31-multi-query-attention-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep31-mqa)（`1920×1080 · 60fps · 3 分 07 秒 · -16 LUFS`）
+- **原论文溯源**：Noam Shazeer, *Fast Transformer Decoding: One Write-Head is All You Need* (2019 · [arXiv:1911.02150](https://arxiv.org/abs/1911.02150))
+- **全片脉络**：以论文标题前缀 `Fast Transformer Decoding` 为单步增量解码真例，先展开 MHA 双头独立读写 `K₁,V₁ / K₂,V₂` 的访存轨迹，再让正交查询 $q_1=(1,0), q_2=(0,1)$ 共享同一组键值 $K,V$，仍分别算出互补权重（`[0.58, 0.21, 0.21]` vs `[0.21, 0.58, 0.21]`）与独立输出 $o_1=(0.79, 0.42), o_2=(0.42, 0.79)$；逐格推导出单层单序列 KV 缓存从 $2htd$ 压缩为 $2td$（缩至 $1/h$），并核验 §4.3 与 Table 1/2 WMT14 EN-DE 实测（`46 → 3.8 µs/token`，提速约 `12.11×`，beam 4 BLEU `28.4 → 28.5`）。
+
+![EP31 Highlight Preview](episodes/ep31_multi_query_attention/preview.gif)
+
+---
+
+### [EP30 · 四位权重怎样参与大模型微调（QLoRA）](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep30-qlora)
+
+![EP30 Cover](episodes/ep30_qlora_quantized_finetuning/thumbnail.png)
+
+- **成片下载**：[`ep30-qlora-quantized-finetuning-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep30-qlora)（`1920×1080 · 60fps · 3 分 08 秒 · -16 LUFS`）
+- **原论文溯源**：Tim Dettmers et al., *QLoRA: Efficient Finetuning of Quantized LLMs* (NeurIPS 2023 · [arXiv:2305.14314](https://arxiv.org/abs/2305.14314))
+- **全片脉络**：以一个 `B=64` 权重块与首项 $w_0=0.50$（块尺度 $a=2.00 \Rightarrow z_0=0.25$）贯穿四重设计：按正态分位数构造含精确零点 `q₇=0` 的 16 级 **NF4** 码尺（映射至 `10=(1010)₂`）；用 **Double Quantization** 将块尺度均值居中后再量化为 FP8，把每权重尺度开销从 `0.500 bit` 压至 `8/64 + 32/(64·256) ≈ 0.127 bit`；追踪计算期 BF16 反量化（$\hat w_0=0.4921875$）与低秩旁路 $L_1, L_2$ 双路反向梯度（$\nabla_{L_1}E=0.25e_1, \nabla_{L_2}E=1$，基座四位索引保持冻结），最后以堆叠显存剖面展现 Paged Optimizer 的 GPU↔CPU 峰值换页。
+
+![EP30 Highlight Preview](episodes/ep30_qlora_quantized_finetuning/preview.gif)
+
+---
+
+### [EP29 · 少数离群通道怎样改变八位矩阵乘法（LLM.int8()）](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep29-llm-int8)
+
+![EP29 Cover](episodes/ep29_llm_int8_outliers/thumbnail.png)
+
+- **成片下载**：[`ep29-llm-int8-outliers-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep29-llm-int8)（`1920×1080 · 60fps · 3 分 04 秒 · -16 LUFS`）
+- **原论文溯源**：Tim Dettmers et al., *LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale* (NeurIPS 2022 · [arXiv:2208.07339](https://arxiv.org/abs/2208.07339))
+- **全片脉络**：从 6.7B 规模以上涌现的跨词元离群特征通道出发，用含第 3 列离群值（`64, 32`）的激活矩阵 $X$ 与权重矩阵 $W$ 完整演算出：为何整行共享单一 INT8 缩放因子会让常规通道 `0.125, 0.25` 全部塌缩至 `0`；如何沿隐藏维把超阈值列与权重对应行成对抽出，分别做 **FP16 精确外积**与 **Vector-wise INT8 乘积**再求和还原同一输出矩阵（四项精确还原至 IEEE-754 FP16 误差 $\le 1/64$）。
+
+![EP29 Highlight Preview](episodes/ep29_llm_int8_outliers/preview.gif)
+
+---
+
+### [EP28 · 多条推理路径怎样汇成一个答案（Self-Consistency）](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep28-self-consistency)
+
+![EP28 Cover](episodes/ep28_self_consistency_decoding/thumbnail.png)
+
+- **成片下载**：[`ep28-self-consistency-decoding-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep28-self-consistency)（`1920×1080 · 60fps · 3 分 03 秒 · -16 LUFS`）
+- **原论文溯源**：Xuezhi Wang et al., *Self-Consistency Improves Chain of Thought Reasoning in Language Models* (ICLR 2023 · [arXiv:2203.11171](https://arxiv.org/abs/2203.11171))
+- **全片脉络**：围绕「三盒铅笔每盒八支、一共送出五支」统一算术题，在同一棵采样树上揭示贪心解码为何沿局部最高概率掉入误加括号 `3(8-5)=9`（路径概率 `0.416`），而按最终答案边际化聚合多条采样路径后正确答案 `19` 汇集了 `P(19)=0.584 > P(9)=0.416`（5 次抽样 `3/5` 胜出 `2/5`）；同时给出共同系统性误读下多数投票失效的边界条件，并回扣 LaMDA-137B MultiArith 实测曲线（贪心 `51.8%` → 40 路投票约 `76%`）。
+
+![EP28 Highlight Preview](episodes/ep28_self_consistency_decoding/preview.gif)
 
 ---
 
@@ -42,47 +107,25 @@
 
 ![EP27 Cover](episodes/ep27_rag_retrieval_generation/thumbnail.png)
 
-- **成片下载**：[`ep27-rag-retrieval-generation-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep27-rag)（`1920×1080 · 60fps · 3 分 07 秒 · -16 LUFS`）
-- **原论文溯源**：Patrick Lewis et al., *Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks* (NeurIPS 2020 · [arXiv:2005.11401](https://arxiv.org/abs/2005.11401))
-- **全片脉络**：沿「谁写了福尔摩斯 → 柯南·道尔」统一问答真例，演示 DPR 平面内积检索（$s_A=\ln(3/2), s_B=0, s_C=-1$）与 top-2 Softmax 权重（`0.60 / 0.40`）；同表对比 **RAG-Sequence**（文档内先连乘再加权求和：`20.40%`）与 **RAG-Token**（逐词先加权混合再连乘：`29.04%`）；将权重调至 `0.20 / 0.80` 后直观呈现二者反向变动（`22.80% ↑` vs `28.56% ↓`），展开 `AA/AB/BA/BB` 四条跨文档潜在证据路径，并收束回完整的检索-生成架构。
-
-![EP27 Highlight Preview](episodes/ep27_rag_retrieval_generation/preview.gif)
-
----
+- **成片下载**：[`ep27-rag-retrieval-generation-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep27-rag)（`1920×1080 · 60fps · 3 分 07 秒 · 7.81 MiB`） · [arXiv:2005.11401](https://arxiv.org/abs/2005.11401)
 
 ### [EP26 · 归一化放在哪里，Transformer 才容易训练？](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep26-pre-ln-post-ln)
 
 ![EP26 Cover](episodes/ep26_pre_ln_post_ln/thumbnail.png)
 
-- **成片下载**：[`ep26-pre-ln-post-ln-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep26-pre-ln-post-ln)（`1920×1080 · 60fps · 3 分 15 秒 · -16 LUFS`）
-- **原论文溯源**：Ruibin Xiong et al., *On Layer Normalization in the Transformer Architecture* (ICML 2020 · [arXiv:2002.04745](https://arxiv.org/abs/2002.04745))
-- **全片脉络**：从三维词元向量 $(1,2,3)$ 投影到零均值超平面与半径 $\sqrt{3}$ 球面的 LayerNorm 几何出发，逐拍对比 Fig. 1 **Post-LN**（$\mathrm{LN}(x+F(x))$）与 **Pre-LN**（$x+F(\mathrm{LN}(x))+\text{Final LN}$）在六层解码器中的反向传播路径；还原 Fig. 3(b) 初始化梯度范数（末层 `1.66` vs `0.30`）、定理 1 的 $1/\sqrt{L}$ 深度因子与首步 SGD 步长差距（$2.075\times 10^{-7}$ vs $3.75\times 10^{-8}$），并回扣 IWSLT14 德英翻译 Fig. 2(a)/4(b) 预热与无预热 BLEU 曲线。
-
-![EP26 Highlight Preview](episodes/ep26_pre_ln_post_ln/preview.gif)
-
----
+- **成片下载**：[`ep26-pre-ln-post-ln-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep26-pre-ln-post-ln)（`1920×1080 · 60fps · 3 分 15 秒 · 10.38 MiB`） · [arXiv:2002.04745](https://arxiv.org/abs/2002.04745)
 
 ### [EP25 · InstructGPT 如何把人类偏好变成训练信号](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep25-instructgpt)
 
 ![EP25 Cover](episodes/ep25_instructgpt_human_feedback/thumbnail.png)
 
-- **成片下载**：[`ep25-instructgpt-human-feedback-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep25-instructgpt)（`1920×1080 · 60fps · 2 分 55 秒 · -16 LUFS`）
-- **原论文溯源**：Long Ouyang et al., *Training language models to follow instructions with human feedback* (NeurIPS 2022 · [arXiv:2203.02155](https://arxiv.org/abs/2203.02155))
-- **全片脉络**：围绕原论文 Figure 8 二项式系数列表 `C` 的代码理解题，一镜贯通 RLHF 三阶段：示范词元监督微调（SFT 均损 `0.54`）、4 候选排序拆解为 $\binom{4}{2}=6$ 个胜负对与 Bradley-Terry 奖励分差（$\sigma(1)\approx 0.73$，6 对均损 `0.21`）、逐词 KL 惩罚回报合成（$G\approx 2.01$）、正优势 PPO 裁剪目标（$\rho\in[0.80,1.20]$），以及 §4.1 175B PPO-ptx 对 GPT-3（`85 ± 3%`）与少样本 GPT-3（`71 ± 4%`）的人工偏好率实测。
-
-![EP25 Highlight Preview](episodes/ep25_instructgpt_human_feedback/preview.gif)
-
----
+- **成片下载**：[`ep25-instructgpt-human-feedback-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep25-instructgpt)（`1920×1080 · 60fps · 2 分 55 秒 · 7.28 MiB`） · [arXiv:2203.02155](https://arxiv.org/abs/2203.02155)
 
 ### [EP24 · GPTQ 怎样补偿权重量化误差](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep24-gptq)
 
 ![EP24 Cover](episodes/ep24_gptq_weight_quantization/thumbnail.png)
 
-- **成片下载**：[`ep24-gptq-weight-quantization-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep24-gptq)（`1920×1080 · 60fps · 3 分 14 秒 · -16 LUFS`）
-- **原论文溯源**：Elias Frantar et al., *GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers* (ICLR 2023 · [arXiv:2210.17323](https://arxiv.org/abs/2210.17323))
-- **全片脉络**：在二维重建损失等高线 $L=\Delta a^2+(\Delta a+\Delta b)^2$ 上，直观展现锁死第一列 $a\to 0$ 后，沿逆海森列向量 $H_F^{-1}[:,1]/[H_F^{-1}]_{11}=(1,-1)^\top$ 将第二权重补偿至切点最优 $b=0.80$（损失 `0.32 → 0.16`）；完整演示 Algorithm 1 的 Cholesky 因子 $U^\top U=H^{-1}$ 块内逐列量化与块外延迟矩阵更新 $W_{:,3}\leftarrow W_{:,3}-EU_{1:2,3}$，对比 RTN 与 GPTQ 残差范数（`1.64 → 0.64`）并回扣 Table 3 OPT-175B WikiText2 实测（FP16 `8.34` vs GPTQ 4-bit `8.37` vs RTN 4-bit `10.54`）。
-
-![EP24 Highlight Preview](episodes/ep24_gptq_weight_quantization/preview.gif)
+- **成片下载**：[`ep24-gptq-weight-quantization-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep24-gptq)（`1920×1080 · 60fps · 3 分 14 秒 · 8.31 MiB`） · [arXiv:2210.17323](https://arxiv.org/abs/2210.17323)
 
 ---
 
@@ -272,9 +315,14 @@ episodes/
   ├── ep24_gptq_weight_quantization/            # EP24 GPTQ 二维损失等高线补偿、Cholesky 列块更新与 OPT-175B
   ├── ep25_instructgpt_human_feedback/          # EP25 InstructGPT SFT、成对排序奖励分差、KL 惩罚与 PPO 裁剪
   ├── ep26_pre_ln_post_ln/                      # EP26 Pre-LN vs Post-LN 残差恒等梯度通道、定理 1 与预热曲线
-  └── ep27_rag_retrieval_generation/            # EP27 RAG DPR 内积检索、RAG-Sequence vs RAG-Token 证据路径
+  ├── ep27_rag_retrieval_generation/            # EP27 RAG DPR 内积检索、RAG-Sequence vs RAG-Token 证据路径
+  ├── ep28_self_consistency_decoding/           # EP28 Self-Consistency 采样树边际化与答案投票边界
+  ├── ep29_llm_int8_outliers/                   # EP29 LLM.int8() 涌现离群特征列分离与混合精度分解
+  ├── ep30_qlora_quantized_finetuning/          # EP30 QLoRA NF4 分位码尺、双重量化、双路梯度与分页峰值
+  ├── ep31_multi_query_attention/               # EP31 MQA 多查询共享键值缓存、2htd→2td 与 TPUv2 解码实测
+  └── ep32_alibi_linear_bias/                   # EP32 ALiBi 线性距离偏置、反超阈值、八头斜率与长度外推
 tests/
   └── test_academy_ui.py         # 组件库与质检规则单元测试
 ```
 
-完整排期见 [CURRICULUM.md](CURRICULUM.md)（已连续发布 **27 集**，接下来正在验收 **EP28–EP32** 并持续自动扩列）。
+完整排期见 [CURRICULUM.md](CURRICULUM.md)（已连续发布 **32 集**，接下来正在制作 **EP34 SmoothQuant / EP35 StreamingLLM** 并持续自动扩列）。

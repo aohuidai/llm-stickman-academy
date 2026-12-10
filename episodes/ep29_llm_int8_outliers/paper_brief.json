@@ -1,0 +1,301 @@
+{
+  "paper": {
+    "title": "LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale",
+    "authors": [
+      "Tim Dettmers",
+      "Mike Lewis",
+      "Younes Belkada",
+      "Luke Zettlemoyer"
+    ],
+    "arxiv": "2208.07339",
+    "sources": [
+      "../../../papers/2208.07339/src/neurips_2022.tex",
+      "../../../papers/2208.07339/paper_text.txt"
+    ]
+  },
+  "equations": [
+    {
+      "number": 7,
+      "latex": "\\mathbf{C}_{f_{16}} \\approx \\frac{1}{\\mathbf{c}_{x_{f16}}\\otimes \\mathbf{c}_{w_{f16}}} \\mathbf{C}_{i32} = S\\cdot\\mathbf{C}_{i32}= \\mathbf{S}\\cdot\\mathbf{A}_{i8}\\mathbf{B}_{i8} = \\mathbf{S}\\cdot Q(\\mathbf{A}_{f16})\\phantom{.} Q(\\mathbf{B}_{f16}),"
+    },
+    {
+      "number": 8,
+      "latex": "\\mathbf{C}_{f16} \\approx \\sum\\limits_{h\\in O} \\mathbf{X}_{f16}^h \\mathbf{W}_{f16}^h + \\mathbf{S}_{f16} \\cdot  \\sum\\limits_{h\\not\\in O} \\mathbf{X}_{i8}^h \\mathbf{W}_{i8}^h"
+    }
+  ],
+  "symbols": {
+    "s": "序列位置数",
+    "h": "隐藏维度数",
+    "o": "输出通道数",
+    "X": "s × h",
+    "W": "h × o",
+    "C": "s × o",
+    "k": "隐藏轴上的索引，示例从 1 起算",
+    "O": "至少一个词元满足 |X[t,k]| > 6 的列索引集",
+    "R": "O 的有序补集",
+    "S": "普通支路反量化系数 S[t,j]=m[t]n[j]/127^2，逐格乘以整数累加结果；m、n 为抽去 O 后的行、列绝对最大值。"
+  },
+  "evidence": [
+    {
+      "source": "§4.2；Figure 3(a)；Table 4，FSEQ 6.7B",
+      "sequence_length": 2048,
+      "outlier_occurrences_per_sequence_approx": 150000,
+      "distinct_hidden_indices": 6,
+      "layers_affected_pct": 100,
+      "sequence_positions_affected_pct": 75
+    },
+    {
+      "source": "Table 5，6.7B 列给出 4096；前馈层宽度按表注的四倍关系推得。",
+      "model_dimension": 4096,
+      "ffn_dimension": 16384
+    },
+    {
+      "source": "Table 1，C4 validation perplexity，6.7B 列",
+      "float32": 13.3,
+      "absmax_vector_wise": 14.13,
+      "absmax_llm_int8": 13.24
+    },
+    {
+      "source": "Figure 2；§3.2",
+      "threshold": 6.0,
+      "typical_outlier_feature_share": "约 0.1%，分母为隐藏维数，与离群激活个数、受影响词元比例不同。"
+    }
+  ],
+  "algorithm": [
+    "按列取激活绝对值最大值，超过阈值的索引进入 O。",
+    "同步取 X 的 O 列和 W 的 O 行，剩余维度保持相同顺序。",
+    "普通支路逐行缩放 X、逐列缩放 W，四舍五入为 INT8，以 INT32 累积。",
+    "用对应尺度外积还原各内积，离群支路以 FP16 相乘。",
+    "两张 s × o 输出逐元素以 FP16 相加。"
+  ],
+  "running_example": {
+    "label": "示例",
+    "description": "同一线性投影，两词元、四隐藏维、两输出维。输入为自构二进有理数，未取自模型检查点。索引从一开始。",
+    "X": [
+      [
+        0.125,
+        0.25,
+        64.0,
+        1.0
+      ],
+      [
+        -0.25,
+        0.5,
+        32.0,
+        -1.0
+      ]
+    ],
+    "W": [
+      [
+        1.0,
+        -1.0
+      ],
+      [
+        1.0,
+        1.0
+      ],
+      [
+        0.5,
+        -0.25
+      ],
+      [
+        1.0,
+        2.0
+      ]
+    ],
+    "O": [
+      3
+    ],
+    "R": [
+      1,
+      2,
+      4
+    ],
+    "rounding": "absmax 对称码域 [-127,127]，最近偶数舍入。INT32 累加，按行列最大值之外积除以 127² 反量化后转 FP16，支路以 FP16 相加。参考用 FP64 精确乘出。下列数值保留机器精度，分镜显示可四舍五入。",
+    "direct": {
+      "row_absmax": [
+        [
+          64.0
+        ],
+        [
+          32.0
+        ]
+      ],
+      "col_absmax": [
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "X_i8": [
+        [
+          0,
+          0,
+          127,
+          2
+        ],
+        [
+          -1,
+          2,
+          127,
+          -4
+        ]
+      ],
+      "W_i8": [
+        [
+          127,
+          -64
+        ],
+        [
+          127,
+          64
+        ],
+        [
+          64,
+          -16
+        ],
+        [
+          127,
+          127
+        ]
+      ],
+      "acc_i32": [
+        [
+          8382,
+          -1778
+        ],
+        [
+          7747,
+          -2348
+        ]
+      ],
+      "regular_f16": [
+        [
+          33.25,
+          -14.109375
+        ],
+        [
+          15.3671875,
+          -9.3203125
+        ]
+      ]
+    },
+    "regular": {
+      "row_absmax": [
+        [
+          1.0
+        ],
+        [
+          1.0
+        ]
+      ],
+      "col_absmax": [
+        [
+          1.0,
+          2.0
+        ]
+      ],
+      "X_i8": [
+        [
+          16,
+          32,
+          127
+        ],
+        [
+          -32,
+          64,
+          -127
+        ]
+      ],
+      "W_i8": [
+        [
+          127,
+          -64
+        ],
+        [
+          127,
+          64
+        ],
+        [
+          127,
+          127
+        ]
+      ],
+      "acc_i32": [
+        [
+          22225,
+          17153
+        ],
+        [
+          -12065,
+          -9985
+        ]
+      ],
+      "regular_f16": [
+        [
+          1.3779296875,
+          2.126953125
+        ],
+        [
+          -0.748046875,
+          -1.23828125
+        ]
+      ]
+    },
+    "outlier_f16": [
+      [
+        32.0,
+        -16.0
+      ],
+      [
+        16.0,
+        -8.0
+      ]
+    ],
+    "mixed": [
+      [
+        33.375,
+        -13.875
+      ],
+      [
+        15.25,
+        -9.234375
+      ]
+    ],
+    "reference": [
+      [
+        33.375,
+        -13.875
+      ],
+      [
+        15.25,
+        -9.25
+      ]
+    ],
+    "direct_abs_error": [
+      [
+        0.125,
+        0.234375
+      ],
+      [
+        0.1171875,
+        0.0703125
+      ]
+    ],
+    "mixed_abs_error": [
+      [
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.015625
+      ]
+    ],
+    "first_dot": {
+      "regular": 1.375,
+      "outlier": 32,
+      "total": 33.375
+    }
+  }
+}

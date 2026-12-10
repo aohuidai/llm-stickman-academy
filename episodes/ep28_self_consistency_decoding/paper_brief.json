@@ -1,0 +1,242 @@
+{
+  "paper": {
+    "title": "Self-Consistency Improves Chain of Thought Reasoning in Language Models",
+    "authors": "Xuezhi Wang et al.",
+    "arxiv": "2203.11171",
+    "year_first_posted": 2022,
+    "sources": [
+      "src/main.tex",
+      "paper_text.txt",
+      "src/figures/mawps_multiarith.pdf"
+    ]
+  },
+  "symbols": {
+    "m": "每题完整采样次数",
+    "r_i": "第 i 条推理序列",
+    "a_i": "该次输出的最终答案",
+    "K": "该次完整输出的词元数，随输出变化"
+  },
+  "algorithm": [
+    "Figure 1：同一模型与少样本思维链提示，给出同一个问题。",
+    "逐词按条件分布采样，独立生成 m 个完整输出，保留重复项。",
+    "从每个输出的答案段提取最终答案，按答案汇总并取票数最大者。"
+  ],
+  "equations": [
+    {
+      "source": "§2 正文，无编号",
+      "latex": "\\argmax_a\\sum\\nolimits_{i=1}^m \\mathbbm{1} (\\mathbf{a}_i = a)"
+    },
+    {
+      "source": "§2 式 (1)，TeX 标签 eq2",
+      "latex": "P(\\mathbf{r}_i, \\mathbf{a}_i \\mid \\text{prompt}, \\text{question}) = \\exp^{\\frac{1}{K}\\sum_{k=1}^K {\\log P(t_k \\mid \\text{prompt}, \\text{question}, t_1, \\ldots, t_{k-1})}}",
+      "meaning": "各生成词元条件概率的几何平均，是加权对照实验用的长度归一化分数；普通投票每条输出权重为一。"
+    }
+  ],
+  "evidence": {
+    "Table 1": {
+      "model": "PaLM-540B",
+      "dataset": "GSM8K",
+      "metric": "Accuracy (%)",
+      "greedy": 56.5,
+      "unweighted_mean": 74.4,
+      "unweighted_sd": 0.1
+    },
+    "Table 2": {
+      "model": "LaMDA-137B",
+      "params_billions": 137,
+      "dataset": "MultiArith",
+      "metric": "Accuracy (%)",
+      "greedy": 51.8,
+      "self_consistency": 75.7,
+      "gain_pp": 23.9,
+      "paths": 40,
+      "runs": 10
+    },
+    "Figure 2": {
+      "model": "LaMDA-137B",
+      "panel": "MultiArith",
+      "paths": [
+        1,
+        5,
+        10,
+        20,
+        40
+      ],
+      "accuracy_percent_approx": [
+        48.5,
+        63.1,
+        69.6,
+        73.2,
+        76.0
+      ],
+      "runs": 10,
+      "source": "mawps_multiarith.pdf 蓝色折线顶点，以 50、55 两条水平网格线线性标定，图上读数取一位小数。表 2 独立报告 40 条时的表值。",
+      "draw": "原图报告均值与标准差。本片只绘原图均值折线与贪心水平线。纵轴 45% 至 80%，横轴线性。"
+    }
+  },
+  "running_example": {
+    "label": "示例",
+    "question": "三盒铅笔，每盒八支，一共送出五支，还剩多少支？",
+    "ground_truth": 19,
+    "origin": "为本集构造的可复算算术题与采样记录。",
+    "token_model": "固定算式前缀后将数字、运算符、括号各视为单个示例词元。根选 3 或 8 的概率为 0.65、0.35；在 3 后选左括号或乘号为 0.55、0.45；在 3×8- 后选 5 或 3 为 0.80、0.20。其余续写确定，树上长边折叠确定性后缀。",
+    "paths": {
+      "A": "3(8-5)",
+      "B": "3×8-5",
+      "C": "8+8+(8-5)",
+      "D": "3×8-3×5"
+    },
+    "answers": {
+      "A": 9,
+      "B": 19,
+      "C": 19,
+      "D": 9
+    },
+    "exact_path_probabilities": {
+      "A": "143/400",
+      "B": "117/500",
+      "C": "7/20",
+      "D": "117/2000"
+    },
+    "greedy": "A",
+    "bucket_order": [
+      9,
+      19
+    ],
+    "sample_replay": [
+      {
+        "i": 1,
+        "path": "A",
+        "answer": 9,
+        "votes": [
+          1,
+          0
+        ],
+        "frequency": [
+          "1.00",
+          "0.00"
+        ]
+      },
+      {
+        "i": 2,
+        "path": "B",
+        "answer": 19,
+        "votes": [
+          1,
+          1
+        ],
+        "frequency": [
+          "0.50",
+          "0.50"
+        ]
+      },
+      {
+        "i": 3,
+        "path": "C",
+        "answer": 19,
+        "votes": [
+          1,
+          2
+        ],
+        "frequency": [
+          "0.33",
+          "0.67"
+        ]
+      },
+      {
+        "i": 4,
+        "path": "A",
+        "answer": 9,
+        "votes": [
+          2,
+          2
+        ],
+        "frequency": [
+          "0.50",
+          "0.50"
+        ]
+      },
+      {
+        "i": 5,
+        "path": "B",
+        "answer": 19,
+        "votes": [
+          2,
+          3
+        ],
+        "frequency": [
+          "0.40",
+          "0.60"
+        ]
+      }
+    ],
+    "shared_error_replay": [
+      {
+        "i": 1,
+        "path": "A",
+        "answer": 9,
+        "votes": [
+          1,
+          0
+        ],
+        "frequency": [
+          "1.00",
+          "0.00"
+        ]
+      },
+      {
+        "i": 2,
+        "path": "D",
+        "answer": 9,
+        "votes": [
+          2,
+          0
+        ],
+        "frequency": [
+          "1.00",
+          "0.00"
+        ]
+      },
+      {
+        "i": 3,
+        "path": "B",
+        "answer": 19,
+        "votes": [
+          2,
+          1
+        ],
+        "frequency": [
+          "0.67",
+          "0.33"
+        ]
+      },
+      {
+        "i": 4,
+        "path": "C",
+        "answer": 19,
+        "votes": [
+          2,
+          2
+        ],
+        "frequency": [
+          "0.50",
+          "0.50"
+        ]
+      },
+      {
+        "i": 5,
+        "path": "A",
+        "answer": 9,
+        "votes": [
+          3,
+          2
+        ],
+        "frequency": [
+          "0.60",
+          "0.40"
+        ]
+      }
+    ],
+    "note": "第二轮仍用同一棵树，A、D 共享送出范围的误读。两轮均为指定的示例抽样轨迹。前缀票数相等时显示并列，片中只在第五票后读取最终胜者。"
+  }
+}

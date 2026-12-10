@@ -1,0 +1,47 @@
+{
+  "ep_code": "EP 28",
+  "slug": "ep28-self-consistency-decoding",
+  "title_zh": "多条推理路径怎样汇成一个答案",
+  "subtitle_zh": "在同一棵采样树上比较贪心解码与答案投票",
+  "paper_tag": "EP 28  ·  SELF-CONSISTENCY  ·  WANG ET AL. (2022)",
+  "series_tag": "LLM Visual Academy · 暖白学术数形结合系列",
+  "arxiv_id": "2203.11171",
+  "scenes": [
+    {
+      "scene_id": "scene_01_greedy_path",
+      "file": "scene_01_greedy_path.py",
+      "class_name": "Scene01GreedyPath"
+    },
+    {
+      "scene_id": "scene_02_sample_tree",
+      "file": "scene_02_sample_tree.py",
+      "class_name": "Scene02SampleTree"
+    },
+    {
+      "scene_id": "scene_03_answer_buckets",
+      "file": "scene_03_answer_buckets.py",
+      "class_name": "Scene03AnswerBuckets"
+    },
+    {
+      "scene_id": "scene_04_running_vote",
+      "file": "scene_04_running_vote.py",
+      "class_name": "Scene04RunningVote"
+    },
+    {
+      "scene_id": "scene_05_shared_error",
+      "file": "scene_05_shared_error.py",
+      "class_name": "Scene05SharedError"
+    }
+  ],
+  "thumbnail_time_sec": 68.5,
+  "gif_clips": [
+    {
+      "start": 8.0,
+      "duration": 3.5
+    },
+    {
+      "start": 98.0,
+      "duration": 4.2
+    }
+  ]
+}
