@@ -1,0 +1,236 @@
+{
+  "paper": {
+    "title": "On Layer Normalization in the Transformer Architecture",
+    "citation": "Ruibin Xiong et al., ICML 2020, arXiv:2002.04745",
+    "sources": [
+      "src/example_paper.tex",
+      "src/math_commands.tex",
+      "paper_text.txt",
+      "paper.pdf"
+    ]
+  },
+  "running_example": "IWSLT14 De-En，解码位置 i → FFN 残差单元 → 六层 W^{2,l} → 同任务的 Adam 训练轨迹。跨批次梯度与逐轮 BLEU 来自模型级测量；论文未发布这个位置的激活。",
+  "dimensions": {
+    "source": "Appendix A，IWSLT14",
+    "encoder_layers": 6,
+    "decoder_layers": 6,
+    "embedding": 512,
+    "attention_width": 512,
+    "ffn_hidden": 1024,
+    "heads": 4,
+    "tokens_per_batch": 4096,
+    "FFN_W1": [
+      512,
+      1024
+    ],
+    "FFN_W2": [
+      1024,
+      512
+    ]
+  },
+  "symbols": {
+    "d": "隐藏宽度",
+    "L": "层数",
+    "i": "词元位置",
+    "G": "一个小批次的损失对所选 FFN 第二投影矩阵的梯度",
+    "F": "一次残差支路变换，注意力支路可读取其他词元"
+  },
+  "equations": {
+    "layer_norm": {
+      "source": "§3.1 行内式，无编号",
+      "latex": "\\text{LayerNorm}(v) = \\gamma \\frac{v - \\mu}{\\sigma} + \\beta",
+      "variance": "\\sigma^2=\\frac1d\\sum_{k=1}^d(v_k-\\mu)^2"
+    },
+    "warmup": {
+      "source": "式 (1)，eqn:warm-up-lr",
+      "latex": "\\text{lr}(t)=\\frac{t}{T_{\\text{warmup}}}\\text{lr}_{max}, t\\leq T_{\\text{warmup}}."
+    },
+    "theorem_1": {
+      "source": "Theorem 1，两个界均无独立公式编号",
+      "assumptions": "初始化，单头，权重 d×d，Q/K 权重为零，V 和前馈权重 Xavier 高斯，输入高斯，导数有界；两类末层隐藏态的平方范数满足定义 1 的集中条件。 LN 取单位缩放、零偏置；集中条件须对每个位置 i 成立。",
+      "probability": "\\geq 0.99-\\delta-\\epsilon/(0.9+\\epsilon)",
+      "bounds": [
+        "\\|\\frac{\\partial \\tilde{\\mathcal{L}}}{\\partial W^{2,L}}\\|_F\\leq \\mathcal{O}(d\\sqrt{\\ln{d}})",
+        "\\|\\frac{\\partial \\tilde{\\mathcal{L}}}{\\partial W^{2,L}}\\|_F\\leq \\mathcal{O}\\left(d\\sqrt{\\frac{\\ln{d}}{L}}\\right)."
+      ],
+      "interpretation": "末层上界的深度因子不同；界不提供逐层观测值。"
+    }
+  },
+  "architecture": {
+    "source": "Figure 1(a,b) 与 Table 1",
+    "post": [
+      "Attention(x) 与 x 相加后 LN，得 h",
+      "FFN(h) 与 h 相加后 LN"
+    ],
+    "pre": [
+      "Attention(LN(x)) 与 x 相加得 h",
+      "FFN(LN(h)) 与 h 相加",
+      "堆叠后预测前再做 Final LN"
+    ],
+    "FFN": "\\mathrm{ReLU}(hW^1+b^1)W^2+b^2",
+    "backward": "列梯度约定。Post: (I+J_F)^T J_LN^T g；Pre: g+(J_F J_LN)^T g。恒等项只描述残差通路中的一项。"
+  },
+  "geometry_example": {
+    "label": "示例",
+    "x": [
+      1.0,
+      2.0,
+      3.0
+    ],
+    "mean": 2.0,
+    "centered": [
+      -1.0,
+      0.0,
+      1.0
+    ],
+    "sigma_exact": "sqrt(2/3)",
+    "sigma": 0.82,
+    "z_exact": "(-sqrt(3/2),0,sqrt(3/2))",
+    "z": [
+      -1.22,
+      0.0,
+      1.22
+    ],
+    "radius": "sqrt(3)",
+    "convention": "总体标准差，按论文定义忽略 epsilon，取 γ=1，β=0；仅对非常量向量。"
+  },
+  "figure_3b": {
+    "source": "src/v1_v2_fc2_decoder_expect.pdf，按矢量矩形高度及纵轴刻度线性反算，保留两位，皆为图读近似值",
+    "layers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "metric": "先平均各小批次梯度，再取 Frobenius 范数；§3.4 实验以不同随机种子重复十次。",
+    "pre_init": [
+      0.56,
+      0.43,
+      0.41,
+      0.37,
+      0.31,
+      0.3
+    ],
+    "post_init": [
+      0.13,
+      0.2,
+      0.37,
+      0.58,
+      1.1,
+      1.66
+    ],
+    "post_after_warmup": [
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02,
+      0.02
+    ]
+  },
+  "update_example": {
+    "label": "示例",
+    "method": "在同一组已读出的梯度均值上，做一步普通 SGD 的平均位移换算。Adam 实际步幅还依赖一、二阶矩。",
+    "eta": 0.0005,
+    "post_last": 0.00083,
+    "pre_last": 0.00015,
+    "warmup_first_lr": 1.25e-07
+  },
+  "training": {
+    "source": "Figure 2(a) 右侧 BLEU 面板与 Figure 4(b)，分别按原 PDF 刻度反算折线顶点；近似 BLEU，不跨图拼接轨迹。",
+    "epochs": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15
+    ],
+    "adam_betas": [
+      0.9,
+      0.98
+    ],
+    "peak": 0.0005,
+    "fig2a_post_without": [
+      1.49,
+      2.11,
+      2.51,
+      2.62,
+      2.58,
+      3.2,
+      3.15,
+      3.52,
+      3.77,
+      3.87,
+      4.24,
+      4.13,
+      4.41,
+      4.78,
+      4.91
+    ],
+    "fig2a_post_4000": [
+      1.78,
+      9.16,
+      17.46,
+      23.43,
+      27.0,
+      28.41,
+      30.73,
+      31.27,
+      31.23,
+      32.24,
+      32.82,
+      32.8,
+      33.13,
+      33.17,
+      33.22
+    ],
+    "fig4b_post_4000": [
+      1.78,
+      9.16,
+      17.46,
+      23.43,
+      27.0,
+      28.41,
+      30.73,
+      31.27,
+      31.23,
+      32.24,
+      32.82,
+      32.8,
+      33.13,
+      33.17,
+      33.22
+    ],
+    "fig4b_pre_without": [
+      11.53,
+      20.85,
+      25.81,
+      28.65,
+      29.9,
+      30.35,
+      31.62,
+      31.99,
+      33.0,
+      33.27,
+      33.32,
+      33.47,
+      33.46,
+      33.34,
+      33.41
+    ],
+    "schedules": "后置预热至峰值后按逆平方根衰减；图4前置在第8轮将学习率乘0.1。",
+    "reported": "§3.2 Adam 无预热 BLEU 最高 8.45，有预热约34；预热500步时峰值 0.0005 与 0.001 分别得31.16与2.77。§4.2 前置第9个检查点表现接近后置第15个。"
+  }
+}

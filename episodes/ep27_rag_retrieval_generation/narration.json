@@ -1,0 +1,322 @@
+[
+  {
+    "scene_id": "scene_01_inner_product",
+    "beat_id": "1.01",
+    "narration_zh": "哪位作家创造了小说里的侦探福尔摩斯？",
+    "subtitle_zh": "哪位作家创造了小说里的侦探福尔摩斯？",
+    "visual_action": "蓝色空槽「作家」与「福尔摩斯」用一条带问号的边相连；问题全文只在字幕出现。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_inner_product",
+    "beat_id": "1.02",
+    "narration_zh": "先把这个问题编码成平面上的一支查询向量。",
+    "subtitle_zh": "先把这个问题编码成平面上的一支查询向量。",
+    "visual_action": "Transform 问号边为蓝箭，从左区原点指向 (1,0)，端点标 q；右区空出三行。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_inner_product",
+    "beat_id": "1.03",
+    "narration_zh": "三份候选段落，也各有一支自己的向量。",
+    "subtitle_zh": "三份候选段落，也各有一支自己的向量。",
+    "visual_action": "右区三行各显一条教学节选：A「创造者名为阿瑟·柯南…」、B「道尔笔下的福尔摩斯」、C「住在贝克街」。从卡片复制 A、B、C 到左区三支琥珀箭的端点，移除跨区引线。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_inner_product",
+    "beat_id": "1.04",
+    "narration_zh": "把查询方向当成横轴，每支箭都往轴上投影。",
+    "subtitle_zh": "把查询方向当成横轴，每支箭都往轴上投影。",
+    "visual_action": "在等比例平面画三条竖直虚线，依次将箭尖的空心圆 Transform 至轴上垂足；原箭不动。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_inner_product",
+    "beat_id": "1.05",
+    "narration_zh": "这里查询长度为一，投影的坐标就是内积。",
+    "subtitle_zh": "这里查询长度为一，投影的坐标就是内积。",
+    "visual_action": "蓝箭上挂范数 1；右区同色刻度逐一对齐，MathTex 写 s_z=d_z^\\top q。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_inner_product",
+    "beat_id": "1.06",
+    "narration_zh": "第一段的投影最靠右，住址那段却落在左边。",
+    "subtitle_zh": "第一段的投影最靠右，住址那段却落在左边。",
+    "visual_action": "放大两端垂足，以原点区分正负；右区数轴显示精确刻度 −1、0、ln(3/2)。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_inner_product",
+    "beat_id": "1.07",
+    "narration_zh": "现在按内积排序，三段就有了检索次序。",
+    "subtitle_zh": "现在按内积排序，三段就有了检索次序。",
+    "visual_action": "Transform 三个垂足的副本为右区三行刻度条 A、B、C；负值向零线左侧伸展。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_inner_product",
+    "beat_id": "1.08",
+    "narration_zh": "留下前两段，接下来要算各自占多大分量。",
+    "subtitle_zh": "留下前两段，接下来要算各自占多大分量。",
+    "visual_action": "前两行外画同一只括号 K=2，C 行退为细轮廓；锁住 A 在上、B 在下的次序。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_retrieval_weights",
+    "beat_id": "2.01",
+    "narration_zh": "两个内积有了次序，却还不能直接当作概率。",
+    "subtitle_zh": "两个内积有了次序，却还不能直接当作概率。",
+    "visual_action": "承接两行，将刻度条收成数值牌 ln(3/2)、0；两牌右方留出等宽的单位槽。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_retrieval_weights",
+    "beat_id": "2.02",
+    "narration_zh": "先对分数取指数，第一段得到一点五，第二段得一。",
+    "subtitle_zh": "先对分数取指数，第一段得到一点五，第二段得一。",
+    "visual_action": "Transform 两张牌为指数式与结果 1.50、1.00；条长之比变为三比二。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_retrieval_weights",
+    "beat_id": "2.03",
+    "narration_zh": "两项加起来是二点五，再让每项除以这个和。",
+    "subtitle_zh": "两项加起来是二点五，再让每项除以这个和。",
+    "visual_action": "两条端部各引线汇入加法圆，再将 2.50 的副本移到两行分母。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_retrieval_weights",
+    "beat_id": "2.04",
+    "narration_zh": "于是第一段分到六成，第二段分到剩下四成。",
+    "subtitle_zh": "于是第一段分到六成，第二段分到剩下四成。",
+    "visual_action": "Transform 两行分式为 0.60、0.40；沿同一单位槽拼满两段，并标 softmax。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_retrieval_weights",
+    "beat_id": "2.05",
+    "narration_zh": "现在把同一个问题复制到两份段落的前面。",
+    "subtitle_zh": "现在把同一个问题复制到两份段落的前面。",
+    "visual_action": "从左区 x 胶囊分叉出两个蓝框，各贴到 A、B 的琥珀框左侧，形成两行 [x;z]。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_retrieval_weights",
+    "beat_id": "2.06",
+    "narration_zh": "这两组输入分开计算，共用同一个生成器。",
+    "subtitle_zh": "这两组输入分开计算，共用同一个生成器。",
+    "visual_action": "两行各接一个 BART 方框；用同一虚线围住两框并标 θ，权重留在框外。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_retrieval_weights",
+    "beat_id": "2.07",
+    "narration_zh": "先看答案开头，两份段落各给柯南多大概率？",
+    "subtitle_zh": "先看答案开头，两份段落各给柯南多大概率？",
+    "visual_action": "两行共用起始标记，分别抽取词表中「柯南」的绿格，标 0.90、0.30；复制到第一列后收起词表。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_retrieval_weights",
+    "beat_id": "2.08",
+    "narration_zh": "两行都接上柯南，再读出道尔的概率。",
+    "subtitle_zh": "两行都接上柯南，再读出道尔的概率。",
+    "visual_action": "将同一「柯南」送入两路解码前缀，刷新两行词表，抽取「道尔」的 0.20、0.80 到第二列；保留前缀弧。两列合成矩阵，A 在上。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_sequence_marginal",
+    "beat_id": "3.01",
+    "narration_zh": "固定候选答案柯南道尔，先沿着每一行读。",
+    "subtitle_zh": "固定候选答案柯南道尔，先沿着每一行读。",
+    "visual_action": "RAG-Sequence 标在页眉；表平移入中区，红框先横向跨住 A 行两格，列头钉住。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_sequence_marginal",
+    "beat_id": "3.02",
+    "narration_zh": "第一段给柯南九成概率，给后面的道尔两成。",
+    "subtitle_zh": "第一段给柯南九成概率，给后面的道尔两成。",
+    "visual_action": "依次点亮 0.90、0.20；第二格上方以前缀弧回连第一列的「柯南」。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_sequence_marginal",
+    "beat_id": "3.03",
+    "narration_zh": "沿这一行连乘，两词接连出现的概率是一成八。",
+    "subtitle_zh": "沿这一行连乘，两词接连出现的概率是一成八。",
+    "visual_action": "两格副本沿横线汇入乘法圆，出口伸出长度 0.18 的绿条并标 18.00%。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_sequence_marginal",
+    "beat_id": "3.04",
+    "narration_zh": "第二段更支持后一个词，两格乘起来是二成四。",
+    "subtitle_zh": "第二段更支持后一个词，两格乘起来是二成四。",
+    "visual_action": "红框移至 B 行，0.30 与 0.80 汇到独立乘法圆；出口按同尺生成 24.00% 条。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_sequence_marginal",
+    "beat_id": "3.05",
+    "narration_zh": "这两条路径里，每条从头到尾只用一份段落。",
+    "subtitle_zh": "这两条路径里，每条从头到尾只用一份段落。",
+    "visual_action": "脉冲沿两行分别走完全程；中间留白，无跨行连接；在行首补回 A、B 的身份环。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_sequence_marginal",
+    "beat_id": "3.06",
+    "narration_zh": "把每行的两词联合概率乘上对应的检索权重。",
+    "subtitle_zh": "把每行的两词联合概率乘上对应的检索权重。",
+    "visual_action": "左区 0.60、0.40 分别沿外侧弧送到行末；两条收缩至 10.80%、9.60%。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_sequence_marginal",
+    "beat_id": "3.07",
+    "narration_zh": "最后把两行相加，得到百分之二十点四。",
+    "subtitle_zh": "最后把两行相加，得到百分之二十点四。",
+    "visual_action": "两条首尾相接进紫色求和圆；圆就地换成 20.40% 数值牌，括号圈住行内乘法。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_sequence_marginal",
+    "beat_id": "3.08",
+    "narration_zh": "第一段很支持柯南，接上道尔的概率却低。",
+    "subtitle_zh": "第一段很支持柯南，接上道尔的概率却低。",
+    "visual_action": "先框 A 行第一格，再点亮第二格；同尺条从 0.90 缩到 0.18。数值牌收回求和圆，留矩阵与行末圆作转场。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_token_marginal",
+    "beat_id": "4.01",
+    "narration_zh": "同一个名字也可以换一种算法，表里的数都保留。",
+    "subtitle_zh": "同一个名字也可以换一种算法，表里的数都保留。",
+    "visual_action": "页眉换 RAG-Token；复制上一幕矩阵至同一坐标，淡出行末结果，四格保持原位。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_token_marginal",
+    "beat_id": "4.02",
+    "narration_zh": "把行末的求和圆移到列下，每个位置放一个。",
+    "subtitle_zh": "把行末的求和圆移到列下，每个位置放一个。",
+    "visual_action": "Transform 行末紫圆至第一列下方，再复制至第二列；原横向乘法线收起。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_token_marginal",
+    "beat_id": "4.03",
+    "narration_zh": "先看柯南这一列，两份段落各贡献一部分。",
+    "subtitle_zh": "先看柯南这一列，两份段落各贡献一部分。",
+    "visual_action": "权重副本贴到第一列的两格旁；竖线按 0.60×0.90、0.40×0.30 汇入列底圆。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_token_marginal",
+    "beat_id": "4.04",
+    "narration_zh": "把五成四和一成二相加，第一个词得到六成六。",
+    "subtitle_zh": "把五成四和一成二相加，第一个词得到六成六。",
+    "visual_action": "将 0.54、0.12 两截条拼合为 0.66；绿条停在第一列下方。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_token_marginal",
+    "beat_id": "4.05",
+    "narration_zh": "再看道尔这一列，两行都以柯南作为前缀。",
+    "subtitle_zh": "再看道尔这一列，两行都以柯南作为前缀。",
+    "visual_action": "红框右移；两个前缀弧同亮，A、B 旁仍显示同一对检索权重。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_token_marginal",
+    "beat_id": "4.06",
+    "narration_zh": "第二段这次贡献更大，两项合起来是四成四。",
+    "subtitle_zh": "第二段这次贡献更大，两项合起来是四成四。",
+    "visual_action": "0.12、0.32 两截条汇入第二个圆；B 的贡献段加粗，合成条标 0.44。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_token_marginal",
+    "beat_id": "4.07",
+    "narration_zh": "把两列的结果相乘，就是这两个词连续出现的概率。",
+    "subtitle_zh": "把两列的结果相乘，就是这两个词连续出现的概率。",
+    "visual_action": "两根列底条各引一线至右区乘法圆，显 0.66×0.44；两格词序不动。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_token_marginal",
+    "beat_id": "4.08",
+    "narration_zh": "同一张表按列混合，给出了百分之二十九点零四。",
+    "subtitle_zh": "同一张表按列混合，给出了百分之二十九点零四。",
+    "visual_action": "乘法圆 Transform 为 29.04% 数值牌；上方留两列竖线与列底求和圆。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_evidence_paths",
+    "beat_id": "5.01",
+    "narration_zh": "并排放回两张图，让两边共用一把权重尺。",
+    "subtitle_zh": "并排放回两张图，让两边共用一把权重尺。",
+    "visual_action": "左区复现行图，右区复现列图；顶部一把双段单位尺控制两图，初值 0.60、0.40。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_evidence_paths",
+    "beat_id": "5.02",
+    "narration_zh": "把第一段的份额从六成降到两成，余下八成给第二段。",
+    "subtitle_zh": "把第一段的份额从六成降到两成，余下八成给第二段。",
+    "visual_action": "沿尺滑动分界至 0.20；B 段延长至 0.80。四个条件概率锁定，权重线同步变粗细。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_evidence_paths",
+    "beat_id": "5.03",
+    "narration_zh": "固定这两个词，第二段的联合概率更高。",
+    "subtitle_zh": "固定这两个词，第二段的联合概率更高。",
+    "visual_action": "左图两行乘法出口仍标 0.18、0.24；加权出口 Transform 为 0.036、0.192（显示 3.60%、19.20%）。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_evidence_paths",
+    "beat_id": "5.04",
+    "narration_zh": "所以按整句混合的分数升到百分之二十二点八。",
+    "subtitle_zh": "所以按整句混合的分数升到百分之二十二点八。",
+    "visual_action": "左图第一段缩短、第二段延长，总条末端右移；同尺下保留旧端虚线，实端标 22.80%。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_evidence_paths",
+    "beat_id": "5.05",
+    "narration_zh": "右边第一列少了支持，第二列却得到更多支持。",
+    "subtitle_zh": "右边第一列少了支持，第二列却得到更多支持。",
+    "visual_action": "右图两列分项同步伸缩，第一列 0.18+0.24，第二列 0.04+0.64，变化方向相反。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_evidence_paths",
+    "beat_id": "5.06",
+    "narration_zh": "两列变成四成二和六成八，乘积反而略微下降。",
+    "subtitle_zh": "两列变成四成二和六成八，乘积反而略微下降。",
+    "visual_action": "右图新条 0.42、0.68 汇至乘法圆，百分数从 29.04% Transform 至 28.56%；旧端虚线不动。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_evidence_paths",
+    "beat_id": "5.07",
+    "narration_zh": "展开右边的乘积，前后两词可以对应不同段落。",
+    "subtitle_zh": "展开右边的乘积，前后两词可以对应不同段落。",
+    "visual_action": "收起旧端和分项数字；左图亮 AA、BB，右图从两列边配对展开 AA、AB、BA、BB。单独描亮 AB，先沿 A 取「柯南」，再沿 B 取「道尔」。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_evidence_paths",
+    "beat_id": "5.08",
+    "narration_zh": "从检索到生成连起来了。换掉索引，答案会变吗？",
+    "subtitle_zh": "从检索到生成连起来了。换掉索引，答案会变吗？",
+    "visual_action": "将段落卡收拢成索引，保留问题与共享生成器，拼回图 1 的简图：问题分支连查询编码器和生成器；索引按查询内积送出 A/B，两路预测汇为姓名。尾秒在原索引旁叠一张待替换的空卡和问号。",
+    "pause_after_sec": 0.35
+  }
+]

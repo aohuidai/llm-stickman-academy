@@ -1,0 +1,322 @@
+[
+  {
+    "scene_id": "scene_01_loss_contours",
+    "beat_id": "1.01",
+    "narration_zh": "取线性层的第一行，先看其中两个权重。",
+    "subtitle_zh": "取线性层的第一行，先看其中两个权重。",
+    "visual_action": "蓝框圈住 W 第一行前两格，第三格加灰色固定环。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_loss_contours",
+    "beat_id": "1.02",
+    "narration_zh": "把这两个权重展开，就得到平面上的一个点。",
+    "subtitle_zh": "把这两个权重展开，就得到平面上的一个点。",
+    "visual_action": "TransformFromCopy 两格为坐标轴和蓝点 (0.40,0.40)，横纵同尺度。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_loss_contours",
+    "beat_id": "1.03",
+    "narration_zh": "三个校准样本，分别占据输入矩阵的一列。",
+    "subtitle_zh": "三个校准样本，分别占据输入矩阵的一列。",
+    "visual_action": "右区展开 X，按列依次描边；每个输入含三个分量。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_loss_contours",
+    "beat_id": "1.04",
+    "narration_zh": "每个样本穿过这一行，都留下一个参考输出。",
+    "subtitle_zh": "每个样本穿过这一行，都留下一个参考输出。",
+    "visual_action": "X 三列沿乘法箭头收成蓝条 (0.80,0.80,0.40)。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_loss_contours",
+    "beat_id": "1.05",
+    "narration_zh": "把试探点向左移，前两个样本的输出随之降低。",
+    "subtitle_zh": "把试探点向左移，前两个样本的输出随之降低。",
+    "visual_action": "复制蓝点为试探点，左移到 (0.20,0.40)；金条缩到 (0.60,0.60,0.40)。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_loss_contours",
+    "beat_id": "1.06",
+    "narration_zh": "三个偏差各自平方再相加，就是这一行的重建误差。",
+    "subtitle_zh": "三个偏差各自平方再相加，就是这一行的重建误差。",
+    "visual_action": "条端差线 Transform 为平方项，右下合计 0.08。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_loss_contours",
+    "beat_id": "1.07",
+    "narration_zh": "试着沿相同分数描线，纸上会出现倾斜的椭圆。",
+    "subtitle_zh": "试着沿相同分数描线，纸上会出现倾斜的椭圆。",
+    "visual_action": "用参数曲线依次描出 L=0.08,0.16,0.32 三条等高线。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_loss_contours",
+    "beat_id": "1.08",
+    "narration_zh": "椭圆中心是原权重，越往外走输出误差越大。",
+    "subtitle_zh": "椭圆中心是原权重，越往外走输出误差越大。",
+    "visual_action": "三圈从内向外点亮；蓝点旁标 L=0，固定到下一幕。",
+    "pause_after_sec": 0.6
+  },
+  {
+    "scene_id": "scene_02_lock_column",
+    "beat_id": "2.01",
+    "narration_zh": "现在给每个权重分配两位，只留下四个刻度。",
+    "subtitle_zh": "现在给每个权重分配两位，只留下四个刻度。",
+    "visual_action": "右区上沿独立展示完整码本 −1,0,1,2；左图沿用局部等距坐标，只显窗内刻度。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_lock_column",
+    "beat_id": "2.02",
+    "narration_zh": "横纵刻度交叉的地方，才是最终可存的权重。",
+    "subtitle_zh": "横纵刻度交叉的地方，才是最终可存的权重。",
+    "visual_action": "沿刻痕铺浅色网格，可见交点压上空心小方块。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_lock_column",
+    "beat_id": "2.03",
+    "narration_zh": "先看横轴，零点四离零比离一更近。",
+    "subtitle_zh": "先看横轴，零点四离零比离一更近。",
+    "visual_action": "从横坐标作两段尺寸线，标 0.40 和 0.60。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_lock_column",
+    "beat_id": "2.04",
+    "narration_zh": "把第一项舍入到零，第二项暂时停在原处。",
+    "subtitle_zh": "把第一项舍入到零，第二项暂时停在原处。",
+    "visual_action": "试探点 Transform 到 (0,0.40)，蓝色参考点留影。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_lock_column",
+    "beat_id": "2.05",
+    "narration_zh": "这一步在图上向左走，在输出上留下两个缺口。",
+    "subtitle_zh": "这一步在图上向左走，在输出上留下两个缺口。",
+    "visual_action": "水平位移箭头对应两根差线；右边并排显出两组输出条。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_lock_column",
+    "beat_id": "2.06",
+    "narration_zh": "两个输出各少零点四，第三个输出恰好没变。",
+    "subtitle_zh": "两个输出各少零点四，第三个输出恰好没变。",
+    "visual_action": "差线分别标 −0.40,−0.40,0；统一基线。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_lock_column",
+    "beat_id": "2.07",
+    "narration_zh": "两个缺口的平方相加，误差就是零点三二。",
+    "subtitle_zh": "两个缺口的平方相加，误差就是零点三二。",
+    "visual_action": "差线 Transform 到 0.16+0.16=0.32，点亮外圈。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_lock_column",
+    "beat_id": "2.08",
+    "narration_zh": "横坐标已经锁定，接下来只能沿竖线找位置。",
+    "subtitle_zh": "横坐标已经锁定，接下来只能沿竖线找位置。",
+    "visual_action": "加粗 x=0 的金色竖线，移除水平尺寸线，保留起点。",
+    "pause_after_sec": 0.6
+  },
+  {
+    "scene_id": "scene_03_tangent_update",
+    "beat_id": "3.01",
+    "narration_zh": "沿竖线向上挪动，两个样本的反应并不相同。",
+    "subtitle_zh": "沿竖线向上挪动，两个样本的反应并不相同。",
+    "visual_action": "试探点纵向滑到 (0,0.60)，第一条差线不动，第二条缩短。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_tangent_update",
+    "beat_id": "3.02",
+    "narration_zh": "第一个样本读不到第二项，它的缺口还在。",
+    "subtitle_zh": "第一个样本读不到第二项，它的缺口还在。",
+    "visual_action": "框住 X 的第二行第一格 0，以虚线连到首根残差条。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_tangent_update",
+    "beat_id": "3.03",
+    "narration_zh": "第二个样本同时读两项，抬高第二项能补回输出。",
+    "subtitle_zh": "第二个样本同时读两项，抬高第二项能补回输出。",
+    "visual_action": "框住第二列的两个 1；纵坐标继续升至 0.80，第二条归零。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_tangent_update",
+    "beat_id": "3.04",
+    "narration_zh": "再往上走就会补过头，平方误差会重新增大。",
+    "subtitle_zh": "再往上走就会补过头，平方误差会重新增大。",
+    "visual_action": "点越过切点到 (0,1.00)，第二条残差穿过零线，L=0.20。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_tangent_update",
+    "beat_id": "3.05",
+    "narration_zh": "退回椭圆与竖线相切处，误差只剩零点一六。",
+    "subtitle_zh": "退回椭圆与竖线相切处，误差只剩零点一六。",
+    "visual_action": "点回到 (0,0.80)，点亮 L=0.16 中圈与锁线的唯一交点；L=0.08 圈与锁线分离。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_tangent_update",
+    "beat_id": "3.06",
+    "narration_zh": "这个补偿方向，可以直接从校准输入算出来。",
+    "subtitle_zh": "这个补偿方向，可以直接从校准输入算出来。",
+    "visual_action": "先撤残差条。令 A 为 X 前两行；右区将 A 与其转置相乘，显示 H₂=2AAᵀ=[[4,2],[2,2]]。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_tangent_update",
+    "beat_id": "3.07",
+    "narration_zh": "读出逆海森矩阵的第一列，再除以首个对角元。",
+    "subtitle_zh": "读出逆海森矩阵的第一列，再除以首个对角元。",
+    "visual_action": "H₂ 原位求逆得 [[0.5,−0.5],[−0.5,1]]；框出第一列，再用首对角元归一化得 (1,−1)。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_tangent_update",
+    "beat_id": "3.08",
+    "narration_zh": "乘上带符号的舍入位移，第二项正好上移零点四。",
+    "subtitle_zh": "乘上带符号的舍入位移，第二项正好上移零点四。",
+    "visual_action": "向量乘 −0.40 得 (−0.40,+0.40)，与平面折线路径对齐。",
+    "pause_after_sec": 0.6
+  },
+  {
+    "scene_id": "scene_04_block_sweep",
+    "beat_id": "4.01",
+    "narration_zh": "回到原始权重，这次让第三列也参与补偿。",
+    "subtitle_zh": "回到原始权重，这次让第三列也参与补偿。",
+    "visual_action": "先将切点退回蓝点 (0.40,0.40)，再将坐标收回原 W 第一行两格；解除第三格固定环，展开第二行。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_block_sweep",
+    "beat_id": "4.02",
+    "narration_zh": "同一列的权重共享输入，各行可以按同一列序处理。",
+    "subtitle_zh": "同一列的权重共享输入，各行可以按同一列序处理。",
+    "visual_action": "竖框跨过两行，右侧只画一份三维 H，列序从左到右。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_block_sweep",
+    "beat_id": "4.03",
+    "narration_zh": "先给逆海森矩阵做分解，取出上三角因子。",
+    "subtitle_zh": "先给逆海森矩阵做分解，取出上三角因子。",
+    "visual_action": "右区 H 原位替换为 U，旁标 UᵀU=H⁻¹；示例 λ=0，论文先加阻尼。只点亮 U 首行。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_block_sweep",
+    "beat_id": "4.04",
+    "narration_zh": "论文每块处理一百二十八列，这里先圈住前两列。",
+    "subtitle_zh": "论文每块处理一百二十八列，这里先圈住前两列。",
+    "visual_action": "尺寸括号 B=128 缩成示例 B=2；块外第三列降灰。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_block_sweep",
+    "beat_id": "4.05",
+    "narration_zh": "两行首项一起舍入，把各自的偏差除以对角元。",
+    "subtitle_zh": "两行首项一起舍入，把各自的偏差除以对角元。",
+    "visual_action": "左区首列复制进 Q；右区用 e=(w−q)/U[j,j] 生成 E 首列 (0.40,−0.20)，保留工作矩阵。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_block_sweep",
+    "beat_id": "4.06",
+    "narration_zh": "用这列偏差更新块内余项，再舍入第二列。",
+    "subtitle_zh": "用这列偏差更新块内余项，再舍入第二列。",
+    "visual_action": "因子首行连第二列，数对 (0.80,0.00) Transform 为 (1,0)。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_block_sweep",
+    "beat_id": "4.07",
+    "narration_zh": "块内两步的偏差拼成矩阵，一次送到余下的列。",
+    "subtitle_zh": "块内两步的偏差拼成矩阵，一次送到余下的列。",
+    "visual_action": "E 两列与 U 的右上块相乘，单束箭头把第三列改成 (0.60,−0.30)。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_block_sweep",
+    "beat_id": "4.08",
+    "narration_zh": "最后一列也落到刻度，整层权重都能用两位存下。",
+    "subtitle_zh": "最后一列也落到刻度，整层权重都能用两位存下。",
+    "visual_action": "最后两格吸附为 (1,0)，移走活动框，保留完整 Q。",
+    "pause_after_sec": 0.6
+  },
+  {
+    "scene_id": "scene_05_residual_check",
+    "beat_id": "5.01",
+    "narration_zh": "把原权重直接舍入，得到同一套刻度上的对照组。",
+    "subtitle_zh": "把原权重直接舍入，得到同一套刻度上的对照组。",
+    "visual_action": "复制原 W，经 RTN 分支变成全零矩阵，与 GPTQ 矩阵并置。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_residual_check",
+    "beat_id": "5.02",
+    "narration_zh": "让两组权重各算一次，输入仍是开头的三个样本。",
+    "subtitle_zh": "让两组权重各算一次，输入仍是开头的三个样本。",
+    "visual_action": "同一 X 分叉接入两矩阵；各自减去原输出，保留样本列序。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_residual_check",
+    "beat_id": "5.03",
+    "narration_zh": "每根线从零伸到输出残差，方向记录偏差的正负。",
+    "subtitle_zh": "每根线从零伸到输出残差，方向记录偏差的正负。",
+    "visual_action": "以输出行分两排，每排三个样本，共用零线和正负尺度，配对画针。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_residual_check",
+    "beat_id": "5.04",
+    "narration_zh": "第一行第三个样本，补偿后的偏差绝对值反而更大。",
+    "subtitle_zh": "第一行第三个样本，补偿后的偏差绝对值反而更大。",
+    "visual_action": "框住第三对针，−0.40 与 +0.60 分落零线两侧。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_residual_check",
+    "beat_id": "5.05",
+    "narration_zh": "但把整层残差平方求和，补偿后的总误差更小。",
+    "subtitle_zh": "但把整层残差平方求和，补偿后的总误差更小。",
+    "visual_action": "十二根针的平方按方法汇总，RTN 1.64 与 GPTQ 0.64 对齐。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_residual_check",
+    "beat_id": "5.06",
+    "narration_zh": "整层重建误差之外，再看整网预测下一个词元的表现。",
+    "subtitle_zh": "整层重建误差之外，再看整网预测下一个词元的表现。",
+    "visual_action": "清空示例针图，保留红绿方法色。先淡入表 3 的 OPT-175B / WikiText2，再画三行共尺度 PPL 轴和 FP16 基准 8.34。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_residual_check",
+    "beat_id": "5.07",
+    "narration_zh": "四位量化后，补偿组的困惑度只比基准高零点零三。",
+    "subtitle_zh": "四位量化后，补偿组的困惑度只比基准高零点零三。",
+    "visual_action": "三行共用横轴刻度；绿点 GPTQ 8.37、红点 RTN 10.54 各自与蓝色基准虚线比较，行末标 +0.03、+2.20。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_residual_check",
+    "beat_id": "5.08",
+    "narration_zh": "下一集换个问题：两份模型回答，人更喜欢哪份？",
+    "subtitle_zh": "下一集换个问题：两份模型回答，人更喜欢哪份？",
+    "visual_action": "比较图淡出；同一提示分出回答 A、B，两行各配一个选择框，人工勾选其一。短标签「EP25 · InstructGPT」，作为下一集示意。",
+    "pause_after_sec": 0.6
+  }
+]

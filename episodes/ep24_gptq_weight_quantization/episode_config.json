@@ -1,0 +1,47 @@
+{
+  "ep_code": "EP 24",
+  "slug": "ep24-gptq-weight-quantization",
+  "title_zh": "GPTQ 怎样补偿权重量化误差",
+  "subtitle_zh": "在二维损失等高线上，看一个权重落到刻度后另一个权重为何要移动",
+  "paper_tag": "EP 24  ·  GPTQ  ·  FRANTAR ET AL. (ICLR 2023)",
+  "series_tag": "LLM Visual Academy · 暖白学术数形结合系列",
+  "arxiv_id": "2210.17323",
+  "scenes": [
+    {
+      "scene_id": "scene_01_loss_contours",
+      "file": "scene_01_loss_contours.py",
+      "class_name": "Scene01LossContours"
+    },
+    {
+      "scene_id": "scene_02_lock_column",
+      "file": "scene_02_lock_column.py",
+      "class_name": "Scene02LockColumn"
+    },
+    {
+      "scene_id": "scene_03_tangent_update",
+      "file": "scene_03_tangent_update.py",
+      "class_name": "Scene03TangentUpdate"
+    },
+    {
+      "scene_id": "scene_04_block_sweep",
+      "file": "scene_04_block_sweep.py",
+      "class_name": "Scene04BlockSweep"
+    },
+    {
+      "scene_id": "scene_05_residual_check",
+      "file": "scene_05_residual_check.py",
+      "class_name": "Scene05ResidualCheck"
+    }
+  ],
+  "thumbnail_time_sec": 109.5,
+  "gif_clips": [
+    {
+      "start": 8,
+      "duration": 3.5
+    },
+    {
+      "start": 98,
+      "duration": 4.2
+    }
+  ]
+}

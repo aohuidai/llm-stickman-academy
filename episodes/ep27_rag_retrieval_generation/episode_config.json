@@ -1,0 +1,47 @@
+{
+  "ep_code": "EP 27",
+  "slug": "ep27-rag-retrieval-generation",
+  "title_zh": "检索到的段落如何变成答案概率",
+  "subtitle_zh": "用同一道知识问答，算清 RAG 按序列和按词元混合证据的区别",
+  "paper_tag": "EP 27  ·  RAG  ·  LEWIS ET AL. (2020)",
+  "series_tag": "LLM Visual Academy · 暖白学术数形结合系列",
+  "arxiv_id": "2005.11401",
+  "scenes": [
+    {
+      "scene_id": "scene_01_inner_product",
+      "file": "scene_01_inner_product.py",
+      "class_name": "Scene01InnerProduct"
+    },
+    {
+      "scene_id": "scene_02_retrieval_weights",
+      "file": "scene_02_retrieval_weights.py",
+      "class_name": "Scene02RetrievalWeights"
+    },
+    {
+      "scene_id": "scene_03_sequence_marginal",
+      "file": "scene_03_sequence_marginal.py",
+      "class_name": "Scene03SequenceMarginal"
+    },
+    {
+      "scene_id": "scene_04_token_marginal",
+      "file": "scene_04_token_marginal.py",
+      "class_name": "Scene04TokenMarginal"
+    },
+    {
+      "scene_id": "scene_05_evidence_paths",
+      "file": "scene_05_evidence_paths.py",
+      "class_name": "Scene05EvidencePaths"
+    }
+  ],
+  "thumbnail_time_sec": 185.7,
+  "gif_clips": [
+    {
+      "start": 8,
+      "duration": 3.5
+    },
+    {
+      "start": 98,
+      "duration": 4.2
+    }
+  ]
+}

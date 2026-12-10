@@ -1,0 +1,344 @@
+{
+  "paper": {
+    "title": "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers",
+    "authors": [
+      "Elias Frantar",
+      "Saleh Ashkboos",
+      "Torsten Hoefler",
+      "Dan Alistarh"
+    ],
+    "year": 2022,
+    "arxiv": "2210.17323",
+    "sources": [
+      "../papers/2210.17323/src/gptq.tex",
+      "../papers/2210.17323/paper_text.txt"
+    ],
+    "venue": "ICLR 2023 (arXiv preprint 2022)"
+  },
+  "equations": [
+    {
+      "number": 1,
+      "tex": "\\text{argmin}_{\\mathbf{\\widehat{W}}} \\, ||\\mathbf{W} \\mathbf{X} - \\mathbf{\\widehat{W}} \\mathbf{X}||_2^2."
+    },
+    {
+      "number": 2,
+      "tex": "w_q = \\text{argmin}_{w_q} \\, \\frac{(\\text{quant}(w_q) - w_q)^2}{[\\mathbf{H}_F^{-1}]_{qq}}, \\quad \\boldsymbol{\\delta}_F = - \\frac{w_q - \\text{quant}(w_q)}{[\\mathbf{H}_F^{-1}]_{qq}} \\cdot (\\mathbf{H}_F^{-1})_{:, q}."
+    },
+    {
+      "number": 3,
+      "tex": "\\mathbf{H}_{-q}^{-1} = \\Big(\\mathbf{H}^{-1} - \\frac{1}{[\\mathbf{H}^{-1}]_{qq}} \\mathbf{H}^{-1}_{:, q} \\mathbf{H}^{-1}_{q, :} \\Big)_{-p}."
+    },
+    {
+      "number": 4,
+      "tex": "\\boldsymbol{\\delta}_F = -(\\mathbf{w}_Q - \\text{quant}(\\mathbf{w}_Q))([\\mathbf{H}_F^{-1}]_{QQ})^{-1} (\\mathbf{H}_F^{-1})_{:, Q},"
+    },
+    {
+      "number": 5,
+      "tex": "\\mathbf{H}_{-Q}^{-1} = \\Big(\\mathbf{H}^{-1} - \\mathbf{H}^{-1}_{:, Q} ([\\mathbf{H}^{-1}]_{QQ})^{-1} \\mathbf{H}^{-1}_{Q, :} \\Big)_{-Q}."
+    }
+  ],
+  "notation_notes": "式（3）原排末尾为 -p，按正文删除 q 行列。式（4）保留原排乘法次序。可执行的分块更新按算法 1 取行向量方向。式（2）的贪心选序属于 OBQ；GPTQ 采用共同列序。 式（1）逐行逐样本平方求和，即 Frobenius 范数平方。式（4）按行向量计算时令 A 为 H_F 的逆，应写 delta_F=-(w_Q-quant(w_Q)) (A_QQ)^(-1) A[Q,:]，维度为 (1,b)(b,b)(b,f)。二维镜头固定第三项，先截取 H[:2,:2] 再求逆。",
+  "dimensions": {
+    "W": "d_row × d_col",
+    "X": "d_col × m",
+    "H": "d_col × d_col",
+    "E": "d_row × B",
+    "calibration": "128 random 2048 token segments from C4"
+  },
+  "algorithm": {
+    "reference": "Figure 2: GPTQ quantization procedure; Algorithm 1",
+    "blocksize": 128,
+    "damping": "lambda = 1% of mean diag(2XX^T)",
+    "steps": [
+      "预定逐行量化网格，各行共享列序与校准输入。",
+      "取 U 为逆海森矩阵的上三角 Cholesky 因子，满足 UᵀU=(2XXᵀ+λI)⁻¹。",
+      "当前列舍入为 q，令 e=(w-q)/U[j,j]。",
+      "块内 j:k 各列减去 e 与 U[j,j:k] 的外积，e 写入 E。",
+      "块结束后，后续列一次减去 E @ U[i:k,k:]，再处理下一块。"
+    ]
+  },
+  "measured": {
+    "reference": "Table 3: OPT perplexity results on WikiText2.",
+    "model": "OPT-175B",
+    "metric": "WikiText2 PPL",
+    "FP16": 8.34,
+    "RTN_4bit": 10.54,
+    "GPTQ_4bit": 8.37,
+    "grid": "same asymmetric per-row grid",
+    "deltas": [
+      2.2,
+      0.03
+    ]
+  },
+  "running_example": {
+    "label": "示例",
+    "scope": "同一线性层的校准重建；自构张量，非 OPT 检查点。两位固定网格，B=2，满秩无阻尼。前三幕固定第三权重，第四幕从同一原矩阵重新执行完整算法。",
+    "grid": [
+      -1,
+      0,
+      1,
+      2
+    ],
+    "W": [
+      [
+        0.4,
+        0.4,
+        0.4
+      ],
+      [
+        -0.2,
+        0.2,
+        -0.2
+      ]
+    ],
+    "X": [
+      [
+        1,
+        1,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        1,
+        0,
+        1
+      ]
+    ],
+    "Y": [
+      [
+        0.8,
+        0.8,
+        0.4
+      ],
+      [
+        -0.4,
+        0.0,
+        -0.2
+      ]
+    ],
+    "slice_formula": "L = da^2 + (da+db)^2",
+    "slice_inverse": [
+      [
+        0.5,
+        -0.5
+      ],
+      [
+        -0.5,
+        1.0
+      ]
+    ],
+    "slice_checks": [
+      {
+        "point": [
+          0.4,
+          0.4
+        ],
+        "output": [
+          0.8,
+          0.8,
+          0.4
+        ],
+        "loss": 0.0
+      },
+      {
+        "point": [
+          0.2,
+          0.4
+        ],
+        "output": [
+          0.6,
+          0.6,
+          0.4
+        ],
+        "loss": 0.08
+      },
+      {
+        "point": [
+          0,
+          0.4
+        ],
+        "output": [
+          0.4,
+          0.4,
+          0.4
+        ],
+        "loss": 0.32
+      },
+      {
+        "point": [
+          0,
+          0.6
+        ],
+        "output": [
+          0.4,
+          0.6,
+          0.4
+        ],
+        "loss": 0.2
+      },
+      {
+        "point": [
+          0,
+          0.8
+        ],
+        "output": [
+          0.4,
+          0.8,
+          0.4
+        ],
+        "loss": 0.16
+      },
+      {
+        "point": [
+          0,
+          1
+        ],
+        "output": [
+          0.4,
+          1.0,
+          0.4
+        ],
+        "loss": 0.2
+      }
+    ],
+    "H": [
+      [
+        4,
+        2,
+        2
+      ],
+      [
+        2,
+        2,
+        0
+      ],
+      [
+        2,
+        0,
+        4
+      ]
+    ],
+    "U": [
+      [
+        1.0,
+        -1.0,
+        -0.5
+      ],
+      [
+        0.0,
+        0.7071067812,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.5
+      ]
+    ],
+    "blocks": [
+      {
+        "E": [
+          [
+            0.4,
+            -0.2828427125
+          ],
+          [
+            -0.2,
+            0.0
+          ]
+        ],
+        "working": [
+          [
+            0.0,
+            1.0,
+            0.6
+          ],
+          [
+            0.0,
+            0.0,
+            -0.3
+          ]
+        ]
+      },
+      {
+        "E": [
+          [
+            -0.8
+          ],
+          [
+            -0.6
+          ]
+        ],
+        "working": [
+          [
+            0.0,
+            1.0,
+            1.0
+          ],
+          [
+            0.0,
+            0.0,
+            0.0
+          ]
+        ]
+      }
+    ],
+    "Q": [
+      [
+        0.0,
+        1.0,
+        1.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "RTN": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0
+      ]
+    ],
+    "residual_sign": "(Q-W)X",
+    "RTN_residual": [
+      [
+        -0.8,
+        -0.8,
+        -0.4
+      ],
+      [
+        0.4,
+        0.0,
+        0.2
+      ]
+    ],
+    "GPTQ_residual": [
+      [
+        0.2,
+        0.2,
+        0.6
+      ],
+      [
+        0.4,
+        0.0,
+        0.2
+      ]
+    ],
+    "losses": [
+      1.64,
+      0.64
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "ep_code": "EP 26",
+  "slug": "ep26-pre-ln-post-ln",
+  "title_zh": "归一化放在哪里，Transformer 才容易训练？",
+  "subtitle_zh": "沿解码器的残差通路追踪梯度，看归一化位置怎样影响学习率预热",
+  "paper_tag": "EP 26  ·  PRE-LN / POST-LN  ·  XIONG ET AL. (ICML 2020)",
+  "series_tag": "LLM Visual Academy · 暖白学术数形结合系列",
+  "arxiv_id": "2002.04745",
+  "scenes": [
+    {
+      "scene_id": "scene_01_token_geometry",
+      "file": "scene_01_token_geometry.py",
+      "class_name": "Scene01TokenGeometry"
+    },
+    {
+      "scene_id": "scene_02_residual_order",
+      "file": "scene_02_residual_order.py",
+      "class_name": "Scene02ResidualOrder"
+    },
+    {
+      "scene_id": "scene_03_identity_path",
+      "file": "scene_03_identity_path.py",
+      "class_name": "Scene03IdentityPath"
+    },
+    {
+      "scene_id": "scene_04_gradient_scale",
+      "file": "scene_04_gradient_scale.py",
+      "class_name": "Scene04GradientScale"
+    },
+    {
+      "scene_id": "scene_05_warmup_curves",
+      "file": "scene_05_warmup_curves.py",
+      "class_name": "Scene05WarmupCurves"
+    }
+  ],
+  "thumbnail_time_sec": 94.5,
+  "gif_clips": [
+    {
+      "start": 8.0,
+      "duration": 3.5
+    },
+    {
+      "start": 98.0,
+      "duration": 4.2
+    }
+  ]
+}

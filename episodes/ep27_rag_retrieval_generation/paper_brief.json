@@ -1,0 +1,202 @@
+{
+  "paper": {
+    "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks",
+    "authors": "Patrick Lewis et al.",
+    "year": 2020,
+    "venue": "NeurIPS 2020",
+    "arxiv_id": "2005.11401",
+    "source_root": "../papers/2005.11401",
+    "sources": [
+      "src/methods.tex",
+      "src/experiments.tex",
+      "src/results.tex",
+      "src/appendix.tex",
+      "paper_text.txt"
+    ]
+  },
+  "symbols": {
+    "x": "问题",
+    "z": "潜在证据段落",
+    "y": "目标序列",
+    "i": "词元位置",
+    "eta": "检索器参数",
+    "theta": "生成器参数",
+    "N": "目标序列长度"
+  },
+  "equations": [
+    {
+      "location": "§2.1 RAG-Sequence",
+      "number": null,
+      "source": "src/methods.tex，无编号展示公式",
+      "latex": "p_{\\mathrm{RAG\\text{-}Sequence}}(y|x)\\approx\\sum_{z\\in\\mathrm{top}\\text{-}k(p(\\cdot|x))}p_\\eta(z|x)p_\\theta(y|x,z)=\\sum_{z\\in\\mathrm{top}\\text{-}k(p(\\cdot|x))}p_\\eta(z|x)\\prod_i^N p_\\theta(y_i|x,z,y_{1:i-1})"
+    },
+    {
+      "location": "§2.1 RAG-Token",
+      "number": null,
+      "source": "src/methods.tex，无编号展示公式",
+      "latex": "p_{\\mathrm{RAG\\text{-}Token}}(y|x)\\approx\\prod_i^N\\sum_{z\\in\\mathrm{top}\\text{-}k(p(\\cdot|x))}p_\\eta(z|x)p_\\theta(y_i|x,z,y_{1:i-1})"
+    },
+    {
+      "location": "§2.2 Retriever: DPR",
+      "number": null,
+      "source": "src/methods.tex，无编号展示公式",
+      "latex": "p_\\eta(z|x)\\propto\\exp(\\mathbf d(z)^\\top\\mathbf q(x)),\\quad\\mathbf d(z)=\\mathrm{BERT}_d(z),\\quad\\mathbf q(x)=\\mathrm{BERT}_q(x)"
+    }
+  ],
+  "figure_1": {
+    "source": "src/neurips_2020.tex:104–105 · fig:fig_1；paper_text.txt · Figure 1",
+    "content": "查询编码器以最大内积搜索文档索引；检索结果分别进入生成器，文档作为潜变量被边缘化。"
+  },
+  "table_1": {
+    "source": "src/results.tex · tab:qa_results_table · Open-Domain QA Test Scores",
+    "metric": "测试集 Exact Match，百分数",
+    "columns": [
+      "NQ",
+      "TQA (standard)",
+      "TQA-Wiki",
+      "WQ",
+      "CT"
+    ],
+    "RAG-Token": [
+      44.1,
+      55.2,
+      66.1,
+      45.5,
+      50
+    ],
+    "RAG-Seq.": [
+      44.5,
+      56.8,
+      68,
+      45.2,
+      52.2
+    ]
+  },
+  "reported_scale": {
+    "index": "experiments.tex：2018 年 12 月维基百科，互不重叠的 100 词块，约 21M 段。",
+    "dimension": "appendix.tex 原文写作 “21M 728 dimensional vectors, consisting of 15.3B values”。728 是附录报告值；本片未测量编码器输出维度。",
+    "generator": "methods.tex §2.3：BART-large，约 400M 参数。"
+  },
+  "algorithm": [
+    "双编码器分别编码问题、段落；在固定索引内按内积检索 top-K。",
+    "以截断段落分布作检索权重，每个段落与问题拼接后送入共享生成器。",
+    "固定目标前缀，计算各段落支路的下一词条件概率。Sequence 对文档内连乘后求加权和；Token 对各位置先求加权和再连乘。",
+    "训练最小化负边缘对数似然，固定文档编码器与索引，更新查询编码器和生成器。",
+    "推理时 Token 对混合分布做束搜索；Sequence 在每条文档支路产生候选再汇总评分。本片只计算固定候选。"
+  ],
+  "running_example": {
+    "label": "示例",
+    "question": "哪位作家创造了小说里的侦探福尔摩斯？",
+    "answer": "阿瑟·柯南·道尔",
+    "target": [
+      "柯南",
+      "道尔"
+    ],
+    "scope": "以常用中文姓名称呼的两步前缀概率示意；不使用真实 BART 分词，不计 EOS。三段均为教学编写的证据片段，不是论文检索记录。",
+    "passages": [
+      "A 作者线索（截断）：福尔摩斯的创造者名为阿瑟·柯南……",
+      "B 署名线索：道尔笔下的福尔摩斯以演绎推理著称。",
+      "C 住址线索：福尔摩斯住在贝克街。"
+    ],
+    "query": [
+      1,
+      0
+    ],
+    "documents": [
+      [
+        "ln(3/2)",
+        1
+      ],
+      [
+        0,
+        -1
+      ],
+      [
+        -1,
+        0.5
+      ]
+    ],
+    "scores": [
+      "ln(3/2)",
+      0,
+      -1
+    ],
+    "top_k": [
+      "A",
+      "B"
+    ],
+    "exp_scores_exact": [
+      "3/2",
+      "1"
+    ],
+    "conditional_probability_rows": [
+      [
+        0.9,
+        0.2
+      ],
+      [
+        0.3,
+        0.8
+      ]
+    ],
+    "columns": "第一列 p(柯南|x,z)，第二列 p(道尔|x,z,柯南)。未显示的词表项分占剩余质量。",
+    "sequence_per_document": [
+      0.18,
+      0.24
+    ],
+    "baseline": {
+      "weights": [
+        0.6,
+        0.4
+      ],
+      "weighted_sequences": [
+        0.108,
+        0.096
+      ],
+      "sequence_percent": "20.40",
+      "weighted_columns": [
+        [
+          0.54,
+          0.12
+        ],
+        [
+          0.12,
+          0.32
+        ]
+      ],
+      "mixed_columns": [
+        0.66,
+        0.44
+      ],
+      "token_percent": "29.04"
+    },
+    "intervention": {
+      "change": "仅手动重分配已入选段落的权重，保留两段及条件概率。",
+      "weights": [
+        0.2,
+        0.8
+      ],
+      "weighted_sequences": [
+        0.036,
+        0.192
+      ],
+      "sequence_percent": "22.80",
+      "weighted_columns": [
+        [
+          0.18,
+          0.24
+        ],
+        [
+          0.04,
+          0.64
+        ]
+      ],
+      "mixed_columns": [
+        0.42,
+        0.68
+      ],
+      "token_percent": "28.56"
+    },
+    "paths": "Token 展开项为 w_a p_1(a) w_b p_2(b)，包含 AA、AB、BA、BB；Sequence 仅含 w_a p_1(a)p_2(a)。交叉项表示潜文档路径，无须逐词重新检索。"
+  }
+}

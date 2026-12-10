@@ -1,0 +1,322 @@
+[
+  {
+    "scene_id": "scene_01_token_geometry",
+    "beat_id": "1.01",
+    "narration_zh": "把德语译成英语时，先盯住解码器里的一个词元。",
+    "subtitle_zh": "把德语译成英语时，先盯住解码器里的一个词元。",
+    "visual_action": "一行空心位置格中圈住 i，Transform 为三格列向量，再从各格拉投影虚线至蓝点 x=(1,2,3)；挂「示例」。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_01_token_geometry",
+    "beat_id": "1.02",
+    "narration_zh": "用三维向量做示例，三个分量确定一个点。",
+    "subtitle_zh": "用三维向量做示例，三个分量确定一个点。",
+    "visual_action": "左框斜投影三轴依次亮起；三根细引线锁定蓝点，右框三个坐标与轴同序着色。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_01_token_geometry",
+    "beat_id": "1.03",
+    "narration_zh": "三个数的均值是二，沿每根轴都减去二。",
+    "subtitle_zh": "三个数的均值是二，沿每根轴都减去二。",
+    "visual_action": "右侧三格各叠一枚 −2，Transform 成 (−1,0,1)；左侧留原点位的空心标记。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_01_token_geometry",
+    "beat_id": "1.04",
+    "narration_zh": "看这个点沿着平面法线，落到分量和为零的平面。",
+    "subtitle_zh": "看这个点沿着平面法线，落到分量和为零的平面。",
+    "visual_action": "蓝点沿 −(1,1,1) 平移至脚点；零和平面显影，落点处画直角，法线缩成虚线。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_01_token_geometry",
+    "beat_id": "1.05",
+    "narration_zh": "再看它离原点多远，这一步由标准差决定。",
+    "subtitle_zh": "再看它离原点多远，这一步由标准差决定。",
+    "visual_action": "从坐标原点连到脚点，右框用平方和除以三，MathTex 给出 σ=√(2/3)。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_01_token_geometry",
+    "beat_id": "1.06",
+    "narration_zh": "三个坐标同除以标准差，点沿原来的射线移动。",
+    "subtitle_zh": "三个坐标同除以标准差，点沿原来的射线移动。",
+    "visual_action": "Transform 径向线段及端点至 z；依次替换右栏分量为 −1.22、0.00、1.22，整列用约等号。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_01_token_geometry",
+    "beat_id": "1.07",
+    "narration_zh": "从正面看，所有这样的落点都在同一个圆上。",
+    "subtitle_zh": "从正面看，所有这样的落点都在同一个圆上。",
+    "visual_action": "视线转至平面法向，描以原点为心、半径为 √3 的圆；另取两枚非常量向量的标准化点，从原点向三点画等长半径。右栏标 σ>0、ε=0。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_01_token_geometry",
+    "beat_id": "1.08",
+    "narration_zh": "把缩放和平移也算进去，才是完整的层归一化。",
+    "subtitle_zh": "把缩放和平移也算进去，才是完整的层归一化。",
+    "visual_action": "圆旁现 γ⊙z+β；γ=1、β=0 时保持蓝点。圆与公式收成紫框 LN，送往下幕。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_02_residual_order",
+    "beat_id": "2.01",
+    "narration_zh": "把刚才的词元送进残差块，输入同时走两条路。",
+    "subtitle_zh": "把刚才的词元送进残差块，输入同时走两条路。",
+    "visual_action": "复制 x 到左右图入口；每个分叉向上连 F、沿基线直连加号，输入格保留位置 i。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_02_residual_order",
+    "beat_id": "2.02",
+    "narration_zh": "左边的前馈支路先算完，再把结果加回输入。",
+    "subtitle_zh": "左边的前馈支路先算完，再把结果加回输入。",
+    "visual_action": "左图上轨琥珀脉冲穿过 F，下轨携 x 同抵加号；Transform 成 x+F(x)。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_02_residual_order",
+    "beat_id": "2.03",
+    "narration_zh": "合流之后再过紫框，就是后置归一化的顺序。",
+    "subtitle_zh": "合流之后再过紫框，就是后置归一化的顺序。",
+    "visual_action": "上幕紫框落在左图加号右侧；括号从两端包住整个和式 LN(x+F(x))。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_02_residual_order",
+    "beat_id": "2.04",
+    "narration_zh": "现在只移动右图的紫框，看看哪个输入会改变。",
+    "subtitle_zh": "现在只移动右图的紫框，看看哪个输入会改变。",
+    "visual_action": "左图定格；在右图同一拓扑副本上，将 LN 从加号后移到 F 前，旧连线同步变形并闭合旁路。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_02_residual_order",
+    "beat_id": "2.05",
+    "narration_zh": "前馈支路先读归一化后的向量，再算自己的输出。",
+    "subtitle_zh": "前馈支路先读归一化后的向量，再算自己的输出。",
+    "visual_action": "右图紫框吐出上幕的 z；亮起 F(z)，上轨小点行至合流前暂定。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_02_residual_order",
+    "beat_id": "2.06",
+    "narration_zh": "那条直连线还带着原向量，在加号处与支路相遇。",
+    "subtitle_zh": "那条直连线还带着原向量，在加号处与支路相遇。",
+    "visual_action": "右图下轨三格保持 (1,2,3)，和上轨一起点亮加号；展开 x+F(LN(x))。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_02_residual_order",
+    "beat_id": "2.07",
+    "narration_zh": "同一层里的注意力支路，也遵循各自的摆放顺序。",
+    "subtitle_zh": "同一层里的注意力支路，也遵循各自的摆放顺序。",
+    "visual_action": "公式退场，双卡各用三枚串联缩略块标 Self-Attn、Cross-Attn、FFN；逐块闪亮加号和 LN，以括线标出一层。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_02_residual_order",
+    "beat_id": "2.08",
+    "narration_zh": "前置结构在整叠层的末端，还要再做一次归一化。",
+    "subtitle_zh": "前置结构在整叠层的末端，还要再做一次归一化。",
+    "visual_action": "两侧各将三子层括为一层并缩为六层堆叠；右图接独立 Final LN，左右均接预测头。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_03_identity_path",
+    "beat_id": "3.01",
+    "narration_zh": "沿同一个词元的残差通道，把六层解码器展开。",
+    "subtitle_zh": "沿同一个词元的残差通道，把六层解码器展开。",
+    "visual_action": "上一幕两列 Transform 为上下两排六列模块；对齐层号 1 至 6；交叉注意力用支路省略记号处理。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_03_identity_path",
+    "beat_id": "3.02",
+    "narration_zh": "从预测端送回梯度，这一次沿箭头反方向读图。",
+    "subtitle_zh": "从预测端送回梯度，这一次沿箭头反方向读图。",
+    "visual_action": "两排输出点亮损失符号，抽出向左的绿色脉冲；前置排先闪 Final LN。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_03_identity_path",
+    "beat_id": "3.03",
+    "narration_zh": "走到加号，传回两个输入的梯度各有一份。",
+    "subtitle_zh": "走到加号，传回两个输入的梯度各有一份。",
+    "visual_action": "放大右下第六列的加号，复制同长梯度箭头至两根入边；镜头框内用 g 标两份。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_03_identity_path",
+    "beat_id": "3.04",
+    "narration_zh": "沿前置结构的直连线，可以一路回到最初的输入。",
+    "subtitle_zh": "沿前置结构的直连线，可以一路回到最初的输入。",
+    "visual_action": "保留一份走下轨，依次点亮六列通路；绿色笔迹经过加号，绕过各支路紫框。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_03_identity_path",
+    "beat_id": "3.05",
+    "narration_zh": "每穿过一次加法，这一路都乘上一个单位矩阵。",
+    "subtitle_zh": "每穿过一次加法，这一路都乘上一个单位矩阵。",
+    "visual_action": "六个小加号各 Transform 出一个 I，末端合成 I⋯I=I；只沿所选通路写乘积。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_03_identity_path",
+    "beat_id": "3.06",
+    "narration_zh": "支路也会送回梯度，两份在分叉处重新相加。",
+    "subtitle_zh": "支路也会送回梯度，两份在分叉处重新相加。",
+    "visual_action": "第六列在下窗展开；把支路贡献的箭尾移到 g 的箭头处，从共同输入对应的向量原点连至新终点，标 g+Jᵀg；J 为整个 FFN 复合支路的导数。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_03_identity_path",
+    "beat_id": "3.07",
+    "narration_zh": "换到后置结构，每段直连线上都横着一个紫框。",
+    "subtitle_zh": "换到后置结构，每段直连线上都横着一个紫框。",
+    "visual_action": "移放大框至上排；路径从输出逆穿 LN 再过加号，每个紫框依次盖上 J_LNᵀ。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_03_identity_path",
+    "beat_id": "3.08",
+    "narration_zh": "这些框会改变梯度，再看前馈权重实际收到多少。",
+    "subtitle_zh": "这些框会改变梯度，再看前馈权重实际收到多少。",
+    "visual_action": "同一脉冲转向各列 FFN；放大第六列末投影矩阵，标 W^{2,6}，六个权重位置垂下对齐线。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_04_gradient_scale",
+    "beat_id": "4.01",
+    "narration_zh": "固定在初始化时刻，逐层取出第二个前馈矩阵。",
+    "subtitle_zh": "固定在初始化时刻，逐层取出第二个前馈矩阵。",
+    "visual_action": "两排小块压到上带；六条引线贯穿下方六组柱的中心，首尾标 W^{2,1}、W^{2,6}。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_04_gradient_scale",
+    "beat_id": "4.02",
+    "narration_zh": "同一块权重先跨批次平均梯度，再量矩阵的范数。",
+    "subtitle_zh": "同一块权重先跨批次平均梯度，再量矩阵的范数。",
+    "visual_action": "在一列下叠三个无数字色块矩阵，Transform 为均值矩阵，再缩为高度尺 ‖E_batch G‖_F。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_04_gradient_scale",
+    "beat_id": "4.03",
+    "narration_zh": "后置结构的六根柱子，越靠近预测端就升得越高。",
+    "subtitle_zh": "后置结构的六根柱子，越靠近预测端就升得越高。",
+    "visual_action": "沿零基线从左到右升琥珀柱；依 brief 图3b数组，末柱顶用红边圈出约 1.66。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_04_gradient_scale",
+    "beat_id": "4.04",
+    "narration_zh": "前置结构的柱高变化较小，末端也低得多。",
+    "subtitle_zh": "前置结构的柱高变化较小，末端也低得多。",
+    "visual_action": "六根蓝柱从相同零线伸出，与琥珀柱逐层并排；第六组以细横线投向同一纵轴。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_04_gradient_scale",
+    "beat_id": "4.05",
+    "narration_zh": "在简化模型的初始化条件下，末层梯度有多大？",
+    "subtitle_zh": "在简化模型的初始化条件下，末层梯度有多大？",
+    "visual_action": "柱组缩至左侧；右窗标「定理 1 · 单头初始化」，上下列出 brief 中两条带 ≤ 的上界，末层角标与第六组柱同色。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_04_gradient_scale",
+    "beat_id": "4.06",
+    "narration_zh": "前置结构的上界里，多了层数平方根的倒数。",
+    "subtitle_zh": "前置结构的上界里，多了层数平方根的倒数。",
+    "visual_action": "紫框只圈前置卡中的 1/√L；L 从六层括号牵出虚线，d 保持固定，随后收起理论卡。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_04_gradient_scale",
+    "beat_id": "4.07",
+    "narration_zh": "用普通梯度下降估算，同一步长下梯度越大，更新越大。",
+    "subtitle_zh": "用普通梯度下降估算，同一步长下梯度越大，更新越大。",
+    "visual_action": "收起上界；并列两支示例步长尺，标 η=0.0005。以同一比例将末柱变为平均位移长度 0.00083 和 0.00015。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_04_gradient_scale",
+    "beat_id": "4.08",
+    "narration_zh": "预热先把学习率调小，最初的参数位移也随之缩短。",
+    "subtitle_zh": "预热先把学习率调小，最初的参数位移也随之缩短。",
+    "visual_action": "固定示例梯度，标 η₁=η峰/4000；两箭头均缩至原长的 1/4000，用同一放大倍率显示第一步。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_05_warmup_curves",
+    "beat_id": "5.01",
+    "narration_zh": "论文让学习率在四千步内，沿直线升到峰值。",
+    "subtitle_zh": "论文让学习率在四千步内，沿直线升到峰值。",
+    "visual_action": "左框画式(1)的步数轴与斜坡，右框留空；第一步从原点旁放大，第四千步描峰值点。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_05_warmup_curves",
+    "beat_id": "5.02",
+    "narration_zh": "接着回到德英翻译，横轴改为训练轮数。",
+    "subtitle_zh": "接着回到德英翻译，横轴改为训练轮数。",
+    "visual_action": "左框收成两种线型的图例；右侧展开 Epochs 与 BLEU 坐标，步与轮之间用切镜断开。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_05_warmup_curves",
+    "beat_id": "5.03",
+    "narration_zh": "同样的峰值学习率下，后置结构有两条得分曲线。",
+    "subtitle_zh": "同样的峰值学习率下，后置结构有两条得分曲线。",
+    "visual_action": "按图2(a)右图选峰值 0.0005；逐轮同时描后置实线和虚线，每个原图顶点一枚小点。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_05_warmup_curves",
+    "beat_id": "5.04",
+    "narration_zh": "直接起步的虚线一直很低，预热的实线升到三十多。",
+    "subtitle_zh": "直接起步的虚线一直很低，预热的实线升到三十多。",
+    "visual_action": "沿第十五轮作竖线，分别截两条琥珀轨迹；只亮上下两个交点，保留原图纵轴单位。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_05_warmup_curves",
+    "beat_id": "5.05",
+    "narration_zh": "再看前置结构，也从同样的学习率直接起步。",
+    "subtitle_zh": "再看前置结构，也从同样的学习率直接起步。",
+    "visual_action": "转到图4(b)同尺度面板，按该图重绘后置预热基线并叠前置无预热蓝线；更换图号。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_05_warmup_curves",
+    "beat_id": "5.06",
+    "narration_zh": "到了第八轮，前置结构把学习率降到原来的十分之一。",
+    "subtitle_zh": "到了第八轮，前置结构把学习率降到原来的十分之一。",
+    "visual_action": "右窗竖线停在第八轮；左窗以阶梯图替换图例，横轴标 epoch、纵轴标 η，突出 0.0005→0.00005。右图用线尾短签维持身份。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_05_warmup_curves",
+    "beat_id": "5.07",
+    "narration_zh": "第十五轮，两种结构的翻译得分都接近三十三。",
+    "subtitle_zh": "第十五轮，两种结构的翻译得分都接近三十三。",
+    "visual_action": "图 4(b) 的第十五轮保留同尺度两点；用上下错开的引线标 Post ≈33.22、Pre ≈33.41。左窗回放图 1 的两种 LN 位置，接向预测头。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_05_warmup_curves",
+    "beat_id": "5.08",
+    "narration_zh": "下一集，检索到的段落怎样改变预测头给出的答案概率？",
+    "subtitle_zh": "下一集，检索到的段落怎样改变预测头给出的答案概率？",
+    "visual_action": "右窗曲线淡出，左侧预测头输出词表分布；切至 EP27，检索段落分别连向条件分布，以检索权重汇入答案概率，定格问号。",
+    "pause_after_sec": 0.45
+  }
+]

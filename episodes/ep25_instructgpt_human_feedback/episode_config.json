@@ -1,0 +1,47 @@
+{
+  "ep_code": "EP 25",
+  "slug": "ep25-instructgpt-human-feedback",
+  "title_zh": "InstructGPT 如何把人类偏好变成训练信号",
+  "subtitle_zh": "跟随同一条指令，看示范、回答排序与策略更新怎样衔接",
+  "paper_tag": "EP 25  ·  INSTRUCTGPT  (OUYANG ET AL., 2022)",
+  "series_tag": "LLM Visual Academy · 暖白学术数形结合系列",
+  "arxiv_id": "2203.02155",
+  "scenes": [
+    {
+      "scene_id": "scene_01_token_targets",
+      "file": "scene_01_token_targets.py",
+      "class_name": "Scene01TokenTargets"
+    },
+    {
+      "scene_id": "scene_02_rank_pairs",
+      "file": "scene_02_rank_pairs.py",
+      "class_name": "Scene02RankPairs"
+    },
+    {
+      "scene_id": "scene_03_reward_gap",
+      "file": "scene_03_reward_gap.py",
+      "class_name": "Scene03RewardGap"
+    },
+    {
+      "scene_id": "scene_04_sample_return",
+      "file": "scene_04_sample_return.py",
+      "class_name": "Scene04SampleReturn"
+    },
+    {
+      "scene_id": "scene_05_clipped_update",
+      "file": "scene_05_clipped_update.py",
+      "class_name": "Scene05ClippedUpdate"
+    }
+  ],
+  "thumbnail_time_sec": 90.0,
+  "gif_clips": [
+    {
+      "start": 8,
+      "duration": 3.5
+    },
+    {
+      "start": 98,
+      "duration": 4.2
+    }
+  ]
+}

@@ -1,0 +1,322 @@
+[
+  {
+    "scene_id": "scene_01_token_targets",
+    "beat_id": "1.01",
+    "narration_zh": "这段代码用列表逐行计算二项式系数。",
+    "subtitle_zh": "这段代码用列表逐行计算二项式系数。",
+    "visual_action": "左栏呈现论文原码的初始化、累加、返回三行；右栏三行数阵沿帕斯卡递推连边。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_token_targets",
+    "beat_id": "1.02",
+    "narration_zh": "论文请模型概括这个列表在计算中的用途。",
+    "subtitle_zh": "论文请模型概括这个列表在计算中的用途。",
+    "visual_action": "保留数组，将原题折行排在左栏代码上方；蓝框从列表名移到整行系数。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_token_targets",
+    "beat_id": "1.03",
+    "narration_zh": "我们用一句简短的示范回答来训练模型。",
+    "subtitle_zh": "我们用一句简短的示范回答来训练模型。",
+    "visual_action": "右栏数阵 Transform 为示例回答 Stores coefficients.，原题收成贯穿五幕的蓝色 x。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_token_targets",
+    "beat_id": "1.04",
+    "narration_zh": "先把示范拆开，依次看三个预测位置。",
+    "subtitle_zh": "先把示范拆开，依次看三个预测位置。",
+    "visual_action": "短答 Transform 成三个教学词元框；空格归入第二格，末格单列句点。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_token_targets",
+    "beat_id": "1.05",
+    "narration_zh": "给定指令，模型先给第一个词分配概率。",
+    "subtitle_zh": "给定指令，模型先给第一个词分配概率。",
+    "visual_action": "第一格下方立起半高蓝柱，顶端标 0.50，其余格保持空心。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_token_targets",
+    "beat_id": "1.06",
+    "narration_zh": "读入示范的首词，再预测它后面的词。",
+    "subtitle_zh": "读入示范的首词，再预测它后面的词。",
+    "visual_action": "前缀变为实心；第二格生出同高柱，条件括号延伸到首格。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_token_targets",
+    "beat_id": "1.07",
+    "narration_zh": "连句点也有概率，三个位置都计入损失。",
+    "subtitle_zh": "连句点也有概率，三个位置都计入损失。",
+    "visual_action": "第三柱升至 0.80，三柱下方展开平均负对数公式。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_01_token_targets",
+    "beat_id": "1.08",
+    "narration_zh": "示范词的概率越高，这项损失就越小。",
+    "subtitle_zh": "示范词的概率越高，这项损失就越小。",
+    "visual_action": "三根概率柱下的负对数项收拢成均值 0.54；模型轮廓保留为 SFT。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_rank_pairs",
+    "beat_id": "2.01",
+    "narration_zh": "同一段代码交给刚才微调过的模型。",
+    "subtitle_zh": "同一段代码交给刚才微调过的模型。",
+    "visual_action": "左栏复现蓝框代码与 x；右栏放置 SFT 节点与四个空槽。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_rank_pairs",
+    "beat_id": "2.02",
+    "narration_zh": "每次重新采样，模型都可能给出不同的概括。",
+    "subtitle_zh": "每次重新采样，模型都可能给出不同的概括。",
+    "visual_action": "从 SFT 分出四条线至短答卡 A、B、C、D；先按 D、B、A、C 落位。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_rank_pairs",
+    "beat_id": "2.03",
+    "narration_zh": "有个回答指出列表存系数，还有一个只说存数。",
+    "subtitle_zh": "有个回答指出列表存系数，还有一个只说存数。",
+    "visual_action": "高亮 A 的 coefficients 与 B 的 numbers；两卡各向代码数组连线。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_rank_pairs",
+    "beat_id": "2.04",
+    "narration_zh": "说它只存最终结果，就漏掉了中间的系数。",
+    "subtitle_zh": "说它只存最终结果，就漏掉了中间的系数。",
+    "visual_action": "C 连向 return，另一条红虚线止于累加行；D 的 indices 保持淡墨。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_rank_pairs",
+    "beat_id": "2.05",
+    "narration_zh": "标注员对照代码，把四个回答从优到劣排列。",
+    "subtitle_zh": "标注员对照代码，把四个回答从优到劣排列。",
+    "visual_action": "四卡 Transform 到纵向四个等距槽位 A、B、C、D；上端绿色小三角标明优先方向。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_rank_pairs",
+    "beat_id": "2.06",
+    "narration_zh": "排在上面的回答，逐一和下面的回答配对。",
+    "subtitle_zh": "排在上面的回答，逐一和下面的回答配对。",
+    "visual_action": "复制卡号到四乘四方阵两轴；游标从 A 行沿严格上三角逐格填入箭头。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_rank_pairs",
+    "beat_id": "2.07",
+    "narration_zh": "四个回答恰好给出六组有方向的比较。",
+    "subtitle_zh": "四个回答恰好给出六组有方向的比较。",
+    "visual_action": "点亮其余三格，六格下显组合数；箭尾是胜者，箭头指向败者。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_02_rank_pairs",
+    "beat_id": "2.08",
+    "narration_zh": "这六对共享一条指令，训练时放在同一组。",
+    "subtitle_zh": "这六对共享一条指令，训练时放在同一组。",
+    "visual_action": "六格套进同一括号，蓝 x 只连一次；放大 A 对 B 的一格作为下幕入口。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_reward_gap",
+    "beat_id": "3.01",
+    "narration_zh": "奖励模型读入指令和回答，输出一个标量。",
+    "subtitle_zh": "奖励模型读入指令和回答，输出一个标量。",
+    "visual_action": "左栏四卡缩为四根同基线分数柱，分别标 A 到 D；顶部保留蓝 x。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_reward_gap",
+    "beat_id": "3.02",
+    "narration_zh": "单看一根柱子，还读不出两者的偏好概率。",
+    "subtitle_zh": "单看一根柱子，还读不出两者的偏好概率。",
+    "visual_action": "突出 A、B，灰化 C、D；从两柱顶端向中线引出刻度线。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_reward_gap",
+    "beat_id": "3.03",
+    "narration_zh": "胜者的分数减去败者，得到有方向的分差。",
+    "subtitle_zh": "胜者的分数减去败者，得到有方向的分差。",
+    "visual_action": "两刻度间竖括号 Transform 为横轴坐标，初始两柱等高，分差为零。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_reward_gap",
+    "beat_id": "3.04",
+    "narration_zh": "两根柱子等高时，预测双方胜算各占一半。",
+    "subtitle_zh": "两根柱子等高时，预测双方胜算各占一半。",
+    "visual_action": "右栏绘 sigmoid 曲线；零点竖线与水平投影相交于 0.50。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_reward_gap",
+    "beat_id": "3.05",
+    "narration_zh": "把胜者的柱子升高一格，沿曲线向右移动。",
+    "subtitle_zh": "把胜者的柱子升高一格，沿曲线向右移动。",
+    "visual_action": "A 从 1 升到 2，B 固定为 1；跟踪点随分差连续走到横坐标 1。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_reward_gap",
+    "beat_id": "3.06",
+    "narration_zh": "此时模型把七成多的胜算分给胜者。",
+    "subtitle_zh": "此时模型把七成多的胜算分给胜者。",
+    "visual_action": "横向投影落到 0.73；把等高时的空心点保留在曲线上。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_reward_gap",
+    "beat_id": "3.07",
+    "narration_zh": "取胜者概率的负对数，损失随之下降。",
+    "subtitle_zh": "取胜者概率的负对数，损失随之下降。",
+    "visual_action": "曲线下方将 0.69 Transform 成 0.31；对应两点各拉一条细线。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_03_reward_gap",
+    "beat_id": "3.08",
+    "narration_zh": "其余五对也这样计算，再平均得到整组损失。",
+    "subtitle_zh": "其余五对也这样计算，再平均得到整组损失。",
+    "visual_action": "保留左栏四柱；右栏曲线退场，六格按 AB、AC、AD、BC、BD、CD 填入损失，再汇入组均值 0.21。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_sample_return",
+    "beat_id": "4.01",
+    "narration_zh": "当前策略再读同一指令，重新抽取一次回答。",
+    "subtitle_zh": "当前策略再读同一指令，重新抽取一次回答。",
+    "visual_action": "左栏从当前策略节点重新画采样线，示意恰好采回 A，展开三个词元框。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_sample_return",
+    "beat_id": "4.02",
+    "narration_zh": "这次抽中的还是那句存储系数的短答。",
+    "subtitle_zh": "这次抽中的还是那句存储系数的短答。",
+    "visual_action": "右栏按三列对齐短答词元，A 的奖励柱停在最右端，暂不并入词元。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_sample_return",
+    "beat_id": "4.03",
+    "narration_zh": "冻结的参考策略也给这三个词元逐个打分。",
+    "subtitle_zh": "冻结的参考策略也给这三个词元逐个打分。",
+    "visual_action": "每列下方长出上下两排概率条；下排参考值锁定为 0.50、0.50、0.80。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_sample_return",
+    "beat_id": "4.04",
+    "narration_zh": "对同一个前缀，把采样概率除以参考概率。",
+    "subtitle_zh": "对同一个前缀，把采样概率除以参考概率。",
+    "visual_action": "上排标 0.60、0.40、0.80；按列拉线相除，出现三个独立比值。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_sample_return",
+    "beat_id": "4.05",
+    "narration_zh": "取对数以后，有的差值为正，有的为负。",
+    "subtitle_zh": "取对数以后，有的差值为正，有的为负。",
+    "visual_action": "比值 Transform 成绕零轴的带符号条，首条向上、次条向下、末项落在轴上。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_sample_return",
+    "beat_id": "4.06",
+    "narration_zh": "按采样概率平均整段对数比，就得到相对熵。",
+    "subtitle_zh": "按采样概率平均整段对数比，就得到相对熵。",
+    "visual_action": "先合并同一路径的三项，再展开采样树；固定 x，按旧策略的整条回答概率加权：E_old[sum d_t] = KL(old || SFT)。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_sample_return",
+    "beat_id": "4.07",
+    "narration_zh": "每步扣去带系数的差值，末步再加回答分。",
+    "subtitle_zh": "每步扣去带系数的差值，末步再加回答分。",
+    "visual_action": "收起采样树，每列先乘 -0.20（教学值），末列再接绿色奖励 2。逐步值显示三位小数：-0.036、+0.045、2.000。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_04_sample_return",
+    "beat_id": "4.08",
+    "narration_zh": "把三步合起来，就得到这次采样的训练回报。",
+    "subtitle_zh": "把三步合起来，就得到这次采样的训练回报。",
+    "visual_action": "三列汇入 G，按未舍入值计算并显示 2.008，再将整段回报沿箭头送回首词生成前的状态。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_clipped_update",
+    "beat_id": "5.01",
+    "narration_zh": "用整段回报减去首词生成前的价值预测。",
+    "subtitle_zh": "用整段回报减去首词生成前的价值预测。",
+    "visual_action": "保留首词和旧概率 0.60；在同一刻度标出 G 和固定 V=1.01，括号标 G-V 约为 1.00。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_clipped_update",
+    "beat_id": "5.02",
+    "narration_zh": "现在分母是采样时的旧策略，整批保持不动。",
+    "subtitle_zh": "现在分母是采样时的旧策略，整批保持不动。",
+    "visual_action": "锁定左栏分母 0.60，新概率移动条放在上方，轴标题换成新旧概率比。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_clipped_update",
+    "beat_id": "5.03",
+    "narration_zh": "新旧概率相等，滑块正好落在横轴的一。",
+    "subtitle_zh": "新旧概率相等，滑块正好落在横轴的一。",
+    "visual_action": "右栏画横轴与斜率为优势的直线，实点落在 (1,1)，标出两个裁剪边界。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_clipped_update",
+    "beat_id": "5.04",
+    "narration_zh": "对这个正优势样本，提高概率会抬高目标。",
+    "subtitle_zh": "对这个正优势样本，提高概率会抬高目标。",
+    "visual_action": "新概率升至 0.66，横轴滑块沿斜线移到 1.10；旧概率条锚定。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_clipped_update",
+    "beat_id": "5.05",
+    "narration_zh": "越过上界以后，这个样本的目标保持水平。",
+    "subtitle_zh": "越过上界以后，这个样本的目标保持水平。",
+    "visual_action": "新概率续升至 0.78；滑块越过 1.20，实线折为平台，虚线显示未裁剪目标。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_clipped_update",
+    "beat_id": "5.06",
+    "narration_zh": "一次更新结束，再用更新后的策略采样。",
+    "subtitle_zh": "一次更新结束，再用更新后的策略采样。",
+    "visual_action": "撤掉旧批次，采样箭头回接 x。再将示范、排序、更新三个节点横排；预训练样本用一条细支线接入 PPO，标注 PPO-ptx。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_clipped_update",
+    "beat_id": "5.07",
+    "narration_zh": "留出指令上，标注员更常选指令模型。",
+    "subtitle_zh": "留出指令上，标注员更常选指令模型。",
+    "visual_action": "撤去示例角标；测试指令分叉成匿名回答后切至同一百分比轴。175B PPO-ptx 对 GPT-3 为 85±3%，对少样本 GPT-3 为 71±4%；两行各留一个误差点。",
+    "pause_after_sec": 0.35
+  },
+  {
+    "scene_id": "scene_05_clipped_update",
+    "beat_id": "5.08",
+    "narration_zh": "换一批标注员，这种偏好还能保持吗？",
+    "subtitle_zh": "换一批标注员，这种偏好还能保持吗？",
+    "visual_action": "两组数值淡出，保留测试指令和匿名回答；标注员图标换成新轮廓，选择位置留问号，承接论文留出标注员评估。",
+    "pause_after_sec": 0.35
+  }
+]

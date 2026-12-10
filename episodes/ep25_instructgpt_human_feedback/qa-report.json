@@ -1,0 +1,91 @@
+{
+  "passed": true,
+  "checks": {
+    "resolution": true,
+    "fps": true,
+    "duration": true,
+    "audio": true,
+    "silence": true
+  },
+  "width": 1920,
+  "height": 1080,
+  "fps": 60.0,
+  "duration": 175.0,
+  "audio_codec": "aac",
+  "silences": [],
+  "size_bytes": 7630934,
+  "size_mib": 7.28,
+  "build_wall_sec": 145.0,
+  "static_rules_violations": {
+    "scene_01_token_targets.py": [],
+    "scene_02_rank_pairs.py": [],
+    "scene_03_reward_gap.py": [],
+    "scene_04_sample_return.py": [],
+    "scene_05_clipped_update.py": []
+  },
+  "scenes": [
+    {
+      "idx": 1,
+      "scene_id": "scene_01_token_targets",
+      "file": "scene_01_token_targets.py",
+      "class_name": "Scene01TokenTargets",
+      "raw_duration": 33.783,
+      "expected_duration": 33.784,
+      "drift_sec": -0.001,
+      "wall_sec": 36.0
+    },
+    {
+      "idx": 2,
+      "scene_id": "scene_02_rank_pairs",
+      "file": "scene_02_rank_pairs.py",
+      "class_name": "Scene02RankPairs",
+      "raw_duration": 35.483,
+      "expected_duration": 35.488,
+      "drift_sec": -0.005,
+      "wall_sec": 46.4
+    },
+    {
+      "idx": 3,
+      "scene_id": "scene_03_reward_gap",
+      "file": "scene_03_reward_gap.py",
+      "class_name": "Scene03RewardGap",
+      "raw_duration": 35.1,
+      "expected_duration": 35.104,
+      "drift_sec": -0.004,
+      "wall_sec": 32.8
+    },
+    {
+      "idx": 4,
+      "scene_id": "scene_04_sample_return",
+      "file": "scene_04_sample_return.py",
+      "class_name": "Scene04SampleReturn",
+      "raw_duration": 35.65,
+      "expected_duration": 35.656,
+      "drift_sec": -0.006,
+      "wall_sec": 39.3
+    },
+    {
+      "idx": 5,
+      "scene_id": "scene_05_clipped_update",
+      "file": "scene_05_clipped_update.py",
+      "class_name": "Scene05ClippedUpdate",
+      "raw_duration": 34.983,
+      "expected_duration": 34.984,
+      "drift_sec": -0.001,
+      "wall_sec": 32.9
+    }
+  ],
+  "visual_sanity": {
+    "passed": true,
+    "checks": {
+      "warm_paper": true,
+      "not_dark_mode": true,
+      "non_blank_mean": true,
+      "non_blank_tiles": true
+    },
+    "min_paper_ratio": 0.892,
+    "mean_ink_ratio": 0.05,
+    "max_dark_ratio": 0.003,
+    "active_tile_fraction": 1.0
+  }
+}
