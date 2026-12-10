@@ -1,0 +1,47 @@
+{
+  "ep_code": "EP 34",
+  "slug": "ep34-smoothquant-int8",
+  "title_zh": "少数异常通道怎样挤占 INT8 的刻度？",
+  "subtitle_zh": "在一次矩阵乘法里移动缩放因子，追踪量化误差的去向",
+  "paper_tag": "EP 34  ·  SmoothQuant  ·  Xiao et al. (2022)",
+  "series_tag": "LLM Visual Academy · 暖白学术数形结合系列",
+  "arxiv_id": "2211.10438",
+  "scenes": [
+    {
+      "scene_id": "scene_01_channel_peaks",
+      "file": "scene_01_channel_peaks.py",
+      "class_name": "Scene01ChannelPeaks"
+    },
+    {
+      "scene_id": "scene_02_int8_grid",
+      "file": "scene_02_int8_grid.py",
+      "class_name": "Scene02Int8Grid"
+    },
+    {
+      "scene_id": "scene_03_paired_scaling",
+      "file": "scene_03_paired_scaling.py",
+      "class_name": "Scene03PairedScaling"
+    },
+    {
+      "scene_id": "scene_04_migration_strength",
+      "file": "scene_04_migration_strength.py",
+      "class_name": "Scene04MigrationStrength"
+    },
+    {
+      "scene_id": "scene_05_output_error",
+      "file": "scene_05_output_error.py",
+      "class_name": "Scene05OutputError"
+    }
+  ],
+  "thumbnail_time_sec": 86.5,
+  "gif_clips": [
+    {
+      "start": 8,
+      "duration": 3.5
+    },
+    {
+      "start": 98,
+      "duration": 4.2
+    }
+  ]
+}

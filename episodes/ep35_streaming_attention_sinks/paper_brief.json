@@ -1,0 +1,192 @@
+{
+  "paper": {
+    "title": "Efficient Streaming Language Models with Attention Sinks",
+    "citation": "Guangxuan Xiao et al., arXiv:2309.17453 (2023), ICLR 2024",
+    "source_root": "../../../papers/2309.17453/src"
+  },
+  "running_example": "Llama-2-7B 在拼接 PG19 测试集上顺序预测下一个词元。贯穿的对象是各层随位置写入的 (k_j,v_j) 列、当前查询及其缓存可见集合。具体书句与实测单头向量未公开在这些图表中，镜头用位置索引指代。",
+  "symbols": {
+    "t": "文本位置，从零开始",
+    "C": "缓存词元容量，演示约定含当前列",
+    "PPL": "exp(mean(-ln p(x_t | 可见上下文)))，对所评估词元求均值；片中此定义仅作读图用，无论文公式编号。"
+  },
+  "equations": [
+    {
+      "number": 1,
+      "label": "equ:softmax",
+      "source": "text/3_method.tex §3.1",
+      "latex": "\\text{SoftMax}(x)_i = \\frac{e^{x_i}}{e^{x_1} + \\sum_{j=2}^{N} e^{x_j}}, \\quad x_1 \\gg x_j, j \\in 2, \\dots, N",
+      "note": "论文从 1 编号，图中示例首格从 0 编号。"
+    },
+    {
+      "number": 2,
+      "label": "equ:softmax1",
+      "source": "text/3_method.tex §3.3",
+      "latex": "\\text{SoftMax}_1(x)_i = \\frac{e^{x_i}}{1+\\sum_{j=1}^{N} e^{x_j}}",
+      "note": "Zero Sink 预训练对照，片中推理使用式 (1)。"
+    }
+  ],
+  "figures": {
+    "2": {
+      "source": "figtab/attention_visualization.tex",
+      "model": "Llama-2-7B",
+      "sequences": 256,
+      "length": 16,
+      "shape": [
+        16,
+        16
+      ],
+      "quantity": "平均 attention logits。层 0、1 偏局部，较深层偏向首列。 图版选取各层的 Head 0，深浅表示跨样本平均 logit。"
+    },
+    "3": {
+      "source": "figtab/nll_curve.tex；text/4_experiment.tex §4.1",
+      "tokens": "20K",
+      "cache_llama2": 2048,
+      "observation": "纯滑窗超出容量后 PPL 陡增；StreamingLLM 接近滑窗重算基线。分镜重绘定性趋势，不提供逐点读数。"
+    },
+    "4": {
+      "source": "figtab/rolling_kv.tex；text/3_method.tex §3.2",
+      "token_ids": [
+        0,
+        1,
+        2,
+        3,
+        6,
+        7,
+        8,
+        9
+      ],
+      "cache_positions": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "12": {
+      "source": "figtab/first_token_attn.tex；text/6_appendix.tex",
+      "model": "Llama-2-7B",
+      "sequences": 256,
+      "length": 4096,
+      "quantity": "末词对首词的 softmax 后注意力，跨样本平均，误差棒为层内跨头标准差。除底部两层外常超过一半。"
+    }
+  },
+  "table_2": {
+    "source": "figtab/start_size_and_linebreak.tex / tab:start_size",
+    "dataset": "concatenated PG19 test set, 400K tokens",
+    "model": "Llama-2-7B",
+    "columns": [
+      "0+4096",
+      "1+4095",
+      "2+4094",
+      "4+4092",
+      "8+4088"
+    ],
+    "perplexity": [
+      3359.95,
+      11.88,
+      10.51,
+      9.59,
+      9.54
+    ]
+  },
+  "algorithm": [
+    "逐层写入当前键值。容量未满时追加。",
+    "满后保留最初四列，覆盖滚动区中最老的键值对，环形写指针按尾区长度取模。物理环是逻辑队列的一种实现。",
+    "按首部、近端时间序收集键值。RoPE 缓存旋转前的键，读取时按缓存连续位置旋转；当前查询也用对应缓存位置。",
+    "在可见列上计算因果注意力，输出下一词分布；持续流不增加可直接访问的历史列数。"
+  ],
+  "teaching_example": {
+    "label": "示例",
+    "source": "八槽取自图 4 的位置配置；以下 logits、二维值与查询题均为教学构造。",
+    "query": "q_7",
+    "x": [
+      "ln(21)",
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "values": [
+      [
+        0,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        2,
+        0
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        2
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "before": [
+      "3/4",
+      "1/28 × 7"
+    ],
+    "after": [
+      "0",
+      "1/7 × 7"
+    ],
+    "weighted_sums": [
+      [
+        0.25,
+        0.25
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "physical_after_8": [
+      0,
+      1,
+      2,
+      3,
+      8,
+      5,
+      6,
+      7
+    ],
+    "physical_after_9": [
+      0,
+      1,
+      2,
+      3,
+      8,
+      9,
+      6,
+      7
+    ],
+    "probe": "按文本编号查询词元 5，其 KV 已逐出。"
+  },
+  "closing_question": "§3.3 比较常规预训练、Zero Sink 与可学习 Sink Token；片尾用最后一项提出开放问题。"
+}

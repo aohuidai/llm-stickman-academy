@@ -1,0 +1,322 @@
+[
+  {
+    "scene_id": "scene_01_channel_peaks",
+    "beat_id": "1.01",
+    "narration_zh": "同一层接收三个词元，每行记下一个词元的激活。",
+    "subtitle_zh": "同一层接收三个词元，每行记下一个词元的激活。",
+    "visual_action": "左区逐行显影 X 的三行，横排三格紧贴；墨色正负数共用蓝色绝对值深浅。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_01_channel_peaks",
+    "beat_id": "1.02",
+    "narration_zh": "沿着第一行横看，三个数对应三个输入通道。",
+    "subtitle_zh": "沿着第一行横看，三个数对应三个输入通道。",
+    "visual_action": "给第一行加蓝色长框，右区抽出该行；三个列下标留在原位。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_01_channel_peaks",
+    "beat_id": "1.03",
+    "narration_zh": "换到下一个词元，中间这一列依然最深。",
+    "subtitle_zh": "换到下一个词元，中间这一列依然最深。",
+    "visual_action": "长框下移到第二行，右侧三格 Transform 成第二行，固定峰值所在的横坐标。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_01_channel_peaks",
+    "beat_id": "1.04",
+    "narration_zh": "第三个词元也是如此，尽管激活换过符号。",
+    "subtitle_zh": "第三个词元也是如此，尽管激活换过符号。",
+    "visual_action": "移框到第三行，右区数格跟随替换；用红边描出三行中间格。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_01_channel_peaks",
+    "beat_id": "1.05",
+    "narration_zh": "沿列取绝对值，再留下每列最大的那个数。",
+    "subtitle_zh": "沿列取绝对值，再留下每列最大的那个数。",
+    "visual_action": "右区三格 Transform 为列峰值 1、81、1，矩阵上方显示跨行取最大值的公式。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_01_channel_peaks",
+    "beat_id": "1.06",
+    "narration_zh": "中间通道的峰值，达到两旁通道的八十一倍。",
+    "subtitle_zh": "中间通道的峰值，达到两旁通道的八十一倍。",
+    "visual_action": "右区数格下长出三根同尺度线性柱，第二柱红描边，两端保留基线。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_01_channel_peaks",
+    "beat_id": "1.07",
+    "narration_zh": "论文在真实模型上也看到了这种固定通道。",
+    "subtitle_zh": "论文在真实模型上也看到了这种固定通道。",
+    "visual_action": "顶部原生角标指向 OPT-13B、Fig. 4 和大于 70 的实测幅值；示例矩阵仍标「示例」。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_01_channel_peaks",
+    "beat_id": "1.08",
+    "narration_zh": "现在只取第一行，看这个峰值怎样改变刻度。",
+    "subtitle_zh": "现在只取第一行，看这个峰值怎样改变刻度。",
+    "visual_action": "撤去柱图，把第一行重新框出；右侧恢复三个带符号的数，切到横轴。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_02_int8_grid",
+    "beat_id": "2.01",
+    "narration_zh": "整张激活矩阵共用一步，大小由绝对峰值决定。",
+    "subtitle_zh": "整张激活矩阵共用一步，大小由绝对峰值决定。",
+    "visual_action": "框住整张 X 的绝对峰值 81，再抽出第一行；右轴标原值 0 至 81。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_02_int8_grid",
+    "beat_id": "2.02",
+    "narration_zh": "对称八位量化，正半轴有一百二十七步。",
+    "subtitle_zh": "对称八位量化，正半轴有一百二十七步。",
+    "visual_action": "沿右轴等距生成 128 根细刻线，标两端的整数码，不逐个排数字。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_02_int8_grid",
+    "beat_id": "2.03",
+    "narration_zh": "用八十一除以步数，每步约为零点六四。",
+    "subtitle_zh": "用八十一除以步数，每步约为零点六四。",
+    "visual_action": "把跨度括线 Transform 为一步的括线；下缘给出精确分数和近似步长。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_02_int8_grid",
+    "beat_id": "2.04",
+    "narration_zh": "把镜头推近零点，刻度之间的距离就看清了。",
+    "subtitle_zh": "把镜头推近零点，刻度之间的距离就看清了。",
+    "visual_action": "右轴 Transform 为零点局部轴，只标相邻三个中心；全轴的单位随之放大。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_02_int8_grid",
+    "beat_id": "2.05",
+    "narration_zh": "第一行的两个小数，原本落在不同的位置。",
+    "subtitle_zh": "第一行的两个小数，原本落在不同的位置。",
+    "visual_action": "在局部轴上按比例摆两枚蓝点，错开引线标 0.12 与 0.24，投影到同一轴线。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_02_int8_grid",
+    "beat_id": "2.06",
+    "narration_zh": "它们到零的距离，都比到下一个刻度更短。",
+    "subtitle_zh": "它们到零的距离，都比到下一个刻度更短。",
+    "visual_action": "淡红竖虚线标出半步分界，两个投影都落在分界左侧。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_02_int8_grid",
+    "beat_id": "2.07",
+    "narration_zh": "舍入以后，这两个位置拿到了同一个整数码。",
+    "subtitle_zh": "舍入以后，这两个位置拿到了同一个整数码。",
+    "visual_action": "蓝点沿轴 Transform 至零刻度，左区两格同步换成 0，中间格换成 127。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_02_int8_grid",
+    "beat_id": "2.08",
+    "narration_zh": "能不能缩小中间那一列，又保住原来的输出？",
+    "subtitle_zh": "能不能缩小中间那一列，又保住原来的输出？",
+    "visual_action": "整行从整数码切回原浮点副本 (0.12,81,0.24)，展开 X，框住第二列；右轴变为 W 的第二行。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_03_paired_scaling",
+    "beat_id": "3.01",
+    "narration_zh": "线性层里，每个输入通道都对应一行权重。",
+    "subtitle_zh": "线性层里，每个输入通道都对应一行权重。",
+    "visual_action": "左右并排 X 和 W；以相同紫边框住第二列与第二行，底部写 Y=XW。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_03_paired_scaling",
+    "beat_id": "3.02",
+    "narration_zh": "先看第一个词元，它在中间这格取八十一。",
+    "subtitle_zh": "先看第一个词元，它在中间这格取八十一。",
+    "visual_action": "红框收窄到 X 第一行第二格，向 W 第二行两个系数拉出两条紫线。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_03_paired_scaling",
+    "beat_id": "3.03",
+    "narration_zh": "把整列除以九，对应的权重行同时乘九。",
+    "subtitle_zh": "把整列除以九，对应的权重行同时乘九。",
+    "visual_action": "两框内数值同时 Transform；X 整列变为 9、−8、7，W 对应行变为 9、−9。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_03_paired_scaling",
+    "beat_id": "3.04",
+    "narration_zh": "通向第一个输出的乘积，仍然是八十一。",
+    "subtitle_zh": "通向第一个输出的乘积，仍然是八十一。",
+    "visual_action": "点亮通向正系数的线，下缘两组正乘积用等号对齐。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_03_paired_scaling",
+    "beat_id": "3.05",
+    "narration_zh": "通向第二个输出的乘积，也保留了原来的负号。",
+    "subtitle_zh": "通向第二个输出的乘积，也保留了原来的负号。",
+    "visual_action": "强调线转到负系数，底式 Transform 为两组负乘积。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_03_paired_scaling",
+    "beat_id": "3.06",
+    "narration_zh": "其余两列没有改动，把三项加回去就得到原值。",
+    "subtitle_zh": "其余两列没有改动，把三项加回去就得到原值。",
+    "visual_action": "两条线退淡，下缘显示第一行输出 (81.12,−80.76)，以绿色描出两项。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_03_paired_scaling",
+    "beat_id": "3.07",
+    "narration_zh": "另外两个词元，也沿用这行权重和同一个因子。",
+    "subtitle_zh": "另外两个词元，也沿用这行权重和同一个因子。",
+    "visual_action": "沿第二列依次框过 −8 与 7；右区权重行淡出，原位替换为完整三行输出。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_03_paired_scaling",
+    "beat_id": "3.08",
+    "narration_zh": "逐个通道这样配对，就得到一个浮点等式。",
+    "subtitle_zh": "逐个通道这样配对，就得到一个浮点等式。",
+    "visual_action": "高亮线缩成相邻的对角因子，底式 Transform 为论文式 (3)。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_04_migration_strength",
+    "beat_id": "4.01",
+    "narration_zh": "那么每个通道的缩放因子，该从哪里来？",
+    "subtitle_zh": "那么每个通道的缩放因子，该从哪里来？",
+    "visual_action": "左区竖列显示校准峰值 A，右区对齐权重峰值 B，两侧通道顺序相同。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_04_migration_strength",
+    "beat_id": "4.02",
+    "narration_zh": "校准时跨词元取峰值，权重则在每行取峰值。",
+    "subtitle_zh": "校准时跨词元取峰值，权重则在每行取峰值。",
+    "visual_action": "标出两组向量 (1,81,1) 与 (1,1,1)，下缘给出各自归约的索引。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_04_migration_strength",
+    "beat_id": "4.03",
+    "narration_zh": "两组峰值进入同一条公式，指数决定迁移多少。",
+    "subtitle_zh": "两组峰值进入同一条公式，指数决定迁移多少。",
+    "visual_action": "将 A 与 B 的颜色映到式 (4) 的分子分母；参数滑轨从零端显影。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_04_migration_strength",
+    "beat_id": "4.04",
+    "narration_zh": "先把参数放在零点，中间的激活峰值仍是八十一。",
+    "subtitle_zh": "先把参数放在零点，中间的激活峰值仍是八十一。",
+    "visual_action": "两组三根柱共用零到八十一的线性纵尺；蓝组中柱高，琥珀组中柱低。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_04_migration_strength",
+    "beat_id": "4.05",
+    "narration_zh": "滑到一半，两边的中间通道就都以九为峰值。",
+    "subtitle_zh": "滑到一半，两边的中间通道就都以九为峰值。",
+    "visual_action": "滑块从 0 到 0.5；两根中柱按 A/s 与 Bs 连续变形，在 9 处齐平。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_04_migration_strength",
+    "beat_id": "4.06",
+    "narration_zh": "继续滑到最右，激活齐平，权重中间那行升高。",
+    "subtitle_zh": "继续滑到最右，激活齐平，权重中间那行升高。",
+    "visual_action": "滑块到 1，蓝柱全为 1，琥珀色中柱升到 81；固定左右两端刻度。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_04_migration_strength",
+    "beat_id": "4.07",
+    "narration_zh": "把参数调回一半，保留这组平衡后的矩阵。",
+    "subtitle_zh": "把参数调回一半，保留这组平衡后的矩阵。",
+    "visual_action": "滑块回到 0.5，定格 s=(1,9,1)；两组中柱重新等高。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_04_migration_strength",
+    "beat_id": "4.08",
+    "narration_zh": "这些因子可以预先并入相邻层的浮点参数。",
+    "subtitle_zh": "这些因子可以预先并入相邻层的浮点参数。",
+    "visual_action": "以前层是层归一化为例：前层增益和偏置逐通道除以 s，本层权重行乘以 s；箭头贴各自参数。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_05_output_error",
+    "beat_id": "5.01",
+    "narration_zh": "现在把原矩阵和平滑矩阵，各做一次八位量化。",
+    "subtitle_zh": "现在把原矩阵和平滑矩阵，各做一次八位量化。",
+    "visual_action": "两栏固定为原始、平滑；先同步将 X 变为整数码，再原位换 W 并量化，同屏仅两张矩阵。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_05_output_error",
+    "beat_id": "5.02",
+    "narration_zh": "每边各用两个步长，把整数乘积换回输出单位。",
+    "subtitle_zh": "每边各用两个步长，把整数乘积换回输出单位。",
+    "visual_action": "两栏各显整数累加阵，分别乘 (81/127)(1/127)、(9/127)(9/127)，原位变为反量化输出。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_05_output_error",
+    "beat_id": "5.03",
+    "narration_zh": "两份输出逐格减去浮点答案，再取绝对值。",
+    "subtitle_zh": "两份输出逐格减去浮点答案，再取绝对值。",
+    "visual_action": "两份输出同步 Transform 为绝对误差热图，固定零到 0.26 的同一红色色尺。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_05_output_error",
+    "beat_id": "5.04",
+    "narration_zh": "第一行右格的误差，从零点二四降到约零点零三。",
+    "subtitle_zh": "第一行右格的误差，从零点二四降到约零点零三。",
+    "visual_action": "两张图同时框住第一行第二格，保持数值与绝对误差的底色一一对应。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_05_output_error",
+    "beat_id": "5.05",
+    "narration_zh": "但左下格反而变深，平滑也会改变权重的舍入。",
+    "subtitle_zh": "但左下格反而变深，平滑也会改变权重的舍入。",
+    "visual_action": "两框平移至第三行第一格；下方展开原值 0.00394 与平滑值 0.14958 的近似读数。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_05_output_error",
+    "beat_id": "5.06",
+    "narration_zh": "直接量化，七项任务平均准确率为百分之三十五点五。",
+    "subtitle_zh": "直接量化，七项任务平均准确率为百分之三十五点五。",
+    "visual_action": "撤去示例；全宽换表 3 点图，标 OPT-175B、零样本、平均准确率 (%)；画 W8A8 动态点 35.5。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_05_output_error",
+    "beat_id": "5.07",
+    "narration_zh": "平滑后是百分之六十六点八，接近半精度。",
+    "subtitle_zh": "平滑后是百分之六十六点八，接近半精度。",
+    "visual_action": "分行显出 O3 静态点 66.8 与 FP16 点 66.9，共用同一百分比轴；短引线对齐。",
+    "pause_after_sec": 0.45
+  },
+  {
+    "scene_id": "scene_05_output_error",
+    "beat_id": "5.08",
+    "narration_zh": "下一集，滑动窗口丢掉开头的词元，预测会怎样？",
+    "subtitle_zh": "下一集，滑动窗口丢掉开头的词元，预测会怎样？",
+    "visual_action": "点图退场。标「下集 · StreamingLLM」，按时间排缓存格，窗口右移一格，首个词元留在窗外。",
+    "pause_after_sec": 0.45
+  }
+]

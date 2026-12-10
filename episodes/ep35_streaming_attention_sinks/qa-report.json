@@ -1,0 +1,91 @@
+{
+  "passed": true,
+  "checks": {
+    "resolution": true,
+    "fps": true,
+    "duration": true,
+    "audio": true,
+    "silence": true
+  },
+  "width": 1920,
+  "height": 1080,
+  "fps": 60.0,
+  "duration": 184.45,
+  "audio_codec": "aac",
+  "silences": [],
+  "size_bytes": 8615223,
+  "size_mib": 8.22,
+  "build_wall_sec": 175.8,
+  "static_rules_violations": {
+    "scene_01_cache_budget.py": [],
+    "scene_02_first_eviction.py": [],
+    "scene_03_softmax_row.py": [],
+    "scene_04_rolling_cache.py": [],
+    "scene_05_accessible_history.py": []
+  },
+  "scenes": [
+    {
+      "idx": 1,
+      "scene_id": "scene_01_cache_budget",
+      "file": "scene_01_cache_budget.py",
+      "class_name": "Scene01CacheBudget",
+      "raw_duration": 35.983,
+      "expected_duration": 35.986,
+      "drift_sec": -0.003,
+      "wall_sec": 48.7
+    },
+    {
+      "idx": 2,
+      "scene_id": "scene_02_first_eviction",
+      "file": "scene_02_first_eviction.py",
+      "class_name": "Scene02FirstEviction",
+      "raw_duration": 37.517,
+      "expected_duration": 37.522,
+      "drift_sec": -0.005,
+      "wall_sec": 40.2
+    },
+    {
+      "idx": 3,
+      "scene_id": "scene_03_softmax_row",
+      "file": "scene_03_softmax_row.py",
+      "class_name": "Scene03SoftmaxRow",
+      "raw_duration": 36.05,
+      "expected_duration": 36.058,
+      "drift_sec": -0.008,
+      "wall_sec": 36.5
+    },
+    {
+      "idx": 4,
+      "scene_id": "scene_04_rolling_cache",
+      "file": "scene_04_rolling_cache.py",
+      "class_name": "Scene04RollingCache",
+      "raw_duration": 36.867,
+      "expected_duration": 36.874,
+      "drift_sec": -0.007,
+      "wall_sec": 54.2
+    },
+    {
+      "idx": 5,
+      "scene_id": "scene_05_accessible_history",
+      "file": "scene_05_accessible_history.py",
+      "class_name": "Scene05AccessibleHistory",
+      "raw_duration": 38.017,
+      "expected_duration": 38.026,
+      "drift_sec": -0.009,
+      "wall_sec": 49.8
+    }
+  ],
+  "visual_sanity": {
+    "passed": true,
+    "checks": {
+      "warm_paper": true,
+      "not_dark_mode": true,
+      "non_blank_mean": true,
+      "non_blank_tiles": true
+    },
+    "min_paper_ratio": 0.888,
+    "mean_ink_ratio": 0.062,
+    "max_dark_ratio": 0.008,
+    "active_tile_fraction": 1.0
+  }
+}

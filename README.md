@@ -40,6 +40,32 @@
 | **EP30** | [四位权重怎样参与大模型微调（QLoRA）](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep30-qlora) | Dettmers et al., NeurIPS 2023 ([arXiv:2305.14314](https://arxiv.org/abs/2305.14314)) | `3:08 · 7.63 MiB` | ✅ 已发布 |
 | **EP31** | [多个注意力头，能共用一份 KV 缓存吗？（MQA）](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep31-mqa) | Shazeer, 2019 ([arXiv:1911.02150](https://arxiv.org/abs/1911.02150)) | `3:07 · 9.78 MiB` | ✅ 已发布 |
 | **EP32** | [在短文本上训练，注意力怎样延伸到长文本？（ALiBi）](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep32-alibi) | Press et al., ICLR 2022 ([arXiv:2108.12409](https://arxiv.org/abs/2108.12409)) | `3:08 · 7.37 MiB` | ✅ 已发布 |
+| **EP34** | [少数异常通道怎样挤占 INT8 的刻度？（SmoothQuant）](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep34-smoothquant) | Xiao et al., ICML 2023 ([arXiv:2211.10438](https://arxiv.org/abs/2211.10438)) | `3:11 · 7.33 MiB` | ✅ 已发布 |
+| **EP35** | [滑动窗口丢掉开头，为什么预测会突然变差？（StreamingLLM）](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep35-streamingllm) | Xiao et al., ICLR 2024 ([arXiv:2309.17453](https://arxiv.org/abs/2309.17453)) | `3:04 · 8.22 MiB` | ✅ 已发布 |
+
+---
+
+### [EP35 · 滑动窗口丢掉开头，为什么预测会突然变差？（StreamingLLM）](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep35-streamingllm)
+
+![EP35 Cover](episodes/ep35_streaming_attention_sinks/thumbnail.png)
+
+- **成片下载**：[`ep35-streaming-attention-sinks-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep35-streamingllm)（`1920×1080 · 60fps · 3 分 04 秒 · -16 LUFS`）
+- **原论文溯源**：Guangxuan Xiao et al., *Efficient Streaming Language Models with Attention Sinks* (ICLR 2024 · [arXiv:2309.17453](https://arxiv.org/abs/2309.17453))
+- **全片脉络**：追踪 Llama-2-7B 在 PG19 文本流上填满 KV 缓存并逐出首列 $x_0$ 的瞬间：从 Fig. 2/12 深层注意力汇聚（Attention Sink）切入，在 8 槽示例 $x=[\ln 21, 0,\dots,0]$ 上精确演算删去首项分母后（$Z: 28\to 7$）加权输出从 $(0.25,0.25)$ 剧烈漂移至 $(1.00,1.00)$；完整演示 Fig. 4 固定开头 4 列 + 尾部环形轮换（物理槽 `[0,1,2,3,8,9,6,7]`、逻辑读序与连续 RoPE 位置重标），核验 Table 2 400K 词元实测（纯滑窗 PPL `3359.95` vs StreamingLLM `9.59`），并直面被逐出词元不可直接回看的边界与 §3.3 可学习 Sink Token 展望。
+
+![EP35 Highlight Preview](episodes/ep35_streaming_attention_sinks/preview.gif)
+
+---
+
+### [EP34 · 少数异常通道怎样挤占 INT8 的刻度？（SmoothQuant）](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep34-smoothquant)
+
+![EP34 Cover](episodes/ep34_smoothquant_int8/thumbnail.png)
+
+- **成片下载**：[`ep34-smoothquant-int8-1080p60.mp4`](https://github.com/aohuidai/llm-stickman-academy/releases/tag/v1.0-ep34-smoothquant)（`1920×1080 · 60fps · 3 分 11 秒 · -16 LUFS`）
+- **原论文溯源**：Guangxuan Xiao et al., *SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models* (ICML 2023 · [arXiv:2211.10438](https://arxiv.org/abs/2211.10438))
+- **全片脉络**：沿含第 2 通道异常峰值 `81` 的 $3\times 3$ 激活矩阵 $X$ 与平缓权重 $W$，先展示逐张量对称 INT8（$\Delta=81/127\approx 0.64$）如何将 `0.12` 与 `0.24` 全部挤进零码格；再沿 $Y=(X\mathrm{diag}(s)^{-1})(\mathrm{diag}(s)W)=\hat X\hat W$ 演示列除 $9$、行乘 $9$ 的浮点等价迁移（$81\times 1=9\times 9$）与连续滑块 $\alpha\in[0,1]$（$s_j=A_j^\alpha / B_j^{1-\alpha}$）在 $\alpha=0.5$ 处平衡两侧峰值；同屏对照平滑前后 W8A8 输出误差热图（`0.24 → 0.03` 及权衡项 `0.00394 → 0.14958`），并回扣 Table 3 OPT-175B 实测（FP16 `66.9%` vs W8A8 `35.5%` vs SmoothQuant-O3 `66.8%`）。
+
+![EP34 Highlight Preview](episodes/ep34_smoothquant_int8/preview.gif)
 
 ---
 
@@ -320,9 +346,11 @@ episodes/
   ├── ep29_llm_int8_outliers/                   # EP29 LLM.int8() 涌现离群特征列分离与混合精度分解
   ├── ep30_qlora_quantized_finetuning/          # EP30 QLoRA NF4 分位码尺、双重量化、双路梯度与分页峰值
   ├── ep31_multi_query_attention/               # EP31 MQA 多查询共享键值缓存、2htd→2td 与 TPUv2 解码实测
-  └── ep32_alibi_linear_bias/                   # EP32 ALiBi 线性距离偏置、反超阈值、八头斜率与长度外推
+  ├── ep32_alibi_linear_bias/                   # EP32 ALiBi 线性距离偏置、反超阈值、八头斜率与长度外推
+  ├── ep34_smoothquant_int8/                    # EP34 SmoothQuant 激活峰值迁移、对角等价缩放与 W8A8 误差热图
+  └── ep35_streaming_attention_sinks/           # EP35 StreamingLLM 首列逐出分母漂移、固定头+环形尾与 RoPE 位置重标
 tests/
   └── test_academy_ui.py         # 组件库与质检规则单元测试
 ```
 
-完整排期见 [CURRICULUM.md](CURRICULUM.md)（已连续发布 **32 集**，接下来正在制作 **EP34 SmoothQuant / EP35 StreamingLLM** 并持续自动扩列）。
+完整排期见 [CURRICULUM.md](CURRICULUM.md)（已连续发布 **34 集**，下一批排期 **EP36 Kaplan Scaling Laws / EP37 ZeRO / EP38 CoT / EP39 Speculative Sampling / EP40 Ring Attention**）。

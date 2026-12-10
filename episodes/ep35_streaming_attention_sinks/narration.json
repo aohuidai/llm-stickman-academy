@@ -1,0 +1,322 @@
+[
+  {
+    "scene_id": "scene_01_cache_budget",
+    "beat_id": "1.01",
+    "narration_zh": "沿着一本接一本的书，每次读入一个词元。",
+    "subtitle_zh": "沿着一本接一本的书，每次读入一个词元。",
+    "visual_action": "顶轨 PG19 上 x_0、x_1、x_2 依次向左移过固定读头，未读区用空心格。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_01_cache_budget",
+    "beat_id": "1.02",
+    "narration_zh": "读到这里，模型要给下一个词元分配概率。",
+    "subtitle_zh": "读到这里，模型要给下一个词元分配概率。",
+    "visual_action": "蓝框扣住 x_t，向右侧下一个空格发出箭头；真实后继以墨点落在概率条上。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_01_cache_budget",
+    "beat_id": "1.03",
+    "narration_zh": "每读一个词元，各层都要为它算出键和值。",
+    "subtitle_zh": "每读一个词元，各层都要为它算出键和值。",
+    "visual_action": "Transform 读头的副本为上下对齐的金、绿两格，背后叠两张薄页表示层。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_01_cache_budget",
+    "beat_id": "1.04",
+    "narration_zh": "键用来和查询匹配，值按匹配的权重汇合。",
+    "subtitle_zh": "键用来和查询匹配，值按匹配的权重汇合。",
+    "visual_action": "蓝箭头分叉到金格，沿配对线落到绿格；绿线合并到右端的单头输出点。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_01_cache_budget",
+    "beat_id": "1.05",
+    "narration_zh": "如果保留全部历史，这两行就会一起变长。",
+    "subtitle_zh": "如果保留全部历史，这两行就会一起变长。",
+    "visual_action": "每推进顶轨一拍，下轨 K、V 各追加同一列；左下小轴以 t 为横轴画占用斜线。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_01_cache_budget",
+    "beat_id": "1.06",
+    "narration_zh": "这次给缓存划定预算，只放四千零九十六列。",
+    "subtitle_zh": "这次给缓存划定预算，只放四千零九十六列。",
+    "visual_action": "斜线上加 C=4096 的水平线，缓存用首四列、省略号、末四列压缩表示。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_01_cache_budget",
+    "beat_id": "1.07",
+    "narration_zh": "只留最近词元，下一列写进来就得腾出一列。",
+    "subtitle_zh": "只留最近词元，下一列写进来就得腾出一列。",
+    "visual_action": "下轨收成定宽框；右端 x_C 入队箭头与左端 x_0 出队箭头同时出现。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_01_cache_budget",
+    "beat_id": "1.08",
+    "narration_zh": "被腾掉的第一列，恰好属于整段文本的开头。",
+    "subtitle_zh": "被腾掉的第一列，恰好属于整段文本的开头。",
+    "visual_action": "首列金绿双格加红轮廓，竖直虚线贯穿顶轨与占用图；冻结在覆盖前一帧。",
+    "pause_after_sec": 0.55
+  },
+  {
+    "scene_id": "scene_02_first_eviction",
+    "beat_id": "2.01",
+    "narration_zh": "先把逐出的时刻和预测误差放在同一根轴上。",
+    "subtitle_zh": "先把逐出的时刻和预测误差放在同一根轴上。",
+    "visual_action": "整组切换角标至图 3、20K、C=2048；共享横轴 t，在 t=C 立虚线；下轨纵轴标 PPL（趋势），首次缺 x_0 的列与竖线对齐。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_02_first_eviction",
+    "beat_id": "2.02",
+    "narration_zh": "跨过这条线，纯滑窗的预测误差突然升高。",
+    "subtitle_zh": "跨过这条线，纯滑窗的预测误差突然升高。",
+    "visual_action": "读头过线；首双格脱离的同时右侧误差线向上折，停在高位；无测量纵刻度。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_02_first_eviction",
+    "beat_id": "2.03",
+    "narration_zh": "回到逐出之前，看看查询原本在关注哪里。",
+    "subtitle_zh": "回到逐出之前，看看查询原本在关注哪里。",
+    "visual_action": "反向移动读头，恢复首列；竖线收成蓝色查询行框，切入同模型的短序列诊断。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_02_first_eviction",
+    "beat_id": "2.04",
+    "narration_zh": "横向排列被看的词元，每一行对应一个查询。",
+    "subtitle_zh": "横向排列被看的词元，每一行对应一个查询。",
+    "visual_action": "左区生成十六阶因果矩阵，上三角留纸白；底边箭头 j、左边箭头 i，格深表示平均 logit。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_02_first_eviction",
+    "beat_id": "2.05",
+    "narration_zh": "最底下的两层里，深色格大多贴着对角线。",
+    "subtitle_zh": "最底下的两层里，深色格大多贴着对角线。",
+    "visual_action": "同一矩阵先后切换 L=0,H=0 和 L=1,H=0，框住对角线附近的局部带；只留当前层头标签。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_02_first_eviction",
+    "beat_id": "2.06",
+    "narration_zh": "换到更深的层，最左一列沿着许多行变深。",
+    "subtitle_zh": "换到更深的层，最左一列沿着许多行变深。",
+    "visual_action": "Transform 到 L=9,H=0 的模式，沿左柱自上而下描金线；纸白遮罩保持。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_02_first_eviction",
+    "beat_id": "2.07",
+    "narration_zh": "隔着几千个词元，首格依然常能分走过半权重。",
+    "subtitle_zh": "隔着几千个词元，首格依然常能分走过半权重。",
+    "visual_action": "清除短序列矩阵；标图 12、256 × 4096，用省略号连接 q_4095 与 k_0；尺上标 0、1/2、1，在半数以上加括线，标签为层均值（常见）。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_02_first_eviction",
+    "beat_id": "2.08",
+    "narration_zh": "论文把这种持续吸收注意力的位置称为注意力汇。",
+    "subtitle_zh": "论文把这种持续吸收注意力的位置称为注意力汇。",
+    "visual_action": "沿长序列箭头逆向圈出首列，标 attention sink；将带紫框的首格移至下幕示例行左端。",
+    "pause_after_sec": 0.55
+  },
+  {
+    "scene_id": "scene_03_softmax_row",
+    "beat_id": "3.01",
+    "narration_zh": "缩到八格，固定一个查询，只看这一个头。",
+    "subtitle_zh": "缩到八格，固定一个查询，只看这一个头。",
+    "visual_action": "行框 Transform 成八格示例，常驻「示例」，查询 q_7 冻结；列号 0 至 7。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_03_softmax_row",
+    "beat_id": "3.02",
+    "narration_zh": "把分数取指数，首格二十一份，其余各一份。",
+    "subtitle_zh": "把分数取指数，首格二十一份，其余各一份。",
+    "visual_action": "先排 x=(ln 21,0,…,0)，Transform 到指数质量 (21,1,…,1)，首条金色。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_03_softmax_row",
+    "beat_id": "3.03",
+    "narration_zh": "用每格除以总和，首格就占了四分之三。",
+    "subtitle_zh": "用每格除以总和，首格就占了四分之三。",
+    "visual_action": "归一化堆条总长代表概率 1，分母另标 21+7=28；首段标 3/4，余下七段用一条括线共标每段 1/28。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_03_softmax_row",
+    "beat_id": "3.04",
+    "narration_zh": "现在只遮掉首格，其余七格的分数都固定。",
+    "subtitle_zh": "现在只遮掉首格，其余七格的分数都固定。",
+    "visual_action": "锁住后七根指数条高度；首格蒙纸白，分母从 28 Transform 为 7。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_03_softmax_row",
+    "beat_id": "3.05",
+    "narration_zh": "剩下每格的权重，都变成原来的四倍。",
+    "subtitle_zh": "剩下每格的权重，都变成原来的四倍。",
+    "visual_action": "上下对齐等长的前后两条概率堆条；上条保留首段，下条七段从左端铺满。括线只标每段 1/7，首格在指数行留虚框。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_03_softmax_row",
+    "beat_id": "3.06",
+    "narration_zh": "同一组值向量，按原先的权重落在哪里？",
+    "subtitle_zh": "同一组值向量，按原先的权重落在哪里？",
+    "visual_action": "右区二维网格展出 v_0=(0,0)，三支 (2,0)、三支 (0,2)、一支 (1,1)；重复向量用重数括线。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_03_softmax_row",
+    "beat_id": "3.07",
+    "narration_zh": "原来的加权和，在两个方向上都只有四分之一。",
+    "subtitle_zh": "原来的加权和，在两个方向上都只有四分之一。",
+    "visual_action": "每组向量按组内总权重缩放，首尾相接；端点 (0.25,0.25) 留空心绿圈。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_03_softmax_row",
+    "beat_id": "3.08",
+    "narration_zh": "重算以后，两个分量都到了一，输出点随之移动。",
+    "subtitle_zh": "重算以后，两个分量都到了一，输出点随之移动。",
+    "visual_action": "Transform 各段至新权重，端点移至 (1.00,1.00)；旧圈到新点以蓝箭头连起。",
+    "pause_after_sec": 0.55
+  },
+  {
+    "scene_id": "scene_04_rolling_cache",
+    "beat_id": "4.01",
+    "narration_zh": "把时间拨回缓存刚满的时候，再试一次写入。",
+    "subtitle_zh": "把时间拨回缓存刚满的时候，再试一次写入。",
+    "visual_action": "值平面 Transform 回同一八列双行缓存 x_0…x_7；时间标记退到首次溢出的前一帧。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_04_rolling_cache",
+    "beat_id": "4.02",
+    "narration_zh": "这次先固定开头四列，后四列继续轮换。",
+    "subtitle_zh": "这次先固定开头四列，后四列继续轮换。",
+    "visual_action": "槽 0…3 加金色外框，4…7 加环形指针；C=8 的总括线保持原宽。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_04_rolling_cache",
+    "beat_id": "4.03",
+    "narration_zh": "八号进入，写指针覆盖的是四号的键和值。",
+    "subtitle_zh": "八号进入，写指针覆盖的是四号的键和值。",
+    "visual_action": "固定物理槽 4 的边框，格内 x_4 Transform 到 x_8，金绿同时闪动；指针移至槽 5。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_04_rolling_cache",
+    "beat_id": "4.04",
+    "narration_zh": "九号再进来，五号退出，开头四列仍在。",
+    "subtitle_zh": "九号再进来，五号退出，开头四列仍在。",
+    "visual_action": "槽 5 中 x_5 Transform 到 x_9，留空心历史刻度 5；写指针移至槽 6。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_04_rolling_cache",
+    "beat_id": "4.05",
+    "narration_zh": "查询能读到开头，也能读到最近的四列。",
+    "subtitle_zh": "查询能读到开头，也能读到最近的四列。",
+    "visual_action": "依次高亮首区和尾区，q_9 以两束弧线接到两组括线；尾区依次点亮 6、7、8、9。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_04_rolling_cache",
+    "beat_id": "4.06",
+    "narration_zh": "按时间排好这些格，缓存内的位置连续编号。",
+    "subtitle_zh": "按时间排好这些格，缓存内的位置连续编号。",
+    "visual_action": "物理槽复制到下轨，依逻辑次序排列 0,1,2,3,6,7,8,9；下沿对齐索引 0…7。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_04_rolling_cache",
+    "beat_id": "4.07",
+    "narration_zh": "键在旋转前缓存，计算时按缓存位置旋转。",
+    "subtitle_zh": "键在旋转前缓存，计算时按缓存位置旋转。",
+    "visual_action": "撤去跨轨连线。下轨圈住词元 6 和逻辑位置 4；局部放大一对旋转箭头，键标 R_4 k_6，当前查询标 R_7 q_9；上轨缓存的原键静止。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_04_rolling_cache",
+    "beat_id": "4.08",
+    "narration_zh": "回到原预算，四列留给开头，其余都留给最近词元。",
+    "subtitle_zh": "回到原预算，四列留给开头，其余都留给最近词元。",
+    "visual_action": "Transform 八格总括线至 C=4096，左端标 4，右端标 4092；首区加描边放大镜，非按面积等分。",
+    "pause_after_sec": 0.55
+  },
+  {
+    "scene_id": "scene_05_accessible_history",
+    "beat_id": "5.01",
+    "narration_zh": "让书页继续向前，两种缓存读入相同的词元。",
+    "subtitle_zh": "让书页继续向前，两种缓存读入相同的词元。",
+    "visual_action": "替换整组实验角标为图 3、20K、C=2048；左右同尺度 PPL 趋势图标 0+2048 和 4+2044，共用 PG19 游标及首次逐出时刻。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_05_accessible_history",
+    "beat_id": "5.02",
+    "narration_zh": "只留近词的那条曲线，在逐出开头后陡升。",
+    "subtitle_zh": "只留近词的那条曲线，在逐出开头后陡升。",
+    "visual_action": "左图以图 3 的定性折线重演，横轴从起点推进至 20K；高段红描边，角标「趋势」。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_05_accessible_history",
+    "beat_id": "5.03",
+    "narration_zh": "保留四个首位，困惑度沿着低位继续走。",
+    "subtitle_zh": "保留四个首位，困惑度沿着低位继续走。",
+    "visual_action": "右图同步描 StreamingLLM 低位趋势；同一竖线前两图轨迹重合，过线后右图仍在低带；常驻「趋势示例」。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_05_accessible_history",
+    "beat_id": "5.04",
+    "narration_zh": "再看四十万词元的实测，纯滑窗超过三千。",
+    "subtitle_zh": "再看四十万词元的实测，纯滑窗超过三千。",
+    "visual_action": "撤去趋势轴，Transform 两个面板为表 2 两行；左行标 0+4096 与 3359.95，独立标 400K、C=4096。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_05_accessible_history",
+    "beat_id": "5.05",
+    "narration_zh": "同样多的槽位，留出四个首位就降到十以下。",
+    "subtitle_zh": "同样多的槽位，留出四个首位就降到十以下。",
+    "visual_action": "右行显出 4+4092 与 9.59，两条等长预算括线对齐；只让小数点前的数量级着色。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_05_accessible_history",
+    "beat_id": "5.06",
+    "narration_zh": "回到八格缓存，还能直接读到五号词元吗？",
+    "subtitle_zh": "回到八格缓存，还能直接读到五号词元吗？",
+    "visual_action": "撤表后复原 4.06 的八格状态；在主轨上方单列历史标尺，圈出文本编号 5，虚线向两组可读列寻找对应项。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_05_accessible_history",
+    "beat_id": "5.07",
+    "narration_zh": "流还在延伸，五号词元的键和值却已经读不到了。",
+    "subtitle_zh": "流还在延伸，五号词元的键和值却已经读不到了。",
+    "visual_action": "游标进到 x_10，覆盖物理槽 6；下轨亮起 0…3、7…10，文本编号 5 的虚线止于缓存外。",
+    "pause_after_sec": 0.3
+  },
+  {
+    "scene_id": "scene_05_accessible_history",
+    "beat_id": "5.08",
+    "narration_zh": "如果在训练时就留一个专用词元，注意力会流向哪里？",
+    "subtitle_zh": "如果在训练时就留一个专用词元，注意力会流向哪里？",
+    "visual_action": "尾区淡出，保留紫色首框；切至论文 §3.3 的独立预训练对照，四个首框替换为一个可学习的 Sink Token，来自后继查询的弧线在上方停住，留下问号。",
+    "pause_after_sec": 0.55
+  }
+]

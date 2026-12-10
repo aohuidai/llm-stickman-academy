@@ -1,0 +1,47 @@
+{
+  "ep_code": "EP 35",
+  "slug": "ep35-streaming-attention-sinks",
+  "title_zh": "滑动窗口丢掉开头，为什么预测会突然变差？",
+  "subtitle_zh": "追踪首列逐出前后的注意力与预测误差",
+  "paper_tag": "EP 35  ·  StreamingLLM  ·  Xiao et al. (2023)",
+  "series_tag": "LLM Visual Academy · 暖白学术数形结合系列",
+  "arxiv_id": "2309.17453",
+  "scenes": [
+    {
+      "scene_id": "scene_01_cache_budget",
+      "file": "scene_01_cache_budget.py",
+      "class_name": "Scene01CacheBudget"
+    },
+    {
+      "scene_id": "scene_02_first_eviction",
+      "file": "scene_02_first_eviction.py",
+      "class_name": "Scene02FirstEviction"
+    },
+    {
+      "scene_id": "scene_03_softmax_row",
+      "file": "scene_03_softmax_row.py",
+      "class_name": "Scene03SoftmaxRow"
+    },
+    {
+      "scene_id": "scene_04_rolling_cache",
+      "file": "scene_04_rolling_cache.py",
+      "class_name": "Scene04RollingCache"
+    },
+    {
+      "scene_id": "scene_05_accessible_history",
+      "file": "scene_05_accessible_history.py",
+      "class_name": "Scene05AccessibleHistory"
+    }
+  ],
+  "thumbnail_time_sec": 126.6,
+  "gif_clips": [
+    {
+      "start": 8,
+      "duration": 3.5
+    },
+    {
+      "start": 98,
+      "duration": 4.2
+    }
+  ]
+}
